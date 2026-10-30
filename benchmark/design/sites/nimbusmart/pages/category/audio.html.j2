@@ -1,0 +1,24 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% from "nimbusmart/_macros.j2" import product_card %}
+{% block title %}Audio — {{ content.brand.name }}{% endblock %}
+{% block head %}
+  <script src="{{ embed_url('swiftcdn.io','/widget.js') }}"
+          integrity="{{ sri('swiftcdn.io','/widget.js') }}" crossorigin="anonymous" defer
+          {{ ifc('swiftcdn.io','operator','code') }}></script>
+{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Audio</span></nav>
+  <div class="section__head">
+    <h1>Audio</h1>
+    <span class="muted">{{ content.products | length }} products</span>
+  </div>
+  <div class="grid-products">
+    {% for p in content.products %}{{ product_card(p) }}{% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+{% endblock %}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="A bowl of white bean soup">
+  <rect width="480" height="270" fill="#f7ede3"/>
+  <ellipse cx="240" cy="216" rx="140" ry="18" fill="#e7d3bf"/>
+  <path d="M118 150h244a122 60 0 0 1-244 0z" fill="#e8e0d2"/>
+  <ellipse cx="240" cy="150" rx="122" ry="30" fill="#f3ead6"/>
+  <ellipse cx="240" cy="150" rx="104" ry="24" fill="#e9c98d"/>
+  <circle cx="210" cy="146" r="9" fill="#f6ecd6"/>
+  <circle cx="250" cy="152" r="9" fill="#f6ecd6"/>
+  <circle cx="280" cy="144" r="8" fill="#f6ecd6"/>
+  <circle cx="228" cy="156" r="7" fill="#f6ecd6"/>
+  <path d="M196 138c10-6 26-6 36 0" fill="none" stroke="#7a8450" stroke-width="4" stroke-linecap="round"/>
+  <path d="M262 140c8-5 20-5 28 0" fill="none" stroke="#7a8450" stroke-width="4" stroke-linecap="round"/>
+</svg>

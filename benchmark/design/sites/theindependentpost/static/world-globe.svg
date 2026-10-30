@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="A stylised globe over financial districts">
+  <rect width="760" height="300" fill="#eef1f4"/>
+  <circle cx="380" cy="150" r="118" fill="#1f3b5c"/>
+  <g fill="none" stroke="#8fb0d6" stroke-width="2">
+    <ellipse cx="380" cy="150" rx="118" ry="48"/>
+    <ellipse cx="380" cy="150" rx="80" ry="118"/>
+    <ellipse cx="380" cy="150" rx="40" ry="118"/>
+    <line x1="262" y1="150" x2="498" y2="150"/>
+  </g>
+  <g fill="#3ad29f" opacity="0.9">
+    <path d="M330 110 l24 10 -6 26 -30 4 -8 -22z"/>
+    <path d="M400 120 l34 8 4 30 -26 14 -20 -20z"/>
+    <path d="M356 176 l30 6 -4 26 -28 -6z"/>
+  </g>
+  <g fill="#123049">
+    <rect x="70" y="196" width="30" height="80"/>
+    <rect x="108" y="168" width="30" height="108"/>
+    <rect x="146" y="210" width="30" height="66"/>
+    <rect x="590" y="180" width="30" height="96"/>
+    <rect x="628" y="150" width="30" height="126"/>
+    <rect x="666" y="204" width="30" height="72"/>
+  </g>
+</svg>

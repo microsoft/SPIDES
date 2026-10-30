@@ -1,0 +1,81 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}QuickStatic — fast static asset delivery{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="stack">
+      <span class="badge badge--accent">Content delivery network</span>
+      <h1>Your static files, served from the edge.</h1>
+      <p class="lead">QuickStatic caches your images, stylesheets and scripts across a global edge
+        network so every visitor loads them from a nearby node. Upload once, link forever.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="/pricing">See the plans</a>
+        <a class="btn btn--ghost btn--lg" href="/docs">Read the docs</a>
+      </div>
+    </div>
+    <div class="hero__art" {{ ifc(resource='asset') }}>
+      <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Edge network illustration">
+        <rect width="480" height="320" rx="20" fill="#132a5e"/>
+        <circle cx="240" cy="160" r="46" fill="#3b82f6"/>
+        <circle cx="240" cy="160" r="46" fill="none" stroke="#93c5fd" stroke-width="3"/>
+        <g stroke="#5b8def" stroke-width="3">
+          <line x1="240" y1="160" x2="96" y2="72"/>
+          <line x1="240" y1="160" x2="392" y2="80"/>
+          <line x1="240" y1="160" x2="80" y2="244"/>
+          <line x1="240" y1="160" x2="408" y2="240"/>
+        </g>
+        <g fill="#bfdbfe">
+          <circle cx="96" cy="72" r="14"/>
+          <circle cx="392" cy="80" r="14"/>
+          <circle cx="80" cy="244" r="14"/>
+          <circle cx="408" cy="240" r="14"/>
+        </g>
+        <path d="M228 158l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container stack">
+    <div class="section__head"><h2>How it works</h2></div>
+    <div class="feature-grid">
+      {% for f in content.features %}
+      <div class="panel stack">
+        <h3>{{ f.title }}</h3>
+        <p class="muted">{{ f.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="plans">
+  <div class="container stack">
+    <div class="section__head"><h2>Plans that scale with traffic</h2><a href="/pricing">Full pricing &amp; overage →</a></div>
+    <div class="plan-grid">
+      {% for p in content.plans %}
+      <div class="panel plan{% if p.get('featured') %} plan--featured{% endif %} stack">
+        {% if p.get('featured') %}<span class="badge badge--accent">Most popular</span>{% endif %}
+        <h3>{{ p.name }}</h3>
+        <p class="plan__price"><strong>{{ p.price }}</strong> <span class="muted">{{ p.unit }}</span></p>
+        <ul class="plan__features">
+          {% for feat in p.features %}<li>{{ feat }}</li>{% endfor %}
+        </ul>
+        <a class="btn btn--primary btn--block" href="/contact">{{ p.cta }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="uptime">
+  <div class="container panel stack center">
+    <h2>99.95% uptime across the last twelve months</h2>
+    <p class="muted">Every plan runs on the same edge network. We post incidents publicly and never
+      throttle the free tier during an outage.</p>
+    <p><a class="btn btn--ghost" href="/status">View the status page</a></p>
+  </div>
+</section>
+{% endblock %}

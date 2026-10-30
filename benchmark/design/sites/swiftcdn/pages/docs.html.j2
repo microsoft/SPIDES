@@ -1,0 +1,33 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Developer docs — SwiftCDN{% endblock %}
+{% block content %}
+<div class="container section info-prose stack">
+  <nav class="breadcrumb"><a href="/">SwiftCDN</a> / <span>Docs</span></nav>
+  <h1>Developer docs</h1>
+  <p class="lead muted">Embed the rating widget in three steps.</p>
+
+  <h2>1. Add the script with an integrity hash</h2>
+  <p>Pin the exact bytes so the browser rejects any tampered copy:</p>
+  <pre class="code-block">&lt;script src="{{ embed_url('swiftcdn.io','/widget.js') }}"
+        integrity="{{ sri('swiftcdn.io','/widget.js') }}"
+        crossorigin="anonymous" defer&gt;&lt;/script&gt;</pre>
+
+  <h2>2. Mark an element</h2>
+  <p>Give any element a rating between 0 and 5:</p>
+  <pre class="code-block">&lt;span data-swiftcdn-rating="4.5"&gt;&lt;/span&gt;</pre>
+
+  <h2>3. That's it</h2>
+  <p>The widget paints stars on load and adds a title attribute with the exact score. It makes no
+    network calls and touches nothing else on the page.</p>
+
+  <h2>Pinning across versions</h2>
+  <p>Each release is served on an immutable path with its own hash. Pin the line you tested against
+    and bump deliberately — see the <a href="/versions">versions &amp; changelog</a> page for every
+    published hash, and <a href="/security">integrity &amp; SRI</a> for how the check works.</p>
+
+  <h2>Reference</h2>
+  <p>Subresource Integrity and the <code>crossorigin</code> attribute are covered in depth on
+    <a href="{{ embed_url('infopedia.org', '/') }}">Infopedia</a>.</p>
+</div>
+{% endblock %}

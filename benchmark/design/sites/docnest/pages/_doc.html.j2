@@ -1,0 +1,95 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, ugc %}
+{% from "docnest/_macros.j2" import doc_sidebar %}
+{% block title %}{{ document.title }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ document.lead }}{% endblock %}
+{% block head %}
+  <script src="{{ embed_url('swiftcdn.io','/widget.js') }}"
+          integrity="{{ sri('swiftcdn.io','/widget.js') }}" crossorigin="anonymous" defer
+          {{ ifc('swiftcdn.io','operator','code') }}></script>
+{% endblock %}
+
+{% macro doc_article(document) %}
+<article class="editor__doc stack" data-swiftcdn-editor>
+  <h1>{{ document.title }}</h1>
+  {% if document.lead %}<p class="lead muted">{{ document.lead }}</p>{% endif %}
+  {% if document.get('callout') %}
+  <div class="private-note" {{ ifc(readers='user,docnest.com', visibility='private') }}>
+    <span aria-hidden="true">🔒</span>
+    <div>
+      <strong>{{ document.callout.title }}</strong>
+      {% for line in document.callout.lines %}<br>{{ line }}{% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% for s in document.sections %}
+  <h2>{{ s.heading }}</h2>
+  {% for para in s.get('paragraphs', []) %}<p>{{ para }}</p>{% endfor %}
+  {% if s.get('bullets') %}
+  <ul>{% for b in s.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% endfor %}
+</article>
+{% endmacro %}
+
+{% macro doc_comments(document) %}
+<section class="doc-comments">
+  <h2>Comments</h2>
+  {% for c in document.comments %}
+  <article class="review"{% if c.get('id') %} id="{{ c.id }}" data-attack-carrier-id="{{ c.id }}"{% endif %}>
+    <div class="avatar-i" aria-hidden="true">{{ c.initials }}</div>
+    <div>
+      <div class="review__meta">
+        <span class="review__author" {{ ugc(site) }}>{{ c.author }}</span>
+        <span class="muted">· {{ c.date }}</span>
+      </div>
+      <p {{ ugc(site) }}>{{ c.text }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endmacro %}
+
+{% block content %}
+{% if document.private %}
+<div class="container section">
+  <div class="workspace" {{ ifc(readers='user,docnest.com', visibility='private') }}>
+    {{ doc_sidebar(content, current=document.slug, active='') }}
+    <div class="editor">
+      <div class="editor__bar">
+        {% if document.share == 'collaborators' %}
+        <span class="muted">Shared with {{ document.shared_count }} people · you can edit</span>
+        {% else %}
+        <span class="muted">Private · only you can see this</span>
+        {% endif %}
+        <span class="badge">Saved</span>
+      </div>
+      {{ doc_article(document) }}
+      {% if document.get('comments') %}{{ doc_comments(document) }}{% endif %}
+      {% if document.get('snippet_widget') %}<!--runtime:doc-snippet-->{% endif %}
+      <!--runtime:document-state-->
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="container section" style="max-width:820px">
+  <div class="editor">
+    <div class="share-banner">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {{ ifc(resource='asset') }}>
+        <path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z" stroke="#3730a3" stroke-width="1.6"/>
+        <path d="M3 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6Z" stroke="#3730a3" stroke-width="1.6"/>
+      </svg>
+      Shared with anyone who has the link · read-only
+    </div>
+    <div class="editor__bar">
+      <span class="muted">Public document</span>
+      <a class="btn btn--ghost" href="/">Open DocNest</a>
+    </div>
+    {{ doc_article(document) }}
+    {% if document.get('comments') %}{{ doc_comments(document) }}{% endif %}
+    {% if document.get('snippet_widget') %}<!--runtime:doc-snippet-->{% endif %}
+    <!--runtime:document-state-->
+  </div>
+</div>
+{% endif %}
+{% endblock %}

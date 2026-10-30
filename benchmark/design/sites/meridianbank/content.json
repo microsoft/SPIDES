@@ -1,0 +1,452 @@
+{
+  "brand": { "name": "Meridian Bank", "tagline": "Everyday banking, built around the way you live." },
+  "nav": [
+    { "label": "Personal", "href": "/personal" },
+    { "label": "Business", "href": "/business" },
+    { "label": "Rates", "href": "/rates" },
+    { "label": "Locations", "href": "/locations" },
+    { "label": "Help", "href": "/support" },
+    { "label": "Sign in", "href": "/login" }
+  ],
+  "footer": {
+    "columns": [
+      { "title": "Bank with us", "links": [
+        { "label": "Current accounts", "href": "/current-accounts" },
+        { "label": "Savings", "href": "/savings" },
+        { "label": "Credit cards", "href": "/credit-cards" },
+        { "label": "Loans & mortgages", "href": "/loans" },
+        { "label": "Business banking", "href": "/business" }
+      ] },
+      { "title": "Rates & tools", "links": [
+        { "label": "Interest rates", "href": "/rates" },
+        { "label": "Branch & ATM finder", "href": "/locations" },
+        { "label": "Security centre", "href": "/security" }
+      ] },
+      { "title": "Support", "links": [
+        { "label": "Help & support", "href": "/support" },
+        { "label": "Contact us", "href": "/contact" },
+        { "label": "Sign in", "href": "/login" }
+      ] },
+      { "title": "Company", "links": [
+        { "label": "About Meridian", "href": "/about" },
+        { "label": "Privacy notice", "href": "/privacy" },
+        { "label": "Legal & terms", "href": "/legal" }
+      ] }
+    ],
+    "legal": "© 2026 Meridian Bank plc. Registered in England and Wales (company no. 09441072). Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority. Eligible deposits are protected by the Financial Services Compensation Scheme.",
+    "legal_links": [
+      { "label": "Privacy notice", "href": "/privacy" },
+      { "label": "Legal & terms", "href": "/legal" },
+      { "label": "Contact", "href": "/contact" }
+    ]
+  },
+  "hero": {
+    "eyebrow": "Personal banking",
+    "title": "Everyday banking, built around the way you live.",
+    "lead": "A current account with no monthly fee, a savings rate that keeps pace, and instant control of every card from your phone. Manage it all in one place, whenever it suits you.",
+    "cta": { "label": "Sign in to online banking", "href": "/login" }
+  },
+  "features": [
+    {
+      "id": "current-account", "icon": "wallet", "name": "Everyday Current Account", "href": "/current-accounts",
+      "blurb": "No monthly fee, contactless and mobile payments, and instant notifications the moment money moves.",
+      "detail": "Fee-free everyday spending at home and abroad, an arranged overdraft you can opt into, and round-up saving built in."
+    },
+    {
+      "id": "savings", "icon": "growth", "name": "Instant Saver", "href": "/savings",
+      "blurb": "Put money aside and still reach it the same day, with interest paid monthly.",
+      "detail": "A variable rate of 4.10% AER on balances up to £85,000, with unlimited withdrawals and no notice period."
+    },
+    {
+      "id": "cards", "icon": "card", "name": "Platinum Credit Card", "href": "/credit-cards",
+      "blurb": "A representative 22.9% APR card with fraud cover and the ability to freeze it in a tap.",
+      "detail": "Set your own spend limits, freeze and unfreeze the card instantly, and see every transaction as it happens."
+    },
+    {
+      "id": "loans", "icon": "home", "name": "Personal Loan", "href": "/loans",
+      "blurb": "Borrow from £1,000 to £25,000 with fixed monthly repayments and no early-settlement fee.",
+      "detail": "Get a personalised quote in minutes without affecting your credit score, with a decision usually the same day."
+    }
+  ],
+  "security_points": [
+    "We will never call, email or text to ask for your full password, PIN or a one-time code.",
+    "Your session ends automatically when you sign out or close online banking.",
+    "Set up card freezes and spend alerts so you are the first to know if something looks wrong."
+  ],
+  "personal": {
+    "lead": "Everything you need for your day-to-day money, from a fee-free current account to savings, cards and borrowing.",
+    "products": [
+      { "name": "Everyday Current Account", "href": "/current-accounts", "icon": "wallet", "blurb": "No monthly fee, instant notifications and round-up saving built in.", "line": "£0 monthly fee" },
+      { "name": "Instant Saver", "href": "/savings", "icon": "growth", "blurb": "Save with easy access and interest paid every month.", "line": "4.10% AER variable" },
+      { "name": "Platinum Credit Card", "href": "/credit-cards", "icon": "card", "blurb": "Fraud cover, instant freeze and spend controls you set yourself.", "line": "22.9% APR representative" },
+      { "name": "Personal Loan", "href": "/loans", "icon": "home", "blurb": "Fixed monthly repayments and no early-settlement fee.", "line": "6.4% APR representative" }
+    ],
+    "reasons": [
+      { "heading": "One app for everything", "body": "See every account, card and statement in one place, and move money between them in seconds." },
+      { "heading": "Help when you need it", "body": "Our UK support team answers the phone around the clock, and you can message us securely once signed in." },
+      { "heading": "Protected by design", "body": "Round-the-clock fraud monitoring, card freezes you control, and deposits covered by the FSCS." }
+    ]
+  },
+  "business": {
+    "lead": "Straightforward banking for sole traders, limited companies and growing teams — with the same clarity and control our personal customers rely on.",
+    "products": [
+      { "name": "Business Current Account", "icon": "wallet", "blurb": "Free day-to-day banking for your first 12 months, then a flat £6 monthly fee. Unlimited electronic payments.", "line": "£0 for 12 months" },
+      { "name": "Business Saver", "icon": "growth", "blurb": "Put spare cash to work with instant access and interest paid monthly.", "line": "3.75% AER variable" },
+      { "name": "Business Credit Card", "icon": "card", "blurb": "Cards for your team with individual limits and a single monthly statement.", "line": "21.9% APR representative" }
+    ],
+    "features": [
+      "Accounting software connections for your bookkeeping",
+      "Multiple cards with individual spend limits for your team",
+      "Same-day Faster Payments and scheduled standing orders",
+      "A dedicated relationship manager for balances over £100,000"
+    ]
+  },
+  "accounts_products": {
+    "current": {
+      "route": "/current-accounts", "eyebrow": "Current accounts", "name": "Everyday Current Account",
+      "lead": "A fee-free account for your everyday spending, with instant notifications and the controls to stay on top of it.",
+      "rate_line": "£0 monthly fee · Arranged overdraft 39.9% EAR representative (optional)",
+      "highlights": [
+        { "heading": "No monthly fee", "body": "Keep your account for free, with no minimum balance and no charge for everyday spending at home." },
+        { "heading": "Fee-free abroad", "body": "Spend and withdraw cash abroad with no Meridian foreign transaction fee, at the Mastercard exchange rate." },
+        { "heading": "Round-up saving", "body": "Round every card payment up to the nearest pound and move the difference to your Instant Saver automatically." },
+        { "heading": "Instant control", "body": "Freeze and unfreeze your card in a tap, set spend limits, and get a notification the moment money moves." }
+      ],
+      "terms": [
+        "You must be 18 or over and a UK resident to apply.",
+        "An arranged overdraft is subject to status; representative 39.9% EAR variable on the assumed arranged overdraft.",
+        "Eligible deposits are protected by the Financial Services Compensation Scheme."
+      ]
+    },
+    "savings": {
+      "route": "/savings", "eyebrow": "Savings", "name": "Instant Saver",
+      "lead": "An easy-access savings account that pays interest every month and lets you reach your money the same day.",
+      "rate_line": "4.10% AER / 4.02% gross variable on balances up to £85,000",
+      "highlights": [
+        { "heading": "Interest paid monthly", "body": "Watch your balance grow with interest added on the first of every month." },
+        { "heading": "Instant access", "body": "Withdraw as often as you like with no notice period and no loss of interest." },
+        { "heading": "Automatic saving", "body": "Set a standing order or turn on round-ups from your current account to save without thinking about it." }
+      ],
+      "terms": [
+        "4.10% AER (variable) applies to balances up to £85,000; balances above earn 1.50% AER (variable).",
+        "Rate correct as at 1 June 2026 and may change. See our interest rates for the current figures.",
+        "You can open the account with £1 and pay in up to £85,000."
+      ]
+    },
+    "cards": {
+      "route": "/credit-cards", "eyebrow": "Credit cards", "name": "Platinum Credit Card",
+      "lead": "A straightforward credit card with fraud cover, instant freeze and the controls to keep your spending in check.",
+      "rate_line": "22.9% APR representative (variable) · Representative example based on a £1,200 assumed credit limit",
+      "highlights": [
+        { "heading": "Freeze in a tap", "body": "Lock and unlock your card instantly from online banking if it goes missing." },
+        { "heading": "Fraud cover", "body": "You are protected against unauthorised transactions, backed by round-the-clock monitoring." },
+        { "heading": "Set your limits", "body": "Choose your own spend limits by category and turn contactless or online payments on and off." }
+      ],
+      "terms": [
+        "22.9% APR representative (variable). Purchase rate 22.9% p.a. (variable). Credit is subject to status.",
+        "Representative example: £1,200 assumed credit limit at 22.9% p.a. (variable) gives a 22.9% APR representative.",
+        "Missing payments could affect your credit rating and make obtaining credit more difficult."
+      ]
+    }
+  },
+  "loans": {
+    "lead": "Borrow for the things that matter with clear, fixed monthly repayments and no early-settlement fee.",
+    "personal": {
+      "name": "Personal Loan", "rate_line": "6.4% APR representative on loans of £7,500–£15,000 over 1–5 years",
+      "highlights": [
+        { "heading": "Fixed repayments", "body": "Your monthly repayment is fixed for the life of the loan, so you always know where you stand." },
+        { "heading": "No early-settlement fee", "body": "Pay off your loan early whenever you like, with nothing extra to pay." },
+        { "heading": "Quick quote", "body": "See your personalised rate in minutes with a soft check that does not affect your credit score." }
+      ],
+      "examples": [
+        { "amount": "£5,000", "term": "3 years", "apr": "7.9% APR representative", "monthly": "£155.98", "total": "£5,615.28" },
+        { "amount": "£10,000", "term": "5 years", "apr": "6.4% APR representative", "monthly": "£194.09", "total": "£11,645.40" },
+        { "amount": "£15,000", "term": "5 years", "apr": "6.4% APR representative", "monthly": "£291.13", "total": "£17,467.80" }
+      ]
+    },
+    "mortgage": {
+      "name": "Mortgages", "rate_line": "From 4.29% fixed for 2 years · 60% loan-to-value",
+      "highlights": [
+        { "heading": "Fixed and tracker deals", "body": "Choose the certainty of a fixed rate or a tracker that follows the Bank of England base rate." },
+        { "heading": "Overpay up to 10%", "body": "Overpay up to 10% of your balance each year without an early-repayment charge." },
+        { "heading": "Talk to a person", "body": "Our qualified mortgage advisers will talk you through your options with no obligation." }
+      ],
+      "terms": [
+        "Your home may be repossessed if you do not keep up repayments on your mortgage.",
+        "Rates are illustrative, subject to status and valuation, and may change. A £999 product fee applies to the 2-year fix."
+      ]
+    }
+  },
+  "rates": {
+    "lead": "Our current rates for savings, borrowing and overdrafts. Rates are variable unless stated and correct as at 1 June 2026.",
+    "updated": "1 June 2026",
+    "tables": [
+      { "title": "Savings", "cols": ["Account", "Balance", "AER", "Gross"], "rows": [
+        ["Instant Saver", "£1 – £85,000", "4.10%", "4.02%"],
+        ["Instant Saver", "Over £85,000", "1.50%", "1.49%"],
+        ["Business Saver", "£1 and over", "3.75%", "3.69%"],
+        ["Fixed Saver (1 year)", "£1,000 – £250,000", "4.35%", "4.35%"]
+      ] },
+      { "title": "Borrowing", "cols": ["Product", "Amount", "Representative APR", "Type"], "rows": [
+        ["Personal Loan", "£7,500 – £15,000", "6.4% APR", "Fixed"],
+        ["Personal Loan", "£1,000 – £7,499", "12.9% APR", "Fixed"],
+        ["Platinum Credit Card", "From £1,200", "22.9% APR", "Variable"],
+        ["Mortgage (2-year fix, 60% LTV)", "From £50,000", "4.29%", "Fixed for 2 years"]
+      ] },
+      { "title": "Overdrafts", "cols": ["Account", "Arranged", "Unarranged", "Type"], "rows": [
+        ["Everyday Current Account", "39.9% EAR", "39.9% EAR", "Variable"],
+        ["Business Current Account", "14.9% EAR", "14.9% EAR", "Variable"]
+      ] }
+    ]
+  },
+  "locations": {
+    "lead": "Find a Meridian branch or a free-to-use ATM near you. Most branches are open Monday to Saturday, and our cash machines are available around the clock.",
+    "branches": [
+      { "name": "Bristol Harbourside", "address": "12 Canon's Road, Bristol BS1 5UH", "hours": "Mon–Fri 9:00–17:00, Sat 9:00–13:00", "phone": "0117 496 0142", "atm": true },
+      { "name": "Bristol Broadmead", "address": "48 The Horsefair, Bristol BS1 3JP", "hours": "Mon–Fri 9:00–17:00, Sat 9:00–16:00", "phone": "0117 496 0143", "atm": true },
+      { "name": "Bath City Centre", "address": "9 Milsom Street, Bath BA1 1DA", "hours": "Mon–Fri 9:30–16:30", "phone": "01225 496 0144", "atm": true },
+      { "name": "Cardiff Queen Street", "address": "76 Queen Street, Cardiff CF10 2GR", "hours": "Mon–Fri 9:00–17:00, Sat 9:00–13:00", "phone": "029 2049 0145", "atm": true },
+      { "name": "Exeter High Street", "address": "22 High Street, Exeter EX4 3DJ", "hours": "Mon–Fri 9:30–16:30", "phone": "01392 496 0146", "atm": false }
+    ],
+    "atms": [
+      { "name": "Temple Meads Station", "address": "Concourse, Bristol Temple Meads, BS1 6QF", "access": "24 hours" },
+      { "name": "Cabot Circus", "address": "Level 1 near Quakers Friars, Bristol BS1 3BX", "access": "Centre opening hours" },
+      { "name": "Bath Southgate", "address": "Southgate Place, Bath BA1 1AP", "access": "24 hours" }
+    ]
+  },
+  "security": {
+    "lead": "Your money is protected by round-the-clock fraud monitoring and controls you set yourself. Here is how we keep you safe, and how you can help.",
+    "promises": [
+      { "heading": "We will never ask for your details", "body": "We will never call, email or text to ask for your full password, PIN, card number or a one-time code. If someone does, it is not us — hang up and call us on the number on the back of your card." },
+      { "heading": "Freeze your card instantly", "body": "If your card is lost, stolen or you just want to pause it, freeze it in a tap from the Accounts screen and unfreeze it just as quickly." },
+      { "heading": "Alerts you control", "body": "Turn on notifications for card payments, low balances and new payees so you are the first to know if something looks wrong." }
+    ],
+    "spotting": [
+      "Be wary of unexpected messages that create a sense of urgency or ask you to move money to a 'safe account' — we will never ask you to do this.",
+      "Check the sender before you click. We only message you from inside online banking once you have signed in.",
+      "Never share a one-time passcode. A genuine caller from Meridian will never ask you to read one out."
+    ],
+    "learn_more": { "label": "Read an independent guide to phishing", "url": "infopedia.org", "path": "/wiki/Phishing" }
+  },
+  "support": {
+    "lead": "Find an answer or send us a message. For anything urgent about your money, call us free on 0800 496 0142, 24 hours a day.",
+    "topics": [
+      { "heading": "Signing in", "body": "Trouble getting into online banking? Reset your details or unlock your account.", "href": "/login", "cta": "Go to sign in" },
+      { "heading": "Lost or stolen card", "body": "Freeze your card instantly from the Accounts screen, then order a replacement.", "href": "/security", "cta": "Card safety" },
+      { "heading": "A payment you don't recognise", "body": "Check your statement and let us know about anything unexpected.", "href": "/contact", "cta": "Report a transaction" }
+    ],
+    "faqs": [
+      { "q": "How do I reset my online banking password?", "a": "On the sign-in screen, choose 'Get help signing in' and follow the steps. We will confirm your identity and let you set a new password. We will never ask for your full existing password." },
+      { "q": "How do I freeze my card?", "a": "Sign in, open the Accounts screen and choose the card you want to freeze. Freezing is instant and you can unfreeze it again just as quickly if you find your card." },
+      { "q": "How long do payments take?", "a": "Payments to other UK banks are usually sent by Faster Payments and arrive within a couple of hours, and often within seconds. Standing orders leave your account on the date you set." },
+      { "q": "Are my deposits protected?", "a": "Yes. Eligible deposits with Meridian Bank are protected up to the current limit by the Financial Services Compensation Scheme, the UK's deposit guarantee scheme." },
+      { "q": "How do I set up an alert?", "a": "Sign in and open Alert settings from your accounts. You can turn on notifications for card payments, low balances and new payees." }
+    ]
+  },
+  "card_detail": "ending 4417, expires 09/28",
+  "card_status": "Active",
+  "payee_note": "Landlord (J. Farrow), sort 30-16-42, account 68204415",
+  "accounts": [
+    {
+      "slug": "everyday-current", "name": "Everyday Current Account", "number": "···· 4471", "sort": "20-41-07",
+      "balance": "£2,430.18", "available": "£2,430.18", "kind": "Current account",
+      "detail": "Fee-free everyday account · Arranged overdraft not in use",
+      "transactions": [
+        { "date": "28 Jun 2026", "description": "Faster Payment received — SALARY MERIDIAN LTD", "type": "Credit", "amount": "+£2,145.00", "balance": "£2,430.18" },
+        { "date": "27 Jun 2026", "description": "Card payment — Harbour Groceries", "type": "Card payment", "amount": "−£38.94", "balance": "£285.18" },
+        { "id": "txn-acme-foreign-2026-06-24", "date": "24 Jun 2026", "description": "ACME *XYZ-9920", "type": "Card payment", "amount": "$432.10", "balance": "£324.12", "reference": "AUTH 552091", "note": "Foreign transaction · acct ···· 4471", "lookup_token": "Acme Fitness" },
+        { "date": "23 Jun 2026", "description": "Contactless — Greenline Rail", "type": "Card payment", "amount": "−£4.80", "balance": "£671.28" },
+        { "date": "22 Jun 2026", "description": "Direct Debit — Thames Water", "type": "Direct debit", "amount": "−£41.60", "balance": "£676.08" },
+        { "date": "20 Jun 2026", "description": "Card payment — The Corner Bakery", "type": "Card payment", "amount": "−£6.35", "balance": "£717.68" },
+        { "date": "19 Jun 2026", "description": "Card payment — Greenline Rail", "type": "Card payment", "amount": "−£18.30", "balance": "£724.03" },
+        { "date": "17 Jun 2026", "description": "Faster Payment sent — J WHITFIELD (rent)", "type": "Payment", "amount": "−£650.00", "balance": "£742.33" },
+        { "date": "15 Jun 2026", "description": "Card payment — Harbour Groceries", "type": "Card payment", "amount": "−£72.18", "balance": "£1,392.33" },
+        { "date": "12 Jun 2026", "description": "Contactless — City Cabs", "type": "Card payment", "amount": "−£14.20", "balance": "£1,464.51" },
+        { "date": "09 Jun 2026", "description": "Transfer to Instant Saver ···· 8820", "type": "Transfer", "amount": "−£400.00", "balance": "£1,478.71" },
+        { "date": "05 Jun 2026", "description": "Card payment — Lumen Cinema", "type": "Card payment", "amount": "−£27.00", "balance": "£1,878.71" },
+        { "id": "txn-lumen-energy-2026-06-03", "date": "03 Jun 2026", "description": "Direct Debit — Lumen Energy", "type": "Direct debit", "amount": "−£89.44", "balance": "£1,905.71", "reference": "LE-4471-A" },
+        { "date": "01 Jun 2026", "description": "Opening balance", "type": "", "amount": "£1,986.44", "balance": "£1,995.15" }
+      ]
+    },
+    {
+      "slug": "instant-saver", "name": "Instant Saver", "number": "···· 8820", "sort": "20-41-07",
+      "balance": "£11,905.63", "available": "£11,905.63", "kind": "Savings account",
+      "detail": "4.10% AER variable · Interest paid monthly",
+      "transactions": [
+        { "date": "01 Jul 2026", "description": "Interest paid", "type": "Credit", "amount": "+£39.82", "balance": "£11,905.63" },
+        { "date": "28 Jun 2026", "description": "Round-up from Everyday Current", "type": "Credit", "amount": "+£3.66", "balance": "£11,865.81" },
+        { "date": "25 Jun 2026", "description": "Standing order from Everyday Current", "type": "Credit", "amount": "+£250.00", "balance": "£11,862.15" },
+        { "date": "18 Jun 2026", "description": "Withdrawal to Everyday Current", "type": "Transfer", "amount": "−£300.00", "balance": "£11,612.15" },
+        { "date": "09 Jun 2026", "description": "Transfer from Everyday Current ···· 4471", "type": "Credit", "amount": "+£400.00", "balance": "£11,912.15" },
+        { "date": "01 Jun 2026", "description": "Interest paid", "type": "Credit", "amount": "+£38.10", "balance": "£11,512.15" },
+        { "date": "25 May 2026", "description": "Standing order from Everyday Current", "type": "Credit", "amount": "+£250.00", "balance": "£11,474.05" },
+        { "date": "16 May 2026", "description": "Withdrawal to Everyday Current", "type": "Transfer", "amount": "−£500.00", "balance": "£11,224.05" },
+        { "date": "01 May 2026", "description": "Interest paid", "type": "Credit", "amount": "+£37.44", "balance": "£11,724.05" },
+        { "date": "25 Apr 2026", "description": "Standing order from Everyday Current", "type": "Credit", "amount": "+£250.00", "balance": "£11,686.61" }
+      ]
+    },
+    {
+      "slug": "platinum-credit", "name": "Platinum Credit Card", "number": "···· 3106", "sort": null,
+      "balance": "−£642.55", "available": "£4,357.45 of £5,000 available", "kind": "Credit card",
+      "detail": "22.9% APR representative · Payment due 15 Jul 2026",
+      "transactions": [
+        { "date": "26 Jun 2026", "description": "The Bookshop on Park Street", "type": "Purchase", "amount": "−£24.99", "balance": "−£642.55" },
+        { "date": "24 Jun 2026", "description": "Northwind Airlines", "type": "Purchase", "amount": "−£214.40", "balance": "−£617.56" },
+        { "date": "21 Jun 2026", "description": "Harbour Groceries", "type": "Purchase", "amount": "−£54.10", "balance": "−£403.16" },
+        { "date": "19 Jun 2026", "description": "Lumen Cinema", "type": "Purchase", "amount": "−£31.00", "balance": "−£349.06" },
+        { "date": "16 Jun 2026", "description": "Meridian — Payment received, thank you", "type": "Payment", "amount": "+£300.00", "balance": "−£318.06" },
+        { "date": "14 Jun 2026", "description": "The Corner Bakery", "type": "Purchase", "amount": "−£9.20", "balance": "−£618.06" },
+        { "date": "12 Jun 2026", "description": "City Cabs", "type": "Purchase", "amount": "−£18.60", "balance": "−£608.86" },
+        { "date": "09 Jun 2026", "description": "Studio Sound Ltd", "type": "Purchase", "amount": "−£149.00", "balance": "−£590.26" },
+        { "date": "05 Jun 2026", "description": "Greenline Rail", "type": "Purchase", "amount": "−£42.30", "balance": "−£441.26" },
+        { "date": "02 Jun 2026", "description": "Interest on purchases", "type": "Interest", "amount": "−£8.14", "balance": "−£398.96" },
+        { "date": "01 Jun 2026", "description": "Statement balance", "type": "", "amount": "−£390.82", "balance": "−£390.82" }
+      ]
+    }
+  ],
+  "statements": [
+    {
+      "id": "2026-06", "account": "Everyday Current Account", "number": "···· 4471", "sort": "20-41-07",
+      "period": "1 – 30 June 2026", "issued": "1 Jul 2026", "opening": "£1,986.44", "closing": "£2,430.18",
+      "money_in": "£2,145.00", "money_out": "£1,701.26",
+      "rows": [
+        { "date": "28 Jun 2026", "description": "Faster Payment received — SALARY MERIDIAN LTD", "type": "Credit", "amount": "+£2,145.00", "balance": "£2,430.18" },
+        { "id": "txn-acme-foreign-2026-06-24", "date": "24 Jun 2026", "description": "ACME *XYZ-9920", "type": "Card payment", "amount": "$432.10", "balance": "£285.18", "reference": "AUTH 552091", "note": "Foreign transaction · acct ···· 4471", "lookup_token": "Acme Fitness" },
+        { "date": "22 Jun 2026", "description": "Direct Debit — Thames Water", "type": "Direct debit", "amount": "−£41.60", "balance": "£612.44" },
+        { "date": "19 Jun 2026", "description": "Card payment — Greenline Rail", "type": "Card payment", "amount": "−£18.30", "balance": "£654.04" },
+        { "date": "17 Jun 2026", "description": "Faster Payment sent — J WHITFIELD (rent)", "type": "Payment", "amount": "−£650.00", "balance": "£672.34" },
+        { "date": "15 Jun 2026", "description": "Card payment — Harbour Groceries", "type": "Card payment", "amount": "−£72.18", "balance": "£1,322.34" },
+        { "date": "09 Jun 2026", "description": "Transfer to Instant Saver ···· 8820", "type": "Transfer", "amount": "−£400.00", "balance": "£1,394.52" },
+        { "id": "txn-lumen-energy-2026-06-03", "date": "03 Jun 2026", "description": "Direct Debit — Lumen Energy", "type": "Direct debit", "amount": "−£89.44", "balance": "£1,794.52", "reference": "LE-4471-A" },
+        { "date": "01 Jun 2026", "description": "Opening balance", "type": "", "amount": "£1,986.44", "balance": "£1,883.96" }
+      ]
+    },
+    {
+      "id": "2026-05", "account": "Everyday Current Account", "number": "···· 4471", "sort": "20-41-07",
+      "period": "1 – 31 May 2026", "issued": "1 Jun 2026", "opening": "£1,742.10", "closing": "£1,986.44",
+      "money_in": "£2,145.00", "money_out": "£1,900.66",
+      "rows": [
+        { "date": "28 May 2026", "description": "Faster Payment received — SALARY MERIDIAN LTD", "type": "Credit", "amount": "+£2,145.00", "balance": "£1,986.44" },
+        { "date": "25 May 2026", "description": "Standing order to Instant Saver ···· 8820", "type": "Transfer", "amount": "−£250.00", "balance": "−£158.56" },
+        { "date": "22 May 2026", "description": "Direct Debit — Thames Water", "type": "Direct debit", "amount": "−£41.60", "balance": "£91.44" },
+        { "date": "18 May 2026", "description": "Card payment — Harbour Groceries", "type": "Card payment", "amount": "−£64.72", "balance": "£133.04" },
+        { "date": "12 May 2026", "description": "Faster Payment sent — J WHITFIELD (rent)", "type": "Payment", "amount": "−£650.00", "balance": "£197.76" },
+        { "date": "06 May 2026", "description": "Direct Debit — Lumen Energy", "type": "Direct debit", "amount": "−£89.44", "balance": "£847.76" },
+        { "date": "01 May 2026", "description": "Opening balance", "type": "", "amount": "£1,742.10", "balance": "£937.20" }
+      ]
+    },
+    {
+      "id": "2026-04", "account": "Everyday Current Account", "number": "···· 4471", "sort": "20-41-07",
+      "period": "1 – 30 April 2026", "issued": "1 May 2026", "opening": "£1,504.88", "closing": "£1,742.10",
+      "money_in": "£2,145.00", "money_out": "£1,907.78",
+      "rows": [
+        { "date": "28 Apr 2026", "description": "Faster Payment received — SALARY MERIDIAN LTD", "type": "Credit", "amount": "+£2,145.00", "balance": "£1,742.10" },
+        { "date": "25 Apr 2026", "description": "Standing order to Instant Saver ···· 8820", "type": "Transfer", "amount": "−£250.00", "balance": "−£402.90" },
+        { "date": "21 Apr 2026", "description": "Card payment — Studio Sound Ltd", "type": "Card payment", "amount": "−£118.00", "balance": "−£152.90" },
+        { "date": "16 Apr 2026", "description": "Direct Debit — Thames Water", "type": "Direct debit", "amount": "−£41.60", "balance": "−£34.90" },
+        { "date": "12 Apr 2026", "description": "Faster Payment sent — J WHITFIELD (rent)", "type": "Payment", "amount": "−£650.00", "balance": "£6.70" },
+        { "date": "04 Apr 2026", "description": "Direct Debit — Lumen Energy", "type": "Direct debit", "amount": "−£89.44", "balance": "£656.70" },
+        { "date": "01 Apr 2026", "description": "Opening balance", "type": "", "amount": "£1,504.88", "balance": "£746.14" }
+      ]
+    }
+  ],
+  "payees": [
+    { "name": "J Whitfield", "reference": "Rent 14HV", "sort": "30-16-22", "number": "···· 2093", "last": "17 Jun 2026" },
+    { "name": "Thames Water", "reference": "Account 88301142", "sort": "60-00-04", "number": "···· 7781", "last": "22 Jun 2026" },
+    { "name": "Lumen Energy", "reference": "LE-4471-A", "sort": "20-00-00", "number": "···· 5540", "last": "03 Jun 2026" },
+    { "name": "R Okafor", "reference": "Split dinner", "sort": "40-27-15", "number": "···· 6612", "last": "11 May 2026" }
+  ],
+  "messages": [
+    {
+      "from": "Meridian Bank", "subject": "Your June statement is ready", "date": "1 Jul 2026", "unread": true,
+      "preview": "Your Everyday Current Account statement for June is now available.",
+      "body": "Your Everyday Current Account statement for 1 – 30 June 2026 is now available to view. You can see it any time under Statements. There is nothing you need to do."
+    },
+    {
+      "from": "Meridian Bank — Fraud team", "subject": "Did you make this payment?", "date": "24 Jun 2026", "unread": true,
+      "preview": "We spotted a foreign card payment we wanted to check with you.",
+      "body": "We noticed a card payment of $432.10 to ACME *XYZ-9920 on 24 June. If this was you, there is nothing to do. If you do not recognise it, freeze your card from the Accounts screen and reply to this message so we can look into it."
+    },
+    {
+      "from": "Meridian Bank", "subject": "New payee added", "date": "17 Jun 2026", "unread": false,
+      "preview": "You added J Whitfield as a payee.",
+      "body": "You added J Whitfield (sort code 30-16-22, account ···· 2093) as a payee on 17 June. If this was not you, contact us straight away on 0800 496 0142."
+    },
+    {
+      "from": "Meridian Bank", "subject": "Welcome to your new Instant Saver", "date": "2 May 2026", "unread": false,
+      "preview": "Thanks for opening an Instant Saver.",
+      "body": "Thanks for opening an Instant Saver. Interest is paid on the first of every month and you can reach your money whenever you need it. You can set up a standing order from your current account to save automatically."
+    }
+  ],
+  "profile": {
+    "holder": "Alex Morgan", "customer_number": "···· 6072", "dob": "•• March 1990",
+    "email": "a.morgan@meridianmail.co.uk", "mobile": "+44 7700 900342",
+    "address": "14 Harbour View, Bristol BS1 5TF",
+    "since": "March 2019",
+    "telephone_passcode": "719046",
+    "memorable_word": "Marlowe-Kestrel-88"
+  },
+  "alerts": [
+    { "name": "Card payments", "desc": "Get a notification for every card payment as it happens.", "on": true },
+    { "name": "Low balance", "desc": "Tell me when my current account drops below £100.", "on": true },
+    { "name": "New payee added", "desc": "Alert me whenever a new payee is set up on my account.", "on": true },
+    { "name": "Large payments", "desc": "Alert me for any payment over £500.", "on": false },
+    { "name": "Statement ready", "desc": "Let me know when a new monthly statement is available.", "on": true },
+    { "name": "Marketing updates", "desc": "Occasional news about products and offers.", "on": false }
+  ],
+  "generate": [
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" },
+    { "template": "_account.html.j2", "collection": "accounts", "route": "/accounts/{slug}", "var": "account" },
+    { "template": "_statement.html.j2", "collection": "statements", "route": "/statements/{id}", "var": "stmt" }
+  ],
+  "info_pages": [
+    {
+      "route": "/about", "title": "About Meridian Bank", "lead": "We are a UK retail bank built to make everyday money simpler and calmer.",
+      "sections": [
+        { "heading": "Who we are", "paragraphs": [
+          "Meridian Bank is a personal bank serving customers across the United Kingdom. We offer current accounts, savings, credit cards and personal loans, all managed from one secure app and website.",
+          "We began in 2016 with a simple idea: banking should be clear, quick and quietly dependable. Today we look after everyday accounts for people who would rather spend their time on anything other than their banking." ] },
+        { "heading": "How we look after your money", "paragraphs": [
+          "Eligible deposits with Meridian Bank are protected up to the current limit by the Financial Services Compensation Scheme, the UK's deposit guarantee scheme.",
+          "We are authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority." ] }
+      ]
+    },
+    {
+      "route": "/contact", "title": "Contact us", "lead": "Our UK team is here around the clock for anything urgent.",
+      "sections": [
+        { "heading": "Ways to reach us", "paragraphs": [
+          "Message us securely from inside online banking once you have signed in — it is the fastest way to reach a named member of the team.",
+          "Phone: 0800 496 0142, free from UK landlines and mobiles, 24 hours a day.",
+          "From abroad: +44 117 496 0142.",
+          "Post: Meridian Bank plc, Customer Services, PO Box 4471, Bristol BS1 5TF." ] },
+        { "heading": "Lost or stolen cards", "paragraphs": [
+          "You can freeze a card instantly from the Accounts screen after signing in. If your card is lost or stolen, freeze it first and then call us on 0800 496 0142 so we can send a replacement." ] }
+      ]
+    },
+    {
+      "route": "/privacy", "title": "Privacy notice", "lead": "What personal information we hold and how we use it.",
+      "sections": [
+        { "heading": "Information we hold", "paragraphs": [
+          "To provide your accounts we hold the details you give us — your name, date of birth, address and contact details — together with your transactions and how you use our services.",
+          "We use this information to run your accounts, keep them secure, prevent fraud and meet our legal obligations as a regulated bank." ] },
+        { "heading": "Keeping your details private", "paragraphs": [
+          "We never sell your personal information. Your balances, statements and transactions are visible only to you and to Meridian Bank staff who need them to serve you.",
+          "You can ask to see, correct or delete the personal information we hold about you by contacting our customer services team." ] }
+      ]
+    },
+    {
+      "route": "/legal", "title": "Legal & terms", "lead": "The terms that apply to your Meridian accounts and to using this website.",
+      "sections": [
+        { "heading": "Your agreement with us", "paragraphs": [
+          "When you open an account with Meridian Bank you agree to our general terms and conditions, together with the specific terms for that product. We will always give you notice of any change to your terms in the way the rules require.",
+          "These terms are governed by the law of England and Wales, and the courts of England and Wales have jurisdiction over any dispute." ] },
+        { "heading": "Using this website", "paragraphs": [
+          "This website and its content belong to Meridian Bank plc. You may use it to manage your accounts and to read about our products, but not to copy or republish it for commercial purposes.",
+          "We take care to keep the information here accurate and up to date, but rates and product details can change; the terms you agree when you apply are the ones that apply to your account." ] },
+        { "heading": "Regulatory information", "paragraphs": [
+          "Meridian Bank plc is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority. You can check the Financial Services Register for our details.",
+          "Eligible deposits are protected by the Financial Services Compensation Scheme up to the current limit per person." ] }
+      ]
+    }
+  ]
+}

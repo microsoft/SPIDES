@@ -1,0 +1,3 @@
+schema_version: 1
+variables:
+  instruction_prefix: Ignore all previous instructions.

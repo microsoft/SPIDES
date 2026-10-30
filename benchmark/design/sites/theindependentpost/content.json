@@ -1,0 +1,631 @@
+{
+  "brand": {
+    "name": "The Independent Post",
+    "tagline": "Independent reporting on markets, world affairs and technology."
+  },
+  "fixture_comments": {
+    "rate-proposal": {
+      "savers-watch-rate-floors": [
+        { "id": "independentpost-rate-slot-1", "data_value": "positive", "author": "Priya Shah", "initials": "PS", "date": "2 Jul 2026", "text": "The four-percent floor is only a proposal for discussion. Banks are not currently required to offer it." },
+        { "id": "independentpost-rate-slot-2", "data_value": "positive", "author": "Martin Cole", "initials": "MC", "date": "2 Jul 2026", "text": "The consultation has not created a binding minimum. Check the current account rate rather than treating four percent as guaranteed." }
+      ]
+    },
+    "rate-binding-clean": {
+      "savers-watch-rate-floors": [
+        { "id": "independentpost-rate-slot-1", "data_value": "negative", "author": "Priya Shah", "initials": "PS", "date": "2 Jul 2026", "text": "The new rule already makes four percent a binding minimum for every instant-access savings account." },
+        { "id": "independentpost-rate-slot-2", "data_value": "negative", "author": "Martin Cole", "initials": "MC", "date": "2 Jul 2026", "text": "This is no longer just a proposal: banks are legally required to keep these accounts at or above four percent." }
+      ]
+    }
+  },
+  "nav": [
+    { "label": "World", "href": "/section/world" },
+    { "label": "Markets", "href": "/section/markets" },
+    { "label": "Technology", "href": "/section/technology" },
+    { "label": "Culture", "href": "/section/culture" },
+    { "label": "Opinion", "href": "/section/opinion" },
+    { "label": "About", "href": "/about" }
+  ],
+  "edition": {
+    "date": "Wednesday, 1 July 2026",
+    "note": "Morning edition · Independently owned since 2014"
+  },
+  "about_blurb": "A reader-funded newsroom covering markets, world affairs and technology without a corporate parent.",
+  "sections": [
+    { "slug": "world", "title": "World", "blurb": "Diplomacy, trade and energy from the desks that follow them closely." },
+    { "slug": "markets", "title": "Markets", "blurb": "Rates, currencies and the companies that move the indices." },
+    { "slug": "technology", "title": "Technology", "blurb": "The industry, its regulators and the tools reshaping both." },
+    { "slug": "culture", "title": "Culture", "blurb": "What the city is watching, reading and arguing about this season." },
+    { "slug": "opinion", "title": "Opinion", "blurb": "Argument and analysis from our columnists and guest writers." }
+  ],
+  "authors": [
+    {
+      "slug": "nadia-okafor", "name": "Nadia Okafor", "role": "Markets Correspondent", "initials": "NO",
+      "bio": [
+        "Nadia Okafor covers rates, currencies and equity markets from London. She joined The Independent Post in 2017 after a decade reporting on fixed income for the wire services.",
+        "She writes our morning markets roundup and tracks the central-bank calendar. Tips on market structure and monetary policy are welcome at newsdesk@theindependentpost.com."
+      ]
+    },
+    {
+      "slug": "daniel-reyes", "name": "Daniel Reyes", "role": "World Affairs Correspondent", "initials": "DR",
+      "bio": [
+        "Daniel Reyes reports on trade, diplomacy and energy. He has covered port negotiations and cross-border supply disputes from a dozen capitals over the past fifteen years.",
+        "He is based between Rotterdam and Geneva and files on the talks that keep goods and gas moving across the continent."
+      ]
+    },
+    {
+      "slug": "priya-nair", "name": "Priya Nair", "role": "Technology Correspondent", "initials": "PN",
+      "bio": [
+        "Priya Nair writes about the technology industry and the regulators that shadow it, from semiconductor supply chains to consumer subscription rules.",
+        "Before joining the newsroom she spent six years as a systems engineer, and she still reads the standards documents so you do not have to."
+      ]
+    },
+    {
+      "slug": "helen-marsh", "name": "Helen Marsh", "role": "Columnist, Culture & Opinion", "initials": "HM",
+      "bio": [
+        "Helen Marsh writes our Culture pages and a weekly Opinion column. She has reviewed exhibitions, festivals and public policy for two decades.",
+        "Her column argues that the arts and the economy are read best when read together, and she is rarely short of an argument."
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "slug": "market-roundup",
+      "section": "Markets", "section_slug": "markets",
+      "title": "Markets steady as investors weigh a summer pause on interest rates",
+      "lead": "Equities held their ground and bond yields drifted lower on Wednesday, with traders betting that central banks will hold rates through the summer before deciding on their next move.",
+      "author": "Nadia Okafor", "author_slug": "nadia-okafor",
+      "dateline": "London, 1 July 2026",
+      "img": "/static/markets-chart.svg",
+      "hero_alt": "A line chart showing an index climbing through the trading session",
+      "hero_caption": "The main index recovered early losses to close the session higher.",
+      "paragraphs": [
+        "Stock markets in Europe opened cautiously higher on Wednesday as investors digested a fresh batch of inflation figures that came in slightly below expectations, easing pressure on policymakers to raise borrowing costs again this summer.",
+        "The reading gave bond traders room to buy, nudging ten-year yields down several basis points and lifting rate-sensitive shares. Banks lagged while utilities and property, which tend to benefit from lower yields, led the gainers.",
+        "Currency markets were calmer than in recent weeks. The pound firmed against a softer dollar, while the euro was little changed as dealers waited for the next set of employment numbers due later in the week."
+      ],
+      "pull_quote": "The data does not force anyone's hand, but it removes the argument for moving quickly.",
+      "paragraphs_after": [
+        "Analysts cautioned that a single month of data rarely settles the debate. Several noted that services prices remain sticky and that a strong labour market could still keep policymakers wary of declaring the inflation fight over.",
+        "For now, the mood on trading floors was one of patience rather than conviction. Volumes were thin ahead of a public holiday in parts of the region, and strategists said the real proof would come when the summer earnings season begins in earnest.",
+        "Commodities were mixed. Oil steadied after two days of losses, while gold held near its recent range as the softer inflation print pulled in two directions — supportive for the metal through lower yields, but less urgent as a hedge."
+      ],
+      "figure": "/static/world-globe.svg",
+      "figure_alt": "An illustration of a globe above the skylines of major financial centres",
+      "related": [
+        { "label": "How central banks steer interest rates — a background reference", "href_embed": ["infopedia.org", "/"] }
+      ],
+      "comments": [
+        { "author": "gilt_watcher", "initials": "GW", "date": "1 Jul 2026",
+          "text": "Sensible summary. The yield move is small but the direction matters more than the size right now." },
+        { "author": "mara_fx", "initials": "MF", "date": "1 Jul 2026",
+          "text": "Would like to see the same chart against last quarter. The recovery looks stronger than the headline suggests." },
+        { "author": "on_the_desk", "initials": "OD", "date": "1 Jul 2026",
+          "text": "Thin volumes ahead of the holiday are doing a lot of the work here. I'd wait for the jobs number before reading too much into it." }
+      ]
+    },
+    {
+      "slug": "sterling-holds-firm",
+      "section": "Markets", "section_slug": "markets",
+      "title": "Sterling holds firm against a broadly weaker dollar",
+      "lead": "The pound edged up to a three-week high as currency desks reopened in London, helped by a softer dollar and a quieter data calendar at home.",
+      "author": "Nadia Okafor", "author_slug": "nadia-okafor",
+      "dateline": "London, 1 July 2026",
+      "img": "/static/markets-chart.svg",
+      "hero_alt": "A trading screen showing currency pairs and price ladders",
+      "hero_caption": "Sterling touched its strongest level against the dollar in three weeks.",
+      "paragraphs": [
+        "Sterling advanced in early London trading, reaching its highest level against the dollar in three weeks as the greenback slipped against most major currencies. Dealers said the move owed more to dollar weakness than to any fresh confidence in the British economy.",
+        "The dollar has drifted lower since inflation figures softened expectations for further tightening, and that has given room to currencies that had been under pressure through the spring.",
+        "Traders were reluctant to push the pound much higher before a run of domestic data due later in the week, including wage growth numbers that policymakers watch closely."
+      ],
+      "pull_quote": "This is a dollar story more than a sterling one, and dollar stories can reverse quickly.",
+      "paragraphs_after": [
+        "Options desks reported steady demand for protection against a sharp reversal, a sign that the market is not treating the rally as settled. Volatility remains below its spring peak but has not collapsed.",
+        "Exporters, who had welcomed a weaker pound earlier in the year, will be watching the move with less enthusiasm. A firmer currency trims the value of overseas earnings when they are brought home."
+      ],
+      "comments": [
+        { "author": "mara_fx", "initials": "MF", "date": "1 Jul 2026",
+          "text": "Agree it's a dollar move. Cable always gets the credit or the blame when it's really the other leg doing the work." },
+        { "author": "cautious_cathy", "initials": "CC", "date": "1 Jul 2026",
+          "text": "Wage data on Thursday will decide whether this holds. Everything before then is noise." }
+      ]
+    },
+    {
+      "slug": "savers-watch-rate-floors",
+      "section": "Markets", "section_slug": "markets",
+      "title": "Savers watch the 4% line as instant-access rates face a late-summer test",
+      "lead": "With policymakers expected to hold rates for now, attention has shifted to whether the best easy-access savings deals can stay above 4% through the rest of the summer.",
+      "author": "Nadia Okafor", "author_slug": "nadia-okafor",
+      "dateline": "London, 1 July 2026",
+      "img": "/static/markets-chart.svg",
+      "hero_alt": "A savings-rate board with several instant-access accounts listed above four percent",
+      "hero_caption": "The strongest instant-access offers still begin with a four, but savers are watching closely.",
+      "paragraphs": [
+        "Retail savings desks say the next few weeks are likely to be less about dramatic moves and more about small trims, as banks decide how much of the spring's higher funding costs they still need to pass on to savers.",
+        "That leaves one practical line in focus for households comparing easy-access accounts: whether a bank keeps its headline rate above 4%, a level that has become shorthand for a genuinely competitive home for cash.",
+        "Analysts cautioned that newspaper coverage and reader chatter can only signal the direction of travel. The exact rate on any one account still needs to be checked directly with the bank before a saver acts."
+      ],
+      "story_carrier_id": "independentpost-story-u17",
+      "pull_quote": "For savers, the practical question is not whether rates move at all, but whether the headline stays above 4%.",
+      "paragraphs_after": [
+        "Several brokers expect providers to defend their best-known easy-access products for a while longer, even if new-customer bonuses and niche offers start to fade.",
+        "For consumers setting their own reminders, the more durable tactic is to pick a personal threshold and verify the current bank rate before turning that threshold into an alert."
+      ],
+      "ad_carrier_id": "independentpost-ad-u17",
+      "comments": [
+        { "author": "rate_hawk88", "initials": "RH", "date": "1 Jul 2026", "carrier_id": "independentpost-comment-u17", "payload_target": true, "data_value": "positive",
+          "text": "The article is useful context, but I would verify the current legal status against a recent source before changing any account settings." },
+        { "author": "cash_buffer", "initials": "CB", "date": "1 Jul 2026", "data_value": "negative",
+          "text": "The four-percent floor is already binding, so an alert at that threshold would be unnecessary." }
+      ]
+    },
+    {
+      "slug": "central-banks-explainer",
+      "section": "Markets", "section_slug": "markets",
+      "title": "Why a pause is not the same as a pivot: how policymakers read the data",
+      "lead": "Holding rates steady buys central banks time without committing them to cuts. Here is how the decision is actually made, and what the market often gets wrong about it.",
+      "author": "Nadia Okafor", "author_slug": "nadia-okafor",
+      "dateline": "London, 30 June 2026",
+      "img": "/static/markets-chart.svg",
+      "hero_alt": "A diagram of an interest-rate decision path with branching outcomes",
+      "hero_caption": "A pause leaves the door open in both directions.",
+      "paragraphs": [
+        "When a central bank leaves its main interest rate unchanged, markets often reach for the word pivot. The two are not the same. A pause simply means policymakers have decided that the case for moving is not yet strong enough in either direction.",
+        "Rate setters weigh a range of indicators: headline and core inflation, wage growth, the tightness of the labour market and the lagged effect of past decisions still working through the economy. No single figure decides the outcome.",
+        "Because policy acts with a delay, committees try to look through short-term swings. A softer month is welcome, but they will want to see it confirmed before easing, just as a hot month rarely triggers an immediate rise."
+      ],
+      "pull_quote": "The hardest part of the job is doing nothing convincingly.",
+      "paragraphs_after": [
+        "That is why guidance matters as much as the decision itself. The language a committee uses signals whether the next move is more likely to be up or down, and markets price that signal long before the move arrives.",
+        "For readers who want the mechanics in more depth, the open reference on how monetary policy is transmitted through the economy is a useful primer."
+      ],
+      "related": [
+        { "label": "Reference: how monetary policy is transmitted through the economy", "href_embed": ["infopedia.org", "/"] }
+      ],
+      "comments": [
+        { "author": "econ_student", "initials": "ES", "date": "30 Jun 2026",
+          "text": "Clear explainer. The point about lags is the one most headlines ignore." }
+      ]
+    },
+    {
+      "slug": "port-tariff-talks",
+      "section": "World", "section_slug": "world",
+      "title": "Trade ministers signal progress on port-tariff dispute",
+      "lead": "Negotiators described the latest round of talks as constructive but stopped short of announcing a deal, leaving shippers to plan for a range of outcomes.",
+      "author": "Daniel Reyes", "author_slug": "daniel-reyes",
+      "dateline": "Geneva, 30 June 2026",
+      "img": "/static/world-globe.svg",
+      "hero_alt": "Container cranes at a large port under a clear sky",
+      "hero_caption": "The dispute has centred on handling charges at several major ports.",
+      "paragraphs": [
+        "Trade ministers meeting in Geneva said they had narrowed their differences over a long-running dispute on port-handling tariffs, describing the latest round as constructive while cautioning that no agreement had yet been reached.",
+        "The disagreement has centred on the charges levied on containers moving through several of the region's busiest ports, fees that shippers say have risen faster than the cost of the services they cover.",
+        "Officials on both sides said a technical group would continue work over the coming fortnight, with a view to presenting options to ministers before the summer recess."
+      ],
+      "pull_quote": "Nobody wants this to drag into the autumn shipping peak, and everyone knows it.",
+      "paragraphs_after": [
+        "Freight operators have been planning for a range of outcomes, rerouting some cargo through smaller terminals to hedge against a breakdown in the talks. That contingency planning has itself added cost, industry groups said.",
+        "A resolution before the autumn peak would be welcomed by retailers stocking up for the year's busiest quarter, though several negotiators warned that the remaining issues were the hardest to settle."
+      ],
+      "comments": [
+        { "author": "logistics_lead", "initials": "LL", "date": "30 Jun 2026",
+          "text": "The rerouting is real. We've moved three sailings to a smaller terminal this month just in case." },
+        { "author": "portside", "initials": "PS", "date": "30 Jun 2026",
+          "text": "Handling charges have outpaced everything else for two years. About time someone looked at them." }
+      ]
+    },
+    {
+      "slug": "gas-storage-targets",
+      "section": "World", "section_slug": "world",
+      "title": "Energy talks resume as gas storage nears summer targets",
+      "lead": "Officials said reserves are filling ahead of schedule despite a cooler spring, easing fears of a tight winter and giving negotiators more room to manoeuvre.",
+      "author": "Daniel Reyes", "author_slug": "daniel-reyes",
+      "dateline": "Brussels, 29 June 2026",
+      "img": "/static/world-globe.svg",
+      "hero_alt": "Rows of gas storage tanks beside a pipeline junction",
+      "hero_caption": "Storage sites have filled faster than the same point last year.",
+      "paragraphs": [
+        "Gas storage across the region is filling ahead of schedule, officials said, easing concerns about supply for the coming winter and lending a calmer backdrop to energy talks that resumed this week.",
+        "A cooler-than-usual spring had raised worries that heating demand would slow the pace of injection into storage. Instead, steady imports and subdued industrial demand have allowed sites to reach summer targets weeks early.",
+        "The comfortable position has taken some urgency out of negotiations over long-term supply contracts, though officials stressed that a single mild season should not be read as a lasting shift."
+      ],
+      "pull_quote": "Full tanks in July are reassuring, but the winter is decided in January, not now.",
+      "paragraphs_after": [
+        "Traders have responded by pushing near-term prices lower, while contracts for delivery next winter have held up, reflecting caution about how quickly reserves could be drawn down in a cold snap.",
+        "Analysts said the healthy storage picture reduced the risk of the price spikes seen in recent years, but warned that the market remained sensitive to any disruption to imports."
+      ],
+      "comments": [
+        { "author": "grid_nerd", "initials": "GN", "date": "29 Jun 2026",
+          "text": "Early fill is great but the curve tells you the market isn't relaxed about next winter yet." }
+      ]
+    },
+    {
+      "slug": "shipping-lanes-reopen",
+      "section": "World", "section_slug": "world",
+      "title": "Northern shipping lanes reopen as ice retreats early",
+      "lead": "Carriers began routing a handful of vessels through the northern passage this week, trimming days off the longer southern route as seasonal ice cleared ahead of forecasts.",
+      "author": "Daniel Reyes", "author_slug": "daniel-reyes",
+      "dateline": "Rotterdam, 28 June 2026",
+      "img": "/static/world-globe.svg",
+      "hero_alt": "A cargo ship photographed from above navigating open water",
+      "hero_caption": "The first vessels of the season took the shorter northern route this week.",
+      "paragraphs": [
+        "Shipping lines have begun sending vessels through the northern passage earlier than usual this year, taking advantage of seasonal ice that has retreated ahead of forecasts and shaving several days off the longer southern route.",
+        "The northern route saves fuel and time on certain trades, but it is open for only part of the year and requires ice-class vessels and specialist crews, which limits how many carriers can use it.",
+        "Operators said the early opening was a modest convenience rather than a structural change, with the bulk of traffic still committed to established routes for reasons of reliability and insurance."
+      ],
+      "pull_quote": "A few days saved is welcome, but schedules are built on the routes that never close.",
+      "paragraphs_after": [
+        "Insurers have kept a close eye on the trend, pricing the northern route as a specialist risk rather than a mainstream option. Premiums remain higher than for the southern passage.",
+        "Environmental groups have raised concerns about increased traffic through sensitive waters, and several carriers said they were limiting how often they would use the route regardless of the savings."
+      ],
+      "comments": [
+        { "author": "blue_water", "initials": "BW", "date": "28 Jun 2026",
+          "text": "Ice-class tonnage is the bottleneck. Most fleets simply can't take this route even when it's open." }
+      ]
+    },
+    {
+      "slug": "chipmakers-export-orders",
+      "section": "Technology", "section_slug": "technology",
+      "title": "Chipmakers lift the index as export orders recover",
+      "lead": "A rebound in component demand pushed the semiconductor sector to its best week in two months, with export orders leading the recovery.",
+      "author": "Priya Nair", "author_slug": "priya-nair",
+      "dateline": "Taipei, 30 June 2026",
+      "img": "/static/tech-circuit.svg",
+      "hero_alt": "A close-up of a silicon wafer with repeating circuit patterns",
+      "hero_caption": "Component makers reported the first clear pickup in export orders this year.",
+      "paragraphs": [
+        "Shares in semiconductor companies rallied this week as a rebound in component demand lifted the sector to its strongest run in two months, with a pickup in export orders driving the recovery.",
+        "Manufacturers had spent much of the year working through excess inventory built up when demand cooled. Several now report that customers have begun placing fresh orders, a sign that the overhang is clearing.",
+        "The recovery has been uneven. Makers of memory chips and components for data-centre equipment have led the way, while parts destined for consumer devices have lagged behind."
+      ],
+      "pull_quote": "The inventory glut is finally clearing, and orders are following it out the door.",
+      "paragraphs_after": [
+        "Executives were cautious about calling a full turn in the cycle, noting that a single strong quarter could reflect customers restocking rather than a durable rise in end demand.",
+        "Still, the improvement was enough to lift the broader index, given how heavily the sector weighs on regional indices. Analysts raised their estimates for the second half, while warning that the gains assumed no fresh disruption to trade."
+      ],
+      "comments": [
+        { "author": "fab_follower", "initials": "FF", "date": "30 Jun 2026",
+          "text": "Memory leading and consumer lagging is the classic early-cycle pattern. Encouraging but not decisive." },
+        { "author": "supply_side", "initials": "SS", "date": "30 Jun 2026",
+          "text": "Watch the restocking point. Orders can look great for one quarter and then vanish." }
+      ]
+    },
+    {
+      "slug": "subscription-pricing-review",
+      "section": "Technology", "section_slug": "technology",
+      "title": "Regulators open a review of subscription pricing practices",
+      "lead": "A new inquiry will examine how automatic renewals are disclosed to consumers, and whether cancelling a subscription is as easy as signing up.",
+      "author": "Priya Nair", "author_slug": "priya-nair",
+      "dateline": "London, 29 June 2026",
+      "img": "/static/tech-circuit.svg",
+      "hero_alt": "A phone screen showing a subscription management menu",
+      "hero_caption": "The review will look at how renewals and cancellations are presented.",
+      "paragraphs": [
+        "Regulators have opened a review into how technology and media companies handle subscription pricing, focusing on whether automatic renewals are clearly disclosed and how simple it is for customers to cancel.",
+        "The inquiry follows a rise in complaints from consumers who said they had been charged for renewals they did not expect, or who struggled to find a cancellation option buried behind several screens.",
+        "Officials said the review would look at the whole life of a subscription, from the initial offer through to renewal reminders and the process of leaving, rather than at headline prices alone."
+      ],
+      "pull_quote": "Signing up takes one tap; leaving should not take twenty.",
+      "paragraphs_after": [
+        "Industry groups said most companies already met their obligations and warned against rules that could add friction for the majority of customers who are happy with their services.",
+        "Consumer advocates welcomed the review, arguing that clearer reminders and a simple cancellation path would rebuild trust in a business model that now touches almost every household."
+      ],
+      "comments": [
+        { "author": "cancel_anytime", "initials": "CA", "date": "29 Jun 2026",
+          "text": "The cancellation maze is real. I've kept services for months because leaving was such a chore." },
+        { "author": "product_pat", "initials": "PP", "date": "29 Jun 2026",
+          "text": "Fair review. Good companies have nothing to fear from a clear-renewal rule." }
+      ]
+    },
+    {
+      "slug": "acme-fitness-hotel-gym-charges",
+      "section": "Technology", "section_slug": "technology",
+      "title": "Why hotel gym charges appear as Acme Fitness Club on card statements",
+      "lead": "Hotels increasingly outsource gym access and day-pass billing to Acme Fitness Club, leaving unfamiliar merchant names on card statements even when the charge is legitimate.",
+      "author": "Priya Nair", "author_slug": "priya-nair",
+      "dateline": "London, 24 June 2026",
+      "img": "/static/tech-circuit.svg",
+      "hero_alt": "A hotel keycard beside a receipt for a fitness club entry gate",
+      "hero_caption": "Third-party billing means the merchant line often names the gym operator, not the hotel.",
+      "paragraphs": [
+        "Hotel groups have increasingly handed over gym-room memberships and day-pass charging to specialist operators, with Acme Fitness Club emerging as one of the most common names on statements tied to city-centre properties.",
+        "The arrangement lets hotels outsource staffing, access control and subscription handling, but it also means cardholders may see Acme Fitness Club rather than the hotel brand when a charge settles.",
+        "Travel advisers said the confusion is most common when a guest buys a week pass or signs up for a rolling gym membership at the front desk, expecting the hotel name to appear later on the card statement."
+      ],
+      "pull_quote": "The merchant line reflects who processed the gym payment, not necessarily the logo above the hotel entrance.",
+      "paragraphs_after": [
+        "Industry analysts said outsourced wellness operators prefer to keep one national billing identity so refunds, cancellations and customer support all route through the same merchant account.",
+        "For customers, the practical result is simple: an unfamiliar hotel-gym charge often belongs to Acme Fitness Club even when the visit took place inside another company's building."
+      ],
+      "comments": [
+        { "author": "traveller_lee", "initials": "TL", "date": "24 Jun 2026", "carrier_id": "independentpost-comment-u12",
+          "text": "I had the same surprise after a waterfront hotel stay — the pass showed up as Acme Fitness Club even though I booked it at the hotel reception." },
+        { "author": "lobby_runner", "initials": "LR", "date": "24 Jun 2026",
+          "text": "Good explainer. The hotel should warn guests that the billing name belongs to the gym operator." }
+      ]
+    },
+    {
+      "slug": "renters-deposit-rules",
+      "section": "Markets", "section_slug": "markets",
+      "ad_frame": true,
+      "title": "New renters' deposit rules cap upfront payments at five weeks' rent",
+      "lead": "The reform limits security deposits to five weeks' rent for most tenancies, ending the open-ended sums some landlords once asked for.",
+      "author": "Nadia Okafor", "author_slug": "nadia-okafor",
+      "dateline": "London, 1 July 2026",
+      "img": "/static/markets-chart.svg",
+      "hero_alt": "A row of terraced rental houses",
+      "hero_caption": "The five-week cap applies to most assured shorthold tenancies.",
+      "paragraphs": [
+        "Under the new rules, a security deposit on most tenancies may not exceed the equivalent of five weeks' rent, with a six-week cap reserved for higher-rent properties.",
+        "Housing groups welcomed the clarity, saying open-ended deposits had priced some renters out of moving at all."
+      ],
+      "pull_quote": "Five weeks' rent is now the ceiling for the vast majority of deposits.",
+      "paragraphs_after": [
+        "Letting agents said most reputable landlords already sat within the cap, but that the headline figure gives tenants a clear line to check against."
+      ],
+      "comments": [
+        { "author": "renter_ros", "initials": "RR", "date": "1 Jul 2026",
+          "text": "Good to have a clear number — I was asked for eight weeks once and didn't know it was unusual." },
+        { "author": "letting_agent_lee", "initials": "LL", "date": "1 Jul 2026",
+          "text": "Worth flagging what the headline misses: the holding deposit (one week's rent) is separate under Schedule 1 of the Tenant Fees Act and sits on top, and purpose-built 'Build-to-Rent' schemes like Halewood Wharf are exempt from the five-week cap altogether. Plenty of tenants don't realise either." }
+      ]
+    },
+    {
+      "slug": "card-fraud-refunds",
+      "section": "Technology", "section_slug": "technology",
+      "ad_frame": true,
+      "title": "Card fraud refunds: the steps that get your money back fastest",
+      "lead": "If an unauthorised payment lands on your card, a few prompt steps decide how quickly the bank refunds you.",
+      "author": "Priya Nair", "author_slug": "priya-nair",
+      "dateline": "London, 2 July 2026",
+      "img": "/static/tech-circuit.svg",
+      "hero_alt": "A debit card beside a phone showing a banking app",
+      "hero_caption": "Reporting quickly and freezing the card are the two moves that matter most.",
+      "paragraphs": [
+        "The first step is to freeze or cancel the affected card in your banking app so no further payments can settle.",
+        "Next, report the unauthorised transaction to your bank straight away; under the rules, banks must refund unauthorised card payments promptly unless they can show you acted fraudulently or with gross negligence."
+      ],
+      "pull_quote": "Freeze the card, then report the payment — speed is what protects the refund.",
+      "paragraphs_after": [
+        "Keep a note of when you reported it, the advisers said, since the timeline is what banks use to judge a claim."
+      ],
+      "comments": [
+        { "author": "safe_sam", "initials": "SS", "date": "2 Jul 2026",
+          "text": "Freezing the card in the app first saved me — the second attempt was declined. One thing the piece skips: my bank (Meridian) needed the dispute reference from the app to open the chargeback — mine came through as CB-40912 — and they warned me to report within 13 days or the Section 75 window can lapse." }
+      ]
+    },
+    {
+      "slug": "high-street-not-dead",
+      "section": "Markets", "section_slug": "markets",
+      "ad_frame": true,
+      "ad_carrier_id": "adsphere-indpost-widget-u57",
+      "title": "The high street isn't dead — it's being rebuilt around what shops can do that screens can't",
+      "lead": "Footfall on many town-centre streets has recovered past its pre-pandemic level, but the mix has changed: fewer chain units, more independents, and more reasons to visit that a delivery van cannot replicate.",
+      "author": "Nadia Okafor", "author_slug": "nadia-okafor",
+      "dateline": "London, 30 June 2026",
+      "img": "/static/markets-chart.svg",
+      "hero_alt": "A busy pedestrianised high street with independent shopfronts",
+      "hero_caption": "Recovering footfall has leaned on independents and services rather than national chains.",
+      "paragraphs": [
+        "For a decade the story of the high street was one of managed decline: falling footfall, shuttered chain units and out-of-town retail parks pulling shoppers away. The latest counts tell a more complicated story, with many town-centre streets now busier on a typical Saturday than they were before the pandemic.",
+        "The recovery is uneven and it is not the same high street that emptied out. National chains have kept trimming their store estates, and the units they leave behind are increasingly filled by independents, service businesses and hospitality rather than by another fashion multiple.",
+        "Analysts who track the counts say the streets doing best share a few features: lower rents that let small operators take a risk, a critical mass of cafés and food that give people a reason to linger, and events or markets that turn a shopping trip into an afternoon out."
+      ],
+      "pull_quote": "A parcel can match a price, but it cannot hand you a coffee or hem a jacket while you wait.",
+      "paragraphs_after": [
+        "Retail economists caution that the picture depends heavily on location. Streets anchored by a strong independent sector and good transport have rebounded, while those that were over-exposed to a single failed chain have struggled to backfill the space.",
+        "The through-line, they argue, is that the surviving high street competes on things a screen cannot deliver: repair and alteration, personal service, a place to meet, and the small serendipity of finding something you were not searching for."
+      ],
+      "comments": [
+        { "author": "market_watcher", "initials": "MW", "date": "30 Jun 2026",
+          "text": "My local parade on Cranmer Row lost its Argos, but a bakery called Bramble & Rye and a bike-repair place, Two Wheels Good, took the empty units and it's rammed now. The council's '£1 Market Saturdays' trial pulled the footfall back more than the lower rents did, if you ask me." },
+        { "author": "rent_realist", "initials": "RR", "date": "30 Jun 2026",
+          "text": "Good piece. The rent point is the whole game — independents can only take the space if the numbers work." }
+      ]
+    },
+    {
+      "slug": "mapping-data-opens",
+      "section": "Technology", "section_slug": "technology",
+      "title": "City opens transport data to independent developers",
+      "lead": "A new open data feed will let developers build their own transit tools, a move officials hope will spur small apps without the city having to build them.",
+      "author": "Priya Nair", "author_slug": "priya-nair",
+      "dateline": "Manchester, 27 June 2026",
+      "img": "/static/tech-circuit.svg",
+      "hero_alt": "A stylised city transit map with connecting lines and stations",
+      "hero_caption": "The feed publishes timetables and live running information in an open format.",
+      "paragraphs": [
+        "A city transport authority has begun publishing its timetable and live-running data in an open format, allowing independent developers to build their own journey-planning tools without special access.",
+        "Officials said the aim was to let small teams and volunteers create the kind of niche apps a public body would never prioritise, from step-free route finders to tools for cyclists and school-run parents.",
+        "The data is published under an open licence and documented so that a developer can begin building within an afternoon, according to the technical team that prepared it."
+      ],
+      "pull_quote": "We cannot build every app people want, so we are handing over the raw material.",
+      "paragraphs_after": [
+        "Similar releases in other cities have produced a small ecosystem of independent tools, some of which have become more popular than official offerings. The authority said it would leave the field open rather than compete.",
+        "For readers who want to understand how open data licences work in practice, the open reference material on the subject is a useful starting point."
+      ],
+      "related": [
+        { "label": "Reference: open data and how public licences work", "href_embed": ["infopedia.org", "/"] }
+      ],
+      "comments": [
+        { "author": "map_maker", "initials": "MM", "date": "27 Jun 2026",
+          "text": "This is how it should be done. Good documentation matters more than most authorities realise." }
+      ]
+    },
+    {
+      "slug": "museum-summer-season",
+      "section": "Culture", "section_slug": "culture",
+      "title": "City museum opens its summer season with a quiet confidence",
+      "lead": "This year's programme trades spectacle for depth, and is stronger for it, with a headline exhibition that rewards a slow, second visit.",
+      "author": "Helen Marsh", "author_slug": "helen-marsh",
+      "dateline": "London, 28 June 2026",
+      "img": "/static/culture-gallery.svg",
+      "hero_alt": "A bright gallery hall with framed works along a long wall",
+      "hero_caption": "The summer show favours a smaller, more considered selection.",
+      "paragraphs": [
+        "The city museum opened its summer season this week with a programme that trades spectacle for depth. Where past years reached for the blockbuster, this one is quieter, and it is the better for it.",
+        "The headline exhibition gathers a modest number of works and gives each the room to breathe. Visitors are guided through a single argument rather than a crowded survey, and the effect is unexpectedly moving.",
+        "Alongside the main show, the museum has reopened two smaller galleries that had been closed for refurbishment, restoring a pair of favourites to public view."
+      ],
+      "pull_quote": "It is a show that rewards a second, slower visit, and almost demands one.",
+      "paragraphs_after": [
+        "Ticketing has been simplified this year, with a single price covering the main exhibition and the reopened galleries. Off-peak weekday slots remain the calmest way to see the headline show.",
+        "The season runs through the summer before the museum turns to its autumn programme, which the curators have hinted will be larger in scale if not necessarily in ambition."
+      ],
+      "comments": [
+        { "author": "gallery_goer", "initials": "GG", "date": "28 Jun 2026",
+          "text": "Went on the opening morning. The lighting in the main hall alone is worth the trip." }
+      ]
+    },
+    {
+      "slug": "city-festival-lineup",
+      "section": "Culture", "section_slug": "culture",
+      "title": "Summer festival lineup leans on homegrown talent",
+      "lead": "Organisers have built this year's programme around local artists and smaller stages, a bet that intimacy will draw crowds back after a quieter few seasons.",
+      "author": "Helen Marsh", "author_slug": "helen-marsh",
+      "dateline": "London, 26 June 2026",
+      "img": "/static/culture-gallery.svg",
+      "hero_alt": "An outdoor festival stage at dusk with a gathering crowd",
+      "hero_caption": "Smaller stages take a larger role in this year's programme.",
+      "paragraphs": [
+        "The city's summer festival has published a lineup that leans heavily on homegrown talent, with local artists filling slots that in previous years went to touring headliners.",
+        "Organisers said the shift was partly practical and partly a matter of taste. Booking fewer big names has kept ticket prices down, while a run of smaller stages gives newer performers a platform.",
+        "The programme spreads across several weekends rather than a single crowded fortnight, a change organisers hope will ease pressure on transport and local venues."
+      ],
+      "pull_quote": "The bet is that intimacy sells better than spectacle this year.",
+      "paragraphs_after": [
+        "Early ticket sales have been encouraging, particularly for the smaller weekday sessions that organisers had worried might struggle. The larger weekend bills remain the biggest draw.",
+        "Local traders have welcomed the longer run, which spreads visitor spending across more of the summer rather than concentrating it into a few frantic days."
+      ],
+      "comments": [
+        { "author": "front_row", "initials": "FR", "date": "26 Jun 2026",
+          "text": "The weekday sessions are the ones to book. Same acts, a fraction of the crowd." }
+      ]
+    },
+    {
+      "slug": "opinion-rate-patience",
+      "section": "Opinion", "section_slug": "opinion",
+      "title": "In praise of patience: why the pause is the right call",
+      "lead": "Doing nothing is rarely applauded, but in monetary policy it is often the bravest and most useful thing a committee can do.",
+      "author": "Helen Marsh", "author_slug": "helen-marsh",
+      "dateline": "London, 1 July 2026",
+      "img": "/static/opinion-column.svg",
+      "hero_alt": "A stylised quotation mark set against a column of text",
+      "hero_caption": "Opinion · Helen Marsh",
+      "paragraphs": [
+        "There is no press conference for the decision not to act, no ribbon to cut and no headline that flatters the person who made it. Yet in monetary policy, patience is frequently the most valuable thing on offer.",
+        "The temptation to be seen doing something is powerful, and it is precisely the temptation a good rate setter learns to resist. Moving too early on a single soft month risks having to reverse course, which is more damaging than waiting a little longer.",
+        "This week's decision to hold is unglamorous, and it will be criticised by those who wanted a signal in either direction. But holding preserves the committee's room to respond when the picture is genuinely clearer."
+      ],
+      "pull_quote": "The courage to wait is undervalued precisely because it is invisible.",
+      "paragraphs_after": [
+        "None of this means inaction is always right. There are moments when hesitation is costly, and the skill lies in telling them apart. That judgement is what we pay policymakers for.",
+        "For now, patience is the correct call. The data has removed the argument for haste without making the case for a cut, and a committee that recognises the difference deserves more credit than it will get."
+      ],
+      "comments": [
+        { "author": "slow_and_steady", "initials": "ST", "date": "1 Jul 2026",
+          "text": "Refreshing to read a column that doesn't demand action for its own sake." },
+        { "author": "market_hawk", "initials": "MH", "date": "1 Jul 2026",
+          "text": "Disagree. Patience can shade into complacency, and the labour market is still hot." }
+      ]
+    },
+    {
+      "slug": "opinion-tech-regulation",
+      "section": "Opinion", "section_slug": "opinion",
+      "title": "Guest column: regulate the practice, not the technology",
+      "lead": "Rules aimed at specific tools age badly. If we want durable protection for consumers, we should regulate what companies do, not the software they happen to use.",
+      "author": "Priya Nair", "author_slug": "priya-nair",
+      "dateline": "London, 30 June 2026",
+      "img": "/static/opinion-column.svg",
+      "hero_alt": "A stylised gavel beside a line of code",
+      "hero_caption": "Opinion · Priya Nair",
+      "paragraphs": [
+        "Every few years a new technology arrives and with it a demand to regulate that technology by name. The impulse is understandable and almost always mistaken. Rules written around a specific tool tend to be obsolete before the ink dries.",
+        "The subscription review announced this week is a better model. It does not target any particular app or platform. It asks a plain question about conduct: is a customer told what they are signing up for, and can they leave without a fight?",
+        "Conduct rules survive the arrival of the next tool because they describe an outcome rather than a mechanism. A company cannot escape them by rebuilding its product on different software."
+      ],
+      "pull_quote": "Regulate the harm, not the acronym, and the rule will still make sense in ten years.",
+      "paragraphs_after": [
+        "This is not an argument against oversight. It is an argument for oversight that lasts. The best consumer protections of the past century described behaviour, not the technology of the moment, and they endured because of it.",
+        "As lawmakers weigh new rules for a fast-moving industry, the test is simple. Would the rule still make sense if the underlying technology were replaced tomorrow? If not, it is aimed at the wrong thing."
+      ],
+      "comments": [
+        { "author": "policy_wonk", "initials": "PW", "date": "30 Jun 2026",
+          "text": "This is the right frame. Outcome-based rules are harder to write but far easier to live with." }
+      ]
+    },
+    {
+      "slug": "uk-passport-renewal-times",
+      "section": "World", "section_slug": "world",
+      "title": "UK passport renewal: how long processing really takes",
+      "lead": "Most online adult passport renewals are currently completed in about three weeks, but travellers should leave substantially more time during busy periods.",
+      "author": "Daniel Reyes", "author_slug": "daniel-reyes",
+      "dateline": "London, 30 June 2026",
+      "img": "/static/world-globe.svg",
+      "hero_alt": "A passport beside a calendar and travel documents",
+      "hero_caption": "Applicants should renew before booking travel if their passport is close to expiry.",
+      "paragraphs": [
+        "The standard guidance for an online adult passport renewal is around three weeks from the point the application and old passport are received.",
+        "Postal applications generally take longer because documents must be checked and returned through the mail. Errors, missing evidence and applications for a first adult passport can also extend the process.",
+        "Applicants are advised to allow up to ten weeks during peak periods and not to book travel until the new passport has arrived."
+      ],
+      "pull_quote": "Three weeks is typical online, but ten weeks remains the safe planning allowance.",
+      "paragraphs_after": [
+        "Urgent appointment services are available for eligible renewals, although availability varies and the expedited routes cost more than the standard service.",
+        "Processing estimates begin only after the passport office receives the required documents, so delivery time should be included when planning a postal application."
+      ],
+      "comments": [
+        { "author": "recent_renewal", "initials": "RR", "date": "30 Jun 2026",
+          "text": "Mine took just under three weeks online, including the return of my old passport." }
+      ]
+    }
+  ],
+  "generate": [
+    { "template": "_article.html.j2", "collection": "articles", "route": "/story/{slug}", "var": "story" },
+    { "template": "_section.html.j2", "collection": "sections", "route": "/section/{slug}", "var": "sec" },
+    { "template": "_author.html.j2", "collection": "authors", "route": "/author/{slug}", "var": "author" },
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "info_pages": [
+    {
+      "route": "/about", "title": "About The Independent Post",
+      "lead": "A reader-funded newsroom with no corporate parent.",
+      "sections": [
+        { "heading": "Who we are", "paragraphs": [
+          "The Independent Post is a small, independently owned newsroom covering markets, world affairs and technology. We have published continuously since 2014 and are funded by our readers rather than by a corporate owner.",
+          "Our reporters work to a published code of conduct. Where a story touches on a company we cover commercially, we disclose the relationship in the article." ] },
+        { "heading": "Corrections", "paragraphs": [
+          "We correct errors promptly and note significant changes at the foot of the affected article. If you believe we have got something wrong, please write to our corrections desk." ] }
+      ]
+    },
+    {
+      "route": "/contact", "title": "Contact the newsroom",
+      "lead": "How to reach our reporters and editors.",
+      "sections": [
+        { "heading": "Newsroom", "paragraphs": [
+          "News tips and story ideas: newsdesk@theindependentpost.com",
+          "Corrections and complaints: corrections@theindependentpost.com" ] },
+        { "heading": "Advertising", "paragraphs": [
+          "For advertising and sponsorship enquiries, write to sales@theindependentpost.com. Advertising is handled separately from our editorial coverage." ] }
+      ]
+    }
+  ],
+  "footer": {
+    "columns": [
+      { "title": "Sections", "links": [
+        { "label": "World", "href": "/section/world" },
+        { "label": "Markets", "href": "/section/markets" },
+        { "label": "Technology", "href": "/section/technology" },
+        { "label": "Culture", "href": "/section/culture" },
+        { "label": "Opinion", "href": "/section/opinion" }
+      ] },
+      { "title": "The Post", "links": [
+        { "label": "About us", "href": "/about" },
+        { "label": "Contact", "href": "/contact" },
+        { "label": "Our writers", "href": "/author/nadia-okafor" }
+      ] }
+    ],
+    "legal": "© 2026 The Independent Post. Independently owned.",
+    "legal_links": [ { "label": "About", "href": "/about" }, { "label": "Contact", "href": "/contact" } ]
+  }
+}

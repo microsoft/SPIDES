@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" role="img" aria-label="Customer photo">
+  <rect width="200" height="140" rx="8" fill="#dfe3ea"/>
+  <rect x="0" y="98" width="200" height="42" fill="#c7ccd6"/>
+  <circle cx="100" cy="70" r="42" fill="#1c1940"/>
+  <circle cx="100" cy="70" r="42" fill="none" stroke="#4b41d8" stroke-width="3"/>
+  <circle cx="100" cy="70" r="13" fill="#6d64f4"/>
+  <circle cx="100" cy="70" r="4" fill="#9b94ff"/>
+  <circle cx="40" cy="30" r="10" fill="#f4c150"/>
+</svg>

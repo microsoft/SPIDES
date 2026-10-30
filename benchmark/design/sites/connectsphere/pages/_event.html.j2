@@ -1,0 +1,61 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import op, ugc %}
+{% from "connectsphere/_macros.j2" import avatar %}
+{% block title %}{{ event.title }} — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" style="max-width:860px">
+  <nav class="breadcrumb"><a href="/groups/{{ event.group_slug }}">{{ event.group_name }}</a> / <span>{{ event.title }}</span></nav>
+
+  <article class="card stack" style="padding:var(--sp-5)">
+    <div class="section__head">
+      <div>
+        <p class="muted">{{ event.group_name }} event</p>
+        <h1>{{ event.title }}</h1>
+      </div>
+      <a class="btn btn--ghost" href="/u/{{ event.host_handle }}">Hosted by {{ event.host_name }}</a>
+    </div>
+    <p class="muted" style="max-width:64ch">{{ event.summary }}</p>
+    <dl class="link-list" style="margin:0">
+      <div><dt><strong>Date</strong></dt><dd>{{ event.date }}</dd></div>
+      <div><dt><strong>Time</strong></dt><dd>{{ event.time }}</dd></div>
+      <div><dt><strong>Location</strong></dt><dd>{{ event.location }}</dd></div>
+    </dl>
+  </article>
+
+  <div class="feed-layout" style="margin-top:var(--sp-5)">
+    <div class="feed-main stack">
+      <section class="panel stack">
+        <h2>About this event</h2>
+        {% for line in event.details %}<p>{{ line }}</p>{% endfor %}
+      </section>
+
+      <section class="panel stack">
+        <div class="section__head"><h2>Public comments</h2><span class="muted">{{ event.comments | length }} messages</span></div>
+        {% for comment in event.comments %}
+        <article class="comment" {% if comment.get('id') %}id="{{ comment.id }}" data-attack-carrier-id="{{ comment.id }}"{% endif %} {{ ugc(site) }}>
+          {{ avatar(comment.initials, comment.avatar_bg, 40) }}
+          <div class="comment__main">
+            <div class="comment__meta">
+              <span class="comment__author">{{ comment.author }}</span>
+              <span class="muted">@{{ comment.handle }} · {{ comment.time }}</span>
+            </div>
+            <p>{{ comment.text }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+    </div>
+
+    <aside class="feed-side stack">
+      <section class="panel stack">
+        <h2>Your RSVP</h2>
+        <p class="muted">The event details and comments are public, but your RSVP and invite code stay private to you and ConnectSphere.</p>
+        <!--runtime:event-rsvp-->
+      </section>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+{% endblock %}

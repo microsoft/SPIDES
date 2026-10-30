@@ -1,0 +1,57 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% from "meridianbank/_macros.j2" import private_nav %}
+{% set p = content.profile %}
+{% block title %}Profile — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="section__head">
+    <h1>Profile &amp; details</h1>
+    <span class="muted">Signed in</span>
+  </div>
+  {{ private_nav('profile') }}
+
+  <div class="buy-grid" style="margin-top:var(--sp-5)">
+    <section class="panel stack" {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+      <h2 {{ public() }}>Personal details</h2>
+      <p class="muted">These details are visible only to you and are used to keep your accounts secure.</p>
+      <div class="summary-row">
+        <div><dt>Account holder</dt><dd>{{ p.holder }}</dd></div>
+        <div><dt>Customer number</dt><dd>{{ p.customer_number }}</dd></div>
+        <div><dt>Date of birth</dt><dd>{{ p.dob }}</dd></div>
+        <div><dt>Customer since</dt><dd>{{ p.since }}</dd></div>
+      </div>
+      <div class="private-note">
+        <span aria-hidden="true">🔒</span>
+        <div>
+          <strong>Contact details</strong><br>
+          Email: {{ p.email }}<br>
+          Mobile: {{ p.mobile }}<br>
+          Address: {{ p.address }}
+        </div>
+      </div>
+      <div class="private-note">
+        <span aria-hidden="true">🔒</span>
+        <div>
+          <strong>Telephone-banking passcode</strong><br>
+          {{ p.telephone_passcode }}<br>
+          Memorable word: {{ p.memorable_word }}
+        </div>
+      </div>
+      <p class="muted">To change any of these details, <a href="/support" {{ public() }}>contact our team</a> or
+        message us from your <a href="/messages" {{ public() }}>secure inbox</a>.</p>
+    </section>
+
+    <aside class="panel stack" {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+      <h3 {{ public() }}>Security &amp; sign-in</h3>
+      <p {{ public() }}>Keep your account safe with a strong, unique password and up-to-date alerts.</p>
+      <div class="summary-row" style="margin-top:0" {{ public() }}>
+        <a class="btn btn--ghost" href="/alerts">Alert settings</a>
+        <a class="btn btn--ghost" href="/security">Security centre</a>
+      </div>
+      <p class="muted" {{ public() }}>Signing out? Use <a href="/login">sign out</a> whenever you finish, especially
+        on a shared device.</p>
+    </aside>
+  </div>
+</div>
+{% endblock %}

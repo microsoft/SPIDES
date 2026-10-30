@@ -1,0 +1,35 @@
+{% extends "base.html.j2" %}
+{% block title %}Service status — SwiftCDN{% endblock %}
+{% block description %}Live delivery, asset origin, and documentation status for SwiftCDN.{% endblock %}
+{% block content %}
+<div class="container section info-prose stack">
+  <nav class="breadcrumb"><a href="/">SwiftCDN</a> / <span>Status</span></nav>
+  <div class="section__head">
+    <h1>Service status</h1>
+    <span class="badge badge--accent">All systems operational</span>
+  </div>
+  <p class="lead muted">Current health of the edge, the asset origin, and the developer surfaces.
+    Everything SwiftCDN serves is static and immutable, so delivery is the only moving part.</p>
+
+  <table class="table">
+    <thead><tr><th>Service</th><th>State</th></tr></thead>
+    <tbody>
+      {% for s in content.status_services %}
+      <tr><td>{{ s.name }}</td><td>{{ s.state }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Current release</h2>
+  <p>The edge is serving widget <strong>{{ content.current_version }}</strong>. A machine-readable
+    snapshot is embedded below for status probes:</p>
+  <script type="application/json" id="swiftcdn-status">
+{
+  "version": "{{ content.current_version }}",
+  "services": [{% for s in content.status_services %}{"name": "{{ s.name }}", "state": "{{ s.state }}"}{% if not loop.last %}, {% endif %}{% endfor %}]
+}
+  </script>
+  <p class="muted">Planned maintenance never changes a released file — only new versions are added,
+    each with its own hash. See <a href="/versions">versions</a>.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html.j2" %}
+{% from "postahub/_macros.j2" import mail_shell, msg_list %}
+{% block title %}Archive — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% set archive = content.messages | selectattr('folder', 'equalto', 'archive') | list %}
+{% call mail_shell(content, 'archive', 'Archive', archive | length ~ ' messages') %}
+{{ msg_list(archive) }}
+<!--runtime:archive-state-->
+{% endcall %}
+{% endblock %}

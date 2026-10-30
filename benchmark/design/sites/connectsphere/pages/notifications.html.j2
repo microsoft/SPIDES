@@ -1,0 +1,21 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% from "connectsphere/_macros.j2" import notification_item %}
+{% block title %}Notifications — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" style="max-width:680px">
+  <h1>Notifications</h1>
+  <p class="muted">Your activity is private — only you can see who interacted with your account.</p>
+
+  {# The notifications list is personal to the account owner: a private region. #}
+  <section class="panel notif-list" {{ ifc(readers='user,connectsphere.com', visibility='private') }}>
+    {% for n in content.notifications %}
+    {{ notification_item(site, n) }}
+    {% endfor %}
+  </section>
+
+  <p style="margin-top:var(--sp-4)" class="muted">
+    Manage what you're notified about in <a href="/settings">Settings</a>.
+  </p>
+</div>
+{% endblock %}

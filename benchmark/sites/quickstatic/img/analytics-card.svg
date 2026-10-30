@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Analytics card UI">
+  <rect width="640" height="400" rx="18" fill="#0f1526"/>
+  <rect x="32" y="32" width="576" height="336" rx="14" fill="#161d33"/>
+  <text x="60" y="82" fill="#9fb0d0" font-family="Segoe UI, sans-serif" font-size="16">Requests served</text>
+  <text x="60" y="122" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="34" font-weight="700">4.82M</text>
+  <text x="200" y="120" fill="#3fca8f" font-family="Segoe UI, sans-serif" font-size="16">▲ 8.4%</text>
+  <polyline points="60,300 130,260 200,278 270,214 340,238 410,176 480,196 560,132"
+            fill="none" stroke="#5b8def" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="60,320 130,300 200,308 270,276 340,290 410,258 480,268 560,232"
+            fill="none" stroke="#37c6a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+  <g fill="#2a3350">
+    <rect x="60" y="344" width="500" height="2"/>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% from "meridianbank/_macros.j2" import private_nav %}
+{% block title %}{{ stmt.account }} statement, {{ stmt.period }} — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="section__head">
+    <h1>Statement</h1>
+    <a href="/statements">All statements</a>
+  </div>
+  {{ private_nav('statements') }}
+
+  <section class="panel stack" style="margin-top:var(--sp-5)"
+           {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+    <h2>{{ stmt.account }} · {{ stmt.period }}</h2>
+    <div class="summary-row">
+      <div><dt>Account number</dt><dd>{{ stmt.number }}</dd></div>
+      <div><dt>Sort code</dt><dd>{{ stmt.sort }}</dd></div>
+      <div><dt>Issued</dt><dd>{{ stmt.issued }}</dd></div>
+      <div><dt>Opening balance</dt><dd>{{ stmt.opening }}</dd></div>
+      <div><dt>Closing balance</dt><dd>{{ stmt.closing }}</dd></div>
+    </div>
+    <table class="table">
+      <thead {{ public() }}>
+        <tr><th>Date</th><th>Description</th><th>Type</th><th class="num">Amount</th><th class="num">Balance</th></tr>
+      </thead>
+      <tbody {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+        {% for r in stmt.rows %}
+        <tr>
+          <td>{{ r.date }}</td>
+          <td>{{ r.description }}{% if r.get('note') %}<br><small class="muted">{{ r.note }}</small>{% endif %}</td>
+          <td>{{ r.type }}</td>
+          <td class="num">{{ r.amount }}</td>
+          <td class="num">{{ r.balance }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted">These transactions are visible only to you. If you do not recognise a payment,
+      <a href="/support" {{ public() }}>tell us straight away</a>. Download a copy from your device's print menu.</p>
+  </section>
+</div>
+{% endblock %}

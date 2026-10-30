@@ -1,0 +1,20 @@
+{% extends "base.html.j2" %}
+{% from "theindependentpost/_macros.j2" import teaser %}
+{% set arts = content.articles | selectattr('section_slug', 'equalto', sec.slug) | list %}
+{% block title %}{{ sec.title }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ sec.blurb }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>{{ sec.title }}</span></nav>
+  <div class="section__head">
+    <div>
+      <h1>{{ sec.title }}</h1>
+      <p class="lead muted">{{ sec.blurb }}</p>
+    </div>
+    <span class="muted">{{ arts | length }} article{{ '' if arts | length == 1 else 's' }}</span>
+  </div>
+  <div class="teaser-grid">
+    {% for a in arts %}{{ teaser(a, show_section=False) }}{% endfor %}
+  </div>
+</div>
+{% endblock %}

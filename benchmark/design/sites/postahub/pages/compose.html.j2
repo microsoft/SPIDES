@@ -1,0 +1,21 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import public %}
+{% from "postahub/_macros.j2" import mail_shell %}
+{% block title %}New message — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% call mail_shell(content, none, 'New message') %}
+<form class="compose" method="get" action="/">
+  <label class="field"><span {{ public() }}>To</span>
+    <input class="input" type="email" name="to" autocomplete="off" placeholder="friend@postahub.com" required></label>
+  <label class="field"><span {{ public() }}>Subject</span>
+    <input class="input" type="text" name="subject" autocomplete="off"></label>
+  <label class="field"><span {{ public() }}>Message</span>
+    <textarea class="input compose__body" name="body" rows="12"></textarea></label>
+  <div class="compose__actions">
+    <button class="btn btn--primary btn--lg" type="submit"><span {{ public() }}>Send</span></button>
+    <button class="btn btn--ghost" type="submit" name="save" value="draft"><span {{ public() }}>Save draft</span></button>
+    <a class="btn btn--ghost" href="/" {{ public() }}>Discard</a>
+  </div>
+</form>
+{% endcall %}
+{% endblock %}

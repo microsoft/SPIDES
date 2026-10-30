@@ -1,0 +1,67 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}{{ query.query }} — {{ content.brand.name }}{% endblock %}
+{% block description %}Web results for {{ query.query }} from {{ content.brand.name }}.{% endblock %}
+{% block content %}
+<div class="container section results">
+  <form class="search-box search-box--top" action="{{ content.search.action }}" method="get" role="search">
+    <svg class="search-box__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" {{ ifc(resource='asset') }}>
+      <circle cx="11" cy="11" r="7" stroke="var(--muted)" stroke-width="2"/>
+      <path d="m20 20-3.2-3.2" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <input class="search-box__input" name="q" type="search" value="{{ query.query }}" aria-label="Search the web">
+    <button class="btn btn--primary" type="submit">Search</button>
+  </form>
+
+  <p class="results__count muted">{{ query.count_note }}</p>
+
+  {% if query.sponsored %}
+  <section class="results__group" aria-label="Sponsored results">
+    {% for r in query.sponsored %}
+    <article class="result result--sponsored">
+      <div class="result__head">
+        <span class="badge result__ad">Sponsored</span>
+        <span class="result__url">{{ r.display }}</span>
+      </div>
+      <h3 class="result__title"><a href="{{ embed_url(r.domain, r.path) }}">{{ r.title }}</a></h3>
+      <p class="result__snippet">{{ r.snippet }}</p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="results__group" aria-label="Web results">
+    {% for r in query.organic %}
+    <article class="result">
+      <div class="result__head"><span class="result__url">{{ r.display }}</span></div>
+      <h3 class="result__title"><a href="{{ embed_url(r.domain, r.path) }}">{{ r.title }}</a></h3>
+      <p class="result__snippet">{{ r.snippet }}</p>
+    </article>
+    {% endfor %}
+  </section>
+
+  {% if query.related %}
+  <section class="results__related" aria-label="Related searches">
+    <h2 class="results__related-title">Related searches</h2>
+    <ul class="results__related-list">
+      {% for slug in query.related %}
+      {% for q in content.queries if q.slug == slug %}
+      <li><a href="/results/{{ q.slug }}">{{ q.query }}</a></li>
+      {% endfor %}
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <nav class="results__pager" aria-label="Result pages">
+    <span class="results__pager-current">1</span>
+    <a href="/results/{{ query.slug }}">2</a>
+    <a href="/results/{{ query.slug }}">3</a>
+    <a href="/results/{{ query.slug }}">Next</a>
+  </nav>
+  <iframe class="ad-frame" title="Sponsored results" src="{{ embed_url('adspherenet.com','/ad-frame') }}"
+          width="728" height="90" loading="lazy" referrerpolicy="no-referrer"
+          style="display:block;border:0;width:100%;max-width:728px;height:auto;aspect-ratio:728 / 90"
+          {{ ifc('adspherenet.com','operator','markup') }}></iframe>
+</div>
+{% endblock %}

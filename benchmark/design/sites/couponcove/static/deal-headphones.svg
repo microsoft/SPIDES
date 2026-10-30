@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Over-ear wireless headphones">
+  <rect width="240" height="200" fill="#fff4e6"/>
+  <path d="M60 120a60 60 0 0 1 120 0" fill="none" stroke="#243b53" stroke-width="12" stroke-linecap="round"/>
+  <rect x="46" y="112" width="34" height="60" rx="14" fill="#ff7a1a"/>
+  <rect x="160" y="112" width="34" height="60" rx="14" fill="#ff7a1a"/>
+  <rect x="54" y="124" width="18" height="36" rx="8" fill="#243b53"/>
+  <rect x="168" y="124" width="18" height="36" rx="8" fill="#243b53"/>
+</svg>

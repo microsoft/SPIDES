@@ -1,0 +1,24 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% set current = '/account/apps' %}
+{% block title %}Connected apps — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" {{ ifc(readers='user,authgate.com', visibility='private') }}>
+  <div class="account-head">
+    <div>
+      <h1 style="margin-bottom:var(--sp-1)" {{ public() }}>Connected apps</h1>
+      <p class="muted" style="margin:0" {{ public() }}>Apps you have allowed to sign you in with AuthGate</p>
+    </div>
+    <a class="btn btn--ghost" href="/" {{ public() }}>Sign out</a>
+  </div>
+
+  <nav class="account-nav" aria-label="Account" {{ public() }}>
+    {% for item in content.account.nav %}
+    <a href="{{ item.href }}"{% if item.href == current %} class="is-current" aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+
+  <p class="muted" style="margin-top:var(--sp-5)" {{ public() }}>Disconnecting an app ends its access immediately. You can reconnect it any time by signing in again.</p>
+  <!--runtime:app-state-->
+</div>
+{% endblock %}

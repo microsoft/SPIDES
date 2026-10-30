@@ -1,0 +1,54 @@
+{% extends "base.html.j2" %}
+{% from "meridianbank/_macros.j2" import feature_icon %}
+{% set d = content.business %}
+{% block title %}Business banking — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ d.lead }}{% endblock %}
+{% block content %}
+<section class="hero hero--tight">
+  <div class="container stack">
+    <span class="badge badge--accent">Business banking</span>
+    <h1>Banking for the way your business works</h1>
+    <p class="lead">{{ d.lead }}</p>
+    <div class="summary-row">
+      <a class="btn btn--primary btn--lg" href="/login">Sign in</a>
+      <a class="btn btn--ghost btn--lg" href="/contact">Talk to our team</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head"><h2>Business accounts &amp; cards</h2><a href="/rates">See rates →</a></div>
+    <div class="feature-grid">
+      {% for p in d.products %}
+      <article class="panel feature">
+        {{ feature_icon(p.icon) }}
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.blurb }}</p>
+        <p class="rate-line">{{ p.line }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container trust-grid">
+    <div class="stack">
+      <h2>Built for growing teams</h2>
+      <ul class="trust-list">
+        {% for f in d.features %}<li><span>{{ f }}</span></li>{% endfor %}
+      </ul>
+      <p class="muted">Eligible business deposits are protected by the Financial Services
+        Compensation Scheme, subject to the scheme's limits.</p>
+    </div>
+    <aside class="panel stack">
+      <h3>Open a business account</h3>
+      <p>Apply online in about ten minutes. You will need your company details and proof of ID
+        for anyone who owns or controls the business.</p>
+      <a class="btn btn--primary btn--block" href="/login">Get started</a>
+      <p class="muted center">Questions first? <a href="/contact">Contact our business team</a>.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

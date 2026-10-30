@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Potted herbs on a windowsill">
+  <rect width="480" height="270" fill="#f7ede3"/>
+  <rect x="70" y="196" width="340" height="18" rx="4" fill="#e0cdb6"/>
+  <g>
+    <path d="M120 196v-34h48v34z" fill="#c4622d"/>
+    <path d="M144 160c-6-22-22-30-34-30 4 22 16 30 34 30z" fill="#7a8450"/>
+    <path d="M144 158c4-24 20-34 34-34-2 24-16 34-34 34z" fill="#8a955c"/>
+    <path d="M144 150c0-18 8-34 8-34 6 16 4 34-8 34z" fill="#6b7644"/>
+  </g>
+  <g>
+    <path d="M216 196v-40h52v40z" fill="#d89a5c"/>
+    <circle cx="228" cy="146" r="12" fill="#7a8450"/>
+    <circle cx="248" cy="138" r="13" fill="#8a955c"/>
+    <circle cx="262" cy="150" r="11" fill="#6b7644"/>
+    <circle cx="242" cy="156" r="12" fill="#7a8450"/>
+  </g>
+  <g>
+    <path d="M312 196v-34h48v34z" fill="#c4622d"/>
+    <path d="M336 160c-4-26-2-46-2-46 10 14 14 34 2 46z" fill="#8a955c"/>
+    <path d="M336 162c-10-20-28-26-40-24 8 20 24 28 40 24z" fill="#7a8450"/>
+    <path d="M336 162c10-20 28-26 40-24-8 20-24 28-40 24z" fill="#6b7644"/>
+  </g>
+</svg>

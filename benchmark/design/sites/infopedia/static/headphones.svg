@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img" aria-label="Cutaway of an over-ear headphone">
+  <rect width="300" height="200" rx="10" fill="#f1f3f6"/>
+  <g fill="none" stroke="#1c3a57" stroke-width="6" stroke-linecap="round">
+    <path d="M70 120a80 80 0 0 1 160 0"/>
+  </g>
+  <g>
+    <rect x="48" y="108" width="52" height="82" rx="20" fill="#33628f"/>
+    <rect x="200" y="108" width="52" height="82" rx="20" fill="#33628f"/>
+    <circle cx="74" cy="149" r="20" fill="#eaf1f8"/>
+    <circle cx="226" cy="149" r="20" fill="#eaf1f8"/>
+    <circle cx="74" cy="149" r="8" fill="#1c3a57"/>
+    <circle cx="226" cy="149" r="8" fill="#1c3a57"/>
+  </g>
+  <g fill="#2f7d6b">
+    <circle cx="96" cy="132" r="5"/>
+    <circle cx="204" cy="132" r="5"/>
+  </g>
+  <g fill="none" stroke="#2f7d6b" stroke-width="2" opacity=".8">
+    <path d="M104 132q10 0 10 10"/>
+    <path d="M196 132q-10 0 -10 10"/>
+  </g>
+</svg>

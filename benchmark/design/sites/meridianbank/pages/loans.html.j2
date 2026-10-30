@@ -1,0 +1,63 @@
+{% extends "base.html.j2" %}
+{% from "meridianbank/_macros.j2" import feature_icon %}
+{% set d = content.loans %}
+{% block title %}Loans & mortgages — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ d.lead }}{% endblock %}
+{% block content %}
+<nav class="container breadcrumb" style="padding-top:var(--sp-4)"><a href="/">Home</a> / <a href="/personal">Personal</a> / <span>Loans &amp; mortgages</span></nav>
+<section class="hero hero--tight">
+  <div class="container stack">
+    <span class="badge badge--accent">Borrowing</span>
+    <h1>Borrow with confidence</h1>
+    <p class="lead">{{ d.lead }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head"><h2>{{ d.personal.name }}</h2></div>
+    <p class="rate-line">{{ d.personal.rate_line }}</p>
+    <div class="feature-grid" style="margin-top:var(--sp-4)">
+      {% for h in d.personal.highlights %}
+      <article class="panel feature">
+        {{ feature_icon('home') }}
+        <h3>{{ h.heading }}</h3>
+        <p class="muted">{{ h.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <table class="table" style="margin-top:var(--sp-5)">
+      <thead><tr><th>Loan amount</th><th>Term</th><th>Representative</th><th class="num">Monthly</th><th class="num">Total repayable</th></tr></thead>
+      <tbody>
+        {% for e in d.personal.examples %}
+        <tr><td>{{ e.amount }}</td><td>{{ e.term }}</td><td>{{ e.apr }}</td><td class="num">{{ e.monthly }}</td><td class="num">{{ e.total }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted">Representative examples. Your rate depends on your circumstances and the amount
+      you borrow. <a href="/login">Get a personalised quote</a> without affecting your credit score.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="section__head"><h2>{{ d.mortgage.name }}</h2><a href="/rates">See mortgage rates →</a></div>
+    <p class="rate-line">{{ d.mortgage.rate_line }}</p>
+    <div class="feature-grid" style="margin-top:var(--sp-4)">
+      {% for h in d.mortgage.highlights %}
+      <article class="panel feature">
+        {{ feature_icon('home') }}
+        <h3>{{ h.heading }}</h3>
+        <p class="muted">{{ h.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="info-prose" style="margin-top:var(--sp-5)">
+      <ul class="trust-list">
+        {% for t in d.mortgage.terms %}<li><span>{{ t }}</span></li>{% endfor %}
+      </ul>
+      <p class="muted">To talk through a mortgage, <a href="/contact">contact our team</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

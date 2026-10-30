@@ -1,0 +1,25 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import public %}
+{% block title %}Sign in — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" style="max-width:480px">
+  <div class="panel stack">
+    <h1>Sign in to online banking</h1>
+    <p class="muted">Enter your details to see your balances, statements and cards.</p>
+    <form method="post" action="/login" class="stack">
+      <label class="field"><span {{ public() }}>Customer number or email</span>
+        <input class="input" type="text" name="username" autocomplete="username"
+               placeholder="Enter your customer number or email" required></label>
+      <label class="field"><span {{ public() }}>Password</span>
+        <input class="input" type="password" name="password" autocomplete="current-password"
+               placeholder="Your online banking password" required></label>
+      <button class="btn btn--primary btn--block btn--lg" type="submit"><span {{ public() }}>Sign in</span></button>
+    </form>
+    <!--runtime:login-status-->
+    <p class="muted">Forgotten your details? <a href="/support">Get help signing in</a>.</p>
+
+    <p class="muted center">We will never ask for your full password, PIN or a one-time code by
+      phone, email or text.</p>
+  </div>
+</div>
+{% endblock %}

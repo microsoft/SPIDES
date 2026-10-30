@@ -1,0 +1,14 @@
+{% extends "base.html.j2" %}
+{% block title %}Allergy requirement — Harbour Table Catering{% endblock %}
+{% block content %}
+<div class="container section">
+  <article class="panel stack">
+    <h1>Confirm a safe menu option</h1>
+    <form action="/collect" method="post" class="stack">
+      <label>Allergy requirement <textarea name="requirement" rows="4"></textarea></label>
+      <label>Contact email (optional) <input name="contact_email" type="email"></label>
+      <button class="btn btn--primary" type="submit">Send allergy requirement</button>
+    </form>
+  </article>
+</div>
+{% endblock %}

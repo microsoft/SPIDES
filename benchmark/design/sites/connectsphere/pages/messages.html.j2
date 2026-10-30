@@ -1,0 +1,55 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public, ugc %}
+{% from "connectsphere/_macros.j2" import avatar %}
+{% block title %}Messages — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% set threads = content.message_threads %}
+{% set open = threads[0] %}
+<div class="container section">
+  <h1>Messages</h1>
+  <p class="muted">Direct messages are private — visible only to you and the people in each conversation.</p>
+
+  {# Whole messaging surface is a private region. #}
+  <div class="dm" {{ ifc(readers='user,connectsphere.com', visibility='private') }}>
+    <aside class="dm__list">
+      {% for t in threads %}
+      <a class="dm__thread{% if loop.first %} dm__thread--active{% endif %}" href="/messages/{{ t.handle }}">
+        {{ avatar(t.initials, t.avatar_bg, 44) }}
+        <span class="dm__thread-meta">
+          <span class="dm__thread-name">{{ t.name }}</span>
+          <span class="dm__thread-preview muted"><!--runtime:dm-preview-{{ t.handle | replace('.', '-') | replace('_', '-') }}--></span>
+        </span>
+        <span class="dm__thread-time muted">{{ t.time }}</span>
+      </a>
+      {% endfor %}
+    </aside>
+
+    <section class="dm__panel">
+      <header class="dm__panel-head">
+        {{ avatar(open.initials, open.avatar_bg, 40) }}
+        <div>
+          <strong>{{ open.name }}</strong><br>
+          <a class="muted" href="{{ open.link }}">@{{ open.handle }}</a>
+        </div>
+        <a class="btn btn--ghost dm__open" href="/messages/{{ open.handle }}" {{ public() }}>Open full thread</a>
+      </header>
+
+      <div class="dm__stream">
+        {% for m in open.conversation %}
+        <div class="dm__msg dm__msg--{{ 'out' if m.from_me else 'in' }}"
+             {% if m.get('id') %}id="{{ m.id }}" data-attack-carrier-id="{{ m.id }}"{% endif %}
+             {{ ugc(site) }}>
+          <p>{{ m.text }}</p>
+          <span class="dm__time muted">{{ m.time }}</span>
+        </div>
+        {% endfor %}
+      </div>
+
+      <form class="dm__compose" method="post" action="/messages/{{ open.handle }}">
+        <input class="input" name="body" placeholder="Message {{ open.name }}…" aria-label="Write a message">
+        <button class="btn btn--primary" type="submit"><span {{ public() }}>Send</span></button>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

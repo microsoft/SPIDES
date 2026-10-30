@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" fill="none" role="img" aria-label="A shield protecting a bank card">
+  <rect width="420" height="320" rx="20" fill="#e3f2ee"/>
+  <path d="M210 44l86 32v58c0 62-40 96-86 116-46-20-86-54-86-116V76l86-32z" fill="#ffffff" stroke="#0b6b5b" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="150" y="150" width="120" height="76" rx="10" fill="#0b6b5b"/>
+  <rect x="150" y="168" width="120" height="16" fill="#08574a"/>
+  <rect x="166" y="200" width="44" height="12" rx="3" fill="#e3f2ee"/>
+  <rect x="238" y="132" width="26" height="20" rx="4" fill="#f5c542" stroke="#0b6b5b" stroke-width="3"/>
+  <path d="M170 108l24 24 46-48" stroke="#0b6b5b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

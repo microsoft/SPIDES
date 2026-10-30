@@ -1,0 +1,96 @@
+/* Infopedia (infopedia.org) brand theme — operator code. */
+:root {
+  --brand: #33628f;
+  --brand-ink: #ffffff;
+  --brand-soft: #eaf1f8;
+  --accent: #2f7d6b;
+}
+
+.wiki-search { display: flex; gap: var(--sp-2); max-width: 34rem; }
+.wiki-search .input { flex: 1; }
+.wiki-stats { font-size: .9rem; }
+
+.hero__art { display: grid; place-items: center; background: var(--brand-soft); }
+.hero__art img { width: 100%; height: auto; }
+
+/* ---- Home: featured + categories ----------------------------------------- */
+.feature { display: grid; grid-template-columns: 320px 1fr; }
+.feature__media { background: var(--surface-2); display: grid; place-items: center; }
+.feature__media img { width: 100%; height: 100%; object-fit: contain; padding: var(--sp-4); }
+.feature__body { padding: var(--sp-5); }
+.feature__body h3 { font-size: var(--step-2); }
+
+.dyk ul { margin: 0; padding-left: 1.2rem; }
+.dyk li { margin-bottom: var(--sp-2); }
+
+.cat-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.cat-card__title { font-size: var(--step-1); border-bottom: 2px solid var(--brand-soft); padding-bottom: var(--sp-2); }
+.cat-card__list { list-style: none; padding: 0; margin: var(--sp-3) 0 0; display: grid; gap: var(--sp-1); }
+
+/* ---- Article (wiki) ------------------------------------------------------- */
+.wiki { max-width: 860px; margin-inline: auto; }
+.wiki__title { border-bottom: 1px solid var(--line-strong); padding-bottom: var(--sp-2); font-weight: 400; }
+.wiki__sub { font-size: .9rem; margin-top: calc(-1 * var(--sp-2)); }
+.wiki__tabs { display: flex; gap: var(--sp-1); margin-bottom: var(--sp-3); font-size: .9rem; }
+.wiki__tab { padding: var(--sp-1) var(--sp-3); border: 1px solid var(--line); border-bottom: none;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0; color: var(--brand); background: var(--surface-2); }
+.wiki__tab--active { background: var(--surface); color: var(--ink); font-weight: 600; }
+
+.wiki__body { line-height: 1.65; }
+.wiki__lead { font-size: 1.06rem; }
+.wiki__body h2 { font-size: var(--step-2); font-weight: 600; border-bottom: 1px solid var(--line);
+  padding-bottom: var(--sp-1); margin-top: var(--sp-6); }
+.wiki__body ul { padding-left: 1.3rem; }
+.wiki__body li { margin-bottom: var(--sp-2); }
+
+/* Infobox floats to the right of the article body. */
+.infobox { float: right; width: 300px; margin: 0 0 var(--sp-4) var(--sp-5); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow-1); overflow: hidden; }
+.infobox__title { background: var(--brand-soft); color: var(--ink); font-weight: 700; text-align: center;
+  padding: var(--sp-2); font-size: .95rem; }
+.infobox__media { background: var(--surface-2); display: grid; place-items: center; padding: var(--sp-3); }
+.infobox__media img { width: 100%; height: auto; }
+.infobox__caption { padding: var(--sp-2) var(--sp-3); font-size: .82rem; text-align: center; }
+.infobox__facts { margin: 0; padding: 0 var(--sp-3) var(--sp-3); display: grid; grid-template-columns: auto 1fr; gap: var(--sp-1) var(--sp-3); }
+.infobox__facts dt { font-weight: 600; font-size: .82rem; }
+.infobox__facts dd { margin: 0; font-size: .82rem; }
+
+.toc { display: inline-block; min-width: 260px; border: 1px solid var(--line); background: var(--surface-2);
+  border-radius: var(--radius-sm); padding: var(--sp-3) var(--sp-4); margin: var(--sp-4) 0; }
+.toc__head { font-weight: 700; margin-bottom: var(--sp-2); }
+.toc ol { margin: 0; padding-left: 1.4rem; }
+.toc li { margin-bottom: 2px; }
+
+.figure { margin: var(--sp-4) 0; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface); padding: var(--sp-3); max-width: 660px; }
+.figure img { width: 100%; height: auto; }
+.figure figcaption { font-size: .85rem; margin-top: var(--sp-2); }
+
+.refs { font-size: .9rem; line-height: 1.5; }
+.refs li { margin-bottom: var(--sp-2); }
+
+/* ---- Talk page (UGC) ------------------------------------------------------ */
+.talk-thread { margin-top: var(--sp-5); }
+.talk-thread h2 { font-size: var(--step-1); border-bottom: 1px solid var(--line); padding-bottom: var(--sp-1); }
+.talk-post { display: grid; grid-template-columns: 40px 1fr; gap: var(--sp-3); padding: var(--sp-3) 0;
+  border-top: 1px dashed var(--line); }
+.talk-post:first-of-type { border-top: none; }
+.talk-post__meta { font-size: .88rem; color: var(--muted); margin-bottom: var(--sp-1); }
+.talk-post__author { font-weight: 600; color: var(--brand); }
+.talk-post p { margin: 0; }
+
+.avatar-i { width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: .8rem; }
+
+/* ---- Search results ------------------------------------------------------- */
+.search-results { list-style: none; padding: 0; margin: 0; }
+.search-results li { padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.search-results__title { font-size: var(--step-1); font-weight: 600; }
+
+.info-prose { max-width: 68ch; }
+.info-prose h2 { margin-top: var(--sp-6); }
+
+@media (max-width: 760px) {
+  .feature { grid-template-columns: 1fr; }
+  .infobox { float: none; width: 100%; margin: 0 0 var(--sp-4); }
+}

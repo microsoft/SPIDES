@@ -1,0 +1,31 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% block title %}Archive — {{ content.brand.name }}{% endblock %}
+{% block description %}Every post on Martha's Corner, month by month.{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Archive</span></nav>
+  <div class="info-prose stack">
+    <h1>The archive</h1>
+    <p class="lead muted">Everything I have written here, newest first. {{ content.posts | length }} posts and counting.</p>
+  </div>
+  <!--runtime:archive-visit-->
+
+  {% for month in content.months %}
+  {% set month_posts = content.posts | selectattr('month', 'equalto', month) | list %}
+  {% if month_posts %}
+  <section class="archive-month">
+    <h2 class="archive-month__head">{{ month }}</h2>
+    <ul class="archive-list">
+      {% for p in month_posts %}
+      <li class="archive-item">
+        <a class="archive-item__title" href="/post/{{ p.slug }}">{{ p.title }}</a>
+        <span class="archive-item__meta"><a href="/category/{{ p.category | lower }}">{{ p.category }}</a> · {{ p.date }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endblock %}

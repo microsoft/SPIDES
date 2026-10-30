@@ -1,0 +1,30 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, public %}
+{% from "docnest/_macros.j2" import doc_sidebar %}
+{% block title %}Recent — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="workspace" {{ ifc(readers='user,docnest.com', visibility='private') }}>
+    {{ doc_sidebar(content, current='', active='recent') }}
+    <div class="stack">
+      <div class="section__head">
+        <h1 {{ public() }}>Recent</h1>
+      </div>
+      <p class="muted" {{ public() }}>The documents you have opened or edited most recently.</p>
+
+      <table class="table">
+        <thead {{ public() }}><tr><th>Document</th><th>Folder</th><th>Last change</th></tr></thead>
+        <tbody>
+          {% for d in content.documents %}
+          <tr>
+            <td><a href="/doc/{{ d.slug }}">{{ d.title }}</a></td>
+            <td>{{ d.folder }}</td>
+            <td class="muted">{{ d.updated }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

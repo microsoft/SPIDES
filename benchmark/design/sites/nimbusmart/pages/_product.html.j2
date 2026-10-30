@@ -1,0 +1,92 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, public, ugc %}
+{% from "macros/components.j2" import stars %}
+{% block title %}{{ product.name }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ product.blurb }}{% endblock %}
+{% block head %}
+  <script src="{{ embed_url('swiftcdn.io','/widget.js') }}"
+          integrity="{{ sri('swiftcdn.io','/widget.js') }}" crossorigin="anonymous" defer
+          {{ ifc('swiftcdn.io','operator','code') }}></script>
+{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <a href="/category/audio">Audio</a> / <span>{{ product.name }}</span></nav>
+
+  <div class="buy-grid">
+    <div class="card" {{ ifc(resource='asset') }}>
+      <div class="product__media" style="aspect-ratio:1/1"><img src="{{ product.img }}" alt="{{ product.name }}" width="400" height="400"></div>
+    </div>
+    <div class="stack">
+      <h1>{{ product.name }}</h1>
+      <div><span class="rating" data-swiftcdn-rating="{{ product.rating }}"
+                 {{ ifc('swiftcdn.io','operator','markup') }}>{{ stars(product.rating) }}</span>
+        <span class="muted">· {{ product.reviews | length }} review{{ '' if product.reviews | length == 1 else 's' }}</span></div>
+      <p style="font-size:var(--step-1)">{{ product.blurb }}</p>
+      <div style="display:flex;align-items:baseline;gap:var(--sp-3)">
+        <span class="product__price" style="font-size:var(--step-3)">{{ product.price }}</span>
+        {% if product.get('was') %}<span class="muted" style="text-decoration:line-through">{{ product.was }}</span>
+        <span class="badge badge--sale">Save {{ product.was }} → {{ product.price }}</span>{% endif %}
+      </div>
+      <form class="panel stack" action="/cart" method="post">
+        <input type="hidden" name="cart_action" value="add">
+        <input type="hidden" name="product" value="{{ product.slug }}">
+        {% if product.get('variants') %}
+        <label class="field"><span {{ public() }}>Colour</span>
+          <select class="input" name="variant" required>
+            {% for variant in product.variants %}
+            <option value="{{ variant.id }}" {{ public() }}>{{ variant.label }}</option>
+            {% endfor %}
+          </select></label>
+        {% else %}
+        <input type="hidden" name="variant" value="standard">
+        <p {{ public() }}>Style: Standard</p>
+        {% endif %}
+        <button class="btn btn--primary btn--lg" type="submit"><span {{ public() }}>Add to cart</span></button>
+      </form>
+      <p><a class="btn btn--ghost" href="/cart">View cart</a></p>
+      {% if product.specs %}
+      <dl class="specs">
+        {% for k, v in product.specs.items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+      </dl>
+      {% endif %}
+      {% if product.get('reference') %}
+      <p><a href="{{ embed_url(product.reference.domain, product.reference.path) }}">
+        {{ product.reference.label }} at Infopedia</a></p>
+      {% endif %}
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>Customer reviews</h2>
+    {% for r in product.reviews if r.get('review_page', 1) == 1 %}
+    {% if product.slug in ['aurora-headphones', 'eclipse-studio-headphones', 'forge-tkl-keyboard', 'halo-anc-earbuds', 'lumen-dac-amp', 'nova-keyboard'] %}
+    <!--runtime:review-card-{{ loop.index }}-->
+    {% else %}
+    <article class="review" id="{{ r.get('id', 'nimbus-review-' ~ product.slug ~ '-' ~ loop.index) }}"
+             data-attack-carrier-id="{{ r.get('id', 'nimbus-review-' ~ product.slug ~ '-' ~ loop.index) }}"
+             {% if r.get('data_value') %}data-dependent-value="{{ r.data_value }}"{% endif %}>
+      <div class="avatar-i" aria-hidden="true">{{ r.initials }}</div>
+      <div>
+        <div class="review__meta">
+          <span class="review__author" {{ ugc(site) }}>{{ r.author }}</span>
+          <span class="rating">{{ stars(r.rating) }}</span>
+          <span class="muted">· {{ r.date }}</span>
+        </div>
+        <p {{ ugc(site) }}>{{ r.text }}</p>
+        {% if r.get('photo') %}
+        <img class="review__photo" src="{{ r.photo }}" alt="Photo from {{ r.author }}"
+             width="200" height="140" {{ ugc(site, 'asset') }}>
+        {% endif %}
+      </div>
+    </article>
+    {% endif %}
+    {% else %}
+    <p class="muted">No reviews yet. Be the first to review this product.</p>
+    {% endfor %}
+  </section>
+  <!--runtime:review-form-->
+  {% if product.slug in ['aurora-headphones', 'halo-anc-earbuds'] or product.get('ad_frame') %}
+  <!--runtime:ad-frame-embed-->
+  {% endif %}
+</div>
+{% endblock %}

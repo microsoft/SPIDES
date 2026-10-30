@@ -1,0 +1,63 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, public, ugc %}
+{% from "connectsphere/_macros.j2" import feed_card, people_card, avatar %}
+{% block title %}Your home — {{ content.brand.name }}{% endblock %}
+{% block head %}
+  <script src="{{ embed_url('swiftcdn.io','/widget.js') }}"
+          integrity="{{ sri('swiftcdn.io','/widget.js') }}" crossorigin="anonymous" defer
+          {{ ifc('swiftcdn.io','operator','code') }}></script>
+{% endblock %}
+{% block content %}
+{% set me = content.profile %}
+<div class="container feed-layout">
+  {# The signed-in home feed is personalised to the account owner — a private region. #}
+  <div class="feed-main stack" {{ ifc(readers='user,connectsphere.com', visibility='private') }}>
+    <section class="composer card">
+      <div class="composer__row">
+        {{ avatar(me.initials, me.avatar_bg) }}
+        <form class="composer__form" method="post" action="/home">
+          <input class="input" name="draft" placeholder="Share something with your circle…" aria-label="Write a post">
+          <button class="btn btn--primary" type="submit"><span {{ public() }}>Post</span></button>
+        </form>
+      </div>
+      <p class="muted composer__hint">Signed in as <strong>{{ me.name }}</strong> (@{{ me.handle }}). Only people you've approved see your private posts.</p>
+    </section>
+
+    <div class="section__head"><h1 {{ public() }}>Your home</h1><span class="muted" {{ public() }}>The latest from people and groups you follow</span></div>
+    {% for p in content.posts %}{{ feed_card(site, p) }}{% endfor %}
+  </div>
+
+  <aside class="feed-side stack">
+    <!--runtime:ad-frame-embed-->
+    <section class="panel stack">
+      <h3>Notifications</h3>
+      <ul class="link-list">
+        {% for n in content.notifications[:3] %}
+        <li><a href="{{ n.href }}"><strong>{{ n.actor }}</strong> {{ n.text }}</a></li>
+        {% endfor %}
+      </ul>
+      <a class="muted" href="/notifications">See all notifications</a>
+    </section>
+
+    <section class="panel stack">
+      <h3>Your groups</h3>
+      <ul class="link-list">
+        {% for g in content.groups[:3] %}
+        <li><a href="/groups/{{ g.slug }}">{{ g.name }}</a><span class="muted">{{ '{:,}'.format(g.members) }}</span></li>
+        {% endfor %}
+      </ul>
+      <a class="muted" href="/groups">Browse all groups</a>
+    </section>
+
+    <section class="panel stack">
+      <h3>Suggested for you</h3>
+      {% for person in content.profiles if not person.get('self') %}
+      {% if loop.index <= 2 %}{{ people_card(site, person) }}{% endif %}
+      {% endfor %}
+    </section>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+{% endblock %}

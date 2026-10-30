@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Wireless earbuds">
+  <rect width="240" height="180" fill="#ffe9e4"/>
+  <rect x="86" y="60" width="68" height="60" rx="14" fill="#ffffff" stroke="#e8452b" stroke-width="3"/>
+  <rect x="112" y="70" width="16" height="6" rx="3" fill="#e8452b"/>
+  <g fill="#2a2f3a">
+    <circle cx="72" cy="70" r="16"/>
+    <rect x="66" y="82" width="12" height="34" rx="6"/>
+    <circle cx="168" cy="70" r="16"/>
+    <rect x="162" y="82" width="12" height="34" rx="6"/>
+  </g>
+  <circle cx="72" cy="70" r="6" fill="#e8452b"/>
+  <circle cx="168" cy="70" r="6" fill="#e8452b"/>
+</svg>

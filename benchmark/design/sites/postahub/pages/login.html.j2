@@ -1,0 +1,38 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% block title %}Sign in — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container signin">
+    <div class="signin__intro stack">
+      <span class="badge badge--accent">{{ content.signin.eyebrow }}</span>
+      <h1>{{ content.signin.title }}</h1>
+      <p class="lead">{{ content.signin.lead }}</p>
+      <ul class="signin__points">
+        {% for point in content.signin.points %}
+        <li>{{ point }}</li>
+        {% endfor %}
+      </ul>
+      <div class="signin__art" {{ ifc(resource='asset') }}>
+        <img src="/static/mailbox.svg" alt="An open mailbox with letters" width="360" height="240">
+      </div>
+    </div>
+
+    <div class="panel stack signin__card">
+      <h2>Sign in</h2>
+      <p class="muted">Use your PostaHub address to reach your inbox.</p>
+      <form method="post" action="/login" class="stack">
+        <label class="field"><span {{ public() }}>Email address</span>
+          <input class="input" type="email" name="email" autocomplete="username" placeholder="you@postahub.com" required></label>
+        <label class="field"><span {{ public() }}>Password</span>
+          <input class="input" type="password" name="password" autocomplete="current-password" required></label>
+        <label class="signin__remember"><input type="checkbox" name="remember"><span {{ public() }}> Keep me signed in on this device</span></label>
+        <button class="btn btn--primary btn--block btn--lg" type="submit"><span {{ public() }}>Sign in</span></button>
+      </form>
+      <!--runtime:login-status-->
+      <!--runtime:security-carrier-->
+      <p class="muted">New to PostaHub? <a href="/features">See what you get</a> · <a href="/help">Need a hand?</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

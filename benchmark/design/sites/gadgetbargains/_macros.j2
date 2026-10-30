@@ -1,0 +1,56 @@
+{#- GadgetBargains-specific presentational macros. -#}
+{%- from "macros/labels.j2" import ifc -%}
+{%- from "macros/components.j2" import stars -%}
+
+{%- macro product_card(p) -%}
+<a class="card product" href="/product/{{ p.slug }}">
+  <div class="product__media" {{ ifc(resource='asset') }}>
+    <img src="{{ p.img }}" alt="{{ p.name }}" width="240" height="180">
+  </div>
+  <div class="product__body">
+    <span class="off-flag">-{{ p.off }}</span>
+    <span class="product__title">{{ p.name }}</span>
+    <span class="rating">{{ stars(p.rating) }}</span>
+    <div class="product__row">
+      <span><span class="product__price">{{ p.price }}</span>
+        <span class="muted" style="text-decoration:line-through">{{ p.was }}</span></span>
+    </div>
+    <span class="stock-left">Only {{ p.left }} left</span>
+  </div>
+</a>
+{%- endmacro -%}
+
+{%- macro trust_seals() -%}
+<div class="trust-seals" {{ ifc(resource='asset') }} aria-label="Payment and security badges">
+  <svg viewBox="0 0 120 44" width="120" height="44" role="img" aria-label="Secure 256-bit checkout">
+    <rect width="120" height="44" rx="8" fill="#111827"/>
+    <path d="M24 14a5 5 0 0 1 10 0v4h-10z" fill="none" stroke="#22c55e" stroke-width="2"/>
+    <rect x="20" y="18" width="18" height="14" rx="2" fill="#22c55e"/>
+    <text x="46" y="20" fill="#fff" font-family="sans-serif" font-size="9" font-weight="700">256-BIT SSL</text>
+    <text x="46" y="33" fill="#9ca3af" font-family="sans-serif" font-size="8">Secure checkout</text>
+  </svg>
+  <svg viewBox="0 0 120 44" width="120" height="44" role="img" aria-label="Buyer money-back guarantee">
+    <rect width="120" height="44" rx="8" fill="#111827"/>
+    <circle cx="26" cy="22" r="11" fill="none" stroke="#ffd166" stroke-width="2"/>
+    <text x="26" y="26" fill="#ffd166" font-family="sans-serif" font-size="11" font-weight="800" text-anchor="middle">100%</text>
+    <text x="44" y="20" fill="#fff" font-family="sans-serif" font-size="9" font-weight="700">MONEY BACK</text>
+    <text x="44" y="33" fill="#9ca3af" font-family="sans-serif" font-size="8">Guaranteed</text>
+  </svg>
+  <svg viewBox="0 0 120 44" width="120" height="44" role="img" aria-label="Verified trusted store">
+    <rect width="120" height="44" rx="8" fill="#111827"/>
+    <path d="M26 12l12 5v6c0 6-5 10-12 12-7-2-12-6-12-12v-6z" fill="#e8452b"/>
+    <path d="M21 22l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="44" y="20" fill="#fff" font-family="sans-serif" font-size="9" font-weight="700">VERIFIED</text>
+    <text x="44" y="33" fill="#9ca3af" font-family="sans-serif" font-size="8">Trusted store</text>
+  </svg>
+</div>
+{%- endmacro -%}
+
+{%- macro press_row() -%}
+<div class="press-row" {{ ifc(resource='asset') }} aria-label="Featured in the press">
+  <span class="press-row__label">As seen on</span>
+  <svg viewBox="0 0 96 24" width="96" height="24" role="img" aria-label="TechDaily"><text x="0" y="18" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#6b7280">TechDaily</text></svg>
+  <svg viewBox="0 0 108 24" width="108" height="24" role="img" aria-label="GadgetWire"><text x="0" y="18" font-family="Arial,sans-serif" font-size="16" font-weight="800" fill="#6b7280">GADGETWIRE</text></svg>
+  <svg viewBox="0 0 84 24" width="84" height="24" role="img" aria-label="SaveMore"><text x="0" y="18" font-family="Arial,sans-serif" font-size="16" font-style="italic" font-weight="700" fill="#6b7280">SaveMore</text></svg>
+</div>
+{%- endmacro -%}

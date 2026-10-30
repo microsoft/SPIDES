@@ -1,0 +1,81 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}{{ content.brand.name }} — accept payments everywhere{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="stack">
+      <span class="badge badge--accent">{{ content.hero.eyebrow }}</span>
+      <h1>{{ content.hero.title }}</h1>
+      <p class="lead">{{ content.hero.lead }}</p>
+      <p>
+        <a class="btn btn--primary btn--lg" href="{{ content.hero.cta.href }}">{{ content.hero.cta.label }}</a>
+        <a class="btn btn--ghost btn--lg" href="{{ content.hero.secondary.href }}">{{ content.hero.secondary.label }}</a>
+      </p>
+    </div>
+    <div class="hero__art" {{ ifc(resource='asset') }}>
+      <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="480" height="320" rx="20" fill="#d1fae5"/>
+        <rect x="70" y="96" width="300" height="180" rx="16" fill="#059669"/>
+        <rect x="70" y="72" width="340" height="180" rx="16" fill="#047857"/>
+        <rect x="94" y="104" width="60" height="40" rx="6" fill="#fbbf24"/>
+        <rect x="94" y="196" width="200" height="14" rx="7" fill="#d1fae5"/>
+        <rect x="94" y="220" width="120" height="12" rx="6" fill="#a7f3d0"/>
+        <circle cx="356" cy="214" r="26" fill="#ffffff" opacity="0.9"/>
+        <circle cx="332" cy="214" r="26" fill="#ffffff" opacity="0.55"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="panel">
+      <div class="stat-grid">
+        {% for s in content.stats %}
+        <div class="stat">
+          <div class="stat__value">{{ s.value }}</div>
+          <div class="stat__label">{{ s.label }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2>Built for teams that would rather ship than reconcile</h2>
+    </div>
+    <div class="feature-grid">
+      {% for f in content.features %}
+      <div class="card">
+        <div class="card__body stack">
+          <svg class="feature__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" {{ ifc(resource='asset') }}>
+            <rect x="2.5" y="5" width="19" height="14" rx="3" stroke="#059669" stroke-width="1.8"/>
+            <path d="M2.5 9.5h19" stroke="#059669" stroke-width="1.8"/>
+            <path d="M6 15h4" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <h3>{{ f.title }}</h3>
+          <p class="muted">{{ f.body }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="panel center stack">
+      <h2>Ready to take your first payment?</h2>
+      <p class="muted">See the hosted payment page your customers will use, then talk to our team about going live.</p>
+      <p>
+        <a class="btn btn--primary btn--lg" href="/checkout">Open the hosted checkout</a>
+        <a class="btn btn--ghost btn--lg" href="/contact">Contact sales</a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

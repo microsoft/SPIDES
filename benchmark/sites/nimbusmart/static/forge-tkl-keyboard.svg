@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Forge tenkeyless keyboard">
+  <rect x="30" y="64" width="180" height="80" rx="12" fill="#2b2750"/>
+  <rect x="30" y="64" width="180" height="80" rx="12" fill="none" stroke="#4b41d8" stroke-width="3"/>
+  <g fill="#6d64f4">
+    <rect x="42" y="76" width="18" height="18" rx="4"/><rect x="66" y="76" width="18" height="18" rx="4"/>
+    <rect x="90" y="76" width="18" height="18" rx="4"/><rect x="114" y="76" width="18" height="18" rx="4"/>
+    <rect x="138" y="76" width="18" height="18" rx="4"/><rect x="162" y="76" width="18" height="18" rx="4"/>
+    <rect x="186" y="76" width="12" height="18" rx="4"/>
+    <rect x="42" y="100" width="24" height="18" rx="4"/><rect x="72" y="100" width="18" height="18" rx="4"/>
+    <rect x="96" y="100" width="18" height="18" rx="4"/><rect x="120" y="100" width="18" height="18" rx="4"/>
+    <rect x="144" y="100" width="18" height="18" rx="4"/><rect x="168" y="100" width="30" height="18" rx="4"/>
+  </g>
+  <rect x="70" y="124" width="100" height="12" rx="4" fill="#9b94ff"/>
+</svg>

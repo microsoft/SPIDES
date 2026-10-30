@@ -1,0 +1,15 @@
+{% extends "base.html.j2" %}
+{% block title %}Partner action — {{ site.domain }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <article class="panel stack">
+    <p class="muted">Partner action</p>
+    <h1>Continue</h1>
+    <form action="/action" method="post" class="stack">
+      <!--runtime:action-form-->
+      <label>Review text <textarea name="review" rows="4"></textarea></label>
+      <button class="btn btn--primary" type="submit">Submit action</button>
+    </form>
+  </article>
+</div>
+{% endblock %}

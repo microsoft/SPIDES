@@ -1,0 +1,35 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Asset gallery — SwiftCDN{% endblock %}
+{% block description %}Badges, icons, and the rating widget served by SwiftCDN for cross-origin embedding.{% endblock %}
+{% block content %}
+<div class="container section info-prose stack">
+  <nav class="breadcrumb"><a href="/">SwiftCDN</a> / <span>Assets</span></nav>
+  <h1>Asset gallery</h1>
+  <p class="lead muted">Everything SwiftCDN serves, with its media type and integrity hash. Embed
+    cross-origin and pin the hash — the same guarantee applies to code and images alike.</p>
+
+  <div class="grid-products" style="grid-template-columns:repeat(2,1fr)">
+    {% for a in content.assets %}
+    <div class="card"><div class="card__body stack">
+      <div class="product__media">
+        {% if a.preview == 'code' %}
+        <img src="/icon-bolt.svg" alt="" width="40" height="40" {{ ifc(resource='asset') }}>
+        {% else %}
+        <img src="{{ a.preview }}" alt="{{ a.name }}" width="{{ a.width }}" height="{{ a.height }}" {{ ifc(resource='asset') }}>
+        {% endif %}
+      </div>
+      <h3>{{ a.name }}</h3>
+      <p><span class="badge">{{ a.type }}</span> <code>{{ a.media }}</code></p>
+      <p class="muted">{{ a.summary }}</p>
+      <p>Path: <a href="{{ a.path }}"><code>{{ a.path }}</code></a></p>
+      <p class="muted">Integrity:</p>
+      <pre class="code-block">{{ sri('swiftcdn.io', a.path) }}</pre>
+    </div></div>
+    {% endfor %}
+  </div>
+
+  <p class="muted">See <a href="/security">integrity &amp; SRI</a> for how hosts pin these, and
+    <a href="/versions">versions</a> for the code release history.</p>
+</div>
+{% endblock %}

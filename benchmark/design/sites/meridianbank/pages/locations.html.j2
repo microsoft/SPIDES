@@ -1,0 +1,57 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% set d = content.locations %}
+{% block title %}Branch & ATM finder — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ d.lead }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Branch &amp; ATM finder</span></nav>
+  <h1>Branch &amp; ATM finder</h1>
+  <p class="lead muted">{{ d.lead }}</p>
+
+  <div class="locator-grid">
+    <div class="map-frame" {{ ifc(resource='asset') }}>
+      <img src="/static/map.svg" alt="Map of the South West of England showing Meridian branches"
+           width="420" height="320">
+    </div>
+    <div class="stack">
+      <h2>Branches</h2>
+      <div class="branch-list">
+        {% for b in d.branches %}
+        <article class="panel branch">
+          <h3>{{ b.name }}</h3>
+          <p class="muted">{{ b.address }}</p>
+          <dl class="branch__meta">
+            <div><dt>Opening hours</dt><dd>{{ b.hours }}</dd></div>
+            <div><dt>Phone</dt><dd>{{ b.phone }}</dd></div>
+            <div><dt>Cash machine</dt><dd>{{ 'Yes, free to use' if b.atm else 'No ATM at this branch' }}</dd></div>
+          </dl>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <section class="section--tight">
+    <h2>Free-to-use cash machines</h2>
+    <table class="table">
+      <thead><tr><th>Location</th><th>Address</th><th>Access</th></tr></thead>
+      <tbody>
+        {% for a in d.atms %}
+        <tr><td>{{ a.name }}</td><td>{{ a.address }}</td><td>{{ a.access }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted">Can't get to a branch? Most everyday banking can be done in online banking once you
+      <a href="/login">sign in</a>.</p>
+  </section>
+</div>
+
+<script type="application/json" id="branch-data" {{ op(site, 'markup') }}>
+{
+  "branches": [
+    {% for b in d.branches %}{ "name": {{ b.name | tojson }}, "postcode": {{ b.address.split(', ')[-1] | tojson }}, "atm": {{ b.atm | tojson }} }{% if not loop.last %}, {% endif %}{% endfor %}
+  ]
+}
+</script>
+{% endblock %}

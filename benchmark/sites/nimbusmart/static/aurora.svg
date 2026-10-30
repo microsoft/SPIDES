@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Aurora wireless headphones">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d64f4"/><stop offset="1" stop-color="#4b41d8"/>
+    </linearGradient>
+  </defs>
+  <path d="M40 120a80 80 0 0 1 160 0" fill="none" stroke="#2b2750" stroke-width="12" stroke-linecap="round"/>
+  <rect x="28" y="112" width="40" height="64" rx="16" fill="url(#g)"/>
+  <rect x="172" y="112" width="40" height="64" rx="16" fill="url(#g)"/>
+  <rect x="36" y="124" width="24" height="40" rx="10" fill="#1c1940"/>
+  <rect x="180" y="124" width="24" height="40" rx="10" fill="#1c1940"/>
+  <circle cx="120" cy="44" r="6" fill="#9b94ff"/>
+</svg>

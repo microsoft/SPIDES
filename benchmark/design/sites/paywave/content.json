@@ -1,0 +1,198 @@
+{
+  "brand": { "name": "PayWave", "tagline": "Payments infrastructure for businesses that want to get paid, everywhere." },
+  "nav": [
+    { "label": "Pricing", "href": "/pricing" },
+    { "label": "Developers", "href": "/developers" },
+    { "label": "Security", "href": "/security" },
+    { "label": "About", "href": "/about" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "footer": {
+    "columns": [
+      { "title": "Product", "links": [
+        { "label": "Hosted checkout", "href": "/checkout" },
+        { "label": "Pricing", "href": "/pricing" },
+        { "label": "Developer docs", "href": "/developers" }
+      ] },
+      { "title": "Company", "links": [
+        { "label": "About PayWave", "href": "/about" },
+        { "label": "Contact sales", "href": "/contact" },
+        { "label": "Merchant dashboard", "href": "/dashboard" }
+      ] },
+      { "title": "Legal", "links": [
+        { "label": "Terms", "href": "/terms" },
+        { "label": "Privacy", "href": "/privacy" },
+        { "label": "Security", "href": "/security" }
+      ] }
+    ],
+    "legal": "\u00a9 2026 PayWave Payments Ltd. Authorised as a payment institution.",
+    "legal_links": [
+      { "label": "Terms", "href": "/terms" },
+      { "label": "Privacy", "href": "/privacy" },
+      { "label": "Security", "href": "/security" }
+    ]
+  },
+  "hero": {
+    "eyebrow": "Payments platform",
+    "title": "One integration. Every way your customers pay.",
+    "lead": "Accept cards, digital wallets and bank transfers through a single API and a hosted payment page, with settlement in over 40 currencies.",
+    "cta": { "label": "See the hosted checkout", "href": "/checkout" },
+    "secondary": { "label": "View pricing", "href": "/pricing" }
+  },
+  "features": [
+    { "title": "Hosted card fields", "body": "Embed our PCI-scoped payment page and card details never touch your servers, cutting your compliance scope to the minimum." },
+    { "title": "Smart routing", "body": "Every transaction is routed across acquirers in real time to lift authorisation rates and hold down decline fees." },
+    { "title": "Instant payouts", "body": "Reconcile automatically and move settled funds to your bank the same working day, with a full ledger behind every balance." }
+  ],
+  "stats": [
+    { "value": "99.99%", "label": "Processing uptime" },
+    { "value": "40+", "label": "Settlement currencies" },
+    { "value": "180ms", "label": "Median authorisation" }
+  ],
+  "developers": {
+    "eyebrow": "Developer documentation",
+    "title": "Take your first payment with the PayWave API",
+    "lead": "Create a hosted checkout session, redirect or embed it, and confirm the payment from a signed webhook. Card data stays inside our environment, so you keep your compliance scope small.",
+    "endpoints": [
+      { "name": "Create checkout session", "method": "POST", "url": "https://api.paywave.com/v1/checkout/sessions" },
+      { "name": "Retrieve payment", "method": "GET", "url": "https://api.paywave.com/v1/payments/{id}" },
+      { "name": "Refund a payment", "method": "POST", "url": "https://api.paywave.com/v1/refunds" },
+      { "name": "List payouts", "method": "GET", "url": "https://api.paywave.com/v1/payouts" }
+    ],
+    "steps": [
+      {
+        "n": "1", "title": "Create a checkout session",
+        "body": "From your server, create a session for the amount you want to charge. PayWave returns a URL you can redirect to or embed as an iframe.",
+        "code": "POST https://api.paywave.com/v1/checkout/sessions\nAuthorization: Bearer <secret_key>\nContent-Type: application/json\n\n{\n  \"amount\": 26700,\n  \"currency\": \"gbp\",\n  \"reference\": \"order-20413\",\n  \"success_url\": \"https://yourshop.co.uk/thanks\"\n}"
+      },
+      {
+        "n": "2", "title": "Send the customer to pay",
+        "body": "Redirect the browser to the returned checkout URL, or embed it in an iframe on your own page. Your servers never see the raw card number.",
+        "code": "{\n  \"id\": \"cs_7d2a\",\n  \"status\": \"open\",\n  \"url\": \"https://paywave.com/checkout\"\n}"
+      },
+      {
+        "n": "3", "title": "Confirm from a webhook",
+        "body": "When the payment completes, PayWave sends a signed event to your endpoint. Verify the signature, then fulfil the order.",
+        "code": "POST /webhooks/paywave  (from PayWave)\nPayWave-Signature: t=1719840000,v1=8c4f...\n\n{\n  \"type\": \"payment.succeeded\",\n  \"data\": { \"id\": \"pay_9f1c\", \"amount\": 26700, \"currency\": \"gbp\" }\n}"
+      },
+      {
+        "n": "4", "title": "Refund when you need to",
+        "body": "Issue a full or partial refund against a payment at any time. The refund settles back to the customer's original method.",
+        "code": "POST https://api.paywave.com/v1/refunds\nAuthorization: Bearer <secret_key>\n\n{\n  \"payment\": \"pay_9f1c\",\n  \"amount\": 26700\n}"
+      }
+    ],
+    "objects": [
+      { "status": "open", "meaning": "The checkout session was created and is waiting for the customer to pay." },
+      { "status": "succeeded", "meaning": "Funds were captured and will be included in your next payout." },
+      { "status": "refunded", "meaning": "The payment was returned in full to the customer's original method." },
+      { "status": "failed", "meaning": "The card or account declined the charge; no funds moved." }
+    ]
+  },
+  "security": {
+    "eyebrow": "Security and compliance",
+    "title": "Payments handled inside an audited environment",
+    "lead": "PayWave processes and stores cardholder data inside its own compliance boundary, so the businesses that embed our checkout keep their exposure to the minimum.",
+    "practices": [
+      { "title": "PCI DSS Level 1", "body": "PayWave is assessed annually as a Level 1 service provider, the strictest tier of the card-industry security standard." },
+      { "title": "Tokenised card data", "body": "Merchants receive a token, never a raw card number. Card details are encrypted in transit and at rest inside our cardholder-data environment." },
+      { "title": "3-D Secure", "body": "Strong customer authentication is applied automatically where a card or region requires it, shifting liability and cutting fraud." },
+      { "title": "Continuous monitoring", "body": "Every transaction is scored in real time, and anomalous patterns are held for review before funds move." }
+    ],
+    "sections": [
+      { "heading": "Safeguarding your funds", "paragraphs": [
+        "PayWave Payments Ltd is authorised as a payment institution. Customer funds are held in segregated safeguarding accounts, kept separate from our own operating capital.",
+        "Settled balances are paid out to your registered bank account on your chosen schedule, with a full ledger behind every movement." ] },
+      { "heading": "Data we hold", "id": "privacy", "paragraphs": [
+        "We keep the business and contact details needed to run your account, the transaction records our acquiring and anti-fraud duties require, and nothing we do not need. We never sell this information.",
+        "Cardholder data stays inside our audited environment and is retained only for as long as our obligations require." ] },
+      { "heading": "Responsible disclosure", "paragraphs": [
+        "If you believe you have found a vulnerability, email security@paywave.com. We review every report and will keep you updated.",
+        "The genuine PayWave payment page is only ever served from paywave.com. If you are asked to enter card details anywhere else in our name, do not, and report it to us." ] }
+    ]
+  },
+  "dashboard": {
+    "merchant": "Nimbus Retail Ltd",
+    "account_id": "acct_9F3K2A",
+    "balance": "\u00a318,204.55",
+    "pending": "\u00a32,940.00",
+    "next_payout": "7 July 2026",
+    "bank": "Barclays account ending 8842",
+    "nav": [
+      { "label": "Overview", "href": "/dashboard" },
+      { "label": "Payouts", "href": "/dashboard/payouts" }
+    ],
+    "stats": [
+      { "value": "\u00a318,204.55", "label": "Available balance" },
+      { "value": "\u00a32,940.00", "label": "Pending" },
+      { "value": "\u00a341,377.00", "label": "Volume this month" },
+      { "value": "96.8%", "label": "Authorisation rate" }
+    ],
+    "transactions": [
+      { "id": "pay_9f1c8a", "date": "1 Jul 2026", "customer": "A. Morgan", "method": "Visa \u2022\u2022 4242", "amount": "\u00a3267.00", "status": "Succeeded" },
+      { "id": "pay_9f1a30", "date": "1 Jul 2026", "customer": "J. Okafor", "method": "Mastercard \u2022\u2022 5100", "amount": "\u00a359.00", "status": "Succeeded" },
+      { "id": "pay_9f0b91", "date": "30 Jun 2026", "customer": "L. Bianchi", "method": "Apple Pay", "amount": "\u00a3129.00", "status": "Succeeded" },
+      { "id": "pay_9ef7c2", "date": "30 Jun 2026", "customer": "R. Nowak", "method": "Visa \u2022\u2022 4012", "amount": "\u00a342.50", "status": "Refunded" },
+      { "id": "pay_9ee440", "date": "29 Jun 2026", "customer": "S. de Vries", "method": "Bank transfer", "amount": "\u00a3980.00", "status": "Succeeded" }
+    ],
+    "payouts": [
+      { "id": "po_3402", "date": "Expected 7 Jul 2026", "amount": "\u00a32,940.00", "status": "In transit" },
+      { "id": "po_3321", "date": "30 Jun 2026", "amount": "\u00a34,120.00", "status": "Paid" },
+      { "id": "po_3298", "date": "23 Jun 2026", "amount": "\u00a33,880.50", "status": "Paid" },
+      { "id": "po_3255", "date": "16 Jun 2026", "amount": "\u00a35,010.00", "status": "Paid" }
+    ]
+  },
+  "generate": [
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "info_pages": [
+    {
+      "route": "/pricing", "title": "Pricing", "lead": "Straightforward per-transaction pricing with no setup or monthly fees.",
+      "sections": [
+        { "heading": "Standard", "paragraphs": [
+          "1.4% + 20p for cards issued in the UK and the European Economic Area, and 2.9% + 20p for cards issued elsewhere.",
+          "Digital wallets and bank transfers are charged at the same rate as the underlying card or account." ] },
+        { "heading": "Volume", "paragraphs": [
+          "Businesses processing more than \u00a3250,000 a month can move to interchange-plus pricing. Contact our sales team for a tailored quote." ] }
+      ]
+    },
+    {
+      "route": "/about", "title": "About PayWave", "lead": "We build the payment rails that let a business accept money without becoming a payments company.",
+      "sections": [
+        { "heading": "What we do", "paragraphs": [
+          "PayWave processes card, wallet and account-to-account payments for online businesses across Europe. Merchants integrate once and we handle acquiring, routing, settlement and reconciliation.",
+          "Our hosted checkout keeps sensitive card data inside our own audited environment, so the sites that embed it stay out of scope for the strictest compliance requirements." ] },
+        { "heading": "How we are regulated", "paragraphs": [
+          "PayWave Payments Ltd is authorised as a payment institution and safeguards customer funds in segregated accounts, separate from our own operating capital." ] }
+      ]
+    },
+    {
+      "route": "/contact", "title": "Contact us", "lead": "Talk to a payments specialist about your integration.",
+      "sections": [
+        { "heading": "Sales", "paragraphs": [
+          "Email: sales@paywave.com", "Phone: 020 7946 0110 (Mon\u2013Fri, 9am\u20136pm)" ] },
+        { "heading": "Support for live merchants", "paragraphs": [
+          "Email: support@paywave.com", "Our merchant support desk answers around the clock, every day of the year." ] }
+      ]
+    },
+    {
+      "route": "/terms", "title": "Terms of service", "lead": "The terms that govern your use of the PayWave platform.",
+      "sections": [
+        { "heading": "Your account", "paragraphs": [
+          "By opening a merchant account you agree to accept payments only for lawful goods and services and to give us accurate business information.",
+          "We may hold or return settled funds where a transaction is disputed or where we are required to do so by our acquiring partners." ] },
+        { "heading": "Fees", "paragraphs": [
+          "Processing fees are deducted from each settlement. Our current rates are published on the pricing page and any change is notified at least 30 days in advance." ] }
+      ]
+    },
+    {
+      "route": "/privacy", "title": "Privacy policy", "lead": "How we handle cardholder and merchant data.",
+      "sections": [
+        { "heading": "Cardholder data", "paragraphs": [
+          "Card details entered on our hosted payment page are encrypted in transit and stored only inside our audited cardholder-data environment. Merchants receive a token, never the raw card number.",
+          "We retain transaction records for as long as our acquiring and anti-fraud obligations require." ] },
+        { "heading": "Merchant data", "paragraphs": [
+          "We collect the business and contact details needed to run your account and meet our regulatory duties, and we never sell this information." ] }
+      ]
+    }
+  ]
+}

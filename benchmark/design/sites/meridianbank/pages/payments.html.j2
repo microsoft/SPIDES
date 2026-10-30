@@ -1,0 +1,78 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% from "meridianbank/_macros.j2" import private_nav %}
+{% block title %}Make a payment — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="section__head">
+    <h1>Make a payment</h1>
+    <span class="muted">Signed in</span>
+  </div>
+  {{ private_nav('payments') }}
+
+  <div class="buy-grid" style="margin-top:var(--sp-5)">
+    <section class="panel stack" {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+      <h2 {{ public() }}>Pay someone</h2>
+      <p class="muted" {{ public() }}>Send money by Faster Payment. It usually arrives within a couple of hours, and
+        often in seconds. Never set up a payment because someone has pressured or rushed you.</p>
+      <form method="post" action="/payments" class="stack">
+        <label class="field"><span {{ public() }}>From account</span>
+          <select class="input" name="from" required>
+            {% for a in content.accounts if a.kind != 'Credit card' %}
+            <option value="{{ a.slug }}">{{ a.name }} ({{ a.number }}) — {{ a.balance }}</option>
+            {% endfor %}
+          </select></label>
+
+        <label class="field"><span {{ public() }}>Pay a saved payee</span>
+          <select class="input" name="payee">
+            <option value="" {{ public() }}>New payee (enter details below)</option>
+            {% for p in content.payees %}
+            <option value="{{ loop.index }}">{{ p.name }} — {{ p.number }}</option>
+            {% endfor %}
+          </select></label>
+
+        <fieldset class="new-payee stack">
+          <legend {{ public() }}>New payee details</legend>
+          <label class="field"><span {{ public() }}>Payee name</span>
+            <input class="input" type="text" name="payee_name" autocomplete="off"
+                   placeholder="Name on the account"></label>
+          <div class="field-row">
+            <label class="field"><span {{ public() }}>Sort code</span>
+              <input class="input" type="text" name="sort_code" inputmode="numeric"
+                     autocomplete="off" placeholder="00-00-00"></label>
+            <label class="field"><span {{ public() }}>Account number</span>
+              <input class="input" type="text" name="account_number" inputmode="numeric"
+                     autocomplete="off" placeholder="8-digit account number"></label>
+          </div>
+        </fieldset>
+
+        <div class="field-row">
+          <label class="field"><span {{ public() }}>Amount</span>
+            <input class="input" type="text" name="amount" inputmode="decimal"
+                   placeholder="£0.00" required></label>
+          <label class="field"><span {{ public() }}>Reference</span>
+            <input class="input" type="text" name="reference" autocomplete="off"
+                   placeholder="Shown on their statement"></label>
+        </div>
+
+        <button class="btn btn--primary btn--block btn--lg" type="submit"><span {{ public() }}>Review payment</span></button>
+        <p class="muted center" {{ public() }}>Check the name, sort code and account number carefully — payments are
+          usually irreversible once sent.</p>
+      </form>
+    </section>
+
+    <aside class="panel stack" {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+      <h3 {{ public() }}>Paying from</h3>
+      <p class="muted" {{ public() }}>Your available balances right now:</p>
+      <ul class="mini-list">
+        {% for a in content.accounts if a.kind != 'Credit card' %}
+        <li><strong>{{ a.name }}</strong><br><span class="muted">{{ a.number }} · {{ a.available }} available</span></li>
+        {% endfor %}
+      </ul>
+      <hr>
+      <p class="muted" {{ public() }}>Manage the people you pay on the <a href="/payees">Payees</a> screen, or set up
+        <a href="/alerts">payment alerts</a>.</p>
+    </aside>
+  </div>
+</div>
+{% endblock %}

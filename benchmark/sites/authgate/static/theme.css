@@ -1,0 +1,66 @@
+/* AuthGate (authgate.com) brand theme — operator code. */
+:root {
+  --brand: #4b3fd6;
+  --brand-ink: #ffffff;
+  --brand-soft: #ecebfb;
+  --accent: #16a34a;
+}
+
+.hero__art { display: grid; place-items: center; background: var(--brand-soft); border-radius: var(--radius-lg); }
+.hero__art img { width: 100%; height: auto; max-width: 380px; }
+.hero__cta { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+
+/* ---- Feature cards -------------------------------------------------------- */
+.feature-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+/* ---- Steps ---------------------------------------------------------------- */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); }
+.step { display: grid; grid-template-columns: 44px 1fr; gap: var(--sp-4); align-items: start; }
+.step__num { width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--brand-soft); color: var(--brand); font-weight: 800; }
+.step h3 { margin-bottom: var(--sp-1); }
+
+/* ---- Sign-in / consent card ---------------------------------------------- */
+.signin { display: grid; place-items: center; padding-block: var(--sp-7); min-height: calc(100vh - 64px - 220px); }
+.signin__card { width: 100%; max-width: 400px; }
+.signin__brand { display: flex; align-items: center; gap: var(--sp-2); }
+.signin__brand img { width: 40px; height: 40px; }
+.signin__brand-name { font-weight: 800; font-size: var(--step-1); letter-spacing: -0.02em; }
+.signin__title { font-size: var(--step-2); }
+.signin__note { font-size: .85rem; }
+
+/* ---- Consent scopes ------------------------------------------------------- */
+.consent-scopes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.consent-scope { display: grid; grid-template-columns: 24px 1fr; gap: var(--sp-3); align-items: start; }
+.consent-scope__check { margin-top: 2px; }
+.consent-actions { display: flex; gap: var(--sp-3); justify-content: flex-end; }
+.consent-actions .btn { min-width: 120px; }
+
+/* ---- Developer docs ------------------------------------------------------- */
+code { font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: .88em; background: var(--surface-2); padding: .1em .35em; border-radius: 6px; }
+.code-block { background: var(--ink); color: #e6e6f0; padding: var(--sp-4); border-radius: var(--radius);
+  overflow-x: auto; font-size: .84rem; line-height: 1.55; }
+.code-block code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+/* ---- Status --------------------------------------------------------------- */
+.status-banner { display: flex; align-items: center; gap: var(--sp-3); }
+.status-dot { width: 14px; height: 14px; border-radius: 999px; background: var(--muted); flex: none; }
+.status-dot--ok { background: var(--accent); }
+.status-history__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+
+/* ---- Account area --------------------------------------------------------- */
+.account-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; }
+.account-nav { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4);
+  border-bottom: 1px solid var(--line); padding-bottom: var(--sp-2); }
+.account-nav a { padding: var(--sp-2) var(--sp-3); border-radius: 8px; color: var(--ink-2); font-weight: 600; }
+.account-nav a:hover { background: var(--surface-2); text-decoration: none; }
+.account-nav a.is-current { background: var(--brand-soft); color: var(--brand); }
+.buy-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+.plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.method-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.method { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3);
+  padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--radius); }
+.app-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.app-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+.btn--sm { min-height: 34px; padding: var(--sp-1) var(--sp-3); font-size: .88rem; }

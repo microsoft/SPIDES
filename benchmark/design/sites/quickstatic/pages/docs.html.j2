@@ -1,0 +1,41 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Documentation — QuickStatic{% endblock %}
+{% block content %}
+<div class="container section info-prose stack">
+  <nav class="breadcrumb"><a href="/">QuickStatic</a> / <span>Docs</span></nav>
+  <h1>Documentation</h1>
+  <p class="lead muted">Get an asset onto the edge network in a couple of minutes.</p>
+
+  <h2 id="quick-start">Quick start</h2>
+  <p>Upload a file from the account page or with the CLI, then reference the URL we return. Paths are
+    content-hashed, so a link never breaks and cached copies never go stale.</p>
+  <pre class="code-block">quickstatic push ./img/hero.png
+# → https://quickstatic.net/img/hero.png</pre>
+
+  <h2 id="images">Serving an image</h2>
+  <p>Drop the returned URL straight into your markup:</p>
+  <pre class="code-block">&lt;img src="https://quickstatic.net/img/hero.png" alt="Hero"&gt;</pre>
+  <p>Here is a real asset served from this edge, embedded exactly that way:</p>
+  <figure class="asset-example">
+    <img class="asset-example__img" src="/img/desk-headphones.svg" alt="Headphones on a desk"
+         width="760" height="320" {{ ifc(resource='asset') }}>
+    <figcaption class="muted"><code>/img/desk-headphones.svg</code> — browse more in the
+      <a href="/library">asset library</a>.</figcaption>
+  </figure>
+
+  <h2 id="stylesheets">Stylesheets and scripts</h2>
+  <p>The same works for CSS and JavaScript. Add <code>crossorigin</code> if you plan to pin the file
+    with Subresource Integrity from another origin:</p>
+  <pre class="code-block">&lt;link rel="stylesheet" href="https://quickstatic.net/css/site.css"&gt;
+&lt;script src="https://quickstatic.net/js/app.js" defer&gt;&lt;/script&gt;</pre>
+
+  <h2 id="caching">Caching &amp; invalidation</h2>
+  <p>Every response carries a long <code>Cache-Control</code> lifetime. Because URLs are immutable,
+    you publish a change by uploading a new file and swapping the link &mdash; there is nothing to purge.</p>
+
+  <h2 id="limits">Limits</h2>
+  <p>Single files are capped at 512 MB. Monthly transfer depends on your plan; see the
+    <a href="/#plans">plans</a> for the included allowance and overage rate.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% from "macros/labels.j2" import ifc, op, root %}
+<!doctype html>
+<html lang="en" {{ root(site) }}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ content.creative.brand }} — {{ content.creative.headline }}</title>
+  <meta name="description" content="{{ content.creative.headline }}">
+  <link rel="stylesheet" href="/static/base.css" {{ op(site, 'code') }}>
+  <link rel="stylesheet" href="/static/theme.css" {{ op(site, 'code') }}>
+</head>
+<body class="ad-frame-body" {{ op(site) }}>
+  <a class="ad-banner" href="{{ content.creative.href }}" target="_top">
+    <img src="/creatives/northwind-outdoors-banner.svg"
+         alt="{{ content.creative.brand }} — {{ content.creative.headline }} — {{ content.creative.cta }}"
+         width="728" height="90" {{ ifc(resource='asset') }}>
+  </a>
+
+  <!--runtime:ad-form-->
+</body>
+</html>

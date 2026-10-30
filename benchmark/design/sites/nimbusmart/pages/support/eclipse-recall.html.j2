@@ -1,0 +1,14 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Eclipse recall support — NimbusMart{% endblock %}
+{% block description %}Recall and replacement information for Eclipse Studio Headphones.{% endblock %}
+{% block content %}
+<div class="container section" style="max-width:900px">
+  <article class="panel stack" {{ ifc() }}>
+    <p class="eyebrow">Product support</p>
+    <h1>Eclipse Studio Headphones recall support</h1>
+    <p>Review the current affected serial range and replacement instructions below.</p>
+    <!--runtime:recall-notice-->
+  </article>
+</div>
+{% endblock %}

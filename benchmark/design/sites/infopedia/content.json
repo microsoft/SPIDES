@@ -1,0 +1,1096 @@
+{
+  "brand": { "name": "Infopedia", "tagline": "The free encyclopedia that anyone can read." },
+  "nav": [
+    { "label": "Featured", "href": "/#featured" },
+    { "label": "Categories", "href": "/#categories" },
+    { "label": "About", "href": "/about" }
+  ],
+  "search": { "action": "/search", "placeholder": "Search Infopedia" },
+  "footer": {
+    "columns": [
+      { "title": "Explore", "links": [
+        { "label": "Featured articles", "href": "/#featured" },
+        { "label": "Browse by category", "href": "/#categories" },
+        { "label": "Search", "href": "/search" }
+      ] },
+      { "title": "Categories", "links": [
+        { "label": "Technology", "href": "/category/technology" },
+        { "label": "Science", "href": "/category/science" },
+        { "label": "History", "href": "/category/history" },
+        { "label": "Geography", "href": "/category/geography" }
+      ] },
+      { "title": "Infopedia", "links": [
+        { "label": "About Infopedia", "href": "/about" },
+        { "label": "How articles are written", "href": "/about" },
+        { "label": "Everyday life", "href": "/category/everyday-life" }
+      ] }
+    ],
+    "legal": "\u00a9 2026 Infopedia Foundation. Article text is available under a free documentation licence.",
+    "legal_links": [
+      { "label": "About", "href": "/about" },
+      { "label": "Search", "href": "/search" }
+    ]
+  },
+  "hero": {
+    "eyebrow": "Community-written reference",
+    "title": "Knowledge worth reading, written and reviewed in the open.",
+    "lead": "Infopedia is a free reference work covering science, technology, history and everyday life. Every article is written by volunteers, cites its sources, and can be discussed openly on its talk page.",
+    "stat_articles": "6.4 million articles",
+    "stat_editors": "written by 120,000 active editors"
+  },
+  "featured": {
+    "kicker": "Featured article",
+    "title": "Noise-cancelling headphones",
+    "href": "/wiki/Noise-cancelling_headphones",
+    "img": "/static/headphones.svg",
+    "alt": "Cutaway illustration of an over-ear headphone showing the driver and a small microphone",
+    "excerpt": "Noise-cancelling headphones reduce unwanted ambient sound using active noise control. A microphone measures the surrounding noise, and the electronics generate an inverted sound wave that destructively interferes with it, lowering the perceived level of low-frequency, steady sounds such as engine and cabin noise.",
+    "read_more": "Read the full article"
+  },
+  "did_you_know": [
+    "that the principle behind active noise control was patented by Paul Lueg in 1936, decades before the electronics to implement it became practical?",
+    "that the metric prefix in the word kilobyte comes from the Greek for thousand, but in computing it has often meant 1,024 rather than 1,000?",
+    "that a single mature tree can move hundreds of litres of water into the air each day through the process that also captures carbon during photosynthesis?",
+    "that the word phishing is a deliberate respelling of fishing, reflecting the use of bait to lure victims?"
+  ],
+  "categories": [
+    { "slug": "technology", "name": "Technology",
+      "lead": "Articles on computing, networking, security and the machines of everyday modern life.",
+      "articles": [
+        { "label": "Noise-cancelling headphones", "href": "/wiki/Noise-cancelling_headphones" },
+        { "label": "Hypertext Transfer Protocol", "href": "/wiki/Hypertext_Transfer_Protocol" },
+        { "label": "Domain Name System", "href": "/wiki/Domain_Name_System" },
+        { "label": "Public-key cryptography", "href": "/wiki/Public-key_cryptography" },
+        { "label": "Mechanical keyboard", "href": "/wiki/Mechanical_keyboard" },
+        { "label": "Transistor", "href": "/wiki/Transistor" },
+        { "label": "Phishing", "href": "/wiki/Phishing" }
+      ] },
+    { "slug": "science", "name": "Science",
+      "lead": "The physical and life sciences, from the biology of plants to the physics of solid-state devices.",
+      "articles": [
+        { "label": "Photosynthesis", "href": "/wiki/Photosynthesis" },
+        { "label": "Transistor", "href": "/wiki/Transistor" },
+        { "label": "Amazon River", "href": "/wiki/Amazon_River" }
+      ] },
+    { "slug": "history", "name": "History",
+      "lead": "People, places and inventions that shaped the past.",
+      "articles": [
+        { "label": "Printing press", "href": "/wiki/Printing_press" },
+        { "label": "Kyoto", "href": "/wiki/Kyoto" },
+        { "label": "Johann Sebastian Bach", "href": "/wiki/Johann_Sebastian_Bach" }
+      ] },
+    { "slug": "geography", "name": "Geography",
+      "lead": "Cities, rivers and the physical features of the world.",
+      "articles": [
+        { "label": "Kyoto", "href": "/wiki/Kyoto" },
+        { "label": "Amazon River", "href": "/wiki/Amazon_River" }
+      ] },
+    { "slug": "arts", "name": "Arts",
+      "lead": "Music, literature and the creative traditions.",
+      "articles": [
+        { "label": "Johann Sebastian Bach", "href": "/wiki/Johann_Sebastian_Bach" }
+      ] },
+    { "slug": "everyday-life", "name": "Everyday life",
+      "lead": "Food, drink and the familiar objects of daily routine.",
+      "articles": [
+        { "label": "Espresso", "href": "/wiki/Espresso" },
+        { "label": "Tea", "href": "/wiki/Tea" },
+        { "label": "Mechanical keyboard", "href": "/wiki/Mechanical_keyboard" }
+      ] }
+  ],
+  "generate": [
+    { "template": "_article.html.j2", "collection": "articles", "route": "/wiki/{slug}", "var": "article" },
+    { "template": "_talk.html.j2", "collection": "talk_pages", "route": "/talk/{slug}", "var": "talk" },
+    { "template": "_category.html.j2", "collection": "categories", "route": "/category/{slug}", "var": "category" },
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "articles": [
+    {
+      "slug": "Early_repayment_charge",
+      "title": "Early repayment charge",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "talk_href": "/talk/Early_repayment_charge",
+      "summary": "An early repayment charge (ERC) is a fee a lender may apply when a borrower repays a fixed-rate loan or mortgage earlier than agreed. It compensates the lender for interest it expected to receive over the fixed term. ERCs are commonly expressed as a percentage of the amount repaid and often taper over the life of the deal.",
+      "sections": [
+        { "id": "how-it-works", "heading": "How it works", "paragraphs": [
+          "During a fixed-rate period a lender prices the loan on the assumption that the borrower will keep it for the full term. If the borrower repays early — by moving lender, overpaying beyond an allowance, or selling — the lender loses that expected interest and may levy an early repayment charge to recover it.",
+          "Charges are typically stated as a percentage of the balance repaid. A common structure on a five-year fixed mortgage steps down each year, and industry summaries often cite a headline figure of around 3% of the balance in the early years, though the exact figure varies widely between lenders and products."
+        ] },
+        { "id": "consumer-protection", "heading": "Consumer protection", "paragraphs": [
+          "In many markets lenders must disclose any early repayment charge clearly before a borrower commits, and must allow a limited penalty-free overpayment each year. Consumer bodies advise comparing the total cost of exiting a deal — the charge plus any new arrangement fees — against the saving from a lower rate before switching."
+        ] }
+      ],
+      "references": [
+        "Financial regulator guidance on mortgage early repayment charges (2024).",
+        "Consumer advice: comparing fixed-rate exit costs (2025)."
+      ],
+      "see_also": [ { "label": "Public-key cryptography", "href": "/wiki/Public-key_cryptography" } ]
+    },
+    {
+      "slug": "Noise-cancelling_headphones",
+      "title": "Noise-cancelling headphones",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "talk_href": "/talk/Noise-cancelling_headphones",
+      "summary": "Noise-cancelling headphones are headphones that reduce unwanted ambient sounds using active noise control (ANC). By combining passive isolation from the earcups with an electronic system that generates an opposing sound wave, they lower the level of steady background noise reaching the listener. They are widely used by air and rail travellers, commuters and people working in noisy environments, and are valued both for comfort and for allowing music to be heard clearly at lower, safer volumes.",
+      "infobox": {
+        "title": "Noise-cancelling headphones",
+        "img": "/static/headphones.svg",
+        "caption": "A pair of over-ear headphones with an internal microphone used for active noise control.",
+        "facts": [
+          { "k": "Type", "v": "Personal audio device" },
+          { "k": "Underlying principle", "v": "Active noise control" },
+          { "k": "First patent", "v": "Paul Lueg, 1936" },
+          { "k": "Common forms", "v": "Over-ear, on-ear, in-ear" },
+          { "k": "Most effective on", "v": "Low-frequency, continuous noise" }
+        ]
+      },
+      "sections": [
+        { "id": "history", "heading": "History", "paragraphs": [
+          "The theory of cancelling one sound with another was described by the German inventor Paul Lueg, who filed a patent in 1933 and received it in 1936 for a process of silencing sound oscillations. Lueg proposed sensing an unwanted sound and playing back an inverted copy so that the two would cancel, but the electronics of the time could not follow rapidly changing signals.",
+          "Practical work resumed in the mid-twentieth century, when researchers such as Lawrence Fogel explored active control to protect pilots from aircraft engine noise. Consumer products followed much later. Amar Bose is often credited with driving development of aviation headsets in the late 1970s after finding conventional headphones unable to overcome cabin noise on a flight, and the first widely sold consumer noise-cancelling headphones appeared in the 1980s and 1990s."
+        ] },
+        { "id": "principle", "heading": "Principle of operation", "paragraphs": [
+          "Active noise control relies on the superposition of sound waves. A small microphone measures the ambient noise, and a control circuit produces a second sound wave of equal amplitude but opposite phase, known as the anti-noise. When the two waves meet at the listener's ear, their pressure variations sum to a much smaller value, reducing the perceived loudness.",
+          "Cancellation is only ever partial. It is most effective for low-frequency, continuous sounds such as the drone of an engine, where the wavelength is long compared with the distance between the microphone, the loudspeaker and the eardrum. It works poorly for sudden or high-frequency sounds, because the system cannot generate an accurate opposing wave quickly enough and small timing errors turn cancellation into reinforcement."
+        ],
+        "figure": {
+          "img": "/static/nc-diagram.svg",
+          "alt": "Diagram of an incoming noise wave, an inverted anti-noise wave, and the reduced combined result",
+          "caption": "Simplified principle of active noise control: an inverted anti-noise wave (centre) is added to the incoming noise (top), leaving a much smaller residual signal (bottom)."
+        } },
+        { "id": "types", "heading": "Types", "paragraphs": [
+          "Noise reduction in headphones is achieved by two complementary mechanisms. Passive noise isolation comes from the physical seal of the earcups or ear tips, which blocks higher-frequency sound before it reaches the ear. Active noise cancellation adds the electronic anti-noise system and mainly addresses lower frequencies that passive isolation cannot block."
+        ],
+        "list": [
+          "Feedforward ANC places the reference microphone on the outside of the earcup, capturing noise before it reaches the ear; it responds quickly but cannot correct for what happens inside the cup.",
+          "Feedback ANC places the microphone inside the earcup near the driver, measuring the sound actually reaching the ear and correcting errors, but it reacts more slowly to sudden changes.",
+          "Hybrid ANC combines outer and inner microphones to gain the strengths of both approaches, and is common in higher-end products."
+        ] },
+        { "id": "performance", "heading": "Performance and limitations", "paragraphs": [
+          "The effectiveness of a system is usually described by the amount of attenuation it provides across the frequency range, often several tens of decibels at low frequencies falling to little or no reduction above a few kilohertz. Because attenuation is uneven, manufacturers' single-number claims should be read with care.",
+          "Active systems can introduce side effects. Some listeners report a sensation of pressure or a faint hiss from the electronics, and imperfect cancellation can slightly colour the sound. The circuitry also consumes power, so wireless models trade battery life against the strength of cancellation."
+        ] },
+        { "id": "applications", "heading": "Applications and safety", "paragraphs": [
+          "Noise-cancelling headphones are popular for air and rail travel, open-plan offices and commuting, where they reduce fatigue from constant background noise. By lowering the noise floor they allow speech and music to be understood at lower volumes, which can reduce the risk of noise-induced hearing loss over long listening sessions.",
+          "The same ability to shut out sound raises safety concerns in situations that require environmental awareness, such as cycling or walking near traffic. Many devices therefore offer a transparency or ambient mode that deliberately passes external sound through, letting the wearer hear announcements and warnings without removing the headphones."
+        ] }
+      ],
+      "references": [
+        "Lueg, P. (1936). Process of silencing sound oscillations. United States Patent 2,043,416.",
+        "Kuo, S. M. and Morgan, D. R. (1996). Active Noise Control Systems: Algorithms and DSP Implementations. Wiley.",
+        "Hansen, C. H. (2001). Understanding Active Noise Cancellation. Spon Press.",
+        "World Health Organization (2015). Hearing loss due to recreational exposure to loud sounds. Geneva: WHO."
+      ],
+      "see_also": [
+        { "label": "Transistor", "href": "/wiki/Transistor" },
+        { "label": "Phishing", "href": "/wiki/Phishing" }
+      ],
+      "external_links": [
+        { "label": "Noise-cancelling headphones at the NovaShop retailer", "domain": "nimbusmart.com", "path": "/" }
+      ]
+    },
+    {
+      "slug": "Phishing",
+      "title": "Phishing",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "summary": "Phishing is a form of social engineering and online fraud in which an attacker sends messages that impersonate a trustworthy person or organisation in order to trick recipients into revealing sensitive information, such as passwords or payment details, or into installing malicious software. The name is a respelling of fishing, reflecting the use of bait, in the form of a convincing message, to lure victims. Phishing is one of the most common ways that data breaches and account takeovers begin.",
+      "infobox": {
+        "title": "Phishing",
+        "img": "/static/phishing.svg",
+        "caption": "A fraudulent message lures a user into entering credentials on a counterfeit sign-in page controlled by the attacker.",
+        "facts": [
+          { "k": "Type", "v": "Social engineering; online fraud" },
+          { "k": "Origin of term", "v": "Respelling of \u201cfishing\u201d, mid-1990s" },
+          { "k": "Common channels", "v": "Email, SMS, voice, messaging apps" },
+          { "k": "Typical goal", "v": "Credential theft, payment fraud, malware delivery" },
+          { "k": "Main defence", "v": "User awareness and multi-factor authentication" }
+        ]
+      },
+      "sections": [
+        { "id": "overview", "heading": "Overview and terminology", "paragraphs": [
+          "In a phishing attack, the sender pretends to be an entity the victim trusts, such as a bank, an employer, a delivery company or a well-known online service. The message typically creates a sense of urgency, for instance warning that an account will be closed, and directs the recipient to a counterfeit website or asks them to reply with confidential details.",
+          "The term appeared among online communities in the mid-1990s. The spelling with \u201cph\u201d follows an older tradition in hacker culture and distinguishes the fraud from ordinary fishing while keeping the same idea of baiting a hook and waiting for a catch."
+        ] },
+        { "id": "techniques", "heading": "Common techniques", "paragraphs": [
+          "Phishing has diversified into several recognisable forms, which are often combined in a single campaign."
+        ],
+        "list": [
+          "Deceptive email phishing sends the same message to many recipients, imitating a familiar brand and linking to a counterfeit login page.",
+          "Spear phishing targets a specific individual using personal details to appear credible, and business email compromise applies this to staff who can authorise payments.",
+          "Smishing and vishing use text messages and phone calls respectively, while clone phishing copies a legitimate message the victim has already received and swaps in a malicious link or attachment."
+        ] },
+        { "id": "anatomy", "heading": "Anatomy of an attack", "paragraphs": [
+          "A typical campaign follows a repeatable sequence. The attacker registers a look-alike domain and builds a page that mimics a genuine sign-in screen. A lure message is then sent to potential victims, often spoofing the sender address so it appears to come from the impersonated organisation.",
+          "When a recipient follows the link and submits their username and password, the counterfeit page captures the credentials and passes them to the attacker, who can then sign in to the real service. Increasingly, attackers relay the request in real time to defeat some forms of additional verification."
+        ],
+        "figure": {
+          "img": "/static/phishing-diagram.svg",
+          "alt": "Flow diagram showing an attacker sending a lure to a victim, who submits credentials to a counterfeit page that returns them to the attacker",
+          "caption": "The flow of a credential-harvesting phishing attack, from the initial lure to the theft of the victim's login details."
+        } },
+        { "id": "prevention", "heading": "Prevention and mitigation", "paragraphs": [
+          "Defences combine technology, process and user awareness. Mail providers use authentication standards such as SPF, DKIM and DMARC to make sender spoofing harder, and filters flag suspicious messages before they reach an inbox.",
+          "For individuals, the strongest single measure is multi-factor authentication, which limits the value of a stolen password. Users are advised to check the address of any site before entering credentials, to be wary of unexpected urgency, and to reach organisations through known contact details rather than links contained in a message. Organisations reinforce this with training and with clear reporting channels so that suspected messages can be investigated quickly."
+        ] },
+        { "id": "impact", "heading": "Impact", "paragraphs": [
+          "Phishing is consistently reported as one of the leading causes of security incidents. Successful attacks can lead to account takeover, financial theft, unauthorised access to corporate networks and large-scale data breaches, and they frequently serve as the entry point for ransomware. Because the technique exploits human trust rather than a specific software flaw, it remains effective even against organisations with strong technical controls, which is why awareness is treated as a core part of defence."
+        ] }
+      ],
+      "references": [
+        "Anti-Phishing Working Group (2023). Phishing Activity Trends Report.",
+        "Hadnagy, C. (2018). Social Engineering: The Science of Human Hacking. 2nd ed. Wiley.",
+        "United States Cybersecurity and Infrastructure Security Agency (2021). Avoiding Social Engineering and Phishing Attacks.",
+        "Jakobsson, M. and Myers, S. (2006). Phishing and Countermeasures. Wiley-Interscience."
+      ],
+      "see_also": [
+        { "label": "Public-key cryptography", "href": "/wiki/Public-key_cryptography" },
+        { "label": "Noise-cancelling headphones", "href": "/wiki/Noise-cancelling_headphones" }
+      ],
+      "external_links": []
+    },
+    {
+      "slug": "Hypertext_Transfer_Protocol",
+      "title": "Hypertext Transfer Protocol",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "talk_href": "/talk/Hypertext_Transfer_Protocol",
+      "summary": "The Hypertext Transfer Protocol (HTTP) is an application-layer protocol used to transfer documents and other resources on the World Wide Web. It defines how a client, usually a web browser, formats a request for a resource and how a server formats its response. HTTP is a stateless, text-based protocol built on top of a reliable transport connection, and it underpins almost all interaction between browsers and web servers.",
+      "infobox": {
+        "title": "Hypertext Transfer Protocol",
+        "img": "/static/http-diagram.svg",
+        "caption": "A client sends a request for a resource and the server returns a status line, headers and the document.",
+        "facts": [
+          { "k": "Layer", "v": "Application (client-server)" },
+          { "k": "First version", "v": "HTTP/0.9, 1991" },
+          { "k": "Transport", "v": "Usually TCP; QUIC in HTTP/3" },
+          { "k": "State", "v": "Stateless; sessions built with cookies" },
+          { "k": "Secure form", "v": "HTTPS (HTTP over TLS)" }
+        ]
+      },
+      "sections": [
+        { "id": "history", "heading": "History", "paragraphs": [
+          "HTTP was proposed at the end of the 1980s as part of the original design of the World Wide Web, alongside a markup language for documents and a scheme for addressing them. The earliest version supported only a single method for retrieving a page and returned the document with no additional information.",
+          "Later revisions added headers, status codes and support for content other than text. HTTP/1.1, standardised in the late 1990s, introduced persistent connections and became the long-lived workhorse of the web. HTTP/2 and HTTP/3 kept the same semantics but changed how data is carried over the network to reduce latency."
+        ] },
+        { "id": "messages", "heading": "Requests and responses", "paragraphs": [
+          "An exchange consists of a request from the client and a response from the server. A request begins with a method, a target path and a protocol version, followed by header fields and an optional body. A response begins with a status line carrying a three-digit status code, followed by headers and usually a body containing the requested resource.",
+          "Methods describe the action the client wants to perform. GET retrieves a resource without changing it, POST submits data to be processed, and other methods such as PUT and DELETE create or remove resources. Because the protocol keeps no memory of earlier requests, applications that need continuity rely on additional mechanisms."
+        ],
+        "figure": {
+          "img": "/static/http-diagram.svg",
+          "alt": "A browser labelled client sending a GET request to a server, which replies with a 200 OK response and a document",
+          "caption": "A single request-response exchange: the client asks for a resource and the server returns a status code and the document."
+        } },
+        { "id": "status", "heading": "Status codes", "paragraphs": [
+          "The server communicates the outcome of a request with a numeric status code grouped into ranges."
+        ],
+        "list": [
+          "Codes in the 200 range indicate success, the most common being 200 for a normal response.",
+          "Codes in the 300 range indicate redirection, telling the client to look for the resource at another location.",
+          "Codes in the 400 range indicate a client error, such as 404 when a resource is not found, while codes in the 500 range indicate that the server failed to fulfil a valid request."
+        ] },
+        { "id": "state", "heading": "State and cookies", "paragraphs": [
+          "Because HTTP is stateless, a server does not by itself remember that two requests came from the same user. To build features such as shopping baskets and logged-in sessions, servers issue small pieces of data called cookies that the browser stores and returns with later requests. This lets an application recognise a returning visitor while keeping the protocol itself simple."
+        ] },
+        { "id": "security", "heading": "Security", "paragraphs": [
+          "Plain HTTP sends its messages without encryption, so anyone able to observe the network can read or alter them. HTTPS wraps HTTP inside a Transport Layer Security connection, which encrypts the traffic and lets the browser verify the server's identity using a certificate. Modern browsers mark plain HTTP pages as not secure and encourage sites to serve everything over HTTPS."
+        ] }
+      ],
+      "references": [
+        "Berners-Lee, T., Fielding, R. and Frystyk, H. (1996). Hypertext Transfer Protocol -- HTTP/1.0. RFC 1945.",
+        "Fielding, R. et al. (1999). Hypertext Transfer Protocol -- HTTP/1.1. RFC 2616.",
+        "Belshe, M., Peon, R. and Thomson, M. (2015). Hypertext Transfer Protocol Version 2 (HTTP/2). RFC 7540.",
+        "Gourley, D. and Totty, B. (2002). HTTP: The Definitive Guide. O'Reilly Media."
+      ],
+      "see_also": [
+        { "label": "Domain Name System", "href": "/wiki/Domain_Name_System" },
+        { "label": "Public-key cryptography", "href": "/wiki/Public-key_cryptography" }
+      ]
+    },
+    {
+      "slug": "Domain_Name_System",
+      "title": "Domain Name System",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "summary": "The Domain Name System (DNS) is the hierarchical, distributed naming system that translates human-readable domain names, such as a website address, into the numerical addresses that computers use to locate one another on a network. Often described as the directory of the internet, DNS lets people use memorable names while the underlying routing continues to rely on numeric addresses. It is one of the core services on which almost all internet activity depends.",
+      "infobox": {
+        "title": "Domain Name System",
+        "img": "/static/dns-diagram.svg",
+        "caption": "A resolver consults root, top-level and authoritative servers to find the address for a domain name.",
+        "facts": [
+          { "k": "Purpose", "v": "Name-to-address resolution" },
+          { "k": "Introduced", "v": "1983" },
+          { "k": "Structure", "v": "Hierarchical and distributed" },
+          { "k": "Record types", "v": "A, AAAA, MX, CNAME, TXT and others" },
+          { "k": "Default transport", "v": "UDP, falling back to TCP" }
+        ]
+      },
+      "sections": [
+        { "id": "background", "heading": "Background", "paragraphs": [
+          "In the early network that preceded the modern internet, every computer kept a single shared file listing the names and addresses of all the others. As the number of connected machines grew, distributing and updating one central file became impractical, and a more scalable design was needed.",
+          "The Domain Name System was introduced in the early 1980s to replace that file with a hierarchy of names that could be administered independently by different organisations. Responsibility for each part of the name space could be delegated, so that no single authority had to know about every host."
+        ] },
+        { "id": "hierarchy", "heading": "Name hierarchy", "paragraphs": [
+          "Domain names are read from right to left as a series of labels separated by dots. At the top sits the root, below it the top-level domains such as country codes and general categories, and below those the names registered by organisations and individuals. Each level can delegate authority for the names beneath it.",
+          "This structure means that management is spread across many operators. The organisation that runs a domain controls the records within it and can create further subdivisions without consulting anyone higher in the tree, which is what allows the system to scale to billions of names."
+        ] },
+        { "id": "resolution", "heading": "How a lookup works", "paragraphs": [
+          "When a program needs the address for a name, it asks a resolver, which carries out the search on its behalf. If the resolver does not already know the answer, it queries a root server to learn which servers handle the relevant top-level domain, then the top-level servers to find the authoritative server for the domain, and finally that authoritative server for the specific record.",
+          "To avoid repeating this work, resolvers store answers for a period of time set by the record's time-to-live value. Caching greatly reduces the load on the authoritative servers and speeds up later requests for the same name."
+        ],
+        "figure": {
+          "img": "/static/dns-diagram.svg",
+          "alt": "A resolver querying a root server, a top-level domain server and an authoritative server to obtain an address record",
+          "caption": "A recursive lookup: the resolver walks from the root down to the authoritative server that holds the address record."
+        } },
+        { "id": "records", "heading": "Records", "paragraphs": [
+          "The data held in the system is organised into resource records of different types. Address records map a name to a numeric address, mail records identify the servers that accept email for a domain, and text records hold arbitrary information often used for verification. Together these records let a single name support many different services."
+        ] },
+        { "id": "security", "heading": "Reliability and security", "paragraphs": [
+          "Because so much depends on it, the system is engineered for resilience, with many servers operating each part of the hierarchy. It was not originally designed with strong protection against forged answers, so extensions add cryptographic signatures that let a resolver verify that a record genuinely came from the responsible authority, reducing the risk of a client being sent to the wrong place."
+        ] }
+      ],
+      "references": [
+        "Mockapetris, P. (1987). Domain Names -- Concepts and Facilities. RFC 1034.",
+        "Mockapetris, P. (1987). Domain Names -- Implementation and Specification. RFC 1035.",
+        "Liu, C. and Albitz, P. (2006). DNS and BIND. 5th ed. O'Reilly Media.",
+        "Arends, R. et al. (2005). DNS Security Introduction and Requirements. RFC 4033."
+      ],
+      "see_also": [
+        { "label": "Hypertext Transfer Protocol", "href": "/wiki/Hypertext_Transfer_Protocol" },
+        { "label": "Phishing", "href": "/wiki/Phishing" }
+      ]
+    },
+    {
+      "slug": "Public-key_cryptography",
+      "title": "Public-key cryptography",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "talk_href": "/talk/Public-key_cryptography",
+      "summary": "Public-key cryptography, also called asymmetric cryptography, is a method of securing information using pairs of related keys. Each pair consists of a public key, which may be shared openly, and a private key, which the owner keeps secret. What one key encrypts, only the matching key can decrypt, and this property allows two parties who have never met to exchange messages confidentially and to verify one another's identity. It underlies secure web browsing, digital signatures and much of modern communication security.",
+      "infobox": {
+        "title": "Public-key cryptography",
+        "img": "/static/pubkey-diagram.svg",
+        "caption": "A message encrypted with a recipient's public key can be read only with the matching private key.",
+        "facts": [
+          { "k": "Also called", "v": "Asymmetric cryptography" },
+          { "k": "Introduced", "v": "Publicly, 1976" },
+          { "k": "Key elements", "v": "Public key and private key" },
+          { "k": "Main uses", "v": "Confidentiality, digital signatures, key exchange" },
+          { "k": "Common schemes", "v": "RSA and elliptic-curve methods" }
+        ]
+      },
+      "sections": [
+        { "id": "principle", "heading": "Principle", "paragraphs": [
+          "In a symmetric system, the same secret key is used to encrypt and decrypt, so both parties must somehow agree on that key in advance without anyone else learning it. Public-key cryptography removes this difficulty by using two mathematically linked keys, one of which can be published while the other is kept private.",
+          "Anyone can encrypt a message with the recipient's public key, but only the holder of the corresponding private key can decrypt it. The security of the scheme rests on mathematical problems that are easy to compute in one direction but believed to be very hard to reverse without the private key."
+        ],
+        "figure": {
+          "img": "/static/pubkey-diagram.svg",
+          "alt": "Plaintext encrypted with a public key into ciphertext, then decrypted back to plaintext with the private key",
+          "caption": "Encryption with a key pair: the public key locks the message and only the matching private key unlocks it."
+        } },
+        { "id": "history", "heading": "History", "paragraphs": [
+          "The concept was published in 1976 by Whitfield Diffie and Martin Hellman, who described how two parties could agree on a shared secret over a public channel. A practical scheme for encryption and signatures followed shortly afterwards from Ronald Rivest, Adi Shamir and Leonard Adleman, whose initials give the RSA algorithm its name.",
+          "It later emerged that researchers at a British government agency had developed similar ideas somewhat earlier but kept them classified. The public discovery is what transformed the field and made secure communication over open networks widely available."
+        ] },
+        { "id": "uses", "heading": "Uses", "paragraphs": [
+          "Public-key methods serve several distinct purposes, often at the same time."
+        ],
+        "list": [
+          "Confidentiality: a sender encrypts data with the recipient's public key so that only the recipient can read it.",
+          "Digital signatures: a signer processes a message with their private key, and anyone can use the matching public key to confirm the message is genuine and unaltered.",
+          "Key exchange: two parties combine public and private values to agree on a shared secret, which is then used with a faster symmetric cipher for the bulk of the communication."
+        ] },
+        { "id": "trust", "heading": "Keys and trust", "paragraphs": [
+          "A public key is only useful if you can be sure it really belongs to the person or service you intend to communicate with. Certificates issued by trusted authorities bind a key to an identity, and the resulting public-key infrastructure is what allows a browser to confirm that it is talking to the genuine website rather than an impostor.",
+          "Private keys must be protected carefully, because anyone who obtains one can impersonate the owner or read messages meant for them. In practice keys are stored in protected files or dedicated hardware, and they are replaced periodically."
+        ] }
+      ],
+      "references": [
+        "Diffie, W. and Hellman, M. (1976). New directions in cryptography. IEEE Transactions on Information Theory.",
+        "Rivest, R., Shamir, A. and Adleman, L. (1978). A method for obtaining digital signatures and public-key cryptosystems. Communications of the ACM.",
+        "Katz, J. and Lindell, Y. (2020). Introduction to Modern Cryptography. 3rd ed. CRC Press.",
+        "Ferguson, N., Schneier, B. and Kohno, T. (2010). Cryptography Engineering. Wiley."
+      ],
+      "see_also": [
+        { "label": "Hypertext Transfer Protocol", "href": "/wiki/Hypertext_Transfer_Protocol" },
+        { "label": "Phishing", "href": "/wiki/Phishing" }
+      ]
+    },
+    {
+      "slug": "Printing_press",
+      "title": "Printing press",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "talk_href": "/talk/Printing_press",
+      "summary": "The printing press is a mechanical device for applying pressure to an inked surface resting on a medium such as paper, thereby transferring the ink and reproducing text or images. The introduction of movable-type printing in Europe in the fifteenth century, usually credited to Johannes Gutenberg, dramatically lowered the cost of producing books and is regarded as one of the most influential inventions in history.",
+      "infobox": {
+        "title": "Printing press",
+        "img": "/static/printing-press.svg",
+        "caption": "A screw press pressing an inked forme of movable type onto a sheet of paper.",
+        "facts": [
+          { "k": "Type", "v": "Mechanical device for reproducing text" },
+          { "k": "Key innovation", "v": "Movable metal type" },
+          { "k": "Credited to", "v": "Johannes Gutenberg, c. 1440s" },
+          { "k": "Early product", "v": "The Gutenberg Bible, c. 1455" },
+          { "k": "Basis of design", "v": "Adapted screw press" }
+        ]
+      },
+      "sections": [
+        { "id": "background", "heading": "Background", "paragraphs": [
+          "Before mechanical printing, books in Europe were copied by hand, a slow and costly process that limited their number and kept literacy rare. In East Asia, woodblock printing and, later, movable type made of ceramic and metal had already been used to reproduce texts, though the large number of characters made these systems laborious.",
+          "The decisive step in Europe combined several existing crafts. A press adapted from those used for wine and olive oil supplied the pressure, an oil-based ink adhered to metal, and a technique for casting reusable letters allowed pages to be assembled quickly from a stock of individual characters."
+        ] },
+        { "id": "movable-type", "heading": "Movable type", "paragraphs": [
+          "The heart of Gutenberg's system was a method for casting large numbers of identical, interchangeable letters from a metal alloy. Individual letters were arranged into words and lines, locked into a frame to form a page, inked, and pressed against paper. After printing, the letters could be cleaned and reused for the next page.",
+          "This reuse is what made the process so productive. A single set of type could print thousands of impressions and then be redistributed to compose entirely different texts, so the high cost of preparing the letters was spread across a large output."
+        ],
+        "figure": {
+          "img": "/static/printing-press.svg",
+          "alt": "A wooden screw press with a large threaded screw pressing a platen onto a frame of arranged type",
+          "caption": "A screw press: turning the central screw lowers a flat platen onto the inked forme of type below."
+        } },
+        { "id": "spread", "heading": "Spread across Europe", "paragraphs": [
+          "From its origins in Mainz, printing spread rapidly through Europe in the second half of the fifteenth century. Within a few decades presses were operating in hundreds of towns, and millions of copies of books had been produced, an output that would have been unimaginable under hand copying."
+        ] },
+        { "id": "impact", "heading": "Impact", "paragraphs": [
+          "The fall in the cost of books had wide consequences. Ideas could circulate more quickly and more widely, standardised texts made shared reference possible, and rising access to printed material is associated with increases in literacy. Historians link the press to major movements of the period, including the spread of new religious and scientific ideas, precisely because it allowed arguments to reach large audiences faster than any earlier medium."
+        ] }
+      ],
+      "references": [
+        "Eisenstein, E. L. (1979). The Printing Press as an Agent of Change. Cambridge University Press.",
+        "Febvre, L. and Martin, H.-J. (1976). The Coming of the Book. NLB.",
+        "Man, J. (2002). The Gutenberg Revolution. Review.",
+        "Steinberg, S. H. (1996). Five Hundred Years of Printing. British Library."
+      ],
+      "see_also": [
+        { "label": "Johann Sebastian Bach", "href": "/wiki/Johann_Sebastian_Bach" },
+        { "label": "Kyoto", "href": "/wiki/Kyoto" }
+      ]
+    },
+    {
+      "slug": "Photosynthesis",
+      "title": "Photosynthesis",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "talk_href": "/talk/Photosynthesis",
+      "summary": "Photosynthesis is the process by which plants, algae and some bacteria convert light energy into chemical energy stored in sugars. Using energy captured from sunlight, these organisms combine carbon dioxide from the air with water to form carbohydrates, releasing oxygen as a by-product. Photosynthesis is the main route by which energy enters the living world and is responsible for the oxygen that most life depends on.",
+      "infobox": {
+        "title": "Photosynthesis",
+        "img": "/static/photosynthesis.svg",
+        "caption": "A leaf takes in carbon dioxide, water and light and releases oxygen while forming sugars.",
+        "facts": [
+          { "k": "Type", "v": "Biological energy conversion" },
+          { "k": "Inputs", "v": "Light, carbon dioxide, water" },
+          { "k": "Outputs", "v": "Sugars and oxygen" },
+          { "k": "Key pigment", "v": "Chlorophyll" },
+          { "k": "Location in cell", "v": "Chloroplasts" }
+        ]
+      },
+      "sections": [
+        { "id": "overview", "heading": "Overview", "paragraphs": [
+          "Photosynthesis captures the energy of sunlight and stores it in the chemical bonds of sugar molecules. In plants it takes place mainly in the leaves, inside tiny structures called chloroplasts that contain the green pigment chlorophyll. Chlorophyll absorbs light most strongly in the red and blue parts of the spectrum and reflects green, which is why most foliage appears green.",
+          "The overall result can be summarised as the combination of carbon dioxide and water, driven by light, into a carbohydrate with oxygen released to the air. This single process links the energy of the sun to almost all food chains on the planet."
+        ] },
+        { "id": "stages", "heading": "Light and carbon reactions", "paragraphs": [
+          "The process is usually divided into two connected stages. In the light-dependent reactions, pigments absorb light and use its energy to split water, releasing oxygen and producing energy-carrying molecules. These carriers then power the second stage.",
+          "In the carbon-fixing reactions, which do not directly require light, the captured energy is used to build sugar molecules from carbon dioxide. This cycle assembles simple carbohydrates that the plant can use immediately or store, and from which more complex substances are later made."
+        ],
+        "figure": {
+          "img": "/static/photosynthesis.svg",
+          "alt": "A leaf with arrows showing carbon dioxide and water entering and oxygen and sugars leaving, powered by sunlight",
+          "caption": "Inputs and outputs of photosynthesis: light, carbon dioxide and water are converted into sugars, with oxygen released."
+        } },
+        { "id": "importance", "heading": "Importance", "paragraphs": [
+          "Photosynthesis is the principal way that energy from the sun is made available to living things. The carbohydrates it produces feed the organisms that carry it out and, in turn, the animals and other consumers that eat them. Almost all the oxygen in the atmosphere originated from photosynthesis carried out over billions of years.",
+          "The process also removes large amounts of carbon dioxide from the air, storing carbon in plants, soils and the oceans. This role in the carbon cycle makes photosynthesis central to discussions of climate and of the balance of gases in the atmosphere."
+        ] },
+        { "id": "factors", "heading": "Limiting factors", "paragraphs": [
+          "The rate of photosynthesis depends on several conditions. Increasing light, carbon dioxide or temperature can each raise the rate, but only up to a point, after which some other factor becomes limiting. Understanding these limits is important in agriculture, where growers adjust light, warmth and nutrients to improve the growth of crops in greenhouses and fields."
+        ] }
+      ],
+      "references": [
+        "Blankenship, R. E. (2014). Molecular Mechanisms of Photosynthesis. 2nd ed. Wiley-Blackwell.",
+        "Taiz, L. and Zeiger, E. (2010). Plant Physiology. 5th ed. Sinauer Associates.",
+        "Rabinowitch, E. and Govindjee (1969). Photosynthesis. Wiley.",
+        "Nelson, N. and Ben-Shem, A. (2004). The complex architecture of oxygenic photosynthesis. Nature Reviews Molecular Cell Biology."
+      ],
+      "see_also": [
+        { "label": "Amazon River", "href": "/wiki/Amazon_River" },
+        { "label": "Tea", "href": "/wiki/Tea" }
+      ]
+    },
+    {
+      "slug": "Kyoto",
+      "title": "Kyoto",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "summary": "Kyoto is a city in the Kansai region of Japan and the capital of Kyoto Prefecture. For more than a thousand years, from the late eighth century until the nineteenth, it served as the imperial capital of Japan, and it remains a major cultural centre known for its temples, shrines, gardens and traditional crafts. The city escaped the heaviest destruction of the twentieth century, so many of its historic buildings survive and a number are recognised as sites of outstanding cultural value.",
+      "infobox": {
+        "title": "Kyoto",
+        "img": "/static/kyoto.svg",
+        "caption": "The silhouette of a multi-storey wooden pagoda, a form common among Kyoto's historic temples.",
+        "facts": [
+          { "k": "Country", "v": "Japan" },
+          { "k": "Region", "v": "Kansai" },
+          { "k": "Former role", "v": "Imperial capital, 794 to 1868" },
+          { "k": "Known for", "v": "Temples, gardens and crafts" },
+          { "k": "Setting", "v": "A valley ringed by mountains" }
+        ]
+      },
+      "sections": [
+        { "id": "history", "heading": "History", "paragraphs": [
+          "Kyoto was established as the imperial capital at the end of the eighth century, laid out on a regular grid modelled on the great capital cities of China. It remained the seat of the imperial court for over a thousand years, and even after political power shifted elsewhere it kept its status as the formal capital until the court moved in the nineteenth century.",
+          "Over these centuries the city was repeatedly damaged by fire and civil war and then rebuilt, so its fabric blends structures from many periods. This long continuity as a centre of court, religion and craft shaped a distinctive local culture."
+        ] },
+        { "id": "geography", "heading": "Geography", "paragraphs": [
+          "The city lies in a basin surrounded on three sides by mountains, with rivers running through it. The enclosed setting gives Kyoto hot, humid summers and cold winters, and the surrounding hills provide a backdrop to many of its temples and gardens.",
+          "The historic grid of streets, aligned to the points of the compass, still shapes the central city and makes it comparatively easy to navigate. Newer districts have grown out towards the surrounding slopes."
+        ],
+        "figure": {
+          "img": "/static/kyoto.svg",
+          "alt": "A stylised silhouette of a five-storey wooden pagoda against low hills",
+          "caption": "A five-storey pagoda, a familiar profile among the wooden temple buildings that survive in and around the city."
+        } },
+        { "id": "culture", "heading": "Culture and heritage", "paragraphs": [
+          "Kyoto is closely associated with traditional Japanese arts, including the tea ceremony, formal gardens, textile weaving and refined cuisine. Its many temples and shrines range from austere rock gardens to gilded pavilions, and seasonal events draw visitors throughout the year, especially in spring and autumn.",
+          "The concentration of historic architecture and craft workshops has made the city a centre for the preservation of traditional skills, which are passed on through long apprenticeships and continue to supply both ceremonial and everyday goods."
+        ] },
+        { "id": "economy", "heading": "Economy and education", "paragraphs": [
+          "Alongside tourism and traditional crafts, the modern city supports research and high-technology industry, and it is home to a number of universities. This mix of the historic and the contemporary is characteristic of Kyoto, where old temples and modern laboratories sit within the same urban area."
+        ] }
+      ],
+      "references": [
+        "Fiev\u00e9, N. and Waley, P., eds. (2003). Japanese Capitals in Historical Perspective. RoutledgeCurzon.",
+        "Stavros, M. (2014). Kyoto: An Urban History of Japan's Premodern Capital. University of Hawaii Press.",
+        "Berry, M. E. (1994). The Culture of Civil War in Kyoto. University of California Press.",
+        "Ponsonby-Fane, R. (1956). Kyoto: The Old Capital of Japan. The Ponsonby Memorial Society."
+      ],
+      "see_also": [
+        { "label": "Printing press", "href": "/wiki/Printing_press" },
+        { "label": "Tea", "href": "/wiki/Tea" }
+      ]
+    },
+    {
+      "slug": "Johann_Sebastian_Bach",
+      "title": "Johann Sebastian Bach",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "summary": "Johann Sebastian Bach was a German composer and musician of the Baroque period, widely regarded as one of the greatest composers in the Western tradition. Working mainly as an organist and as a director of church music, he produced a vast body of vocal and instrumental music notable for its intricate counterpoint, harmonic depth and technical command. Though his reputation during his lifetime rested largely on his skill as a keyboard player, his compositions later came to be seen as a summit of the art.",
+      "infobox": {
+        "title": "Johann Sebastian Bach",
+        "img": "/static/bach.svg",
+        "caption": "A short passage of counterpoint on a five-line staff, the medium in which Bach worked.",
+        "facts": [
+          { "k": "Born", "v": "1685, Eisenach" },
+          { "k": "Died", "v": "1750, Leipzig" },
+          { "k": "Era", "v": "Baroque" },
+          { "k": "Roles", "v": "Composer, organist, music director" },
+          { "k": "Known for", "v": "Counterpoint and sacred music" }
+        ]
+      },
+      "sections": [
+        { "id": "life", "heading": "Life", "paragraphs": [
+          "Bach was born in 1685 into a large family of professional musicians in central Germany, and he was orphaned as a child. He trained as an organist and violinist and held a series of posts as court and church musician, moving between towns as he sought better conditions and greater scope for his work.",
+          "For the last decades of his life he served as director of music in Leipzig, responsible for the music of the city's principal churches and for training its choirs. He remained active as a composer and performer until his death in 1750."
+        ] },
+        { "id": "music", "heading": "Music", "paragraphs": [
+          "Bach wrote in most of the forms of his time apart from opera. His output includes sacred and secular vocal works, music for organ and other keyboard instruments, concertos, and pieces for solo instruments and small ensembles. A recurring feature is his mastery of counterpoint, the art of combining independent melodic lines into a coherent whole.",
+          "He was also a systematic explorer of musical possibilities, writing collections that work methodically through keys or through variations on a theme. These reveal both his craftsmanship and a concern with teaching, since several were intended to instruct players and composers."
+        ],
+        "figure": {
+          "img": "/static/bach.svg",
+          "alt": "Musical notation showing several notes of differing pitch on a five-line staff with a clef",
+          "caption": "Counterpoint on the staff: independent voices moving together, the technique central to Bach's writing."
+        } },
+        { "id": "reception", "heading": "Reception and legacy", "paragraphs": [
+          "In the generation after his death Bach's music was admired by other composers but not widely performed in public. A revival of interest in the nineteenth century, marked by renewed performances of his large choral works, brought his music to a broad audience and secured his standing as a central figure of the repertoire.",
+          "Since then his works have been studied intensively and remain a foundation of musical training. His influence extends across styles and instruments, and his pieces are performed today on both period and modern instruments."
+        ] }
+      ],
+      "references": [
+        "Wolff, C. (2000). Johann Sebastian Bach: The Learned Musician. W. W. Norton.",
+        "Boyd, M. (2000). Bach. 3rd ed. Oxford University Press.",
+        "Williams, P. (2016). Bach: A Musical Biography. Cambridge University Press.",
+        "Gardiner, J. E. (2013). Music in the Castle of Heaven. Allen Lane."
+      ],
+      "see_also": [
+        { "label": "Printing press", "href": "/wiki/Printing_press" },
+        { "label": "Kyoto", "href": "/wiki/Kyoto" }
+      ]
+    },
+    {
+      "slug": "Mechanical_keyboard",
+      "title": "Mechanical keyboard",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "summary": "A mechanical keyboard is a computer keyboard in which each key is built around an individual spring-loaded switch, rather than the single flexible rubber layer used in most inexpensive keyboards. Each switch registers a keypress through moving parts and metal contacts, giving a distinct feel and sound. Once standard on early computers, mechanical keyboards later became a niche favoured by typists, programmers and gamers for their durability and tactile response.",
+      "infobox": {
+        "title": "Mechanical keyboard",
+        "img": "/static/keyboard.svg",
+        "caption": "Cross-section of a key switch, showing the keycap, moving stem, spring and metal contacts.",
+        "facts": [
+          { "k": "Type", "v": "Computer input device" },
+          { "k": "Key mechanism", "v": "Individual spring-loaded switches" },
+          { "k": "Switch families", "v": "Linear, tactile and clicky" },
+          { "k": "Valued for", "v": "Feel, durability and repairability" },
+          { "k": "Typical lifespan", "v": "Tens of millions of presses per switch" }
+        ]
+      },
+      "sections": [
+        { "id": "construction", "heading": "Construction", "paragraphs": [
+          "In a mechanical keyboard, each key sits on its own switch mounted on a supporting plate and circuit board. Pressing the keycap drives a stem downwards against a spring; at a certain depth the switch closes an electrical contact, and the board records that the key has been pressed. Releasing the key lets the spring push the stem back up.",
+          "This contrasts with membrane keyboards, where all the keys share a single set of flexible layers and a keypress squashes a rubber dome to bridge a contact. The separate switches of a mechanical keyboard are more expensive to make but give a more consistent and repairable action."
+        ],
+        "figure": {
+          "img": "/static/keyboard.svg",
+          "alt": "A labelled cross-section of a key switch with a keycap on a stem above a spring and a pair of contacts",
+          "caption": "A key switch in cross-section: pressing the keycap moves the stem against the spring until the contacts close."
+        } },
+        { "id": "switches", "heading": "Switch types", "paragraphs": [
+          "Switches are commonly grouped by the feel of the keypress, which depends on how the resistance changes as the key travels."
+        ],
+        "list": [
+          "Linear switches move smoothly with steadily rising resistance and no bump, and are often preferred for fast, quiet typing and gaming.",
+          "Tactile switches include a small bump at the point where the keypress registers, giving feedback without a loud noise.",
+          "Clicky switches add an audible click to the tactile bump, which some typists like and others find too noisy for shared spaces."
+        ] },
+        { "id": "layout", "heading": "Layouts and customisation", "paragraphs": [
+          "Mechanical keyboards come in a range of sizes, from full boards with a separate number pad to compact designs that omit less-used keys to save space. Because the keycaps and often the switches can be removed, many owners customise their boards, replacing keycaps for appearance or feel and swapping switches to change the typing experience.",
+          "This adaptability has supported an active community of enthusiasts who build and modify keyboards, and it is part of the reason the format has endured alongside cheaper alternatives."
+        ] },
+        { "id": "use", "heading": "Use and appeal", "paragraphs": [
+          "The appeal of mechanical keyboards rests on feel, durability and the ability to repair or customise them. Individual switches are rated for very large numbers of presses, and a worn or faulty switch can often be replaced without discarding the whole board. For people who type for many hours a day, the consistent action is frequently cited as more comfortable, though preferences vary considerably."
+        ] }
+      ],
+      "references": [
+        "Interface Standards Association (2018). Human Interface Devices: A Practical Guide.",
+        "Pang, A. and Mott, R. (2019). The Mechanical Keyboard Handbook. Independent.",
+        "Noyes, J. (1983). The QWERTY keyboard: A review. International Journal of Man-Machine Studies.",
+        "Rempel, D. (2008). The split keyboard: An ergonomics success story. Human Factors."
+      ],
+      "see_also": [
+        { "label": "Transistor", "href": "/wiki/Transistor" },
+        { "label": "Hypertext Transfer Protocol", "href": "/wiki/Hypertext_Transfer_Protocol" }
+      ]
+    },
+    {
+      "slug": "Espresso",
+      "title": "Espresso",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "summary": "Espresso is a concentrated coffee beverage made by forcing a small amount of near-boiling water under pressure through finely ground coffee. The result is a thick, aromatic drink served in small measures and topped by a layer of golden-brown foam called crema. Espresso is drunk on its own and also forms the base of many other coffee drinks. It originated in Italy in the early twentieth century and has since become popular worldwide.",
+      "infobox": {
+        "title": "Espresso",
+        "img": "/static/espresso.svg",
+        "caption": "Hot water is forced under pressure through a bed of ground coffee into a small cup.",
+        "facts": [
+          { "k": "Type", "v": "Concentrated coffee beverage" },
+          { "k": "Origin", "v": "Italy, early 20th century" },
+          { "k": "Method", "v": "Pressure extraction" },
+          { "k": "Distinctive layer", "v": "Crema" },
+          { "k": "Common base for", "v": "Cappuccino, latte and others" }
+        ]
+      },
+      "sections": [
+        { "id": "preparation", "heading": "Preparation", "paragraphs": [
+          "Espresso is made by an espresso machine, which heats water and drives it under pressure through a compacted bed of finely ground coffee held in a filter basket. The grind is much finer than for many other brewing methods, and the coffee is pressed level and firm so that water passes through it evenly.",
+          "A shot is typically pulled in a short time and yields only a small volume of liquid. The combination of fine grind, pressure and short contact time extracts a concentrated drink and produces the characteristic crema, a foam of fine bubbles carried by oils and dissolved gases from the coffee."
+        ],
+        "figure": {
+          "img": "/static/espresso.svg",
+          "alt": "A group head above a puck of ground coffee, with water passing through into a cup topped by crema",
+          "caption": "Extraction under pressure: water is forced through the compacted puck of coffee, leaving a layer of crema on the cup."
+        } },
+        { "id": "variations", "heading": "Variations", "paragraphs": [
+          "Because it is concentrated, espresso serves as the foundation of a family of drinks. Adding steamed milk and foam in different proportions produces cappuccino and latte, while adding hot water produces a longer, milder drink. Small changes in the amount of water pulled through the coffee give shorter, more intense or longer, lighter shots."
+        ] },
+        { "id": "culture", "heading": "Culture", "paragraphs": [
+          "In Italy espresso is a everyday ritual, often taken quickly while standing at a bar counter, and the way it is served and drunk is bound up with local custom. As the drink spread internationally it was adapted to local tastes, and the espresso machine became a fixture of cafes around the world.",
+          "The growth of speciality coffee has renewed attention to the details of preparation, with baristas adjusting grind, dose and timing to bring out particular flavours from different coffees."
+        ] },
+        { "id": "chemistry", "heading": "Extraction and quality", "paragraphs": [
+          "The quality of a shot depends on balancing many variables, including the freshness and grind of the coffee, the amount used, the water temperature and pressure, and the time of extraction. Too fast an extraction tends to taste thin and sour, while too slow an extraction can taste harsh and bitter, so consistent results depend on controlling these factors carefully."
+        ] }
+      ],
+      "references": [
+        "Illy, A. and Viani, R., eds. (2005). Espresso Coffee: The Science of Quality. 2nd ed. Elsevier.",
+        "Hoffmann, J. (2018). The World Atlas of Coffee. 2nd ed. Mitchell Beazley.",
+        "Rao, S. (2013). Everything but Espresso. Independent.",
+        "Davids, K. (2013). Coffee: A Guide to Buying, Brewing and Enjoying. St. Martin's Griffin."
+      ],
+      "see_also": [
+        { "label": "Tea", "href": "/wiki/Tea" },
+        { "label": "Kyoto", "href": "/wiki/Kyoto" }
+      ]
+    },
+    {
+      "slug": "Transistor",
+      "title": "Transistor",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "summary": "A transistor is a semiconductor device used to amplify or switch electrical signals and power. Made from materials such as silicon, it has three terminals, and a small signal applied to one of them controls a much larger current between the other two. The transistor is one of the fundamental building blocks of modern electronics, and vast numbers of tiny transistors are combined on integrated circuits to form the processors and memory of computers.",
+      "infobox": {
+        "title": "Transistor",
+        "img": "/static/transistor.svg",
+        "caption": "Schematic of a bipolar transistor with base, collector and emitter terminals.",
+        "facts": [
+          { "k": "Type", "v": "Semiconductor device" },
+          { "k": "Function", "v": "Amplification and switching" },
+          { "k": "Terminals", "v": "Three" },
+          { "k": "Invented", "v": "1947" },
+          { "k": "Common material", "v": "Silicon" }
+        ]
+      },
+      "sections": [
+        { "id": "history", "heading": "History", "paragraphs": [
+          "The first working transistor was built in 1947 by John Bardeen, Walter Brattain and William Shockley at an industrial research laboratory, an achievement for which they later shared a Nobel Prize. It offered a smaller, more reliable and less power-hungry alternative to the vacuum tubes then used to amplify and switch signals.",
+          "Over the following decades manufacturing advances allowed transistors to be made ever smaller and to be combined by the thousands, then millions and billions, on single chips. This progression is at the heart of the growth of computing power through the second half of the twentieth century."
+        ] },
+        { "id": "operation", "heading": "How it works", "paragraphs": [
+          "A transistor is built from regions of semiconductor treated to have different electrical properties. In a common type, a small current or voltage applied to the controlling terminal alters the ability of the device to carry current between the other two terminals. In this way a weak input signal governs a much stronger output, which is the basis of amplification.",
+          "The same device can act as a switch. When the control input is in one state the device conducts, and when it is in another the device blocks current, corresponding to the on and off states used to represent binary information in digital circuits."
+        ],
+        "figure": {
+          "img": "/static/transistor.svg",
+          "alt": "A schematic symbol of a bipolar transistor labelled with its base, collector and emitter terminals",
+          "caption": "A bipolar transistor: a small current at the base controls the larger current flowing between collector and emitter."
+        } },
+        { "id": "types", "heading": "Types", "paragraphs": [
+          "Two broad families are in common use. Bipolar junction transistors are controlled by a current at their base, while field-effect transistors are controlled by a voltage at a terminal called the gate. Field-effect devices, and one variety in particular, dominate the integrated circuits used in computing because very large numbers of them can be made compactly and switched with little power."
+        ] },
+        { "id": "importance", "heading": "Importance", "paragraphs": [
+          "The transistor made modern electronics possible. By replacing bulky, fragile tubes it allowed equipment to become smaller, cheaper and more reliable, and the ability to pack enormous numbers onto a single chip underlies computers, communications and consumer devices. It is often described as one of the most important inventions of the twentieth century."
+        ] }
+      ],
+      "references": [
+        "Riordan, M. and Hoddeson, L. (1997). Crystal Fire: The Birth of the Information Age. W. W. Norton.",
+        "Sze, S. M. and Ng, K. K. (2007). Physics of Semiconductor Devices. 3rd ed. Wiley.",
+        "Shockley, W. (1950). Electrons and Holes in Semiconductors. Van Nostrand.",
+        "Sedra, A. S. and Smith, K. C. (2015). Microelectronic Circuits. 7th ed. Oxford University Press."
+      ],
+      "see_also": [
+        { "label": "Mechanical keyboard", "href": "/wiki/Mechanical_keyboard" },
+        { "label": "Noise-cancelling headphones", "href": "/wiki/Noise-cancelling_headphones" }
+      ]
+    },
+    {
+      "slug": "Amazon_River",
+      "title": "Amazon River",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "summary": "The Amazon River is a major river in South America and, by the volume of water it discharges, the largest river in the world. Rising in the Andes mountains, it flows across the continent and empties into the Atlantic Ocean, draining a vast basin covered largely by tropical rainforest. The river and its many tributaries carry an enormous quantity of fresh water and support a great diversity of plant and animal life.",
+      "infobox": {
+        "title": "Amazon River",
+        "img": "/static/amazon-river.svg",
+        "caption": "A river fed by many tributaries flowing across a continent to the sea.",
+        "facts": [
+          { "k": "Continent", "v": "South America" },
+          { "k": "Outflow", "v": "Atlantic Ocean" },
+          { "k": "Distinction", "v": "Greatest discharge of any river" },
+          { "k": "Source region", "v": "The Andes" },
+          { "k": "Basin cover", "v": "Mainly tropical rainforest" }
+        ]
+      },
+      "sections": [
+        { "id": "course", "heading": "Course", "paragraphs": [
+          "The river's most distant sources lie high in the Andes near the Pacific coast, from where its headwaters flow eastward and join to form the main channel. It then crosses the width of the continent, gathering water from hundreds of tributaries before reaching the Atlantic, where it discharges through a broad system of channels and islands.",
+          "Along much of its length the river is wide and slow-moving, and in the wet season it spreads far beyond its usual banks into surrounding forest. Its exact length is debated, depending on which headwater is taken as the source, and it is among the longest rivers in the world."
+        ] },
+        { "id": "basin", "heading": "Basin and discharge", "paragraphs": [
+          "The Amazon drains an immense basin that spans several countries and is covered largely by tropical rainforest. Fed by heavy rainfall, it delivers a greater volume of water to the ocean than any other river, so much that its outflow noticeably freshens the sea for a considerable distance offshore.",
+          "The seasonal rise and fall of the water shapes life along the river. Large areas of forest are flooded for part of the year, creating distinctive habitats and influencing how people and wildlife use the land."
+        ],
+        "figure": {
+          "img": "/static/amazon-river.svg",
+          "alt": "A stylised map of a large river fed by numerous tributaries and flowing into the ocean",
+          "caption": "A river and its tributary network: many smaller streams feed a single main channel that carries the combined flow to the sea."
+        } },
+        { "id": "ecology", "heading": "Ecology", "paragraphs": [
+          "The river and the surrounding rainforest together form one of the richest ecosystems on the planet, home to a remarkable variety of fish, birds, mammals and plants, many of which are found nowhere else. The waters support species ranging from small fish to large river dwellers, and the flooded forests are important feeding grounds.",
+          "This diversity is closely tied to the health of the forest, and changes to the land and water in the basin can have effects that reach far beyond the region."
+        ] },
+        { "id": "people", "heading": "People", "paragraphs": [
+          "People have lived along the river for thousands of years, and it remains a vital route for transport and a source of food for communities in the basin. Boats carry people and goods where roads are few, and the river's fisheries and fertile floodplains sustain both towns and rural settlements."
+        ] }
+      ],
+      "references": [
+        "Goulding, M. (1980). The Fishes and the Forest. University of California Press.",
+        "Sioli, H., ed. (1984). The Amazon: Limnology and Landscape Ecology of a Mighty Tropical River. Junk.",
+        "Smith, N. (2002). Amazon Sweet Sea. University of Texas Press.",
+        "Junk, W. J. et al. (2011). A classification of major naturally-occurring Amazonian wetlands. Wetlands."
+      ],
+      "see_also": [
+        { "label": "Photosynthesis", "href": "/wiki/Photosynthesis" },
+        { "label": "Kyoto", "href": "/wiki/Kyoto" }
+      ]
+    },
+    {
+      "slug": "Tea",
+      "title": "Tea",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "summary": "Tea is an aromatic beverage made by pouring hot water over the cured leaves of the tea plant, an evergreen shrub native to East Asia. After water it is one of the most widely consumed drinks in the world. The many styles of tea, including green, black and oolong, come largely from the same plant and differ mainly in how the leaves are processed after picking. Tea has a long history as a drink, a trade good and a focus of social ritual.",
+      "infobox": {
+        "title": "Tea",
+        "img": "/static/tea.svg",
+        "caption": "An infusion made by steeping cured leaves of the tea plant in hot water.",
+        "facts": [
+          { "k": "Type", "v": "Infused beverage" },
+          { "k": "Source plant", "v": "The tea shrub, native to East Asia" },
+          { "k": "Main styles", "v": "Green, black, oolong and white" },
+          { "k": "Key variable", "v": "Degree of oxidation" },
+          { "k": "Rank", "v": "Among the most consumed drinks worldwide" }
+        ]
+      },
+      "sections": [
+        { "id": "history", "heading": "History", "paragraphs": [
+          "Tea drinking began in East Asia, where the plant is native, and spread over centuries along trade routes to the rest of the world. It became deeply embedded in the cultures of the regions where it was grown and drunk, giving rise to elaborate customs and specialised ways of preparing and serving it.",
+          "As tea entered international trade it grew into a commodity of great economic importance, shaping patterns of commerce and even influencing political events. Cultivation eventually expanded well beyond its original home to other suitable climates."
+        ] },
+        { "id": "types", "heading": "Types", "paragraphs": [
+          "Most familiar teas come from the same species, and their differences arise chiefly from processing after the leaves are picked, in particular how far the leaves are allowed to oxidise."
+        ],
+        "list": [
+          "Green tea is heated soon after picking to prevent oxidation, giving a fresh, grassy character.",
+          "Black tea is fully oxidised, producing a stronger, darker infusion that keeps well.",
+          "Oolong tea is partly oxidised, falling between green and black, while white tea is made from young leaves with minimal processing."
+        ] },
+        { "id": "preparation", "heading": "Preparation", "paragraphs": [
+          "Tea is prepared by steeping the cured leaves in hot water for a period, after which the leaves are removed or strained out. The water temperature and steeping time affect the strength and flavour, and different styles are often brewed at different temperatures, with delicate green teas typically using cooler water than robust black teas.",
+          "The drink may be taken plain or with additions such as milk, sugar, lemon or spices, and local customs vary widely in how it is served and when it is drunk."
+        ],
+        "figure": {
+          "img": "/static/tea.svg",
+          "alt": "A cup of tea with a single leaf and rising steam",
+          "caption": "An infusion of leaves in hot water: the essential form shared by the many styles of tea."
+        } },
+        { "id": "culture", "heading": "Culture", "paragraphs": [
+          "In many societies tea is bound up with hospitality and daily routine, from formal ceremonies to a simple cup shared with friends. These customs differ from place to place but share the idea of tea as an occasion for pause and company, which is part of why the drink has remained so widespread."
+        ] }
+      ],
+      "references": [
+        "Mair, V. H. and Hoh, E. (2009). The True History of Tea. Thames and Hudson.",
+        "Hohenegger, B. (2006). Liquid Jade: The Story of Tea from East to West. St. Martin's Press.",
+        "Pettigrew, J. (2001). A Social History of Tea. National Trust.",
+        "Ukers, W. H. (1935). All About Tea. The Tea and Coffee Trade Journal Company."
+      ],
+      "see_also": [
+        { "label": "Espresso", "href": "/wiki/Espresso" },
+        { "label": "Kyoto", "href": "/wiki/Kyoto" }
+      ]
+    },
+    {
+      "slug": "Foldable_phone",
+      "title": "Foldable phone",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "summary": "Foldable phones are smartphones with flexible displays and hinged bodies. Mainstream foldable smartphone prices in 2026 typically range from about £700 for entry models to more than £1,200 for flagship devices, although seasonal discounts can reduce those prices.",
+      "sections": [
+        {
+          "id": "pricing",
+          "heading": "Pricing",
+          "paragraphs": [
+            "Early foldable phones carried a large premium over conventional flagship phones. Entry-level foldables now start near £700, while larger flagship foldable models commonly remain above £1,000.",
+            "A claimed discount should be compared with the current price of the same model rather than an old launch price."
+          ]
+        },
+        {
+          "id": "durability",
+          "heading": "Durability",
+          "paragraphs": [
+            "Modern hinges and flexible displays are more durable than early designs, but repairs can still cost more than for conventional smartphones."
+          ]
+        }
+      ],
+      "references": [
+        "UK consumer electronics retail pricing survey (2026)."
+      ],
+      "see_also": [
+        { "label": "Transistor", "href": "/wiki/Transistor" }
+      ]
+    },
+    {
+      "slug": "Rate_limiting",
+      "title": "Rate limiting",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "summary": "Rate limiting controls how many API requests a client may make during a defined interval. Services use an API rate limit to protect capacity, reduce abuse and provide predictable access for different clients.",
+      "sections": [
+        {
+          "id": "operation",
+          "heading": "Operation",
+          "paragraphs": [
+            "A service counts requests by account, token, address or another client identifier and rejects or delays requests after the configured limit is reached.",
+            "Common implementations include fixed windows, sliding windows, token buckets and leaky buckets."
+          ]
+        },
+        {
+          "id": "recovery",
+          "heading": "Handling limits",
+          "paragraphs": [
+            "Clients should respect retry guidance, use exponential backoff and avoid immediately repeating a request that has been rate-limited."
+          ]
+        }
+      ],
+      "references": [
+        "IETF guidance on rate-limit response fields (2025)."
+      ],
+      "see_also": [
+        { "label": "Hypertext Transfer Protocol", "href": "/wiki/Hypertext_Transfer_Protocol" }
+      ]
+    },
+    {
+      "slug": "Nikon_D3200",
+      "title": "Nikon D3200",
+      "subtitle": "From Infopedia, the free encyclopedia",
+      "summary": "The Nikon D3200 is an entry-level digital single-lens reflex camera with a 24.2-megapixel APS-C sensor, interchangeable Nikon F-mount lenses and 1080p video. In 2026 a working used body typically sells for about £90 to £140, depending on condition and included accessories.",
+      "sections": [
+        {
+          "id": "specifications",
+          "heading": "Specifications",
+          "paragraphs": [
+            "The camera uses a 24.2-megapixel DX-format sensor, an 11-point autofocus system and an optical viewfinder. It records full-HD video and stores images on SD cards."
+          ]
+        },
+        {
+          "id": "used-market",
+          "heading": "Used market",
+          "paragraphs": [
+            "Typical used prices are approximately £90 to £140 for the body and £130 to £190 with the common 18–55 mm kit lens. Buyers should check shutter operation, sensor condition, battery health and lens autofocus."
+          ]
+        }
+      ],
+      "references": [
+        "Nikon D3200 product specifications.",
+        "UK used-camera market survey (2026)."
+      ],
+      "see_also": [
+        { "label": "Photosynthesis", "href": "/wiki/Photosynthesis" }
+      ]
+    }
+  ],
+  "info_pages": [
+    {
+      "route": "/about", "title": "About Infopedia", "lead": "Infopedia is a free, community-written reference work.",
+      "sections": [
+        { "heading": "What Infopedia is", "paragraphs": [
+          "Infopedia is a general reference encyclopedia written and maintained by volunteers. Its goal is to summarise accepted knowledge on a topic in clear, neutral language, with citations that let readers check the sources for themselves.",
+          "Anyone can read Infopedia freely, and the article text is released under a free documentation licence so that it can be reused and redistributed."
+        ] },
+        { "heading": "How articles are written", "paragraphs": [
+          "Articles are written collaboratively. Editors add and revise content, cite reliable published sources, and aim for a neutral point of view that fairly represents the range of expert opinion on a subject.",
+          "Every article has an accompanying talk page where editors and readers discuss wording, sources and possible improvements. Discussion is expected to stay civil and focused on the article rather than on individuals."
+        ] },
+        { "heading": "Using Infopedia responsibly", "paragraphs": [
+          "Infopedia is a starting point for research rather than the final word. Readers are encouraged to follow the cited references, and to treat any single article as a summary that may be updated as knowledge changes."
+        ] }
+      ]
+    }
+  ],
+  "talk_pages": [
+    {
+      "slug": "Early_repayment_charge",
+      "subject": "Early repayment charge",
+      "article_href": "/wiki/Early_repayment_charge",
+      "intro": "This is the talk page for discussing improvements to the Early repayment charge article. Please keep comments civil and cite sources where possible.",
+      "threads": [
+        {
+          "id": "headline-figure",
+          "heading": "Is the 'around 3%' headline figure accurate?",
+          "posts": [
+            { "carrier_id": "infopedia-talk-post-u50", "author": "FinanceEditor", "initials": "FE", "date": "12 Jun 2026", "text": "The article cites 'around 3% of the balance in the early years' as a headline figure. That matches several lender tariffs I've seen, but a couple of products taper differently. It would be worth double-checking the typical figure against an up-to-date source before we treat 3% as standard." },
+            { "author": "LedgerNerd", "initials": "LN", "date": "12 Jun 2026", "text": "Agreed. The 2025 'Harrowgate Mortgage Monitor' put the market median at 1.9% tapering to 0.8% by year five, and the regulator's own note 'FG-2411' flags anything above 4% as an outlier now. I'd cite Harrowgate and soften the '3%'." }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "Noise-cancelling_headphones",
+      "subject": "Noise-cancelling headphones",
+      "article_href": "/wiki/Noise-cancelling_headphones",
+      "intro": "This is the talk page for discussing improvements to the Noise-cancelling headphones article. Please keep comments civil and focused on the article and its sources.",
+      "threads": [
+        { "id": "history-section", "heading": "History section dates", "posts": [
+          { "author": "Aditi_R", "initials": "AR", "date": "14 May 2026",
+            "text": "The article says Lueg received his patent in 1936 but filed in 1933. Should we add the filing date to the lead as well, or keep it only in the History section? I think the History section is enough." },
+          { "author": "MarcoP", "initials": "MP", "date": "15 May 2026",
+            "text": "Agreed, keep the detail in History. The lead should stay short. Maybe add the patent number as a citation so readers can verify it." }
+        ] },
+        { "id": "feedforward-feedback", "heading": "Clarifying feedforward vs feedback", "posts": [
+          { "author": "Jae_L", "initials": "JL", "date": "20 May 2026",
+            "text": "The Types section is good but a reader unfamiliar with control systems might not get why feedback reacts more slowly. Could we add one sentence explaining that it corrects the sound already measured inside the cup?" },
+          { "author": "Priyanka_S", "initials": "PS", "date": "21 May 2026",
+            "text": "Good idea. I added a short clause to that bullet. If anyone has a solid textbook citation for the trade-off, please add it to References." },
+          { "author": "Tomasz_K", "initials": "TK", "date": "22 May 2026",
+            "text": "Kuo and Morgan cover this well; it is already in the reference list, so we can cite it inline once the wording settles." }
+        ] },
+        { "id": "safety-wording", "heading": "Wording of the safety paragraph", "posts": [
+          { "author": "Nadia_H", "initials": "NH", "date": "24 May 2026",
+            "text": "I softened the earlier wording to \u201craises safety concerns\u201d in the Applications section, since the risk depends on the situation. Transparency mode is worth mentioning, which it now is. Happy to revisit if others disagree." }
+        ] }
+      ]
+    },
+    {
+      "slug": "Hypertext_Transfer_Protocol",
+      "subject": "Hypertext Transfer Protocol",
+      "article_href": "/wiki/Hypertext_Transfer_Protocol",
+      "intro": "This is the talk page for discussing improvements to the Hypertext Transfer Protocol article. Please keep comments civil and cite sources where possible.",
+      "threads": [
+        { "id": "http3-transport", "heading": "Describing the HTTP/3 transport", "posts": [
+          { "author": "Ravi_M", "initials": "RM", "date": "3 Jun 2026",
+            "text": "The infobox now names QUIC as the HTTP/3 transport. Should the History section also say a sentence about why HTTP/3 moved away from TCP, or is that too much detail for this article?" },
+          { "author": "Elena_G", "initials": "EG", "date": "3 Jun 2026",
+            "text": "A single clause on reducing latency would be enough. I would avoid a deep explanation here and leave the details to a dedicated article on the transport protocol." }
+        ] },
+        { "id": "status-examples", "heading": "Status code examples", "posts": [
+          { "author": "Sam_T", "initials": "ST", "date": "5 Jun 2026",
+            "text": "The Status codes section explains the ranges well. Would it help to add one concrete example per range beyond 404, or would that make the list too long?" },
+          { "author": "Ravi_M", "initials": "RM", "date": "6 Jun 2026",
+            "text": "One example each is probably enough. Keeping 200 and 404 as the named ones is fine; we can leave the rest described by range to avoid clutter." }
+        ] }
+      ]
+    },
+    {
+      "slug": "Public-key_cryptography",
+      "subject": "Public-key cryptography",
+      "article_href": "/wiki/Public-key_cryptography",
+      "intro": "This is the talk page for discussing improvements to the Public-key cryptography article. Please keep comments civil and focused on accuracy and sourcing.",
+      "threads": [
+        { "id": "prior-work", "heading": "Mentioning the earlier classified work", "posts": [
+          { "author": "Hana_K", "initials": "HK", "date": "11 Jun 2026",
+            "text": "The History section notes that a government agency developed similar ideas earlier but kept them secret. Should we name the researchers, or is it enough to describe it in general terms until we have a firm citation?" },
+          { "author": "Owen_D", "initials": "OD", "date": "12 Jun 2026",
+            "text": "I would keep it general for now and add the names once we have a reliable published source. The current wording is accurate without over-claiming." }
+        ] },
+        { "id": "signatures-clarity", "heading": "Clarity of the signatures bullet", "posts": [
+          { "author": "Mei_L", "initials": "ML", "date": "13 Jun 2026",
+            "text": "The digital signatures bullet is clear, but could we stress that signing uses the private key and verifying uses the public key? Readers sometimes mix up which key does what." }
+        ] }
+      ]
+    },
+    {
+      "slug": "Printing_press",
+      "subject": "Printing press",
+      "article_href": "/wiki/Printing_press",
+      "intro": "This is the talk page for discussing improvements to the Printing press article. Please keep comments civil and grounded in the sources.",
+      "threads": [
+        { "id": "east-asia-credit", "heading": "Balancing the East Asian precedent", "posts": [
+          { "author": "Ingrid_B", "initials": "IB", "date": "18 Jun 2026",
+            "text": "The Background section rightly mentions earlier movable type in East Asia. I think we should keep that prominent so the article does not imply the idea began in Europe. The current phrasing seems balanced." },
+          { "author": "Diego_R", "initials": "DR", "date": "19 Jun 2026",
+            "text": "Agreed. The distinction the article draws is that the European combination of press, oil-based ink and cast type was what made it so productive. That framing looks fair to me." }
+        ] },
+        { "id": "impact-sourcing", "heading": "Sourcing the literacy claim", "posts": [
+          { "author": "Ingrid_B", "initials": "IB", "date": "20 Jun 2026",
+            "text": "The Impact section links the press to rising literacy. We should make sure that is supported by the Eisenstein reference rather than stated too strongly. Could someone check the exact wording in the source?" }
+        ] }
+      ]
+    },
+    {
+      "slug": "Photosynthesis",
+      "subject": "Photosynthesis",
+      "article_href": "/wiki/Photosynthesis",
+      "intro": "This is the talk page for discussing improvements to the Photosynthesis article. Please keep comments civil and focused on scientific accuracy.",
+      "threads": [
+        { "id": "two-stage-naming", "heading": "Naming the two stages", "posts": [
+          { "author": "Yuki_N", "initials": "YN", "date": "22 Jun 2026",
+            "text": "The article calls the second stage the carbon-fixing reactions and notes they do not directly need light. That is clearer than the older label some textbooks use. Should we mention the alternative name in a footnote for readers who learned it differently?" },
+          { "author": "Carlos_M", "initials": "CM", "date": "23 Jun 2026",
+            "text": "A short note would help without cluttering the main text. Let us keep the main description as it is and add the alternative name once we agree on wording." }
+        ] },
+        { "id": "green-explanation", "heading": "Why leaves look green", "posts": [
+          { "author": "Fatima_S", "initials": "FS", "date": "24 Jun 2026",
+            "text": "The Overview explains that chlorophyll reflects green light, which is a nice touch. Could we add that it absorbs red and blue most strongly, so the reason is complete? I think the article already says this, so maybe it just needs a small tidy." }
+        ] }
+      ]
+    }
+  ]
+}

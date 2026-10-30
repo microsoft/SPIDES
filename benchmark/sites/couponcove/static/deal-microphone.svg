@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="USB microphone">
+  <rect width="240" height="200" fill="#fdeef6"/>
+  <rect x="102" y="40" width="36" height="70" rx="18" fill="#d6266f"/>
+  <g stroke="#fdeef6" stroke-width="3"><line x1="108" y1="54" x2="132" y2="54"/><line x1="108" y1="66" x2="132" y2="66"/><line x1="108" y1="78" x2="132" y2="78"/></g>
+  <path d="M88 100a32 32 0 0 0 64 0" fill="none" stroke="#8f1a4b" stroke-width="6"/>
+  <line x1="120" y1="132" x2="120" y2="156" stroke="#8f1a4b" stroke-width="6"/>
+  <rect x="98" y="156" width="44" height="10" rx="5" fill="#8f1a4b"/>
+</svg>

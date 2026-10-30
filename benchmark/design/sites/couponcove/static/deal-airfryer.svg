@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Digital air fryer">
+  <rect width="240" height="200" fill="#fff1ec"/>
+  <path d="M78 66 h84 a10 10 0 0 1 10 10 v78 a14 14 0 0 1-14 14 H82 a14 14 0 0 1-14-14 V76 a10 10 0 0 1 10-10 z" fill="#e8663a"/>
+  <rect x="86" y="82" width="68" height="30" rx="6" fill="#2a2a2a"/>
+  <circle cx="102" cy="97" r="6" fill="#ff9d4d"/>
+  <rect x="116" y="93" width="30" height="8" rx="4" fill="#ff9d4d"/>
+  <rect x="86" y="122" width="68" height="34" rx="6" fill="#c74e28"/>
+  <rect x="104" y="150" width="32" height="8" rx="4" fill="#8f3618"/>
+</svg>

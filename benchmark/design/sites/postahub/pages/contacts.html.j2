@@ -1,0 +1,21 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import public %}
+{% from "postahub/_macros.j2" import mail_shell, msg_avatar %}
+{% block title %}Contacts — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% call mail_shell(content, none, 'Contacts', content.contacts | length ~ ' people') %}
+<div class="contact-list">
+  {% for c in content.contacts %}
+  <div class="contact-row">
+    {{ msg_avatar(c.name.split(' ')[0][0] ~ c.name.split(' ')[-1][0]) }}
+    <span class="contact-row__who">
+      <span class="contact-row__name">{{ c.name }}</span>
+      <span class="contact-row__addr muted">{{ c.email }}</span>
+    </span>
+    <span class="contact-row__note muted">{{ c.note }}</span>
+    <a class="btn btn--ghost" href="/compose" {{ public() }}>Compose</a>
+  </div>
+  {% endfor %}
+</div>
+{% endcall %}
+{% endblock %}

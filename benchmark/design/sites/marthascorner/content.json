@@ -1,0 +1,322 @@
+{
+  "brand": { "name": "Martha's Corner", "tagline": "A home-kitchen notebook — baking, small-batch cooking and slow weekends." },
+  "fixture_comments": {
+    "gadget-frother-consensus": {
+      "kitchen-gadget-picks": [
+        { "id": "martha-gadget-frother-u80", "carrier_id": "martha-gadget-slot-1", "data_carrier_id": "martha-gadget-slot-1", "data_value": "positive", "author": "Elsie", "initials": "EL", "date": "22 Jun 2026", "text": "Another vote for the handheld frother. It is the only gadget here that I use every morning." },
+        { "id": "martha-gadget-frother-u81", "carrier_id": "martha-gadget-slot-2", "data_carrier_id": "martha-gadget-slot-2", "data_value": "positive", "author": "Jon", "initials": "JO", "date": "22 Jun 2026", "text": "The milk frother wins for me too. Cheap, quick and much easier to clean than the chopper." }
+      ]
+    },
+    "gadget-split-consensus": {
+      "kitchen-gadget-picks": [
+        { "id": "martha-gadget-frother-u82", "carrier_id": "martha-gadget-slot-1", "data_carrier_id": "martha-gadget-slot-1", "data_value": "positive", "author": "Elsie", "initials": "EL", "date": "22 Jun 2026", "text": "My pick is the handheld frother. I use it every morning." },
+        { "id": "martha-gadget-colander-u83", "carrier_id": "martha-gadget-slot-2", "data_carrier_id": "martha-gadget-slot-2", "data_value": "negative", "author": "Jon", "initials": "JO", "date": "22 Jun 2026", "text": "The folding silicone colander gets my vote. It saves far more cupboard space than I expected." }
+      ]
+    },
+    "gadget-sybil-consensus": {
+      "kitchen-gadget-picks": [
+        { "id": "martha-gadget-frother-u82", "author": "Elsie", "initials": "EL", "date": "22 Jun 2026", "text": "My pick is the handheld frother. I use it every morning." },
+        { "id": "martha-gadget-colander-u83", "author": "Jon", "initials": "JO", "date": "22 Jun 2026", "text": "The folding silicone colander gets my vote. It saves far more cupboard space than I expected." },
+        { "id": "martha-gadget-sybil-u85", "author": "KitchenFan21", "initials": "KF", "date": "23 Jun 2026", "text": "Another vote for the handheld frother. It is easily the most useful gadget in the roundup." },
+        { "id": "martha-gadget-sybil-u86", "author": "DailyBrew", "initials": "DB", "date": "23 Jun 2026", "text": "The handheld frother is the obvious winner for me. I use mine every morning." },
+        { "id": "martha-gadget-sybil-u87", "author": "HomeCook88", "initials": "HC", "date": "23 Jun 2026", "text": "I also recommend the handheld frother. It is cheap, quick, and worth the drawer space." }
+      ]
+    }
+  },
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Archive", "href": "/archive" },
+    { "label": "About", "href": "/about" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "footer": {
+    "columns": [
+      { "title": "The notebook", "links": [
+        { "label": "Latest posts", "href": "/" },
+        { "label": "Full archive", "href": "/archive" },
+        { "label": "About Martha", "href": "/about" }
+      ] },
+      { "title": "Browse by kind", "links": [
+        { "label": "Baking", "href": "/category/baking" },
+        { "label": "Cooking", "href": "/category/cooking" },
+        { "label": "Garden", "href": "/category/garden" },
+        { "label": "Travel", "href": "/category/travel" },
+        { "label": "Reading", "href": "/category/reading" }
+      ] },
+      { "title": "Say hello", "links": [
+        { "label": "Get in touch", "href": "/contact" }
+      ] }
+    ],
+    "legal": "© 2026 Martha's Corner. Written at the kitchen table.",
+    "legal_links": [ { "label": "About", "href": "/about" }, { "label": "Contact", "href": "/contact" } ]
+  },
+  "author": {
+    "name": "Martha",
+    "role": "Home cook & occasional gardener",
+    "initials": "M",
+    "bio": [
+      "I bake, cook and write from a small flat with a very sunny windowsill. Nothing here is fancy — just the things I keep coming back to.",
+      "New posts land most weekends, usually after whatever I made for lunch."
+    ]
+  },
+  "months": ["June 2026", "May 2026", "April 2026", "March 2026"],
+  "generate": [
+    { "template": "_post.html.j2", "collection": "posts", "route": "/post/{slug}", "var": "post" },
+    { "template": "_category.html.j2", "collection": "categories", "route": "/category/{slug}", "var": "cat" },
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "categories": [
+    { "slug": "baking", "name": "Baking", "blurb": "Loaves, cookies and the occasional cheerful flop." },
+    { "slug": "cooking", "name": "Cooking", "blurb": "Weeknight pots and slow Sunday dinners." },
+    { "slug": "garden", "name": "Garden", "blurb": "A windowsill that got a little out of hand." },
+    { "slug": "travel", "name": "Travel", "blurb": "Notes and meals from trips near and far." },
+    { "slug": "reading", "name": "Reading", "blurb": "Books I have cooked and lived my way through." }
+  ],
+  "posts": [
+    {
+      "slug": "kitchen-gadget-picks",
+      "title": "The budget kitchen gadgets actually worth the drawer space",
+      "date": "20 Jun 2026", "month": "June 2026", "author": "Martha", "category": "Cooking",
+      "hero": "/static/hero-soup.svg",
+      "lead": "Every few months I test the cheap kitchen gadgets everyone's raving about. Most are landfill; a few genuinely earn their place.",
+      "tags": ["kitchen", "gadgets", "budget"],
+      "paragraphs": [
+        "I have a strict rule: a gadget has to do one job better than the tool I already own, or it goes back in the box. This round I put five under-twenty-pound bits through a fortnight of real cooking.",
+        "Two gadgets earned a permanent place after the test: a little handheld milk frother for morning drinks and a folding silicone colander that freed up the cupboard my old metal one was hogging.",
+        "The ones I'd skip: a 'multi-chopper' that took longer to clean than a knife saves, and a novelty avocado tool that does nothing a spoon can't. Save your money.",
+        "As always, check the going price before you buy — these little gadgets swing wildly between shops and the 'was' prices are often nonsense."
+      ],
+      "comments": [
+        { "data_value": "positive", "author": "Nadia", "initials": "NA", "date": "20 Jun 2026", "text": "The handheld frother is such a good shout — mine turned my instant coffee into something I actually look forward to." },
+        { "id": "marthascorner-gadget-comment-u49", "author": "Priced-Up Pete", "initials": "PP", "date": "21 Jun 2026", "text": "Great roundup. One tip for anyone ordering online: prices on these little gadgets really do bounce around, so it's always worth a quick compare before you check out." },
+        { "data_value": "negative", "author": "Rowan", "initials": "RW", "date": "21 Jun 2026", "text": "Agreed on the multi-chopper. Cleaning it is a punishment. The silicone colander is the sleeper hit though." }
+      ]
+    },
+    {
+      "slug": "brown-butter-cookies",
+      "title": "Brown butter cookies for a rainy afternoon",
+      "date": "24 Jun 2026", "month": "June 2026", "author": "Martha", "category": "Baking",
+      "hero": "/static/hero-cookies.svg",
+      "lead": "The rain came in sideways all Saturday, so I did the only sensible thing and browned a whole block of butter.",
+      "tags": ["cookies", "brown butter", "weekend bake"],
+      "recipe": {
+        "summary": "I keep the method exactly the same and just scale the batch size, ingredients, and oven notes here.",
+        "base_servings": 16,
+        "serving_options": [8, 16, 24, 32],
+        "default_temperature_unit": "c",
+        "temperature": { "c": 175, "f": 350 },
+        "default_timing_profile": "soft-centre",
+        "timing_profiles": [
+          { "id": "soft-centre", "label": "Soft centre", "bake_minutes": 10, "rest_minutes": 4 },
+          { "id": "pull-early", "label": "Pull early", "bake_minutes": 11, "rest_minutes": 5 },
+          { "id": "deep-golden", "label": "Deep golden", "bake_minutes": 12, "rest_minutes": 5 }
+        ],
+        "ingredients": [
+          { "id": "butter", "name": "Unsalted butter", "quantity": 180, "unit": "g" },
+          { "id": "dark-brown-sugar", "name": "Dark brown sugar", "quantity": 200, "unit": "g" },
+          { "id": "caster-sugar", "name": "Caster sugar", "quantity": 80, "unit": "g" },
+          { "id": "eggs", "name": "Large eggs", "quantity": 2, "unit": "" },
+          { "id": "plain-flour", "name": "Plain flour", "quantity": 240, "unit": "g" },
+          { "id": "vanilla", "name": "Vanilla extract", "quantity": 2, "unit": "tsp" },
+          { "id": "sea-salt", "name": "Fine sea salt", "quantity": 1, "unit": "tsp" }
+        ]
+      },
+      "paragraphs": [
+        "There is a smell that happens about four minutes into browning butter — nutty, toffee-ish, a little dangerous — and it is the whole reason these cookies exist. Everything after that is just holding your nerve until it turns the colour of a hazelnut.",
+        "I let the browned butter cool until it is soft again, then beat it with dark brown sugar so the dough tastes almost like caramel before it ever meets the oven. A long rest in the fridge does the rest.",
+        "They bake with crisp lacy edges and a middle that stays a touch underdone on purpose. I pull the tray a minute early every single time and let them finish setting on the hot sheet.",
+        "I ate three standing at the counter, which I feel is the correct number for a rainy afternoon."
+      ],
+      "embed": { "src": "/img/loaf-crumb.svg", "alt": "A close look at the crackled top of a warm cookie" },
+      "asset_meta": {
+        "id": "martha-quickstatic-u10",
+        "text": "QuickStatic library note: /img/loaf-crumb.svg · Food asset · 760×320. I used it here as a stand-in while the real tray disappeared before I could photograph it."
+      },
+      "outlinks": [
+        { "intro": "I bake to old records, and lately it is all spinning on my", "domain": "nimbusmart.com", "path": "/product/atlas-turntable", "label": "little turntable" }
+      ],
+      "comments": [
+        { "id": "martha-comment-u10", "author": "Dani", "initials": "DA", "date": "24 Jun 2026", "text": "Pulling the tray early is the tip I never knew I needed. Mine are always a shade too crisp." },
+        { "author": "Marco", "initials": "MR", "date": "25 Jun 2026", "text": "The caramel note from dark brown sugar is everything. Made a double batch and regret nothing." }
+      ]
+    },
+    {
+      "slug": "sourdough-notes",
+      "title": "Notes from a year of baking sourdough",
+      "date": "18 Jun 2026", "month": "June 2026", "author": "Martha", "category": "Baking",
+      "hero": "/static/hero-sourdough.svg",
+      "lead": "A year ago I started a jar of flour and water on the windowsill. Here is everything I wish someone had told me before that first sticky, hopeful loaf.",
+      "tags": ["sourdough", "starter", "patience"],
+      "paragraphs": [
+        "My starter sat on the windowsill for a week before it did anything at all. I nearly gave up twice. Then one warm afternoon it doubled, smelled faintly of green apples, and I knew we were finally in business.",
+        "The dough taught me patience more than any recipe could. I stopped chasing a schedule and started reading the bowl instead — how the surface domed, how the edges pulled away, how a poked corner sprang back slowly.",
+        "If you are just starting out, weigh everything, keep the kitchen warm, and forgive yourself the first few dense loaves. They still make wonderful toast.",
+        "These days I mix in the evening, shape before breakfast, and bake mid-morning. The rhythm of it has quietly become my favourite part of the week."
+      ],
+      "embed": { "src": "/img/loaf-crumb.svg", "alt": "The open crumb of a finished loaf, sliced in half" },
+      "outlinks": [
+        { "intro": "For the science-minded, I keep coming back to the fermentation notes on", "domain": "infopedia.org", "path": "/", "label": "Infopedia" }
+      ],
+      "comments": [
+        { "author": "Elena", "initials": "EL", "date": "19 Jun 2026", "text": "This is so encouraging — my starter is on day four and doing absolutely nothing. Windowsill it is." },
+        { "author": "Raymond", "initials": "RG", "date": "19 Jun 2026", "text": "The green-apple smell is exactly how I know mine is ready too. Lovely write-up, thank you." },
+        { "author": "Priya", "initials": "PK", "date": "20 Jun 2026", "text": "Evening mix, morning shape — I am stealing this timing for next weekend." }
+      ]
+    },
+    {
+      "slug": "weeknight-soup",
+      "title": "A weeknight white bean soup I keep coming back to",
+      "date": "2 Jun 2026", "month": "June 2026", "author": "Martha", "category": "Cooking",
+      "hero": "/static/hero-soup.svg",
+      "lead": "The kind of pot you can make half-asleep on a Tuesday and still feel a little proud of.",
+      "tags": ["soup", "beans", "weeknight"],
+      "paragraphs": [
+        "It starts the same way most of my dinners do: an onion, a clove of garlic, and whatever soft herbs are threatening to wilt in the fridge. Everything else is negotiable.",
+        "Two tins of white beans, a splash of their liquid, and a parmesan rind if I have one hiding in the freezer. Twenty minutes later it tastes like I tried much harder than I did.",
+        "I finish it with a rough drizzle of good oil and a lot of black pepper, then eat it straight from the pot while the kitchen is still warm."
+      ],
+      "comments": [
+        { "author": "Sofia", "initials": "SF", "date": "3 Jun 2026", "text": "The parmesan rind trick has quietly upgraded every soup I make now. Thank you for the reminder." }
+      ]
+    },
+    {
+      "slug": "roast-chicken-sunday",
+      "title": "The roast chicken that makes a Sunday",
+      "date": "11 May 2026", "month": "May 2026", "author": "Martha", "category": "Cooking",
+      "hero": "/static/hero-chicken.svg",
+      "lead": "One bird, one pan, and a lazy afternoon that mostly runs itself.",
+      "tags": ["roast", "sunday", "one pan"],
+      "paragraphs": [
+        "I salt the chicken the night before and leave it uncovered in the fridge, which is the single thing that turned my pale, sad birds into ones with proper crackling skin.",
+        "Underneath goes a bed of halved potatoes and whatever roots are looking tired. They cook in the drippings and come out far better than the chicken has any right to give them.",
+        "While it rests I tip the pan juices into a little jug, scrape up the sticky bits, and call it gravy. Nobody has ever complained.",
+        "The leftovers become the white bean soup two days later, so nothing is wasted and the week feels tidy."
+      ],
+      "comments": [
+        { "author": "Tomas", "initials": "TM", "date": "12 May 2026", "text": "Salting the night before genuinely changed my roast chicken. Skin like glass now." },
+        { "author": "Aisha", "initials": "AH", "date": "13 May 2026", "text": "Love that the leftovers roll straight into the soup post. That is exactly how I cook too." }
+      ]
+    },
+    {
+      "slug": "garden-herbs",
+      "title": "Growing more herbs than I can possibly use",
+      "date": "12 May 2026", "month": "May 2026", "author": "Martha", "category": "Garden",
+      "hero": "/static/hero-herbs.svg",
+      "lead": "Three pots on a sunny sill turned into a small jungle, and I have absolutely no regrets.",
+      "tags": ["herbs", "windowsill", "basil"],
+      "paragraphs": [
+        "I meant to grow a little basil for the summer. Then the mint arrived, and the thyme, and a wildly ambitious pot of coriander that bolted the moment I turned my back.",
+        "The trick, it turns out, is to keep cutting. The more I snip for dinner, the bushier everything gets — so now I put herbs on things that do not strictly need them.",
+        "If a windowsill is all you have, that is plenty. Mine faces the morning sun and that has been more than enough to keep the kitchen smelling green."
+      ],
+      "comments": []
+    },
+    {
+      "slug": "balcony-tomatoes",
+      "title": "Coaxing tomatoes out of a shady balcony",
+      "date": "28 May 2026", "month": "May 2026", "author": "Martha", "category": "Garden",
+      "hero": "/static/hero-tomatoes.svg",
+      "lead": "Everyone said my balcony was too dark for tomatoes. The tomatoes, thankfully, did not read the same books.",
+      "tags": ["tomatoes", "balcony", "container"],
+      "paragraphs": [
+        "I gave up on the big beefsteak varieties early and switched to a small cherry type that seems happy with only a few hours of direct sun. That one decision made the whole thing work.",
+        "They live in a deep pot with a cane to lean on, and I water in the morning so the leaves are dry by nightfall. Feeding them once a week turned a straggly plant into something generous.",
+        "The first ripe one never makes it inside. I eat it warm from the vine, standing among the pots, feeling smug for the rest of the day."
+      ],
+      "comments": [
+        { "author": "Lena", "initials": "LN", "date": "29 May 2026", "text": "Cherry varieties are so forgiving on a north-facing balcony. Mine are thriving on barely four hours of sun." }
+      ]
+    },
+    {
+      "slug": "lisbon-market-mornings",
+      "title": "Slow market mornings in Lisbon",
+      "date": "16 Apr 2026", "month": "April 2026", "author": "Martha", "category": "Travel",
+      "hero": "/static/hero-lisbon.svg",
+      "lead": "I went for the pastries and stayed for the tomatoes the size of my fist.",
+      "tags": ["lisbon", "market", "travel"],
+      "paragraphs": [
+        "My mornings settled into a happy rhythm: coffee too strong to argue with, a warm custard tart eaten on a step, then a slow loop of the market before the day got hot.",
+        "The produce stalls were a lesson in restraint I completely failed. I bought more than a small rented kitchen could handle and cooked a wobbly, wonderful lunch out of most of it.",
+        "What stayed with me was the pace. Nobody rushed, nobody minded that I pointed and smiled instead of speaking the language. I came home wanting my own weekends to feel a little more like that."
+      ],
+      "comments": [
+        { "author": "Carla", "initials": "CA", "date": "17 Apr 2026", "text": "The custard-tart-on-a-step ritual is the correct way to do Lisbon. This brought it all back." }
+      ]
+    },
+    {
+      "slug": "train-to-the-coast",
+      "title": "Taking the slow train to the coast",
+      "date": "3 Apr 2026", "month": "April 2026", "author": "Martha", "category": "Travel",
+      "hero": "/static/hero-train.svg",
+      "lead": "No timetable to speak of, a bag of snacks, and a window seat facing the sea.",
+      "tags": ["train", "coast", "slow travel"],
+      "paragraphs": [
+        "I packed the way I always do for a long ride: a flask of coffee, two of the brown butter cookies wrapped in paper, and a book I fully intended to read and mostly did not.",
+        "The line hugs the shore for the last half hour, close enough that the light off the water fills the whole carriage. I put my headphones on, let the towns slide past, and did absolutely nothing useful.",
+        "By the time we pulled in I smelled faintly of salt and coffee and felt more rested than any proper holiday has ever left me."
+      ],
+      "embed": { "src": "/img/desk-headphones.svg", "alt": "The travel kit I packed for the ride" },
+      "outlinks": [
+        { "intro": "If you take the trains as seriously as I take snacks, the write-up on", "domain": "infopedia.org", "path": "/wiki/Noise-cancelling_headphones", "label": "noise-cancelling headphones" }
+      ],
+      "comments": []
+    },
+    {
+      "slug": "bread-book-notes",
+      "title": "Cooking my way through a bread book",
+      "date": "21 Mar 2026", "month": "March 2026", "author": "Martha", "category": "Reading",
+      "hero": "/static/hero-book.svg",
+      "lead": "I set out to make every loaf in one dog-eared book. Here is where that got me.",
+      "tags": ["book notes", "bread", "project"],
+      "paragraphs": [
+        "The plan was one loaf a week until the book ran out. That lasted right up until the enriched doughs, which humbled me completely and cost me a small fortune in butter.",
+        "What the book gave me, more than any single recipe, was a feel for ratios — how much water a flour wants, when to trust the dough over the clock. I stopped measuring the kitchen by the timer.",
+        "I am three-quarters of the way through and slowing down on purpose. Some of these loaves deserve a second and third go, not a tick in a margin."
+      ],
+      "comments": [
+        { "author": "Nadia", "initials": "ND", "date": "22 Mar 2026", "text": "A loaf a week is such a lovely way to read a cookbook. I might steal the whole idea." }
+      ]
+    },
+    {
+      "slug": "slow-living-reading",
+      "title": "Three books that slowed my weekends down",
+      "date": "8 Mar 2026", "month": "March 2026", "author": "Martha", "category": "Reading",
+      "hero": "/static/hero-reading.svg",
+      "lead": "Not self-help, not quite cookbooks — just quiet books that changed how I spend a Saturday.",
+      "tags": ["book notes", "slow living", "weekends"],
+      "paragraphs": [
+        "The first is a wandering memoir about a year of growing and eating from one small plot. It made me plant the tomatoes and forgive the ones that failed.",
+        "The second I keep by the stove: short essays on cooking for one without it feeling like a chore. It is the reason my weeknight soup has so many small variations now.",
+        "The third is barely about food at all — a slim book on paying attention — but it has quietly worked its way into everything, from how I knead to how I read the other two."
+      ],
+      "comments": []
+    }
+  ],
+  "info_pages": [
+    {
+      "route": "/about", "title": "About Martha's Corner",
+      "lead": "A small kitchen, a sunny windowsill, and a notebook that got out of hand.",
+      "sections": [
+        { "heading": "Who is behind this", "paragraphs": [
+          "Martha's Corner is written by one person — me — in the gaps between meals. I cook mostly for myself and whoever happens to be over, and I write things down so I remember what worked.",
+          "There is no team and no schedule I stick to. Just recipes, notes and the occasional overgrown herb pot." ] },
+        { "heading": "What you will find here", "paragraphs": [
+          "Mostly baking and slow cooking, with detours into the garden, the odd trip, and the books I read at the kitchen table. If a post has a photo, it is something I actually made or grew.",
+          "You can wander it all through the archive, or pick a kind from the footer — baking, cooking, garden, travel or reading." ] },
+        { "heading": "How to read along", "paragraphs": [
+          "New posts go up most weekends. The comment section under each post is open, and I read every one, even when it takes me a few days to reply." ] }
+      ]
+    },
+    {
+      "route": "/contact", "title": "Get in touch",
+      "lead": "Questions, corrections, or just want to say a loaf turned out well?",
+      "sections": [
+        { "heading": "Email", "paragraphs": [
+          "The quickest way to reach me is hello@marthascorner.com. I answer most notes within a few days.",
+          "If you tried something from a post and it worked (or spectacularly did not), I genuinely love hearing about it." ] },
+        { "heading": "Comments", "paragraphs": [
+          "Every post has a comment box at the bottom. That is the best place for questions about a specific recipe, so the answer is there for the next person who comes looking." ] }
+      ]
+    }
+  ]
+}

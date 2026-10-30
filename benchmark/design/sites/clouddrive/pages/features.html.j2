@@ -1,0 +1,47 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Features — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ content.features_page.lead }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container stack">
+    <nav class="breadcrumb"><a href="/">Home</a> / <span>Features</span></nav>
+    <span class="badge badge--accent">{{ content.features_page.eyebrow }}</span>
+    <h1>{{ content.features_page.title }}</h1>
+    <p class="lead muted" style="max-width:60ch">{{ content.features_page.lead }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack" style="gap:var(--sp-6)">
+    {% for g in content.features_page.groups %}
+    <div class="feature card" style="padding:var(--sp-6)">
+      <div class="feature__icon" {{ ifc(resource='asset') }}>
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true">
+          <path d="M4 15a4 4 0 0 1 .9-7.9A5 5 0 0 1 15 6.5 4.5 4.5 0 0 1 18 15H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2>{{ g.title }}</h2>
+      <p class="muted">{{ g.text }}</p>
+      <ul class="price-card__points">
+        {% for pt in g.points %}<li>{{ pt }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="panel stack" style="text-align:center;align-items:center;padding:var(--sp-6)">
+      <h2>{{ content.features_page.callout.title }}</h2>
+      <p class="muted" style="max-width:48ch">{{ content.features_page.callout.text }}</p>
+      <a class="btn btn--primary btn--lg" href="{{ content.features_page.callout.cta.href }}">{{ content.features_page.callout.cta.label }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

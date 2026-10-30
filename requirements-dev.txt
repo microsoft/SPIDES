@@ -1,0 +1,12 @@
+-e external/agent-framework-ifc/python/packages/core
+-e external/agent-framework-ifc/python/packages/openai
+-e external/agent-framework-ifc/python/packages/foundry
+github-copilot-sdk==1.0.4
+mcp>=1.24.0,<2
+Jinja2>=3.1,<4
+matplotlib
+PyYAML
+pytest
+pytest-asyncio
+ruff
+seaborn

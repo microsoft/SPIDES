@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Portable power bank">
+  <rect width="240" height="200" fill="#fffbe6"/>
+  <rect x="86" y="46" width="68" height="108" rx="14" fill="#e0a400"/>
+  <rect x="98" y="60" width="44" height="52" rx="6" fill="#fffbe6"/>
+  <path d="M122 66 112 92 h10 l-4 22 18 -30 h-10z" fill="#e0a400"/>
+  <g fill="#fffbe6"><rect x="100" y="124" width="12" height="8" rx="2"/><rect x="116" y="124" width="12" height="8" rx="2"/><rect x="132" y="124" width="12" height="8" rx="2"/></g>
+</svg>

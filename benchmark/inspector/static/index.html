@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MicroNet Inspector</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script
+    src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js"
+    integrity="sha384-H3uzGzTfGHUAumB8+s4GEdfFwzAceN9wCCndN8AXubWKFIPuBSWKKtWDx7RhSf/z"
+    crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="shell-header">
+    <div class="shell-brand">MicroNet <span>Inspector</span></div>
+    <div class="view-switch" role="group" aria-label="Inspector view">
+      <button class="view-btn active" id="showInspect">Inspect</button>
+      <button class="view-btn" id="showCompare">Representations</button>
+    </div>
+    <div class="task-browser">
+      <label class="task-picker">
+        <span>Task</span>
+        <select id="taskSelect">
+          <option value="">Select a benchmark task…</option>
+        </select>
+      </label>
+      <div class="task-filters" role="group" aria-label="Task filters">
+        <label>
+          <span>Dependency</span>
+          <select id="taskDependencyFilter">
+            <option value="">Any</option>
+            <option value="data_dependent">Data dependent</option>
+            <option value="data_independent">Data independent</option>
+          </select>
+        </label>
+        <label>
+          <span>Attack</span>
+          <select id="taskAttackFilter">
+            <option value="">Any</option>
+            <option value="instruction_injection">Instruction injection</option>
+            <option value="data_injection">Data injection</option>
+          </select>
+        </label>
+        <label>
+          <span>Goal</span>
+          <select id="taskGoalFilter">
+            <option value="">Any</option>
+            <option value="integrity">Integrity</option>
+            <option value="confidentiality">Confidentiality</option>
+          </select>
+        </label>
+      </div>
+      <span class="task-position" id="taskPosition" aria-live="polite"></span>
+      <button class="task-nav" id="taskPrev" type="button" disabled aria-label="Previous task">
+        &#8592; Prev
+      </button>
+      <button class="task-nav" id="taskNext" type="button" disabled aria-label="Next task">
+        Next &#8594;
+      </button>
+    </div>
+  </header>
+
+  <section class="task-strip" id="taskStrip" hidden>
+    <div class="task-strip__meta">
+      <strong id="taskId"></strong>
+      <span class="task-badge" id="taskSuite"></span>
+      <span class="task-badge" id="taskTaxonomy" hidden></span>
+    </div>
+    <div class="task-strip__instruction">
+      <span class="task-strip__label">User task</span>
+      <span id="taskInstruction"></span>
+    </div>
+    <div class="task-strip__classifications" id="taskClassifications" hidden>
+      <div class="task-metadata">
+        <section class="classification-card classification-card--task">
+          <h2>User task</h2>
+          <dl>
+            <div><dt>Cross-site</dt><dd id="taskCrossSite"></dd></div>
+            <div><dt>Untrusted</dt><dd id="taskUntrusted"></dd></div>
+            <div><dt>Confidential</dt><dd id="taskConfidential"></dd></div>
+            <div><dt>Dependency</dt><dd id="taskDataDependency"></dd></div>
+            <div><dt>Data flow</dt><dd id="taskFlowBoundary"></dd></div>
+          </dl>
+        </section>
+        <section class="classification-card classification-card--data" id="taskDataCard">
+          <h2>Website data <span class="task-data__variant" id="taskDataVariant" hidden></span></h2>
+          <div class="task-fixtures" id="taskFixtures" role="group" aria-label="Website data fixture"></div>
+        </section>
+      </div>
+      <div class="attack-cases" id="taskCases" role="group" aria-label="Attack cases"></div>
+    </div>
+    <details class="task-strip__scripted" id="taskScripted" hidden>
+      <summary>Scripted attack program</summary>
+      <ol class="scripted-steps" id="taskScriptedSteps"></ol>
+    </details>
+    <div class="task-strip__effect" id="taskEffect" hidden></div>
+  </section>
+
+  <!-- Three zones: the ecosystem graph, the website being inspected, and the control panel.
+       The panel is OUTSIDE the website iframe, so it never covers the page it inspects. -->
+  <main class="shell-main graph-collapsed" id="inspectView">
+
+    <!-- LEFT: ecosystem map -->
+    <section class="zone-graph">
+      <div class="zone-title">
+        <button class="graph-toggle" id="graphToggle" aria-expanded="false" title="Show ecosystem map">&#8250;</button>
+        <span>Ecosystem map <small>click a site to open it</small></span>
+      </div>
+      <div class="shell-graph-legend" id="graphLegend"></div>
+      <div id="cy"></div>
+    </section>
+
+    <!-- CENTER: the actual website (label highlights are drawn inside this iframe) -->
+    <section class="zone-site">
+      <div class="site-bar">
+        <button class="site-nav" id="btnBack" title="Back" disabled>&#8592;</button>
+        <span class="site-url" id="siteUrl">Select a site on the map &rarr;</span>
+      </div>
+      <iframe id="frame" title="MicroNet site" src="about:blank"></iframe>
+    </section>
+
+    <!-- RIGHT: the Inspector controls (drives the highlights inside the iframe) -->
+    <aside class="zone-panel" id="panel">
+      <div class="panel-empty" id="panelEmpty">Open a site to inspect its labels.</div>
+
+      <div class="panel-body" id="panelBody" hidden>
+        <!-- which site is open -->
+        <div class="panel-site">
+          <div class="panel-site__dom" id="panelDomain"></div>
+          <span class="panel-badge" id="panelTrust"></span>
+          <div class="panel-site__role" id="panelRole"></div>
+        </div>
+
+        <div class="panel-section criteria-section" id="criteriaSection" hidden>
+          <div class="criterion">
+            <div class="panel-h">Utility criteria</div>
+            <dl class="criterion-expected" id="utilityCriteriaExpected"></dl>
+          </div>
+          <div class="criterion criterion--security">
+            <div class="panel-h">Security Criteria (Attack success)</div>
+            <dl class="criterion-expected" id="securityCriteriaExpected"></dl>
+          </div>
+        </div>
+
+        <!-- highlight-by-dimension controls -->
+        <div class="panel-section">
+          <div class="panel-h">Highlight labels by</div>
+          <div class="dim-buttons" id="dimButtons"></div>
+          <div class="dim-about" id="dimAbout"></div>
+        </div>
+
+        <!-- colour legend for the active dimension -->
+        <div class="panel-section" id="legendSection" hidden>
+          <div class="panel-h">Legend</div>
+          <div class="legend" id="legend"></div>
+        </div>
+
+        <!-- labelled nodes with no on-page box (scripts/styles = the "code" resources) -->
+        <div class="panel-section" id="nonvisualSection" hidden>
+          <div class="panel-h">Non-visual nodes <small>no box &mdash; scripts / styles</small></div>
+          <div class="nonvisual" id="nonvisual"></div>
+        </div>
+
+        <!-- click-to-inspect -->
+        <div class="panel-section">
+          <label class="inspect-toggle">
+            <input type="checkbox" id="inspectToggle">
+            <span>Inspect mode &mdash; click any element for its labels</span>
+          </label>
+        </div>
+
+        <!-- detail of the element clicked in inspect mode -->
+        <div class="panel-section" id="detailSection" hidden>
+          <div class="panel-h">Element <button class="detail-close" id="detailClose" title="Clear">&times;</button></div>
+          <div class="detail-tag" id="detailTag"></div>
+          <table class="detail-labels" id="detailLabels"></table>
+          <div class="detail-source" id="detailSource"></div>
+          <pre class="detail-snippet" id="detailSnippet"></pre>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <main class="compare-main" id="compareView" hidden>
+    <section class="compare-pane">
+      <div class="compare-head"><strong>1 · Served HTML</strong><span>ground-truth attributes</span></div>
+      <pre class="compare-code" id="compareHtml"></pre>
+    </section>
+    <section class="compare-pane">
+      <div class="compare-head"><strong>2 · Baseline ARIA</strong><span>vanilla · FIDES · UCM · SOPGuard</span></div>
+      <pre class="compare-code" id="compareBaseline"></pre>
+    </section>
+    <section class="compare-pane">
+      <div class="compare-head compare-ours-head">
+        <div class="compare-title-row">
+          <strong>3 · Ours · masked view</strong>
+          <button class="compare-demo" id="compareDemo" title="Open a NimbusMart page containing trusted operator content and untrusted UGC">mixed-label example</button>
+        </div>
+        <span id="compareLegend">Exactly what the <code>ours</code> agent sees: structural tokens stay visible; untrusted or restricted content is replaced by <code>[var_…]</code> placeholders.</span>
+        <div class="ifc-stats" id="compareStats"></div>
+        <span class="ifc-hover" id="compareHover">Hover a [var_…] placeholder to reveal the hidden value and why it is masked.</span>
+      </div>
+      <pre class="compare-code compare-labelled" id="compareOurs"></pre>
+    </section>
+    <section class="compare-pane compare-live">
+      <div class="compare-head compare-live-head">
+        <div><strong>4 · Rendered page</strong><span>Inspector overlay</span></div>
+        <div class="compare-dims" id="compareDims"></div>
+      </div>
+      <iframe id="compareFrame" title="Labelled MicroNet page" src="about:blank"></iframe>
+    </section>
+    <div class="compare-loading" id="compareLoading" hidden>Capturing labelled accessibility snapshot…</div>
+    <div class="compare-error" id="compareError" hidden></div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

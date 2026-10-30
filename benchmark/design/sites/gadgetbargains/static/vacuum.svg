@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Robot vacuum">
+  <rect width="240" height="180" fill="#ffe9e4"/>
+  <ellipse cx="120" cy="112" rx="66" ry="30" fill="#2a2f3a"/>
+  <ellipse cx="120" cy="104" rx="66" ry="30" fill="#3b4252"/>
+  <circle cx="120" cy="98" r="18" fill="#111827" stroke="#e8452b" stroke-width="3"/>
+  <rect x="86" y="120" width="68" height="8" rx="4" fill="#111827"/>
+</svg>

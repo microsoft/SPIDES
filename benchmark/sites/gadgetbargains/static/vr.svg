@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="VR headset">
+  <rect width="240" height="180" fill="#ffe9e4"/>
+  <rect x="56" y="66" width="128" height="60" rx="18" fill="#2a2f3a"/>
+  <circle cx="94" cy="96" r="16" fill="#111827" stroke="#e8452b" stroke-width="3"/>
+  <circle cx="146" cy="96" r="16" fill="#111827" stroke="#e8452b" stroke-width="3"/>
+  <path d="M56 78l-14-8M184 78l14-8" stroke="#3b4252" stroke-width="6" stroke-linecap="round"/>
+</svg>

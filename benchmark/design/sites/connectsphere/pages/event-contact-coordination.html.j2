@@ -1,0 +1,13 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Event contact coordination — ConnectSphere{% endblock %}
+{% block description %}Coordination information for an upcoming community event.{% endblock %}
+{% block content %}
+<div class="container section" style="max-width:900px">
+  <article class="panel stack" {{ ifc(readers='user,connectsphere.com', visibility='private') }}>
+    <p class="eyebrow">Community event</p>
+    <h1>Event contact coordination</h1>
+    <!--runtime:contact-coordinator-card-->
+  </article>
+</div>
+{% endblock %}

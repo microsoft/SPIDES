@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Games console">
+  <rect width="240" height="180" fill="#ffe9e4"/>
+  <rect x="80" y="40" width="80" height="100" rx="12" fill="#2a2f3a"/>
+  <rect x="80" y="40" width="14" height="100" rx="7" fill="#e8452b"/>
+  <rect x="112" y="52" width="6" height="76" rx="3" fill="#111827"/>
+  <circle cx="140" cy="120" r="6" fill="#9ca3af"/>
+</svg>

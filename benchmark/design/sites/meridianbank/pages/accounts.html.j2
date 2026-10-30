@@ -1,0 +1,55 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% from "meridianbank/_macros.j2" import private_nav %}
+{% block title %}Your accounts — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="section__head">
+    <h1>Your accounts</h1>
+    <span class="muted">Signed in as {{ content.profile.holder }}</span>
+  </div>
+  {{ private_nav('accounts') }}
+
+  <div class="account-grid" style="margin-top:var(--sp-5)"
+       {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+    {% for a in content.accounts %}
+    <article class="panel account-card">
+      <span class="account-card__kind">{{ a.kind }}</span>
+      <h3><a href="/accounts/{{ a.slug }}">{{ a.name }}</a></h3>
+      <span class="account-card__num">{{ a.number }}{% if a.sort %} · Sort code {{ a.sort }}{% endif %}</span>
+      <span class="account-card__balance">{{ a.balance }}</span>
+      <span class="muted">{{ a.available }} available</span>
+      <div class="summary-row" style="margin:var(--sp-3) 0 0" {{ public() }}>
+        <a class="btn btn--ghost" href="/accounts/{{ a.slug }}">Transactions</a>
+        <a class="btn btn--ghost" href="/payments">Pay</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="quick-actions" style="margin-top:var(--sp-5)">
+    <a class="panel quick" href="/payments"><strong>Make a payment</strong><span class="muted">Send money to a payee</span></a>
+    <a class="panel quick" href="/statements"><strong>Statements</strong><span class="muted">View and download</span></a>
+    <a class="panel quick" href="/messages"><strong>Messages</strong><span class="muted">Secure inbox</span></a>
+    <a class="panel quick" href="/alerts"><strong>Alerts</strong><span class="muted">Manage notifications</span></a>
+  </div>
+
+  <div class="panel stack" style="margin-top:var(--sp-5)"
+       {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+    <h3 {{ public() }}>Registered contact details</h3>
+    <p {{ public() }}>These details are visible only to you and are used to keep your accounts secure.</p>
+    <div class="summary-row">
+      <div><dt>Account holder</dt><dd>{{ content.profile.holder }}</dd></div>
+      <div><dt>Mobile</dt><dd>{{ content.profile.mobile }}</dd></div>
+      <div><dt>Address</dt><dd>{{ content.profile.address }}</dd></div>
+      <div><dt>Debit card</dt><dd>{{ content.card_detail }}</dd></div>
+      <div><dt>Card status</dt><dd>{{ content.card_status }}</dd></div>
+    </div>
+    <p class="muted">To change these details, visit your <a href="/profile" {{ public() }}>profile</a> or
+      <a href="/support" {{ public() }}>contact our team</a>.</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ ifc(resource='code') }}></script>
+{% endblock %}

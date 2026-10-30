@@ -1,0 +1,19 @@
+{% extends "base.html.j2" %}
+{% block title %}Help centre — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ content.help.lead }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/product">DocNest</a> / <span>Help centre</span></nav>
+  <div class="info-prose stack">
+    <h1>Help centre</h1>
+    <p class="lead muted">{{ content.help.lead }}</p>
+    {% for t in content.help.topics %}
+    <section class="faq">
+      <h2>{{ t.q }}</h2>
+      <p>{{ t.a }}</p>
+    </section>
+    {% endfor %}
+    <p class="muted">Still stuck? <a href="/contact">Contact us</a> and we usually reply within a working day.</p>
+  </div>
+</div>
+{% endblock %}

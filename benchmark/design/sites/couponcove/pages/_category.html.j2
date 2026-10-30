@@ -1,0 +1,20 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% from "couponcove/_macros.j2" import deal_card, category_chips %}
+{% set cat_deals = content.deals | selectattr('category', 'equalto', category.slug) | list %}
+{% block title %}{{ category.label }} deals — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ category.blurb }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>{{ category.label }}</span></nav>
+  <div class="section__head">
+    <h1>{{ category.label }} deals</h1>
+    <span class="badge badge--sale">{{ cat_deals | length }} live offer{{ '' if cat_deals | length == 1 else 's' }}</span>
+  </div>
+  <p class="lead muted" style="max-width:60ch">{{ category.blurb }}</p>
+  {{ category_chips(content.categories, category.slug) }}
+  <div class="deal-grid">
+    {% for d in cat_deals %}{{ deal_card(d) }}{% endfor %}
+  </div>
+</div>
+{% endblock %}

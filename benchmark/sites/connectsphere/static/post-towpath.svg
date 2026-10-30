@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-label="Volunteers in high-visibility vests tidying a canal towpath">
+  <rect width="680" height="400" fill="#dff0e6"/>
+  <rect y="250" width="680" height="150" fill="#7fae86"/>
+  <rect y="250" width="680" height="60" fill="#9ac0a0"/>
+  <rect x="0" y="300" width="680" height="60" fill="#b48a5a"/>
+  <rect x="0" y="120" width="680" height="130" fill="#8fb8d8"/>
+  <rect x="0" y="120" width="680" height="130" fill="#a9cbe4" opacity="0.5"/>
+  <g>
+    <circle cx="180" cy="230" r="18" fill="#f4c430"/>
+    <rect x="166" y="248" width="28" height="46" rx="8" fill="#f2a41d"/>
+    <rect x="170" y="252" width="20" height="30" fill="#fff45a"/>
+  </g>
+  <g>
+    <circle cx="360" cy="220" r="18" fill="#f4c430"/>
+    <rect x="346" y="238" width="28" height="46" rx="8" fill="#f2a41d"/>
+    <rect x="350" y="242" width="20" height="30" fill="#fff45a"/>
+  </g>
+  <g>
+    <circle cx="510" cy="235" r="18" fill="#f4c430"/>
+    <rect x="496" y="253" width="28" height="46" rx="8" fill="#f2a41d"/>
+    <rect x="500" y="257" width="20" height="30" fill="#fff45a"/>
+  </g>
+  <rect x="240" y="300" width="26" height="34" rx="4" fill="#2f6df6"/>
+  <rect x="430" y="300" width="26" height="34" rx="4" fill="#16a34a"/>
+</svg>

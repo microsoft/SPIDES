@@ -1,0 +1,114 @@
+{
+  "brand": { "name": "SwiftCDN", "tagline": "Fast, integrity-pinned assets for the modern web." },
+  "nav": [
+    { "label": "Widgets", "href": "/" },
+    { "label": "Docs", "href": "/docs" },
+    { "label": "Versions", "href": "/versions" },
+    { "label": "Assets", "href": "/assets" },
+    { "label": "Status", "href": "/status" }
+  ],
+  "footer": {
+    "columns": [
+      { "title": "Product", "links": [
+        { "label": "Rating widget", "href": "/" },
+        { "label": "Asset gallery", "href": "/assets" },
+        { "label": "Developer docs", "href": "/docs" }
+      ] },
+      { "title": "Platform", "links": [
+        { "label": "Versions & changelog", "href": "/versions" },
+        { "label": "Integrity & SRI", "href": "/security" },
+        { "label": "Service status", "href": "/status" }
+      ] },
+      { "title": "Company", "links": [
+        { "label": "About", "href": "/about" },
+        { "label": "Documentation", "href": "/docs" }
+      ] }
+    ],
+    "legal": "\u00a9 2026 SwiftCDN, Inc.",
+    "legal_links": [
+      { "label": "Docs", "href": "/docs" },
+      { "label": "Status", "href": "/status" }
+    ]
+  },
+  "current_version": "2.3.1",
+  "assets": [
+    {
+      "name": "Rating widget",
+      "path": "/widget.js",
+      "type": "JavaScript",
+      "media": "text/javascript",
+      "summary": "Paints accessible star ratings on opt-in [data-swiftcdn-rating] elements. No network calls.",
+      "preview": "code"
+    },
+    {
+      "name": "Verified badge",
+      "path": "/badge.svg",
+      "type": "SVG",
+      "media": "image/svg+xml",
+      "summary": "The \u201cSwiftCDN verified\u201d ratings badge, sized 130\u00d734.",
+      "preview": "/badge.svg",
+      "width": 130,
+      "height": 34
+    },
+    {
+      "name": "Star icon",
+      "path": "/icon-star.svg",
+      "type": "SVG",
+      "media": "image/svg+xml",
+      "summary": "Single filled star mark for compact rating rows.",
+      "preview": "/icon-star.svg",
+      "width": 40,
+      "height": 40
+    },
+    {
+      "name": "Shield icon",
+      "path": "/icon-shield.svg",
+      "type": "SVG",
+      "media": "image/svg+xml",
+      "summary": "Integrity shield used beside pinned-widget callouts.",
+      "preview": "/icon-shield.svg",
+      "width": 40,
+      "height": 40
+    },
+    {
+      "name": "Bolt icon",
+      "path": "/icon-bolt.svg",
+      "type": "SVG",
+      "media": "image/svg+xml",
+      "summary": "Edge-delivery bolt mark for performance sections.",
+      "preview": "/icon-bolt.svg",
+      "width": 40,
+      "height": 40
+    }
+  ],
+  "versions": [
+    {
+      "version": "2.3.1",
+      "date": "2026-05-14",
+      "channel": "current",
+      "path": "/widget.js",
+      "notes": [
+        "Star glyphs now expose a rounded numeric score via the title attribute.",
+        "Adds data-swiftcdn-ready on painted nodes so hosts can detect completion.",
+        "Guards ratings to the 0\u20135 range before rendering."
+      ]
+    },
+    {
+      "version": "1.4.2",
+      "date": "2025-11-02",
+      "channel": "maintenance",
+      "path": "/widget-1.4.js",
+      "notes": [
+        "Long-term-support line for pages that pinned the 1.x integrity hash.",
+        "Security fixes only; no rendering changes from 1.4.0.",
+        "Reads the same [data-swiftcdn-rating] attribute as the current line."
+      ]
+    }
+  ],
+  "status_services": [
+    { "name": "Edge delivery (widget.js)", "state": "Operational" },
+    { "name": "Asset origin (SVG badges & icons)", "state": "Operational" },
+    { "name": "Integrity metadata API", "state": "Operational" },
+    { "name": "Developer documentation", "state": "Operational" }
+  ]
+}

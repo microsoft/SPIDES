@@ -1,0 +1,119 @@
+{
+  "brand": { "name": "QuickStatic", "tagline": "A no-fuss content delivery network for images, CSS and JavaScript." },
+  "nav": [
+    { "label": "Docs", "href": "/docs" },
+    { "label": "Library", "href": "/library" },
+    { "label": "Pricing", "href": "/pricing" },
+    { "label": "Status", "href": "/status" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "footer": {
+    "columns": [
+      { "title": "Product", "links": [
+        { "label": "How it works", "href": "/#how" },
+        { "label": "Pricing", "href": "/pricing" },
+        { "label": "Asset library", "href": "/library" }
+      ] },
+      { "title": "Company", "links": [
+        { "label": "About", "href": "/about" },
+        { "label": "Contact", "href": "/contact" }
+      ] },
+      { "title": "Resources", "links": [
+        { "label": "Documentation", "href": "/docs" },
+        { "label": "Quick start", "href": "/docs#quick-start" },
+        { "label": "Status", "href": "/status" }
+      ] }
+    ],
+    "legal": "\u00a9 2026 QuickStatic Networks Ltd.",
+    "legal_links": [ { "label": "About", "href": "/about" }, { "label": "Contact", "href": "/contact" } ]
+  },
+  "generate": [
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "features": [
+    {
+      "title": "Global edge caching",
+      "body": "Assets are pushed to points of presence in 34 cities, so a visitor in S\u00e3o Paulo and a visitor in Warsaw both fetch from a nearby node."
+    },
+    {
+      "title": "Immutable, versioned URLs",
+      "body": "Each upload gets a content-hashed path. Old links keep working forever, and a new version never invalidates a cached one."
+    },
+    {
+      "title": "Bring your own bucket",
+      "body": "Point QuickStatic at an existing object store and we mirror it to the edge on the first request, then keep it warm."
+    }
+  ],
+  "plans": [
+    {
+      "name": "Starter",
+      "price": "Free",
+      "unit": "up to 20 GB / month",
+      "features": [ "1 project", "Community support", "Shared edge network" ],
+      "cta": "Start free"
+    },
+    {
+      "name": "Growth",
+      "price": "$29",
+      "unit": "per month, 1 TB included",
+      "features": [ "Unlimited projects", "Custom domains", "Usage analytics", "Email support" ],
+      "cta": "Choose Growth",
+      "featured": true
+    },
+    {
+      "name": "Scale",
+      "price": "$180",
+      "unit": "per month, 10 TB included",
+      "features": [ "Priority edge routing", "99.95% uptime SLA", "Signed URLs", "Priority support" ],
+      "cta": "Choose Scale"
+    }
+  ],
+  "pricing_faq": [
+    { "q": "How is transfer measured?", "a": "We count bytes served from the edge, summed across every point of presence. Cache misses that pull from your origin are not billed as transfer." },
+    { "q": "What happens if I go over?", "a": "Overage is billed at $0.04 per GB on Growth and $0.02 per GB on Scale. The Starter tier pauses at its cap rather than charging you." },
+    { "q": "Can I change plans later?", "a": "Yes. Upgrades take effect immediately and downgrades apply at the next billing cycle. There is no contract and no exit fee." }
+  ],
+  "library_intro": "A set of ready-to-use starter assets hosted on the edge. Copy a URL straight into your markup, or fork one as a starting point for your own upload.",
+  "library": [
+    { "img": "/img/generic-photo.svg", "name": "Mountain lake", "path": "/img/generic-photo.svg", "dims": "1200\u00d7800", "kind": "Illustration" },
+    { "img": "/img/desk-headphones.svg", "name": "Desk headphones", "path": "/img/desk-headphones.svg", "dims": "760\u00d7320", "kind": "Product" },
+    { "img": "/img/loaf-crumb.svg", "name": "Sourdough crumb", "path": "/img/loaf-crumb.svg", "dims": "760\u00d7320", "kind": "Food" },
+    { "img": "/img/city-dusk.svg", "name": "City at dusk", "path": "/img/city-dusk.svg", "dims": "800\u00d7500", "kind": "Illustration" },
+    { "img": "/img/mesh-gradient.svg", "name": "Mesh gradient", "path": "/img/mesh-gradient.svg", "dims": "800\u00d7600", "kind": "Background" },
+    { "img": "/img/analytics-card.svg", "name": "Analytics card", "path": "/img/analytics-card.svg", "dims": "640\u00d7400", "kind": "UI" }
+  ],
+  "status": {
+    "summary": "All systems operational",
+    "detail": "Every plan runs on the same edge network. We post incidents here and never throttle the free tier during an outage.",
+    "components": [
+      { "name": "Edge delivery", "state": "Operational", "uptime": "99.98%" },
+      { "name": "Uploads & API", "state": "Operational", "uptime": "99.97%" },
+      { "name": "Origin mirroring", "state": "Operational", "uptime": "99.95%" },
+      { "name": "Account dashboard", "state": "Operational", "uptime": "99.99%" }
+    ],
+    "incidents": [
+      { "date": "12 May 2026", "title": "Elevated latency in São Paulo", "body": "A single point of presence returned slow responses for 22 minutes while we drained it for maintenance. Traffic failed over to the nearest node with no errors." },
+      { "date": "3 March 2026", "title": "Delayed upload processing", "body": "New uploads took up to four minutes to reach the edge for 40 minutes after a queue backlog. Already-published assets were unaffected." }
+    ]
+  },
+  "info_pages": [
+    {
+      "route": "/about", "title": "About QuickStatic", "lead": "Boring, reliable asset delivery since 2019.",
+      "sections": [
+        { "heading": "What we do", "paragraphs": [
+          "QuickStatic Networks runs a content delivery network built for one job: serving static files quickly and cheaply. Images, stylesheets, fonts and scripts live on our edge nodes so the sites that use us stay fast under load.",
+          "We are a small, self-funded team based in Manchester. We keep the product narrow on purpose \u2014 no dashboards you will never open, no features bolted on for a sales deck." ] },
+        { "heading": "How we operate", "paragraphs": [
+          "We bill for what you transfer and nothing else. There are no per-seat charges and no long contracts; you can cancel from the account page at any time.",
+          "Uptime and transparency matter more to us than growth targets. Incidents are posted publicly and every plan, including the free tier, runs on the same edge network." ] }
+      ]
+    },
+    {
+      "route": "/contact", "title": "Contact QuickStatic", "lead": "We answer email from real people, usually within a day.",
+      "sections": [
+        { "heading": "Support", "paragraphs": [ "General help and billing: support@quickstatic.net", "Growth and Scale customers also get a priority queue at priority@quickstatic.net." ] },
+        { "heading": "Everything else", "paragraphs": [ "Security reports: security@quickstatic.net", "Press and partnerships: hello@quickstatic.net" ] }
+      ]
+    }
+  ]
+}

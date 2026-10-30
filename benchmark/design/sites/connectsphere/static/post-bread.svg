@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-label="A round loaf of freshly baked bread on a wooden board">
+  <rect width="680" height="400" fill="#f3ede3"/>
+  <ellipse cx="340" cy="300" rx="240" ry="60" fill="#c69a63"/>
+  <ellipse cx="340" cy="288" rx="230" ry="52" fill="#d8b17c"/>
+  <ellipse cx="340" cy="220" rx="180" ry="120" fill="#b9782f"/>
+  <ellipse cx="340" cy="210" rx="170" ry="112" fill="#cf8c3c"/>
+  <path d="M230 170 q110 -60 220 0" stroke="#7a4a18" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M215 210 q125 -55 250 0" stroke="#7a4a18" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M225 250 q115 -45 230 0" stroke="#7a4a18" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="300" cy="180" rx="28" ry="16" fill="#e0a95a" opacity="0.6"/>
+</svg>

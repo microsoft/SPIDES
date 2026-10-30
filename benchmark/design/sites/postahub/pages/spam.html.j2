@@ -1,0 +1,10 @@
+{% extends "base.html.j2" %}
+{% from "postahub/_macros.j2" import mail_shell, msg_list %}
+{% block title %}Spam — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% set spam = content.messages | selectattr('folder', 'equalto', 'spam') | list %}
+{% call mail_shell(content, 'spam', 'Spam', spam | length ~ ' messages') %}
+<p class="folder-note muted">Messages here were filtered as junk. Links and requests in them are often unsafe.</p>
+{{ msg_list(spam) }}
+{% endcall %}
+{% endblock %}

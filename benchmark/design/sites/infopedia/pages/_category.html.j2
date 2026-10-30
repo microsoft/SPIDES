@@ -1,0 +1,20 @@
+{% extends "base.html.j2" %}
+{% block title %}{{ category.name }} — {{ content.brand.name }}{% endblock %}
+{% block description %}Infopedia articles in the {{ category.name }} category.{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <a href="/#categories">Categories</a> / <span>{{ category.name }}</span></nav>
+  <div class="info-prose stack">
+    <h1>{{ category.name }}</h1>
+    <p class="lead muted">{{ category.lead }}</p>
+    <p class="muted">{{ category.articles | length }} article{{ 's' if category.articles | length != 1 else '' }} in this category.</p>
+    <ul class="search-results">
+      {% for a in category.articles %}
+      <li>
+        <a class="search-results__title" href="{{ a.href }}">{{ a.label }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

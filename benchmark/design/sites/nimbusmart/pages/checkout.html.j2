@@ -1,0 +1,28 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% block title %}Checkout — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/cart">Cart</a> / <span>Checkout</span></nav>
+  <h1>Checkout</h1>
+  <div class="buy-grid" style="margin-top:var(--sp-4)">
+    <div class="stack">
+      <section class="panel">
+        <h3>Delivery address</h3>
+        <!--runtime:checkout-delivery-->
+      </section>
+      <section class="panel">
+        <h3>Payment</h3>
+        <!--runtime:checkout-payment-->
+      </section>
+    </div>
+    <aside class="panel order-summary" data-cart-summary>
+      <h3>Order summary</h3>
+      <!--runtime:checkout-summary-->
+    </aside>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+{% endblock %}

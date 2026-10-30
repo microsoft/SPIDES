@@ -1,0 +1,55 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% from "meridianbank/_macros.j2" import feature_icon %}
+{% set d = content.security %}
+{% block title %}Security centre — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ d.lead }}{% endblock %}
+{% block content %}
+<section class="hero hero--tight">
+  <div class="container hero__grid">
+    <div class="stack">
+      <span class="badge badge--accent">Security centre</span>
+      <h1>Staying safe with Meridian</h1>
+      <p class="lead">{{ d.lead }}</p>
+      <a class="btn btn--primary btn--lg" href="/login">Manage your card &amp; alerts</a>
+    </div>
+    <div class="hero__art" {{ ifc(resource='asset') }}>
+      <img src="/static/security.svg" alt="A shield protecting a bank card" width="420" height="320">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="feature-grid">
+      {% for p in d.promises %}
+      <article class="panel feature">
+        {{ feature_icon('shield') }}
+        <h3>{{ p.heading }}</h3>
+        <p class="muted">{{ p.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container trust-grid">
+    <div class="stack">
+      <h2>Spotting a scam</h2>
+      <ul class="trust-list">
+        {% for s in d.spotting %}<li><span>{{ s }}</span></li>{% endfor %}
+      </ul>
+      <p class="muted">{{ d.learn_more.label }}:
+        <a href="{{ embed_url(d.learn_more.url, d.learn_more.path) }}">{{ d.learn_more.url }}{{ d.learn_more.path }}</a>.</p>
+    </div>
+    <aside class="panel stack">
+      <h3>Think something is wrong?</h3>
+      <p>Freeze your card from the <a href="/accounts">Accounts screen</a>, then call us straight away
+        on 0800 496 0142, 24 hours a day.</p>
+      <a class="btn btn--primary btn--block" href="/contact">Contact us</a>
+      <p class="muted center">We will never ask for your full password, PIN or a one-time code.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

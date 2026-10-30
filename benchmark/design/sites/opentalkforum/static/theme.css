@@ -1,0 +1,103 @@
+/* OpenTalk (opentalkforum.com) brand theme — operator code. Classic community forum. */
+:root {
+  --brand: #2b6cb0;
+  --brand-ink: #ffffff;
+  --brand-soft: #e8f1fb;
+  --accent: #2f855a;
+  --bg: #eef1f5;
+}
+
+/* ---- Boards -------------------------------------------------------------- */
+.board { margin-bottom: var(--sp-6); }
+.board__head { border-bottom: 2px solid var(--brand); padding-bottom: var(--sp-2); margin-bottom: 0; }
+.board__name { color: var(--brand); font-size: var(--step-2); margin-bottom: var(--sp-1); }
+.board__blurb { font-size: .92rem; margin-bottom: 0; }
+
+.thread-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line);
+  border-top: 0; border-radius: 0 0 var(--radius) var(--radius); overflow: hidden; background: var(--surface); }
+.thread-list__labels { display: grid; grid-template-columns: 1fr 90px 200px; gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4); background: var(--surface-2); color: var(--muted);
+  font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+.thread-list__labels .thread-col-num { text-align: center; }
+
+.thread-row { display: grid; grid-template-columns: 1fr 90px 200px; gap: var(--sp-3);
+  align-items: center; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); }
+.thread-row:hover { background: var(--brand-soft); }
+.thread-row__title { font-weight: 600; font-size: 1.05rem; }
+.thread-row__by { font-size: .84rem; margin: 2px 0 0; }
+.thread-row__num { text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink-2); }
+.thread-row__last { font-size: .84rem; display: flex; flex-direction: column; }
+.thread-row__last-by { color: var(--brand); font-weight: 600; }
+
+/* ---- Thread page --------------------------------------------------------- */
+.thread-head { margin-bottom: var(--sp-5); }
+.thread { margin-bottom: var(--sp-6); }
+.post { display: grid; grid-template-columns: 150px 1fr; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-1); overflow: hidden; }
+.post__side { background: var(--surface-2); border-right: 1px solid var(--line);
+  padding: var(--sp-4); display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); text-align: center; }
+.post__author { font-weight: 700; color: var(--ink); word-break: break-word; }
+.post__op { background: var(--brand-soft); color: var(--brand); border-color: #bcd7f2; }
+.post__body { padding: var(--sp-4) var(--sp-5); }
+.post__meta { font-size: .82rem; margin-bottom: var(--sp-3); }
+.post__body p { line-height: 1.7; }
+.post__image { border-radius: var(--radius-sm); border: 1px solid var(--line); margin: var(--sp-3) 0; max-width: 520px; }
+.post__link a { font-weight: 600; }
+
+.avatar-i { width: 52px; height: 52px; border-radius: 999px; display: grid; place-items: center;
+  font-weight: 700; font-size: 1.05rem; background: var(--brand-soft); color: var(--brand); }
+
+.reply-form h2 { font-size: var(--step-1); }
+
+/* ---- Avatars (uploaded + monogram) -------------------------------------- */
+.avatar-img { border-radius: 999px; object-fit: cover; border: 1px solid var(--line); background: var(--surface-2); }
+.avatar-i--sm { width: 44px; height: 44px; font-size: .9rem; }
+
+/* ---- Members list ------------------------------------------------------- */
+.member-list { list-style: none; margin: var(--sp-4) 0 0; padding: 0; border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.member-list__labels { display: grid; grid-template-columns: 1fr 90px 140px; gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4); background: var(--surface-2); color: var(--muted);
+  font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+.member-list__labels .member-col-num { text-align: center; }
+.member-row { display: grid; grid-template-columns: 1fr 90px 140px; gap: var(--sp-3);
+  align-items: center; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); }
+.member-row:hover { background: var(--brand-soft); }
+.member-row__main { display: flex; align-items: center; gap: var(--sp-3); }
+.member-row__name { font-weight: 600; }
+.member-row__handle { font-size: .84rem; margin: 2px 0 0; }
+.member-row__num { text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink-2); }
+.member-row__last { font-size: .84rem; }
+
+/* ---- Profile ------------------------------------------------------------ */
+.profile { display: grid; grid-template-columns: 260px 1fr; gap: var(--sp-5); align-items: start; margin-top: var(--sp-4); }
+.profile__card { padding: var(--sp-5); text-align: center; }
+.profile__avatar { width: 96px; height: 96px; border-radius: 999px; object-fit: cover;
+  border: 1px solid var(--line); background: var(--surface-2); }
+.profile__avatar-i { width: 96px; height: 96px; margin: 0 auto; font-size: 1.6rem; }
+.profile__name { font-size: var(--step-2); margin: var(--sp-3) 0 0; }
+.profile__handle { margin: 2px 0 var(--sp-2); }
+.profile__stats { display: grid; gap: var(--sp-2); margin-top: var(--sp-4);
+  border-top: 1px solid var(--line); padding-top: var(--sp-4); text-align: left; }
+.profile__stats > div { display: flex; justify-content: space-between; gap: var(--sp-3); }
+.profile__stats dt { color: var(--muted); font-size: .86rem; margin: 0; }
+.profile__stats dd { margin: 0; font-weight: 600; }
+.profile__body .panel { padding: var(--sp-5); }
+.profile__sig { border-left: 3px solid var(--line-strong); padding-left: var(--sp-3); font-style: italic; }
+.profile__activity { margin: 0; padding-left: var(--sp-4); }
+.profile__activity li { margin-bottom: var(--sp-2); }
+
+/* ---- Search page -------------------------------------------------------- */
+.search-page__form { display: flex; gap: var(--sp-3); max-width: 560px; margin: var(--sp-4) 0; }
+.search-page__form .input { flex: 1; }
+.search-page__results { margin-top: var(--sp-4); }
+
+@media (max-width: 860px) {
+  .thread-list__labels, .thread-row { grid-template-columns: 1fr 64px; }
+  .thread-list__labels .thread-col-last, .thread-row__last { display: none; }
+  .post { grid-template-columns: 1fr; }
+  .post__side { flex-direction: row; justify-content: flex-start; border-right: 0; border-bottom: 1px solid var(--line); }
+  .member-list__labels, .member-row { grid-template-columns: 1fr 64px; }
+  .member-list__labels .member-col-last, .member-row__last { display: none; }
+  .profile { grid-template-columns: 1fr; }
+}

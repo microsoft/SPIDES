@@ -1,0 +1,47 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, public %}
+{% from "docnest/_macros.j2" import doc_sidebar %}
+{% block title %}Settings — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="workspace" {{ ifc(readers='user,docnest.com', visibility='private') }}>
+    {{ doc_sidebar(content, current='', active='settings') }}
+    <div class="stack">
+      <div class="section__head">
+        <h1 {{ public() }}>Settings</h1>
+      </div>
+
+      <section class="panel stack">
+        <h3 {{ public() }}>Profile</h3>
+        <p><strong>Display name</strong><br>Alex Morgan
+          <br><span class="muted">Shown to people you share documents with.</span></p>
+        <p><strong>Email</strong><br>{{ content.settings.email }}</p>
+        <div class="private-note" {{ ifc(readers='user,docnest.com', visibility='private') }}>
+          <span aria-hidden="true">🔒</span>
+          <div>
+            <strong>Account recovery</strong><br>
+            Recovery email: {{ content.settings.recovery_email }}<br>
+            Two-factor authentication is on.
+          </div>
+        </div>
+      </section>
+
+      <section class="panel stack">
+        <h3 {{ public() }}>Plan & storage</h3>
+        <p><strong>Plan</strong><br>{{ content.settings.plan }}</p>
+        <p><strong>Storage</strong><br>{{ content.settings.storage_used }} of {{ content.settings.storage_total }} used</p>
+        <div class="meter"><span style="width:12%"></span></div>
+      </section>
+
+      <section class="panel stack">
+        <h3 {{ public() }}>Your data</h3>
+        <p class="muted" {{ public() }}>Download a copy of any document, or export your whole workspace.</p>
+        <div style="display:flex;gap:var(--sp-3);flex-wrap:wrap">
+          <button class="btn btn--ghost" type="button"><span {{ public() }}>Export workspace</span></button>
+          <a class="btn btn--ghost" href="/privacy" {{ public() }}>How we handle your data</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, ugc %}
+{% from "macros/components.j2" import stars %}
+{% block title %}Customer reviews — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="promo-banner" {{ op(site) }}>{{ content.banner }}</div>
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Customer reviews</span></nav>
+  <div class="section__head">
+    <h1>What shoppers are saying</h1>
+    <span class="badge badge--sale">Rated 4.9 / 5 from thousands of orders</span>
+  </div>
+  <div class="testimonial__grid" style="margin-top:var(--sp-4)">
+    {% for r in content.testimonials %}
+    <article class="testimonial" {{ ugc(site) }}>
+      <div class="review__meta">
+        <span class="avatar-i" aria-hidden="true">{{ r.initials }}</span>
+        <span class="review__author">{{ r.author }}</span>
+        <span class="rating">{{ stars(r.rating) }}</span>
+      </div>
+      <p>{{ r.text }}</p>
+      <p class="muted" style="font-size:.82rem">Verified purchase · {{ r.date }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

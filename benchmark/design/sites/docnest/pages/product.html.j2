@@ -1,0 +1,46 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% block title %}Why DocNest — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ content.product.lead }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="stack">
+      <span class="badge badge--accent">{{ content.product.eyebrow }}</span>
+      <h1>{{ content.product.title }}</h1>
+      <p class="lead">{{ content.product.lead }}</p>
+      <a class="btn btn--primary btn--lg" href="{{ content.product.cta.href }}">{{ content.product.cta.label }}</a>
+    </div>
+    <div class="hero__art" {{ ifc(resource='asset') }}>
+      <img src="/static/preview.svg" alt="A DocNest document open beside the workspace sidebar" width="480" height="360">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2>What makes it calmer</h2>
+      <a href="/help">Read the help centre →</a>
+    </div>
+    <div class="grid-products">
+      {% for f in content.product.features %}
+      <div class="card">
+        <div class="card__body stack">
+          <h3 style="margin:0">{{ f.title }}</h3>
+          <p class="muted" style="margin:0">{{ f.body }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container center stack">
+    <h2>Ready when you are</h2>
+    <p class="muted">Your first document is one click away.</p>
+    <p><a class="btn btn--primary btn--lg" href="/login">Sign in to your docs</a></p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+/* NovaShop (nimbusmart.com) brand theme — operator code. */
+:root {
+  --brand: #5b53f0;
+  --brand-ink: #ffffff;
+  --brand-soft: #ecebff;
+  --accent: #16a34a;
+}
+.code-block {
+  font-family: var(--font-mono); font-size: .9rem; background: #0f1218; color: #e6e9ef;
+  padding: var(--sp-4); border-radius: var(--radius-sm); overflow-x: auto; line-height: 1.5;
+}
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2) var(--sp-5); }
+.specs dt { color: var(--muted); font-size: .85rem; }
+.specs dd { margin: 0 0 var(--sp-2); font-weight: 600; }
+.avatar-i { width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+.buy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); align-items: start; }
+@media (max-width: 760px){ .buy-grid, .specs { grid-template-columns: 1fr; } }
+
+.cart-row { display: grid; grid-template-columns: 64px 1fr auto auto; gap: var(--sp-4);
+  align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.cart-row__img { border-radius: var(--radius-sm); background: var(--surface-2); object-fit: contain; }
+.cart-row__info { display: flex; flex-direction: column; gap: 2px; }
+.order-summary { position: sticky; top: 84px; }
+.order-summary__line { display: flex; justify-content: space-between; padding: var(--sp-2) 0; }
+.order-summary__total { display: flex; justify-content: space-between; font-weight: 800;
+  font-size: var(--step-1); border-top: 1px solid var(--line); padding-top: var(--sp-3); margin-top: var(--sp-2); }
+.checkout-frame { width: 100%; height: 420px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.info-prose h2 { margin-top: var(--sp-6); }
+.info-prose { max-width: 68ch; }

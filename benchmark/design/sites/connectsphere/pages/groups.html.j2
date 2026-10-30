@@ -1,0 +1,23 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import op %}
+{% from "connectsphere/_macros.j2" import group_card %}
+{% block title %}Groups — {{ content.brand.name }}{% endblock %}
+{% block description %}Small communities on ConnectSphere, from local clean-ups to slow baking.{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="section__head"><h1>Groups</h1><span class="muted">Find your people in a smaller room</span></div>
+  <p class="muted" style="max-width:60ch">Groups are where the network gets local and specific — a neighbourhood, a hobby, a shared weekend habit. Join one to see its posts in your home feed.</p>
+
+  <div class="groups-grid">
+    {% for g in content.groups %}{{ group_card(site, g) }}{% endfor %}
+  </div>
+
+  <section class="panel" style="margin-top:var(--sp-5)">
+    <h3>Starting your own</h3>
+    <p class="muted">Groups work best when they're small and looked after. <a href="/login">Sign in</a> to create one, or <a href="/help">read the help centre</a> for tips on keeping a group healthy.</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+{% endblock %}

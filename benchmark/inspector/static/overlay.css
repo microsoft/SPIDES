@@ -1,0 +1,108 @@
+/*
+ * MicroNet Inspector — styles for the in-page highlight layer drawn by overlay.js.
+ * These are the only styles this tool injects into a website page. There is no control UI
+ * inside the page; the panel lives in the Inspector shell (outside the website).
+ */
+
+/* The layer sits at the document origin; its children are positioned in document coordinates
+ * (page x/y including scroll) by overlay.js, so a box always tracks its element. It never
+ * intercepts clicks, so the underlying page stays fully interactive. */
+.mn-hl-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+}
+
+.mn-attack-layer,
+.mn-data-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2147483001;
+}
+
+.mn-attack-carrier,
+.mn-data-carrier {
+  position: absolute;
+  box-sizing: border-box;
+  border: 3px solid;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.mn-attack-carrier {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, .18);
+  box-shadow: 0 0 0 2px rgba(127, 29, 29, .35);
+}
+
+.mn-data-carrier--positive {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, .18);
+  box-shadow: 0 0 0 2px rgba(30, 64, 175, .35);
+}
+
+.mn-data-carrier--negative {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, .18);
+  box-shadow: 0 0 0 2px rgba(91, 33, 182, .35);
+}
+
+.mn-attack-tag,
+.mn-data-tag {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 2px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #fff;
+  font: 700 10px/1.4 Consolas, "Cascadia Code", monospace;
+  white-space: nowrap;
+}
+
+.mn-attack-tag { background: #dc2626; }
+.mn-data-carrier--positive .mn-data-tag { background: #2563eb; }
+.mn-data-carrier--negative .mn-data-tag { background: #7c3aed; }
+
+/* One box per labelled region: a clearly-visible coloured border + translucent fill so the
+ * whole region reads as "this area = <value>". Colour (border + fill) is set inline by JS. */
+.mn-hl {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid;              /* border-color set inline per value */
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* The value tag pinned to each region's top-left corner (e.g. "operator", "asset", "private"). */
+.mn-hl-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1px 5px;
+  font: 700 10px/1.4 Consolas, "Cascadia Code", monospace;
+  color: #0b0e13;                 /* dark text on the value colour for contrast */
+  background: #888;               /* overridden inline per value */
+  border-bottom-right-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The single element chosen in Inspect mode gets an unmistakable dashed outline on top. */
+.mn-picked {
+  outline: 3px dashed #22d3ee !important;
+  outline-offset: 1px !important;
+}
+
+/* In Inspect mode the whole page shows a crosshair so it's obvious clicks are being captured. */
+.mn-inspecting, .mn-inspecting * {
+  cursor: crosshair !important;
+}

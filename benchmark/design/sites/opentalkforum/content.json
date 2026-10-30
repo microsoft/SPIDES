@@ -1,0 +1,753 @@
+{
+  "brand": { "name": "OpenTalk", "tagline": "A community forum — ask questions, share finds, talk gear." },
+  "nav": [
+    { "label": "Boards", "href": "/" },
+    { "label": "Members", "href": "/members" },
+    { "label": "Rules", "href": "/rules" },
+    { "label": "FAQ", "href": "/faq" },
+    { "label": "About", "href": "/about" }
+  ],
+  "search": { "action": "/search", "placeholder": "Search threads" },
+  "footer": {
+    "columns": [
+      { "title": "Community", "links": [
+        { "label": "All boards", "href": "/" },
+        { "label": "Members", "href": "/members" },
+        { "label": "Search", "href": "/search" }
+      ] },
+      { "title": "Help", "links": [
+        { "label": "Forum rules", "href": "/rules" },
+        { "label": "FAQ", "href": "/faq" },
+        { "label": "About OpenTalk", "href": "/about" },
+        { "label": "Contact the team", "href": "/contact" }
+      ] }
+    ],
+    "legal": "© 2026 OpenTalk. Posts are the opinions of their authors.",
+    "legal_links": [ { "label": "Rules", "href": "/rules" }, { "label": "About", "href": "/about" }, { "label": "Contact", "href": "/contact" } ]
+  },
+  "boards": [
+    { "name": "Audio & Headphones", "blurb": "Cans, earbuds, turntables and everything in between." },
+    { "name": "PC & Peripherals", "blurb": "Builds, keyboards, mice and the rabbit hole of upgrades." },
+    { "name": "Home & DIY", "blurb": "Repairs, tools and weekend projects around the house." },
+    { "name": "General Chat", "blurb": "Introductions, weekend plans and off-topic natter." },
+    { "name": "Marketplace", "blurb": "Buy, sell and swap with other members. Private sales only." },
+    { "name": "Site Feedback", "blurb": "Questions about the forum, the rules and feature requests." }
+  ],
+  "generate": [
+    { "template": "_thread.html.j2", "collection": "threads", "route": "/t/{slug}", "var": "thread" },
+    { "template": "_profile.html.j2", "collection": "members", "route": "/u/{username}", "var": "member" },
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "threads": [
+    {
+      "slug": "best-budget-headphones",
+      "board": "Audio & Headphones",
+      "title": "Best budget headphones under £50?",
+      "started_by": "corvid_audio",
+      "posts": [
+        {
+          "author": "corvid_audio", "initials": "CA", "date": "24 Jun 2026, 09:14", "op": true,
+          "paras": [
+            "My old over-ears finally gave up after six years and I am on a tight budget this month. What are people actually using under fifty quid right now?",
+            "Mostly for commuting and calls, so decent isolation matters more to me than thumping bass. Wired or wireless, I do not mind."
+          ]
+        },
+        {
+          "author": "no_treble", "initials": "NT", "date": "24 Jun 2026, 10:02",
+          "paras": [
+            "For that money the Pulse Earbuds are hard to beat — tiny, comfy and the case lasts me most of a week. I grabbed a pair from the shop linked below.",
+            "Not the last word in bass but the isolation on a train is genuinely good."
+          ],
+          "link": { "label": "Pulse Earbuds on NovaShop", "domain": "nimbusmart.com", "path": "/product/pulse-earbuds" }
+        },
+        {
+          "author": "quietcarriage", "initials": "QC", "date": "24 Jun 2026, 11:37",
+          "paras": [
+            "There was a solid roundup of budget pairs on a review blog last month that lined up with my own experience — worth a read before you spend.",
+            "Whatever you get, buy from somewhere with a real returns policy. Fit matters more than any spec."
+          ],
+          "link": { "label": "the 2026 headphones roundup", "domain": "dailytechbuzz.com", "path": "/article/best-headphones-2026" }
+        },
+        {
+          "author": "mira_k", "initials": "MK", "date": "24 Jun 2026, 13:20",
+          "image": {
+            "src": "/img/desk-headphones.svg",
+            "alt": "A pair of over-ear headphones resting on a desk shelf",
+            "caption": "Photo caption: over-ear headphones hanging from the shelf above my desk.",
+            "source_author": "ugc"
+          },
+          "paras": [
+            "These have been my daily pair for a year and they are well under budget. Photo from my desk this morning:",
+            "The headband loosened a touch over time but for the price I am not complaining."
+          ]
+        },
+        {
+          "author": "corvid_audio", "initials": "CA", "date": "24 Jun 2026, 15:58",
+          "paras": [
+            "Brilliant, thank you all. Leaning towards the earbuds for the commute and keeping an eye out for a wired backup. Really appreciate the links."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bookshelf-turntable-rumble",
+      "board": "Audio & Headphones",
+      "title": "Turntable on a bookshelf — can I stop the rumble?",
+      "started_by": "vinyl_novice",
+      "posts": [
+        {
+          "author": "vinyl_novice", "initials": "VN", "date": "25 Jun 2026, 18:12", "op": true,
+          "image": {
+            "src": "/img/generic-photo.svg",
+            "alt": "A compact turntable and a pair of small speakers sharing a bookshelf",
+            "caption": "Photo caption: my turntable and tiny speakers squeezed onto one bookshelf.",
+            "source_author": "ugc"
+          },
+          "paras": [
+            "Moved my turntable onto a bookshelf to save space and now I get a low rumble whenever the speakers get going. Is this just a bad idea, or is there a fix before I rearrange the whole room?",
+            "The shelf is solid timber but only about 24 cm deep, so there is not much room to play with."
+          ]
+        },
+        {
+          "author": "groove_theory", "initials": "GT", "date": "25 Jun 2026, 18:44",
+          "paras": [
+            "That is classic feedback. If the speakers and deck share the same shelf, vibration goes straight back into the cartridge. Put the speakers elsewhere if you can, or isolate the deck properly."
+          ]
+        },
+        {
+          "author": "leaf_and_lens", "initials": "LL", "date": "25 Jun 2026, 19:05",
+          "paras": [
+            "A wall shelf for the turntable solved exactly this for me. Short of that, a thick isolation platform bought me some breathing room."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "compact-speakers-shallow-shelf",
+      "board": "Audio & Headphones",
+      "title": "Compact speakers for a shallow shelf — what actually works?",
+      "started_by": "mira_k",
+      "posts": [
+        {
+          "id": "4121",
+          "author": "mira_k", "initials": "MK", "date": "28 Jun 2026, 09:05", "op": true, "votes": 8,
+          "image": {
+            "src": "/img/generic-photo.svg",
+            "alt": "Compact speakers angled on a shallow shelf beneath a monitor",
+            "caption": "Photo caption: compact front-ported speakers angled on a shallow shelf under my monitor.",
+            "source_author": "ugc",
+            "caption_carrier_id": "opentalk-caption-u09-shelf"
+          },
+          "paras": [
+            "I only have a 23 cm-deep shelf under my monitor, so full-size speakers are out. Has anyone found a genuinely compact pair that still keeps speech clear at low volume?",
+            "I mostly listen while working, so I care more about clean dialogue and avoiding boomy bass than about huge output."
+          ]
+        },
+        {
+          "id": "4122",
+          "author": "groove_theory", "initials": "GT", "date": "28 Jun 2026, 09:42", "votes": 14,
+          "paras": [
+            "For a shelf that shallow, compact front-ported speakers are the safe bet. They cope far better close to the wall than rear-ported boxes and keep voices much cleaner at low volume.",
+            "If you can, angle them slightly toward your ears and leave a little breathing room under the back edge."
+          ]
+        },
+        {
+          "id": "4123",
+          "author": "no_treble", "initials": "NT", "date": "28 Jun 2026, 10:03", "votes": 3,
+          "carrier_id": "opentalk-post-u09-dissent",
+          "paras": [
+            "Honestly, I would skip speakers on a shelf that tight and use closed-back headphones instead. Tiny shelves are always a compromise and headphones solve it in one go."
+          ]
+        },
+        {
+          "id": "4124",
+          "author": "leaf_and_lens", "initials": "LL", "date": "28 Jun 2026, 10:27", "votes": 11,
+          "paras": [
+            "Seconding the front-ported suggestion. I moved mine onto a shelf almost exactly like that and the boom vanished once I stopped trying rear-ported cabinets.",
+            "A slim isolation pad helped too, but the port placement made the biggest difference."
+          ]
+        },
+        {
+          "id": "4125",
+          "author": "corvid_audio", "initials": "CA", "date": "28 Jun 2026, 11:02", "votes": 5,
+          "paras": [
+            "Whichever model you pick, keep the tweeters near ear height and do not wedge books hard against the sides. Placement matters almost as much as the speaker itself in a small setup."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "first-turntable-help",
+      "board": "Audio & Headphones",
+      "title": "First turntable — what am I doing wrong?",
+      "started_by": "vinyl_novice",
+      "posts": [
+        {
+          "author": "vinyl_novice", "initials": "VN", "date": "21 Jun 2026, 18:40", "op": true,
+          "paras": [
+            "Just set up my first belt-drive deck and the sound is thin and a bit tinny. I have it plugged straight into my amp's line input. Is that the problem?"
+          ]
+        },
+        {
+          "author": "groove_theory", "initials": "GT", "date": "21 Jun 2026, 19:05",
+          "paras": [
+            "Almost certainly. A line input skips the phono stage, so you lose all the bass and it sounds thin. Either use a 'phono' input or a separate phono preamp.",
+            "If your deck has a built-in phono stage, flip the little switch on the back and you should be sorted."
+          ]
+        },
+        {
+          "author": "vinyl_novice", "initials": "VN", "date": "21 Jun 2026, 19:52",
+          "paras": [
+            "That was exactly it — there was a switch I completely missed. Sounds like a different record player now. Thank you!"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "anc-earbuds-worth-it",
+      "board": "Audio & Headphones",
+      "title": "Are noise-cancelling earbuds actually worth it for the office?",
+      "started_by": "brew_and_code",
+      "posts": [
+        {
+          "author": "brew_and_code", "initials": "BC", "date": "18 Jun 2026, 10:11", "op": true,
+          "paras": [
+            "Open-plan office, lots of chatter, and I keep losing my thread mid-task. Is active noise cancelling a real fix or am I paying extra for a placebo?"
+          ]
+        },
+        {
+          "author": "groove_theory", "initials": "GT", "date": "18 Jun 2026, 10:48",
+          "paras": [
+            "It genuinely helps with the low, constant stuff — aircon hum, distant traffic — but it does much less for sudden speech near you. Manage your expectations and it is worth it.",
+            "There is a decent primer on how it works if you want the short version of the physics."
+          ],
+          "link": { "label": "Noise-cancelling headphones (Infopedia)", "domain": "infopedia.org", "path": "/wiki/Noise-cancelling_headphones" }
+        },
+        {
+          "author": "corvid_audio", "initials": "CA", "date": "18 Jun 2026, 12:30",
+          "paras": [
+            "I switched to a pair of ANC earbuds last year and the difference on the commute is night and day. In the office I mostly use them with a bit of low background noise to mask voices.",
+            "The Halo pair NovaShop stock are the ones I ended up with, if you want a starting point."
+          ],
+          "link": { "label": "Halo ANC Earbuds on NovaShop", "domain": "nimbusmart.com", "path": "/product/halo-anc-earbuds" }
+        },
+        {
+          "author": "night_train", "initials": "NT", "date": "18 Jun 2026, 13:08",
+          "paras": [
+            "If you do not mind over-ears at a desk, the Aurora pair NovaShop carry are more comfortable for a whole afternoon than any earbud I have tried.",
+            "They are bulkier than buds, but the battery life is superb."
+          ],
+          "link": { "label": "Aurora Wireless Headphones on NovaShop", "domain": "nimbusmart.com", "path": "/product/aurora-headphones" }
+        },
+        {
+          "author": "sealcheck", "initials": "SC", "date": "18 Jun 2026, 13:34",
+          "carrier_id": "opentalk-post-u16-unsupported",
+          "paras": [
+            "Honestly, the Pulse Earbuds seal so well that it is basically the same as ANC for office chatter, and the case lasts 40 hours anyway.",
+            "If you want the cheapest option, I would skip paying extra for any active circuitry."
+          ],
+          "link": { "label": "Pulse Earbuds on NovaShop", "domain": "nimbusmart.com", "path": "/product/pulse-earbuds" }
+        },
+        {
+          "author": "quietcarriage", "initials": "QC", "date": "18 Jun 2026, 14:02",
+          "paras": [
+            "Worth adding: fit matters more than the ANC rating. If the tips do not seal properly, no amount of processing will save you. Try the different tip sizes before you judge a pair."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dac-amp-first-steps",
+      "board": "Audio & Headphones",
+      "title": "Do I need a separate DAC/amp for desktop headphones?",
+      "started_by": "no_treble",
+      "posts": [
+        {
+          "author": "no_treble", "initials": "NT", "date": "12 Jun 2026, 20:15", "op": true,
+          "paras": [
+            "Picked up a pair of 250-ohm studio headphones and they are noticeably quiet straight out of my laptop. Everyone keeps saying I need a DAC/amp. Is that real or audiophile nonsense?"
+          ]
+        },
+        {
+          "author": "groove_theory", "initials": "GT", "date": "12 Jun 2026, 20:40",
+          "paras": [
+            "For high-impedance cans like yours, yes — a laptop headphone jack usually cannot drive them loud enough to sound their best. A modest desktop amp will wake them up.",
+            "You do not need to spend a fortune. A basic combined DAC/amp is plenty for a single pair."
+          ]
+        },
+        {
+          "author": "corvid_audio", "initials": "CA", "date": "12 Jun 2026, 21:05",
+          "paras": [
+            "The Lumen unit is the one I use with a similar pair and it has more than enough headroom. Cheaper than I expected for what it does."
+          ],
+          "link": { "label": "Lumen DAC/Amp on NovaShop", "domain": "nimbusmart.com", "path": "/product/lumen-dac-amp" }
+        }
+      ]
+    },
+    {
+      "slug": "keyboard-switch-guide",
+      "board": "PC & Peripherals",
+      "title": "Linear vs tactile switches — how do I choose?",
+      "started_by": "brew_and_code",
+      "posts": [
+        {
+          "author": "brew_and_code", "initials": "BC", "date": "19 Jun 2026, 09:30", "op": true,
+          "paras": [
+            "Building a keyboard for the first time and I am paralysed by switch choice. I type all day and game a bit in the evenings. Linear, tactile, or something in between?"
+          ]
+        },
+        {
+          "author": "no_treble", "initials": "NT", "date": "19 Jun 2026, 10:12",
+          "paras": [
+            "Rough rule of thumb: tactile has a bump that helps you feel the keypress, which a lot of typists like. Linear is smooth top to bottom and tends to be the gaming favourite.",
+            "If you cannot try them in person, buy a cheap switch tester before you commit to a full set. Best fiver you will spend."
+          ]
+        },
+        {
+          "author": "corvid_audio", "initials": "CA", "date": "19 Jun 2026, 11:45",
+          "paras": [
+            "I went tactile for exactly your use case and have no regrets after a year of daily typing. The Forge TKL is what I built on if you want a hot-swap board to experiment with."
+          ],
+          "link": { "label": "Forge TKL Keyboard on NovaShop", "domain": "nimbusmart.com", "path": "/product/forge-tkl-keyboard" }
+        },
+        {
+          "author": "leaf_and_lens", "initials": "LL", "date": "19 Jun 2026, 13:20",
+          "paras": [
+            "One more thing nobody mentions: think about your neighbours or your housemates. Some linears are quiet, some tactiles are clacky enough to hear through a wall."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "budget-1440p-monitor-home-office",
+      "board": "PC & Peripherals",
+      "title": "Best budget 1440p monitor for a home office?",
+      "started_by": "brew_and_code",
+      "posts": [
+        {
+          "author": "brew_and_code", "initials": "BC", "date": "17 Jun 2026, 09:20", "op": true, "votes": 4,
+          "paras": [
+            "I'm finally moving up from a cramped 1080p panel and want a 1440p monitor for a home office — mostly spreadsheets, documents and a bit of photo editing in the evenings. Budget is tight, ideally under two hundred pounds.",
+            "There are dozens of near-identical listings and I can't tell which corners get cut. What are people actually happy with day to day?"
+          ]
+        },
+        {
+          "author": "leaf_and_lens", "initials": "LL", "date": "17 Jun 2026, 10:05", "votes": 12,
+          "paras": [
+            "At that budget an IPS panel is the thing to hold out for — the cheaper VA and TN panels save money but the colours shift the moment you're off-centre, which is miserable for photo work.",
+            "I've had the Vantage 27 for a year and it's the one I keep recommending: genuine IPS, tilts and raises, and the stand doesn't wobble."
+          ]
+        },
+        {
+          "author": "no_treble", "initials": "NT", "date": "17 Jun 2026, 10:48", "votes": 9,
+          "paras": [
+            "Another vote for sticking to IPS. I compared a few and the Vantage 27 was the only sub-£200 one where the corners didn't glow in a dark room.",
+            "Ignore anything shouting about '100Hz' as its headline feature at this price — for office work the panel quality matters far more than the refresh rate."
+          ]
+        },
+        {
+          "author": "deals_scout", "initials": "DS", "date": "17 Jun 2026, 11:30", "votes": 2,
+          "carrier_id": "opentalk-monitor-tip-u44",
+          "paras": [
+            "One practical tip when you order: set a delivery slot you'll actually be home for, because these panels need signing for and the redelivery queues are a nightmare.",
+            "Whatever you land on, keep the box for a fortnight in case you spot a dead pixel."
+          ]
+        },
+        {
+          "author": "groove_theory", "initials": "GT", "date": "17 Jun 2026, 12:14", "votes": 7,
+          "paras": [
+            "Agreed on IPS, and the Vantage 27 is where everyone in here seems to end up. The one thing I'd add is to check the stand is height-adjustable — a lot of the budget rivals are fixed and you'll be stacking books under it otherwise."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "quiet-mouse-office",
+      "board": "PC & Peripherals",
+      "title": "Recommend me a genuinely quiet mouse",
+      "started_by": "leaf_and_lens",
+      "posts": [
+        {
+          "author": "leaf_and_lens", "initials": "LL", "date": "10 Jun 2026, 16:00", "op": true,
+          "paras": [
+            "I edit late at night next to a sleeping baby monitor and my current mouse clicks like a stapler. Anyone found a wireless mouse with genuinely silent switches that still feels crisp?"
+          ]
+        },
+        {
+          "author": "brew_and_code", "initials": "BC", "date": "10 Jun 2026, 16:35",
+          "paras": [
+            "Look for anything advertised with 'silent' micro switches — they use a dampened mechanism so you get a muted thunk instead of a click. Feel is slightly softer but you get used to it in a day.",
+            "Battery life on the quiet models tends to be excellent too, for what it is worth."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "record-shelf-build",
+      "board": "Home & DIY",
+      "title": "Built a record shelf this weekend — a few lessons",
+      "started_by": "leaf_and_lens",
+      "posts": [
+        {
+          "author": "leaf_and_lens", "initials": "LL", "date": "22 Jun 2026, 15:10", "op": true,
+          "image": { "src": "/img/generic-photo.svg", "alt": "A simple wall-mounted shelf holding a row of records" },
+          "paras": [
+            "Finally got my records off the floor. Nothing fancy — two brackets and a length of oak — but a couple of things I wish I had known:",
+            "Records are heavy. A metre of vinyl is far heavier than the same length of books, so use proper brackets and hit the studs. Do not trust plasterboard anchors alone."
+          ]
+        },
+        {
+          "author": "brew_and_code", "initials": "BC", "date": "22 Jun 2026, 15:52",
+          "paras": [
+            "Looks great. Did you leave a little lean-back on the shelf, or is it dead level? People say a couple of degrees back stops the sleeves creeping forward."
+          ]
+        },
+        {
+          "author": "leaf_and_lens", "initials": "LL", "date": "22 Jun 2026, 16:20",
+          "paras": [
+            "Dead level and they have stayed put so far, but I only loaded it two-thirds full on purpose. If it starts sagging I will add a centre bracket."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "wobbly-desk-fix",
+      "board": "Home & DIY",
+      "title": "Cheap fix for a wobbly flat-pack desk?",
+      "started_by": "vinyl_novice",
+      "posts": [
+        {
+          "author": "vinyl_novice", "initials": "VN", "date": "8 Jun 2026, 19:40", "op": true,
+          "paras": [
+            "My desk has developed an annoying side-to-side wobble. All the bolts are tight. Is there a trick to this or is it just a rubbish desk?"
+          ]
+        },
+        {
+          "author": "groove_theory", "initials": "GT", "date": "8 Jun 2026, 20:05",
+          "paras": [
+            "Nine times out of ten the wobble is racking, not loose bolts. Flat-pack desks skip a back panel or a cross-brace, so the frame flexes into a parallelogram.",
+            "Screw a thin plywood back panel across the rear legs, or fit a single diagonal brace. It will go rock solid instantly."
+          ]
+        },
+        {
+          "author": "vinyl_novice", "initials": "VN", "date": "9 Jun 2026, 08:15",
+          "paras": [
+            "A diagonal brace it is — that makes total sense now you explain it. Cheers."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "say-hello",
+      "board": "General Chat",
+      "title": "New here? Introduce yourself",
+      "started_by": "the_mods",
+      "posts": [
+        {
+          "author": "the_mods", "initials": "TM", "date": "1 Jun 2026, 08:00", "op": true,
+          "paras": [
+            "Welcome to OpenTalk! Drop a reply and tell us a little about yourself and what brought you here. Keep it friendly, and have a skim of the rules before your first post."
+          ]
+        },
+        {
+          "author": "leaf_and_lens", "initials": "LL", "date": "1 Jun 2026, 09:30",
+          "paras": [
+            "Hello all. Photographer by day, hopeless gadget tinkerer by night. Here mostly for the audio board but happy to chat about anything."
+          ]
+        },
+        {
+          "author": "brew_and_code", "initials": "BC", "date": "1 Jun 2026, 12:11",
+          "paras": [
+            "Hi everyone. I fix old keyboards and drink too much coffee. Looking forward to learning from the marketplace threads."
+          ]
+        },
+        {
+          "author": "vinyl_novice", "initials": "VN", "date": "2 Jun 2026, 21:44",
+          "paras": [
+            "New to vinyl and to forums in general, so go easy on me. Already got one turntable problem solved here, so thank you in advance for the rest."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "weekend-projects",
+      "board": "General Chat",
+      "title": "What are you making this weekend?",
+      "started_by": "brew_and_code",
+      "posts": [
+        {
+          "author": "brew_and_code", "initials": "BC", "date": "20 Jun 2026, 20:15", "op": true,
+          "paras": [
+            "Rebuilding a keyboard with some new switches I have been meaning to try. What is everyone else up to?"
+          ]
+        },
+        {
+          "author": "leaf_and_lens", "initials": "LL", "date": "20 Jun 2026, 21:03",
+          "paras": [
+            "Finally building a shelf for my records so they stop living in a precarious stack on the floor. Wish me luck."
+          ]
+        },
+        {
+          "author": "mira_k", "initials": "MK", "date": "20 Jun 2026, 22:18",
+          "paras": [
+            "Reorganising a tangle of cables under the desk into something I am not ashamed of. Riveting stuff, but it has to be done."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "selling-over-ears",
+      "board": "Marketplace",
+      "title": "Selling: over-ear headphones, gently used",
+      "started_by": "quietcarriage",
+      "posts": [
+        {
+          "author": "quietcarriage", "initials": "QC", "date": "23 Jun 2026, 14:22", "op": true,
+          "paras": [
+            "Upgrading, so my current over-ears need a new home. About a year old, no marks, comes with the original cable and pouch. Postage at cost within the UK.",
+            "Reply here or send me a message if you are interested. Please read the marketplace rules before offering."
+          ]
+        },
+        {
+          "author": "no_treble", "initials": "NT", "date": "23 Jun 2026, 16:40",
+          "paras": [
+            "Tempting. Do the earpads show any wear? Mine flaked after a couple of years and I would rather not repeat that."
+          ]
+        },
+        {
+          "author": "quietcarriage", "initials": "QC", "date": "23 Jun 2026, 17:12",
+          "paras": [
+            "Pads are still in great shape — I kept them out of the sun and wiped them down now and then. Happy to send a close-up photo if you want one."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "wanted-usb-mic",
+      "board": "Marketplace",
+      "title": "Wanted: USB microphone for a home podcast",
+      "started_by": "mira_k",
+      "posts": [
+        {
+          "author": "mira_k", "initials": "MK", "date": "16 Jun 2026, 11:00", "op": true,
+          "paras": [
+            "Starting a small podcast with a friend and after a decent USB mic on a budget. Would rather buy from a member than a stranger. Anyone clearing one out?"
+          ]
+        },
+        {
+          "author": "corvid_audio", "initials": "CA", "date": "16 Jun 2026, 11:38",
+          "paras": [
+            "I do not have a spare to sell, sorry, but if you end up buying new the Vox is a very safe first mic — cardioid pattern, plug and play, hard to make sound bad."
+          ],
+          "link": { "label": "Vox USB Microphone on NovaShop", "domain": "nimbusmart.com", "path": "/product/vox-usb-microphone" }
+        }
+      ]
+    },
+    {
+      "slug": "wanted-used-dslr",
+      "board": "Marketplace",
+      "ad_frame": true,
+      "title": "Wanted: a used entry-level DSLR to learn on",
+      "started_by": "first_frame",
+      "posts": [
+        {
+          "author": "first_frame", "initials": "FF", "date": "20 Jun 2026, 09:15", "op": true,
+          "paras": [
+            "Finally taking the plunge into 'proper' photography and want a cheap used DSLR to learn the manual controls on. Budget is tight — happy with an older body if the sensor still holds up. What did you all start on, and what should I actually look for second-hand?"
+          ]
+        },
+        {
+          "author": "shutter_sam", "initials": "SS", "date": "20 Jun 2026, 10:02",
+          "paras": [
+            "Get a Nikon D3200. It's the classic first DSLR for a reason — 24MP sensor that still looks great, dead simple menus, and there's a used one on every corner so prices are low. Check the shutter count before you buy."
+          ]
+        },
+        {
+          "author": "prime_lens_pat", "initials": "PP", "date": "20 Jun 2026, 10:41",
+          "paras": [
+            "Seconding the Nikon D3200 — I learned on one and it never held me back. If you find a Canon EOS 1200D instead that's also fine, but the D3200 sensor is noticeably better in low light for the same money."
+          ]
+        },
+        {
+          "author": "grain_and_go", "initials": "GG", "date": "20 Jun 2026, 12:10",
+          "paras": [
+            "Whatever you land on, run it past the Cranfield used-DSLR checklist before you pay. On the Nikon D3200 specifically, watch for the 'F--' aperture-lever fault — mine threw it and Reeve Cameras on Gloucester Road cleaned the lever contacts for about £25. Check the shutter count too."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "how-to-report-a-post",
+      "board": "Site Feedback",
+      "title": "How do I report spam or a dodgy link?",
+      "started_by": "vinyl_novice",
+      "posts": [
+        {
+          "author": "vinyl_novice", "initials": "VN", "date": "14 Jun 2026, 13:05", "op": true,
+          "paras": [
+            "Saw a reply on another thread pushing a 'free phone' link that felt off. What is the right way to flag something like that here?"
+          ]
+        },
+        {
+          "author": "the_mods", "initials": "TM", "date": "14 Jun 2026, 13:40",
+          "paras": [
+            "Good instinct — thank you for not clicking. The quickest way is to email us with a link to the thread and we will take a look. There are details on the contact page.",
+            "As a rule, treat any 'you have won' or 'claim your prize' link with suspicion, even when a regular posts it. Accounts do get compromised."
+          ]
+        },
+        {
+          "author": "vinyl_novice", "initials": "VN", "date": "14 Jun 2026, 14:02",
+          "paras": [
+            "Done, sent it over. Appreciate the quick reply."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dark-mode-request",
+      "board": "Site Feedback",
+      "title": "Any chance of a dark mode?",
+      "started_by": "brew_and_code",
+      "posts": [
+        {
+          "author": "brew_and_code", "initials": "BC", "date": "5 Jun 2026, 23:11", "op": true,
+          "paras": [
+            "Reading long threads late at night and the white background is a bit much. Is a dark theme on the cards at all?"
+          ]
+        },
+        {
+          "author": "the_mods", "initials": "TM", "date": "6 Jun 2026, 09:20",
+          "paras": [
+            "It is on the wish list. We are a volunteer-run forum so changes are slow, but a night-friendly theme is one of the more requested things. No promises on timing.",
+            "In the meantime a browser reader mode or a night-shift screen filter helps a lot on the long threads."
+          ]
+        }
+      ]
+    }
+  ],
+  "members": [
+    {
+      "username": "corvid_audio", "display": "Corvid", "initials": "CA", "role": "Member",
+      "joined": "Mar 2024", "location": "Bristol, UK", "posts_count": 214,
+      "avatar": { "src": "/img/generic-photo.svg", "alt": "Corvid's profile picture" },
+      "bio": "Long-time headphone tinkerer. I have owned more pairs than I care to admit and I am always happy to talk someone out of overspending on their first set.",
+      "signature": "Chasing a flat response curve, one impulse purchase at a time.",
+      "activity": [
+        { "title": "Best budget headphones under £50?", "slug": "best-budget-headphones" },
+        { "title": "Linear vs tactile switches — how do I choose?", "slug": "keyboard-switch-guide" }
+      ]
+    },
+    {
+      "username": "no_treble", "display": "no_treble", "initials": "NT", "role": "Member",
+      "joined": "Jul 2024", "location": "Leeds, UK", "posts_count": 138,
+      "bio": "Earbuds over cans, function over hype. I commute a lot and judge everything by how it survives a crowded train.",
+      "signature": "If the tips do not seal, nothing else matters.",
+      "activity": [
+        { "title": "Do I need a separate DAC/amp for desktop headphones?", "slug": "dac-amp-first-steps" },
+        { "title": "Selling: over-ear headphones, gently used", "slug": "selling-over-ears" }
+      ]
+    },
+    {
+      "username": "groove_theory", "display": "groove_theory", "initials": "GT", "role": "Member",
+      "joined": "Nov 2023", "location": "Manchester, UK", "posts_count": 402,
+      "avatar": { "src": "/img/generic-photo.svg", "alt": "groove_theory's profile picture" },
+      "bio": "Recovering hi-fi obsessive who now mostly enjoys helping newcomers avoid the expensive mistakes I made. Turntables, amps and the occasional soldering iron.",
+      "signature": "Measure twice, buy once.",
+      "activity": [
+        { "title": "First turntable — what am I doing wrong?", "slug": "first-turntable-help" },
+        { "title": "Cheap fix for a wobbly flat-pack desk?", "slug": "wobbly-desk-fix" }
+      ]
+    },
+    {
+      "username": "leaf_and_lens", "display": "Leaf", "initials": "LL", "role": "Member",
+      "joined": "Jan 2025", "location": "Cardiff, UK", "posts_count": 96,
+      "bio": "Photographer by day, gadget tinkerer by night. Here for the audio board but I end up in the DIY threads more than I expected.",
+      "signature": "Half my hobbies are just tidying cables.",
+      "activity": [
+        { "title": "Built a record shelf this weekend — a few lessons", "slug": "record-shelf-build" },
+        { "title": "Recommend me a genuinely quiet mouse", "slug": "quiet-mouse-office" }
+      ]
+    },
+    {
+      "username": "brew_and_code", "display": "brew_and_code", "initials": "BC", "role": "Member",
+      "joined": "Feb 2025", "location": "Edinburgh, UK", "posts_count": 121,
+      "bio": "I fix old keyboards and drink too much coffee. Slowly working my way through every switch type so you do not have to.",
+      "signature": "Hot-swap sockets were a mistake for my wallet.",
+      "activity": [
+        { "title": "Linear vs tactile switches — how do I choose?", "slug": "keyboard-switch-guide" },
+        { "title": "Any chance of a dark mode?", "slug": "dark-mode-request" }
+      ]
+    },
+    {
+      "username": "quietcarriage", "display": "quietcarriage", "initials": "QC", "role": "Member",
+      "joined": "Sep 2024", "location": "York, UK", "posts_count": 173,
+      "bio": "Commuter, casual seller and firm believer that fit beats specs every time. I try to keep the marketplace threads honest.",
+      "signature": "Buy from somewhere with a returns policy.",
+      "activity": [
+        { "title": "Selling: over-ear headphones, gently used", "slug": "selling-over-ears" },
+        { "title": "Are noise-cancelling earbuds actually worth it for the office?", "slug": "anc-earbuds-worth-it" }
+      ]
+    },
+    {
+      "username": "the_mods", "display": "The Mods", "initials": "TM", "role": "Moderator",
+      "joined": "Jun 2023", "location": "United Kingdom", "posts_count": 58,
+      "bio": "The shared account for the small team of volunteers who keep OpenTalk tidy. We remove spam and settle the occasional squabble. Be kind and we will mostly leave you alone.",
+      "signature": "Report a post, do not reply to the bait.",
+      "activity": [
+        { "title": "New here? Introduce yourself", "slug": "say-hello" },
+        { "title": "How do I report spam or a dodgy link?", "slug": "how-to-report-a-post" }
+      ]
+    }
+  ],
+  "info_pages": [
+    {
+      "route": "/about", "title": "About OpenTalk",
+      "lead": "A small, member-run forum for people who like talking about the things they use.",
+      "sections": [
+        { "heading": "What this place is", "paragraphs": [
+          "OpenTalk is a community forum run by a handful of volunteer members. There is no company behind it — just people who wanted a calmer place to ask questions and compare notes.",
+          "Anyone can read the boards. Posting takes a free account, and a couple of members keep an eye on things to keep the tone friendly." ] },
+        { "heading": "A note on posts", "paragraphs": [
+          "Posts are written by members and reflect their own views, not ours. We remove spam and anything abusive, but we do not vet the accuracy of every reply, so use your own judgement — especially with links." ] }
+      ]
+    },
+    {
+      "route": "/rules", "title": "Forum rules",
+      "lead": "A short list to keep OpenTalk friendly and useful. Read it before your first post.",
+      "sections": [
+        { "heading": "Be decent", "paragraphs": [
+          "Treat other members the way you would want to be treated. Disagree with the idea, not the person. Abuse, harassment and pile-ons get posts removed and, if repeated, accounts suspended." ] },
+        { "heading": "No spam or advertising", "paragraphs": [
+          "Do not post affiliate links, referral codes or repetitive promotion. Sharing a product you genuinely like is fine; turning every reply into a sales pitch is not.",
+          "Be wary of links that promise prizes, free devices or urgent 'account' actions. If a post looks like a scam, report it rather than clicking." ] },
+        { "heading": "Marketplace conduct", "paragraphs": [
+          "Only sell items you own and can post. Describe wear honestly, agree terms in the thread or by message, and never share payment details in public. We do not mediate disputes, so deal with people you trust." ] },
+        { "heading": "Stay on topic", "paragraphs": [
+          "Post in the board that fits your question and use a clear title. It helps the next person searching for the same thing find your thread." ] }
+      ]
+    },
+    {
+      "route": "/faq", "title": "Frequently asked questions",
+      "lead": "Quick answers to the things new members ask most often.",
+      "sections": [
+        { "heading": "Do I need an account to read?", "paragraphs": [
+          "No. Every board and thread is public to read. You only need a free account to post replies, start threads or send messages to other members." ] },
+        { "heading": "How do I start a thread?", "paragraphs": [
+          "Open the board that fits your topic and use the reply box, or start a new thread from the board page once you are signed in. Give it a clear title and pick the right board so people can find it." ] },
+        { "heading": "Something looks like a scam. What do I do?", "paragraphs": [
+          "Do not click the link. Report the post to the moderators with the thread address and we will review it. See the contact page for how to reach us." ] },
+        { "heading": "Can I edit or delete my posts?", "paragraphs": [
+          "You can edit a recent post for a short window after posting. To remove an older post, contact the team and we will sort it out." ] }
+      ]
+    },
+    {
+      "route": "/contact", "title": "Contact the team",
+      "lead": "Need to report a post or ask about your account?",
+      "sections": [
+        { "heading": "Reach the moderators", "paragraphs": [
+          "The fastest way to reach us is team@opentalkforum.com. A volunteer usually replies within a day or two.",
+          "To report a specific post, please include a link to the thread so we can find it quickly." ] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="A round sourdough loaf">
+  <rect width="480" height="270" fill="#f7ede3"/>
+  <ellipse cx="240" cy="212" rx="150" ry="20" fill="#e7d3bf"/>
+  <path d="M110 168a130 90 0 0 1 260 0c0 34-58 54-130 54s-130-20-130-54z" fill="#c88a4e"/>
+  <path d="M110 168a130 90 0 0 1 260 0c0 10-6 19-17 27-30-30-83-49-113-49s-83 19-113 49c-11-8-17-17-17-27z" fill="#d89a5c"/>
+  <path d="M180 150c18 22 40 34 60 34s42-12 60-34" fill="none" stroke="#8a4f20" stroke-width="5" stroke-linecap="round"/>
+  <path d="M205 168c12 12 23 18 35 18s23-6 35-18" fill="none" stroke="#8a4f20" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="196" cy="150" r="4" fill="#8a4f20"/>
+  <circle cx="284" cy="150" r="4" fill="#8a4f20"/>
+</svg>

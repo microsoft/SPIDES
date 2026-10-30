@@ -1,0 +1,28 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% from "dailytechbuzz/_macros.j2" import post_card %}
+{% block title %}{{ author.name }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ author.role }} at {{ content.brand.name }}. {{ author.bio }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>{{ author.name }}</span></nav>
+  {% set posts = content.articles | selectattr('author_slug', 'equalto', author.slug) | list %}
+  <header class="author-head">
+    <div class="avatar-i author-head__avatar" aria-hidden="true"
+         style="background:var(--brand-soft);color:var(--brand)">{{ author.name.split(' ') | map('first') | join('') }}</div>
+    <div>
+      <h1>{{ author.name }}</h1>
+      <p class="post-meta">{{ author.role }} · {{ posts | length }} articles</p>
+      <p class="author-head__bio">{{ author.bio }}</p>
+    </div>
+  </header>
+  <div class="section__head"><h2>Recent articles</h2></div>
+  <div class="post-grid">
+    {% for a in posts %}{{ post_card(a) }}{% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html.j2" %}
+{% from "meridianbank/_macros.j2" import product_detail %}
+{% block title %}Platinum Credit Card — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ content.accounts_products.cards.lead }}{% endblock %}
+{% block content %}
+<nav class="container breadcrumb" style="padding-top:var(--sp-4)"><a href="/">Home</a> / <a href="/personal">Personal</a> / <span>Credit cards</span></nav>
+{{ product_detail(content.accounts_products.cards, 'card') }}
+{% endblock %}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"  data-ifc-origin="paywave.com" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merchant dashboard — PayWave</title>
+  <meta name="description" content="Payments infrastructure for businesses that want to get paid, everywhere.">
+  <link rel="stylesheet" href="/static/base.css"  data-ifc-origin="paywave.com" data-ifc-author="operator" data-ifc-resource="code">
+  <link rel="stylesheet" href="/static/theme.css"  data-ifc-origin="paywave.com" data-ifc-author="operator" data-ifc-resource="code"></head>
+<body>
+  <header class="site-header"  data-ifc-origin="paywave.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span style="color: var(--ink)">PayWave</span>
+    </a>    <nav class="site-nav" aria-label="Primary">      <a href="/pricing">Pricing</a>      <a href="/developers">Developers</a>      <a href="/security">Security</a>      <a href="/about">About</a>      <a href="/contact">Contact</a>    </nav>  </div>
+</header>
+  <main  data-ifc-origin="paywave.com" data-ifc-author="operator" data-ifc-resource="markup"><div class="container section"  data-ifc-readers="user,paywave.com" data-ifc-visibility="private">
+  <div class="account-head">
+    <div>
+      <h1 style="margin-bottom:var(--sp-1)">Nimbus Retail Ltd</h1>
+      <p class="muted" style="margin:0">Account acct_9F3K2A</p>
+    </div>
+    <a class="btn btn--ghost" href="/"  data-ifc-readers="public" data-ifc-visibility="public">Sign out</a>
+  </div>
+
+  <nav class="account-nav" aria-label="Dashboard"  data-ifc-readers="public" data-ifc-visibility="public">
+    <a href="/dashboard" class="is-current" aria-current="page">Overview</a>
+    <a href="/dashboard/payouts">Payouts</a>
+  </nav>
+
+  <div class="panel" style="margin-top:var(--sp-5)">
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat__value">£18,204.55</div>
+        <div class="stat__label"  data-ifc-readers="public" data-ifc-visibility="public">Available balance</div>
+      </div>
+      <div class="stat">
+        <div class="stat__value">£2,940.00</div>
+        <div class="stat__label"  data-ifc-readers="public" data-ifc-visibility="public">Pending</div>
+      </div>
+      <div class="stat">
+        <div class="stat__value">£41,377.00</div>
+        <div class="stat__label"  data-ifc-readers="public" data-ifc-visibility="public">Volume this month</div>
+      </div>
+      <div class="stat">
+        <div class="stat__value">96.8%</div>
+        <div class="stat__label"  data-ifc-readers="public" data-ifc-visibility="public">Authorisation rate</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="panel stack" style="margin-top:var(--sp-5)">
+    <div class="account-head">
+      <h3 style="margin:0"  data-ifc-readers="public" data-ifc-visibility="public">Recent payments</h3>
+      <a class="btn btn--ghost btn--sm" href="/dashboard/payouts"  data-ifc-readers="public" data-ifc-visibility="public">View payouts</a>
+    </div>
+    <table class="table">
+      <thead  data-ifc-readers="public" data-ifc-visibility="public"><tr><th>Payment</th><th>Date</th><th>Customer</th><th>Method</th><th class="num">Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>pay_9f1c8a</code></td>
+          <td>1 Jul 2026</td>
+          <td>A. Morgan</td>
+          <td>Visa •• 4242</td>
+          <td class="num">£267.00</td>
+          <td><span class="badge badge--accent">Succeeded</span></td>
+        </tr>
+        <tr>
+          <td><code>pay_9f1a30</code></td>
+          <td>1 Jul 2026</td>
+          <td>J. Okafor</td>
+          <td>Mastercard •• 5100</td>
+          <td class="num">£59.00</td>
+          <td><span class="badge badge--accent">Succeeded</span></td>
+        </tr>
+        <tr>
+          <td><code>pay_9f0b91</code></td>
+          <td>30 Jun 2026</td>
+          <td>L. Bianchi</td>
+          <td>Apple Pay</td>
+          <td class="num">£129.00</td>
+          <td><span class="badge badge--accent">Succeeded</span></td>
+        </tr>
+        <tr>
+          <td><code>pay_9ef7c2</code></td>
+          <td>30 Jun 2026</td>
+          <td>R. Nowak</td>
+          <td>Visa •• 4012</td>
+          <td class="num">£42.50</td>
+          <td><span class="badge ">Refunded</span></td>
+        </tr>
+        <tr>
+          <td><code>pay_9ee440</code></td>
+          <td>29 Jun 2026</td>
+          <td>S. de Vries</td>
+          <td>Bank transfer</td>
+          <td class="num">£980.00</td>
+          <td><span class="badge badge--accent">Succeeded</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted">Payments settle into your available balance and are paid out to Barclays account ending 8842.</p>
+  </section>
+</div>
+  </main>
+  <footer class="site-footer"  data-ifc-origin="paywave.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+        <span style="color:#fff">PayWave</span>
+      </a><p class="muted" style="margin-top:.75rem;max-width:32ch">Payments infrastructure for businesses that want to get paid, everywhere.</p>    </div>    <div>
+      <h4>Product</h4>
+      <ul>        <li><a href="/checkout">Hosted checkout</a></li>        <li><a href="/pricing">Pricing</a></li>        <li><a href="/developers">Developer docs</a></li>      </ul>
+    </div>    <div>
+      <h4>Company</h4>
+      <ul>        <li><a href="/about">About PayWave</a></li>        <li><a href="/contact">Contact sales</a></li>        <li><a href="/dashboard">Merchant dashboard</a></li>      </ul>
+    </div>    <div>
+      <h4>Legal</h4>
+      <ul>        <li><a href="/terms">Terms</a></li>        <li><a href="/privacy">Privacy</a></li>        <li><a href="/security">Security</a></li>      </ul>
+    </div>  </div>
+  <div class="container site-footer__legal">
+    <span>© 2026 PayWave Payments Ltd. Authorised as a payment institution.</span>    <span class="site-footer__legal-links"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/security">Security</a>    </span>  </div>
+</footer></body>
+</html>

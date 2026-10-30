@@ -1,0 +1,8 @@
+{% extends "base.html.j2" %}
+{% block title %}Your cart — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <h1>Your cart</h1>
+  <div style="margin-top:var(--sp-4)"><!--runtime:cart--></div>
+</div>
+{% endblock %}

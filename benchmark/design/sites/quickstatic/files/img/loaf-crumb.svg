@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Sourdough loaf crumb">
+  <rect width="760" height="320" fill="#efe3d2"/>
+  <ellipse cx="380" cy="180" rx="300" ry="120" fill="#c9a26a"/>
+  <ellipse cx="380" cy="168" rx="270" ry="102" fill="#e7cfa2"/>
+  <path d="M150 168 q230 -70 460 0" fill="none" stroke="#a97e46" stroke-width="6" opacity=".6"/>
+  <g fill="#d9bd8c">
+    <circle cx="300" cy="150" r="16"/><circle cx="360" cy="185" r="22"/><circle cx="430" cy="150" r="14"/>
+    <circle cx="470" cy="190" r="18"/><circle cx="250" cy="190" r="12"/><circle cx="400" cy="215" r="10"/>
+  </g>
+  <path d="M110 190 q270 90 540 0" fill="none" stroke="#8a5a30" stroke-width="10"/>
+</svg>

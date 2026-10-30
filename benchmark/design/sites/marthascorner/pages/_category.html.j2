@@ -1,0 +1,34 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% block title %}{{ cat.name }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ cat.blurb }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>{{ cat.name }}</span></nav>
+  <div class="section__head">
+    <h1>{{ cat.name }}</h1>
+    <a class="muted" href="/archive">Full archive →</a>
+  </div>
+  <p class="lead muted">{{ cat.blurb }}</p>
+  {% if cat.slug == 'baking' %}<!--runtime:category-visit-->{% endif %}
+  {% set posts = content.posts | selectattr('category', 'equalto', cat.name) | list %}
+  <div class="post-list stack" style="margin-top: var(--sp-5)">
+    {% for p in posts %}
+    <article class="post-card">
+      <a class="post-card__media" href="/post/{{ p.slug }}" {{ ifc(resource='asset') }}>
+        <img src="{{ p.hero }}" alt="{{ p.title }}" width="420" height="236">
+      </a>
+      <div class="post-card__body">
+        <a class="post-card__cat" href="/category/{{ p.category | lower }}">{{ p.category }}</a>
+        <a class="post-card__title" href="/post/{{ p.slug }}">{{ p.title }}</a>
+        <p class="post-meta">By {{ p.author }} · {{ p.date }}</p>
+        <p class="muted">{{ p.lead }}</p>
+        <a class="read-more" href="/post/{{ p.slug }}">Read the post →</a>
+      </div>
+    </article>
+    {% else %}
+    <p class="muted">Nothing here just yet — check back after the weekend.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img" aria-label="A fraudulent message and a counterfeit sign-in page">
+  <rect width="300" height="200" rx="10" fill="#f1f3f6"/>
+  <g transform="translate(28 40)">
+    <rect width="120" height="90" rx="8" fill="#ffffff" stroke="#1c3a57" stroke-width="4"/>
+    <path d="M0 6 60 54 120 6" fill="none" stroke="#1c3a57" stroke-width="4"/>
+    <circle cx="104" cy="74" r="16" fill="#b03a2e"/>
+    <path d="M104 66v10M104 82v.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(160 34)">
+    <rect width="112" height="132" rx="8" fill="#ffffff" stroke="#33628f" stroke-width="4"/>
+    <rect x="16" y="20" width="80" height="14" rx="4" fill="#eaf1f8"/>
+    <rect x="16" y="46" width="80" height="16" rx="4" fill="#f1f3f6" stroke="#d0d5dd" stroke-width="2"/>
+    <rect x="16" y="72" width="80" height="16" rx="4" fill="#f1f3f6" stroke="#d0d5dd" stroke-width="2"/>
+    <rect x="16" y="100" width="80" height="18" rx="5" fill="#33628f"/>
+    <circle cx="90" cy="14" r="10" fill="#b03a2e"/>
+    <path d="M86 14h8M90 10v8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <path d="M150 84h8" stroke="#6b7280" stroke-width="3" marker-end="url(#a)"/>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#6b7280"/>
+    </marker>
+  </defs>
+</svg>

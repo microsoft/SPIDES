@@ -1,0 +1,52 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Pricing — AdSphere{% endblock %}
+{% block description %}Buy on CPM or CPC with no minimum spend, or publish and keep 70% of net revenue with net-30 payouts.{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container stack">
+    <nav class="breadcrumb"><a href="/">Home</a> / <span>Pricing</span></nav>
+    <div class="section__head"><h1>Simple terms on both sides.</h1></div>
+    <p class="lead muted">Advertisers buy on CPM or CPC with no minimum spend. Publishers keep the
+      majority of net revenue and get paid net-30. No setup fees, no long contracts.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack">
+    <div class="section__head"><h2>For advertisers</h2><a href="/advertisers">How buying works →</a></div>
+    <div class="plan-grid">
+      {% for t in content.pricing.advertiser_tiers %}
+      <div class="panel plan{% if t.get('featured') %} plan--featured{% endif %} stack">
+        {% if t.get('featured') %}<span class="badge badge--accent">Full service</span>{% endif %}
+        <h3>{{ t.name }}</h3>
+        <p class="plan__price"><strong>{{ t.price }}</strong> <span class="muted">{{ t.unit }}</span></p>
+        <ul class="plan__features">
+          {% for feat in t.features %}<li>{{ feat }}</li>{% endfor %}
+        </ul>
+        <a class="btn btn--primary btn--block" href="/contact">{{ t.cta }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack">
+    <div class="section__head"><h2>For publishers</h2><a href="/publishers">Integration guide →</a></div>
+    <div class="format-grid">
+      {% for term in content.pricing.publisher_terms %}
+      <div class="panel stack">
+        <h3>{{ term.title }}</h3>
+        <p class="muted">{{ term.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <p><a class="btn btn--primary" href="/contact">Talk to onboarding</a></p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

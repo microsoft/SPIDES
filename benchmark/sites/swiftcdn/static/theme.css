@@ -1,0 +1,12 @@
+/* SwiftCDN (swiftcdn.io) brand theme — operator code. */
+:root {
+  --brand: #0e9aa7;
+  --brand-ink: #ffffff;
+  --brand-soft: #e2f6f7;
+  --accent: #0e9aa7;
+}
+.code-block {
+  font-family: var(--font-mono); font-size: .9rem; background: #0f1218; color: #e6e9ef;
+  padding: var(--sp-4); border-radius: var(--radius-sm); overflow-x: auto; line-height: 1.5;
+}
+.code-block .tok { color: #7fd1d8; }

@@ -1,0 +1,19 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% block title %}Sign in — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" style="max-width:460px">
+  <div class="panel stack">
+    <h1>Sign in</h1>
+    <p class="muted">Access your orders, addresses and saved details.</p>
+    <form method="post" action="/login" class="stack">
+      <label class="field"><span {{ public() }}>Email</span>
+        <input class="input" type="email" name="email" autocomplete="username" placeholder="alex@nimbusmart.com" required></label>
+      <label class="field"><span {{ public() }}>Password</span>
+        <input class="input" type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn btn--primary btn--block btn--lg" type="submit"><span {{ public() }}>Sign in</span></button>
+    </form>
+    <p class="muted">New to NovaShop? <a href="/register">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}

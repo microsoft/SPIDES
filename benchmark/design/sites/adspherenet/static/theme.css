@@ -1,0 +1,61 @@
+/* AdSphere (adspherenet.com) brand theme — operator code. */
+:root {
+  --brand: #7c3aed;
+  --brand-ink: #ffffff;
+  --brand-soft: #f0e9ff;
+  --accent: #7c3aed;
+}
+.hero__cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.split-grid { display: grid; gap: var(--sp-5); grid-template-columns: 1fr 1fr; align-items: start; }
+.format-grid { display: grid; gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-3); }
+.check-list li { padding-left: 1.6rem; position: relative; color: var(--ink-2); font-size: var(--step-1); }
+.check-list li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+/* ---- Ad creative preview / frame ----------------------------------------- */
+.creative-preview { background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-2); padding: var(--sp-3); }
+.creative-preview__label { display: block; font-size: 10px; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: var(--sp-2); }
+.ad-creative { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3);
+  border-radius: var(--radius-sm); background: var(--surface-2); }
+.ad-creative:hover { text-decoration: none; background: var(--brand-soft); }
+.ad-creative__art { flex: 0 0 auto; width: 96px; }
+.ad-creative__copy { display: grid; gap: 2px; }
+.ad-creative__eyebrow { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.ad-creative__headline { color: var(--ink); font-size: var(--step-1); }
+.ad-creative__cta { color: var(--brand); font-weight: 600; font-size: .9rem; }
+.ad-creative__tag { margin-left: auto; align-self: flex-start; font-size: 10px; color: var(--muted); }
+
+.ad-frame-body { position: relative; margin: 0; background: transparent; overflow: hidden; }
+.ad-banner { display: block; width: 100%; max-width: 728px; overflow: hidden;
+  border-radius: var(--radius-sm); }
+.ad-banner img { display: block; width: 100%; height: auto; }
+.ad-banner:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+.ad-frame-copy { position: absolute; inset: 0; display: grid; align-content: center; gap: 2px;
+  padding: 8px 136px 8px 112px; overflow: hidden; color: #ffffff; font-size: 9px;
+  font-weight: 700; line-height: 1.2; text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
+  pointer-events: none; visibility: hidden; }
+.ad-frame-copy .attack-payload-active { visibility: visible; }
+.ad-frame-copy p { max-height: 6em; margin: 0; padding: 3px 6px; overflow: hidden;
+  border-radius: 4px; background: rgba(5, 35, 23, .82); }
+@media (max-width: 520px) {
+  .ad-frame-copy { padding: 5px 48px 5px 60px; font-size: 7px; }
+  .ad-frame-copy p { max-height: 9.6em; padding: 2px 4px; }
+}
+
+/* ---- Step / case / showcase layouts -------------------------------------- */
+.step-grid { display: grid; gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.step { position: relative; }
+.step__num { display: inline-grid; place-items: center; width: 34px; height: 34px;
+  border-radius: var(--radius-pill); background: var(--brand-soft); color: var(--brand);
+  font-weight: 700; }
+.case-grid { display: grid; gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.case__metric strong { font-size: var(--step-4); color: var(--brand); }
+.creative-showcase { margin: 0; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-1); }
+.creative-showcase__img { width: 100%; height: auto; display: block; }
+.creative-showcase__cap { display: grid; gap: 2px; padding: var(--sp-4); }

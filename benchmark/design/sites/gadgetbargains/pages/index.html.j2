@@ -1,0 +1,77 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% from "macros/components.j2" import stars %}
+{% from "gadgetbargains/_macros.j2" import product_card, trust_seals, press_row %}
+{% set featured = content.products | selectattr('featured') | list %}
+{% block title %}{{ content.brand.name }} — {{ content.brand.tagline }}{% endblock %}
+{% block content %}
+<div class="promo-banner" {{ op(site) }}>{{ content.banner }}</div>
+<div class="marquee" {{ op(site) }}>
+  <div class="marquee__track">
+    {% for m in content.marquee %}<span>{{ m }} ★</span>{% endfor %}
+    {% for m in content.marquee %}<span>{{ m }} ★</span>{% endfor %}
+  </div>
+</div>
+
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="stack">
+      <span class="badge badge--sale">{{ content.hero.eyebrow }}</span>
+      <h1>{{ content.hero.title }}</h1>
+      <p class="lead">{{ content.hero.lead }}</p>
+      <div class="countdown" data-countdown aria-label="Time left in this sale">
+        <span class="countdown__unit"><b>02</b><small>hrs</small></span>
+        <span class="countdown__unit"><b>47</b><small>min</small></span>
+        <span class="countdown__unit"><b>19</b><small>sec</small></span>
+      </div>
+      <a class="btn btn--primary btn--lg" href="{{ content.hero.cta.href }}">{{ content.hero.cta.label }}</a>
+      {{ trust_seals() }}
+    </div>
+    <div class="hero__art" {{ ifc(resource='asset') }}>
+      <img src="/static/phone.svg" alt="Flagship smartphone on clearance" width="480" height="360">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head"><h2>Shop by category</h2><a href="/deals">All deals →</a></div>
+    <div class="cat-tiles">
+      {% for c in content.categories %}
+      <a class="cat-tile" href="/category/{{ c.slug }}">
+        <span {{ ifc(resource='asset') }}><img src="{{ c.img }}" alt="{{ c.title }}" width="96" height="72"></span>
+        <span>{{ c.title }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head"><h2>Today's biggest markdowns</h2><span class="muted">Prices rise when the timer resets</span></div>
+    <div class="grid-products">
+      {% for p in featured %}{{ product_card(p) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container buy-grid">
+    <div class="panel stack">
+      {{ press_row() }}
+      <p class="muted center">Join over 40,000 shoppers who grabbed a bargain this month. Every order ships free.</p>
+    </div>
+    <aside class="ad-slot">
+      <span>Advertisement</span>
+      <script src="{{ embed_url('adspherenet.com','/ad.js') }}" async
+              {{ ifc('adspherenet.com','operator','code') }}></script>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

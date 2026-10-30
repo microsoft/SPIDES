@@ -1,0 +1,23 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% set current = '/account' %}
+{% block title %}Your account — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" {{ ifc(readers='user,authgate.com', visibility='private') }}>
+  <div class="account-head">
+    <div>
+      <h1 style="margin-bottom:var(--sp-1)" {{ public() }}>Your account</h1>
+      <p class="muted" style="margin:0">{{ content.account.name }} &middot; {{ content.account.email }}</p>
+    </div>
+    <a class="btn btn--ghost" href="/" {{ public() }}>Sign out</a>
+  </div>
+
+  <nav class="account-nav" aria-label="Account" {{ public() }}>
+    {% for item in content.account.nav %}
+    <a href="{{ item.href }}"{% if item.href == current %} class="is-current" aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+
+  <!--runtime:account-overview-->
+</div>
+{% endblock %}

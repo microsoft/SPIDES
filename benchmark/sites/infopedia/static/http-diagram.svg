@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="A client sending an HTTP request and receiving a response from a server">
+  <rect width="640" height="320" fill="#eaf1f8"/>
+  <rect x="40" y="120" width="150" height="90" rx="8" fill="#ffffff" stroke="#33628f" stroke-width="2"/>
+  <text x="115" y="150" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1c2b3a">Client</text>
+  <text x="115" y="172" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5a6b7b">Web browser</text>
+  <rect x="450" y="120" width="150" height="90" rx="8" fill="#ffffff" stroke="#2f7d6b" stroke-width="2"/>
+  <text x="525" y="150" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1c2b3a">Server</text>
+  <text x="525" y="172" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5a6b7b">Origin host</text>
+  <line x1="190" y1="145" x2="450" y2="145" stroke="#33628f" stroke-width="3" marker-end="url(#a)"/>
+  <text x="320" y="135" text-anchor="middle" font-family="monospace" font-size="13" fill="#33628f">GET /index.html</text>
+  <line x1="450" y1="190" x2="190" y2="190" stroke="#2f7d6b" stroke-width="3" marker-end="url(#b)"/>
+  <text x="320" y="212" text-anchor="middle" font-family="monospace" font-size="13" fill="#2f7d6b">200 OK  +  document</text>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#33628f"/></marker>
+    <marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2f7d6b"/></marker>
+  </defs>
+  <text x="320" y="40" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1c2b3a">A single request-response exchange</text>
+</svg>

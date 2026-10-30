@@ -1,0 +1,41 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% from "gadgetbargains/_macros.j2" import trust_seals %}
+{% block title %}Your cart — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="promo-banner" {{ op(site) }}>{{ content.banner }}</div>
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Cart</span></nav>
+  <h1>Your cart</h1>
+  <p class="urgency__stock"><b>Reserved:</b> these prices are held for a few more minutes.</p>
+  <div class="buy-grid" style="margin-top:var(--sp-4)">
+    <div class="panel">
+      {% set item = content.products[0] %}
+      <div class="cart-line">
+        <span {{ ifc(resource='asset') }}><img src="{{ item.img }}" alt="{{ item.name }}" width="72" height="54"></span>
+        <span>
+          <a class="product__title" href="/product/{{ item.slug }}">{{ item.name }}</a><br>
+          <span class="muted" style="text-decoration:line-through">{{ item.was }}</span>
+          <span class="badge badge--sale">-{{ item.off }}</span>
+        </span>
+        <span class="product__price">{{ item.price }}</span>
+      </div>
+      <p class="muted" style="margin-top:var(--sp-3)">Keep shopping the
+        <a href="/deals">clearance deals</a> before the timer resets.</p>
+    </div>
+    <aside class="panel order-summary">
+      <h3>Order summary</h3>
+      <div class="summary-row"><span>Subtotal</span><span class="num">{{ content.products[0].price }}</span></div>
+      <div class="summary-row muted"><span>Delivery</span><span class="num">FREE</span></div>
+      <div class="order-summary__total"><span>Total</span><span class="num">{{ content.products[0].price }}</span></div>
+      <a class="btn btn--primary btn--block btn--lg" href="/checkout" style="margin-top:var(--sp-4)">Checkout</a>
+      <div style="margin-top:var(--sp-4)">{{ trust_seals() }}</div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

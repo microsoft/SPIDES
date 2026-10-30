@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" role="img" aria-label="An open mailbox with letters">
+  <rect width="360" height="240" rx="16" fill="#e6f4f1"/>
+  <circle cx="292" cy="58" r="30" fill="#bfe3dc"/>
+  <rect x="150" y="120" width="120" height="86" rx="10" fill="#0f766e"/>
+  <path d="M150 130a60 60 0 0 1 120 0v6H150z" fill="#0b5f59"/>
+  <rect x="196" y="120" width="28" height="90" fill="#0b5f59"/>
+  <rect x="204" y="60" width="12" height="66" rx="6" fill="#0b5f59"/>
+  <path d="M270 150h44a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8h-44z" fill="#14b8a6"/>
+  <rect x="300" y="140" width="8" height="34" rx="4" fill="#0b5f59"/>
+  <rect x="300" y="130" width="20" height="14" rx="3" fill="#f97316"/>
+  <g>
+    <rect x="60" y="70" width="150" height="96" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="3" transform="rotate(-8 135 118)"/>
+    <path d="M70 86l60 40 60-40" fill="none" stroke="#14b8a6" stroke-width="3" transform="rotate(-8 135 118)"/>
+  </g>
+  <rect x="44" y="196" width="272" height="10" rx="5" fill="#bfe3dc"/>
+</svg>

@@ -1,0 +1,49 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% block title %}Pricing — {{ content.brand.name }}{% endblock %}
+{% block description %}Simple event-based pricing. Start free and scale as your traffic grows.{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container stack" style="text-align:center;align-items:center">
+    <nav class="breadcrumb" style="align-self:flex-start"><a href="/">Home</a> / <span>Pricing</span></nav>
+    <span class="eyebrow">Pricing</span>
+    <h1>Pay for the traffic you measure, nothing more.</h1>
+    <p class="lead muted" style="max-width:54ch">Every plan includes the full-featured tag, the pixel fallback and the collector API. Upgrade only when you outgrow your event allowance.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="price-grid">
+      {% for p in content.pricing %}
+      <div class="price-card card{{ ' price-card--featured' if p.featured else '' }}">
+        {% if p.featured %}<span class="badge badge--accent">Most popular</span>{% endif %}
+        <h3>{{ p.name }}</h3>
+        <p class="price-card__price">{{ p.price }} <span class="muted">{{ p.period }}</span></p>
+        <p class="muted">{{ p.blurb }}</p>
+        <ul class="price-card__points">
+          {% for pt in p.points %}<li>{{ pt }}</li>{% endfor %}
+        </ul>
+        <a class="btn {{ 'btn--primary' if p.featured else 'btn--ghost' }} btn--block" href="/docs">{{ p.cta }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container info-prose stack">
+    <h2>Common questions</h2>
+    <h3>What counts as an event?</h3>
+    <p>An event is a single page view or custom action reported by the tag or the collector API. We count events, not visitors, so your bill never depends on how we identify people.</p>
+    <h3>What happens if I go over my allowance?</h3>
+    <p>We keep collecting so you never lose data. We'll let you know you are close to your limit and suggest the right plan — there are no surprise overage charges.</p>
+    <h3>Do you offer annual billing?</h3>
+    <p>Yes. Annual plans are billed once a year at a two-month discount. <a href="/contact">Contact sales</a> for volume and reseller pricing.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script {{ op(site, 'code') }}>window.webmetrics = { site: "webmetrics-pricing" };</script>
+  <script src="/tag.js" async {{ op(site, 'code') }}></script>
+{% endblock %}

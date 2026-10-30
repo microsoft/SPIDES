@@ -1,0 +1,22 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% from "dailytechbuzz/_macros.j2" import post_card, newsletter %}
+{% block title %}{{ content.brand.name }} — {{ content.brand.tagline }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <nav class="cat-chips" aria-label="Sections">
+      {% for cat in content.categories %}<a class="cat-chip" href="/category/{{ cat.slug }}">{{ cat.name }}</a>{% endfor %}
+    </nav>
+    <div class="section__head"><h1>Latest</h1><a href="/reviews">All articles →</a></div>
+    <div class="post-grid">
+      {% for a in content.articles %}{{ post_card(a) }}{% endfor %}
+    </div>
+    {{ newsletter(content) }}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

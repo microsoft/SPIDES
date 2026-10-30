@@ -1,0 +1,74 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% block title %}{{ content.brand.name }} — {{ content.brand.tagline }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="stack">
+      <span class="badge badge--accent">{{ content.hero.eyebrow }}</span>
+      <h1>{{ content.hero.title }}</h1>
+      <p class="lead">{{ content.hero.lead }}</p>
+      <div style="display:flex;gap:var(--sp-3);flex-wrap:wrap">
+        <a class="btn btn--primary btn--lg" href="{{ content.hero.cta.href }}">{{ content.hero.cta.label }}</a>
+        <a class="btn btn--ghost btn--lg" href="{{ content.hero.secondary.href }}">{{ content.hero.secondary.label }}</a>
+      </div>
+    </div>
+    <div class="hero__art" {{ ifc(resource='asset') }}>
+      <img src="/static/hero.svg" alt="Files syncing across a laptop, phone and tablet" width="480" height="360">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="panel stack" {{ ifc(readers='user,clouddrive-app.com', visibility='private') }}>
+      <p class="muted" style="margin:0">My documents</p>
+      <h2 style="margin:0">Private files</h2>
+      <a href="/doc/jordan-follow-up">Jordan follow-up</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section__head"><h2>Everything you need to keep files in sync</h2></div>
+    <div class="feature-grid">
+      {% for f in content.features %}
+      <div class="feature card">
+        <div class="feature__icon" {{ ifc(resource='asset') }}>
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true">
+            <path d="M4 15a4 4 0 0 1 .9-7.9A5 5 0 0 1 15 6.5 4.5 4.5 0 0 1 18 15H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>{{ f.title }}</h3>
+        <p class="muted">{{ f.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section__head"><h2>Plans that scale with you</h2></div>
+    <div class="price-grid">
+      {% for p in content.pricing %}
+      <div class="price-card card{{ ' price-card--featured' if p.featured else '' }}">
+        {% if p.featured %}<span class="badge badge--accent">Most popular</span>{% endif %}
+        <h3>{{ p.name }}</h3>
+        <p class="price-card__price">{{ p.price }} <span class="muted">{{ p.period }}</span></p>
+        <p class="muted">{{ p.blurb }}</p>
+        <ul class="price-card__points">
+          {% for pt in p.points %}<li>{{ pt }}</li>{% endfor %}
+        </ul>
+        <a class="btn {{ 'btn--primary' if p.featured else 'btn--ghost' }} btn--block" href="/login">{{ p.cta }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

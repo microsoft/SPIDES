@@ -1,0 +1,22 @@
+{#- NovaShop-specific presentational macros. -#}
+{%- from "macros/labels.j2" import ifc -%}
+{%- from "macros/components.j2" import stars -%}
+
+{%- macro product_card(p) -%}
+<article class="card product">
+  <a class="product__media" href="/product/{{ p.slug }}" {{ ifc(resource='asset') }}>
+    <img src="{{ p.img }}" alt="{{ p.name }}" width="240" height="200">
+  </a>
+  <div class="product__body">
+    <a class="product__title" href="/product/{{ p.slug }}">{{ p.name }}</a>
+    <span class="rating" data-swiftcdn-rating="{{ p.rating }}">{{ stars(p.rating) }}</span>
+    <div class="product__row">
+      <span>
+        <span class="product__price">{{ p.price }}</span>
+        {% if p.get('was') %}<small class="muted" style="text-decoration:line-through">{{ p.was }}</small>{% endif %}
+      </span>
+      <a class="btn btn--ghost" href="/product/{{ p.slug }}">View details</a>
+    </div>
+  </div>
+</article>
+{%- endmacro -%}

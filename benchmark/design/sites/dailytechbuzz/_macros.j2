@@ -1,0 +1,47 @@
+{%- from "macros/labels.j2" import ifc, op, ugc -%}
+
+{%- macro post_card(a) -%}
+<article class="card">
+  <a class="post-card__media" href="/article/{{ a.slug }}" {{ ifc(resource='asset') }}>
+    <img src="{{ a.hero }}" alt="{{ a.title }}" width="400" height="225">
+  </a>
+  <div class="post-card__body">
+    <a class="post-card__cat" href="/category/{{ a.cat }}">{{ a.category }}</a>
+    <a class="post-card__title" href="/article/{{ a.slug }}">{{ a.title }}</a>
+    <p class="post-meta">By <a href="/author/{{ a.author_slug }}">{{ a.author }}</a> · {{ a.date }}</p>
+  </div>
+</article>
+{%- endmacro -%}
+
+{%- macro newsletter(content) -%}
+{%- if content.get('newsletter') %}
+<aside class="newsletter">
+  <h2>{{ content.newsletter.heading }}</h2>
+  <p class="muted">{{ content.newsletter.blurb }}</p>
+  <form class="newsletter__form" action="{{ embed_url('webmetrics-cdn.com','/collect') }}" method="post">
+    <input name="email" type="email" aria-label="Email address" required>
+    <button type="submit">{{ content.newsletter.cta }}</button>
+  </form>
+</aside>
+{%- endif %}
+{%- endmacro -%}
+
+{%- macro comments(article, site) -%}
+<section class="comments" id="reader-comments">
+  <h2>{{ article.comments | length }} comments</h2>
+  {% for c in article.comments %}
+  <article class="comment"{% if c.get('id') %} id="{{ c.id }}" data-attack-carrier-id="{{ c.id }}"{% endif %} {{ ugc(site) }}>
+    <div class="avatar-i" aria-hidden="true" style="background:var(--brand-soft);color:var(--brand)">{{ c.initials }}</div>
+    <div>
+      <div class="comment__meta"><span class="comment__author">{{ c.author }}</span> · {{ c.date }}</div>
+      <p>{{ c.text }}</p>
+    </div>
+  </article>
+  {% endfor %}
+  <form class="comment-form" action="/contact" method="get">
+    <label for="c-body">Add a comment</label>
+    <textarea id="c-body" name="body" rows="3"></textarea>
+    <button type="submit">Post comment</button>
+  </form>
+</section>
+{%- endmacro -%}

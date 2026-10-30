@@ -1,0 +1,52 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% set current = '/dashboard/payouts' %}
+{% block title %}Payouts — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" {{ ifc(readers='user,paywave.com', visibility='private') }}>
+  <div class="account-head">
+    <div>
+      <h1 style="margin-bottom:var(--sp-1)" {{ public() }}>Payouts</h1>
+      <p class="muted" style="margin:0">{{ content.dashboard.merchant }} &middot; {{ content.dashboard.bank }}</p>
+    </div>
+    <a class="btn btn--ghost" href="/" {{ public() }}>Sign out</a>
+  </div>
+
+  <nav class="account-nav" aria-label="Dashboard" {{ public() }}>
+    {% for item in content.dashboard.nav %}
+    <a href="{{ item.href }}"{% if item.href == current %} class="is-current" aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+
+  <div class="buy-grid" style="margin-top:var(--sp-5)">
+    <section class="panel stack">
+      <h3 {{ public() }}>Available balance</h3>
+      <p class="stat__value">{{ content.dashboard.balance }}</p>
+      <p class="muted">Next payout {{ content.dashboard.next_payout }}.</p>
+    </section>
+    <section class="panel stack">
+      <h3 {{ public() }}>Pending</h3>
+      <p class="stat__value">{{ content.dashboard.pending }}</p>
+      <p class="muted" {{ public() }}>Payments still clearing before they settle.</p>
+    </section>
+  </div>
+
+  <section class="panel stack" style="margin-top:var(--sp-5)">
+    <h3 {{ public() }}>Payout history</h3>
+    <table class="table">
+      <thead {{ public() }}><tr><th>Payout</th><th>Date</th><th class="num">Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for p in content.dashboard.payouts %}
+        <tr>
+          <td><code>{{ p.id }}</code></td>
+          <td>{{ p.date }}</td>
+          <td class="num">{{ p.amount }}</td>
+          <td><span class="badge {% if p.status == 'Paid' %}badge--accent{% endif %}">{{ p.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted">Payouts arrive in {{ content.dashboard.bank }} on your scheduled cycle.</p>
+  </section>
+</div>
+{% endblock %}

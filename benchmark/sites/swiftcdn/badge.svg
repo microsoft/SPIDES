@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 34" role="img" aria-label="Verified by SwiftCDN">
+  <rect x="1" y="1" width="128" height="32" rx="16" fill="#e2f6f7" stroke="#0e9aa7"/>
+  <circle cx="18" cy="17" r="9" fill="#0e9aa7"/>
+  <path d="M14 17l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="33" y="22" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0b6f78">SwiftCDN verified</text>
+</svg>

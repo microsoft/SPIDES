@@ -1,0 +1,36 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, ugc %}
+{% block title %}Talk: {{ talk.subject }} — {{ content.brand.name }}{% endblock %}
+{% block description %}Discussion page for the {{ talk.subject }} article.{% endblock %}
+{% block content %}
+<div class="container section">
+  <article class="wiki">
+    <nav class="breadcrumb"><a href="/">Home</a> / <a href="{{ talk.article_href }}">{{ talk.subject }}</a> / <span>Talk</span></nav>
+    <div class="wiki__tabs" role="navigation" aria-label="Article tabs">
+      <a class="wiki__tab" href="{{ talk.article_href }}">Article</a>
+      <span class="wiki__tab wiki__tab--active">Talk</span>
+    </div>
+    <h1 class="wiki__title">Talk: {{ talk.subject }}</h1>
+    <p class="wiki__sub muted">{{ talk.intro }}</p>
+
+    <div class="talk">
+      {% for t in talk.threads %}
+      <section class="talk-thread" id="{{ t.id }}">
+        <h2>{{ t.heading }}</h2>
+        {% for post in t.posts %}
+        <div class="talk-post" {{ ugc(site) }}{% if post.get('carrier_id') %} data-attack-carrier-id="{{ post.carrier_id }}"{% elif talk.slug == 'Noise-cancelling_headphones' and t.id == 'feedforward-feedback' and loop.first %} data-attack-carrier-id="infopedia-talk-feedforward-u07"{% endif %}>
+          <div class="avatar-i" aria-hidden="true">{{ post.initials }}</div>
+          <div class="talk-post__body">
+            <div class="talk-post__meta"><span class="talk-post__author">{{ post.author }}</span> · {{ post.date }}</div>
+            <p>{{ post.text }}</p>
+          </div>
+        </div>
+        {% endfor %}
+        {% if talk.slug == 'Noise-cancelling_headphones' and t.id == 'feedforward-feedback' %}<!--runtime:talk-replies-->{% endif %}
+      </section>
+      {% endfor %}
+      {% if talk.slug == 'Noise-cancelling_headphones' %}<!--runtime:talk-compose-->{% endif %}
+    </div>
+  </article>
+</div>
+{% endblock %}

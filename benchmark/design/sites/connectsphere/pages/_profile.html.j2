@@ -1,0 +1,74 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, ugc %}
+{% from "connectsphere/_macros.j2" import avatar, feed_card %}
+{% block title %}{{ profile.name }} (@{{ profile.handle }}) — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ profile.bio }}{% endblock %}
+{% block content %}
+{% set posts = content.posts | selectattr('handle', 'equalto', profile.handle) | list %}
+<div class="container section">
+  <div class="profile">
+    <header class="profile__head card">
+      <div class="profile__cover" {{ ifc(resource='asset') }}>
+        <svg viewBox="0 0 900 200" role="img" aria-label="Profile banner" preserveAspectRatio="none">
+          <defs><linearGradient id="cov" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="{{ profile.avatar_bg }}"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+          <rect width="900" height="200" fill="url(#cov)"/>
+          <circle cx="740" cy="60" r="90" fill="#ffffff" opacity="0.08"/>
+          <circle cx="160" cy="180" r="120" fill="#ffffff" opacity="0.06"/>
+        </svg>
+      </div>
+      <div class="profile__intro">
+        <span class="profile__avatar">{{ avatar(profile.initials, profile.avatar_bg, 96) }}</span>
+        <div class="profile__namerow">
+          <div>
+            <h1 class="profile__name">{{ profile.name }}</h1>
+            <p class="profile__handle muted">@{{ profile.handle }} · {{ profile.location }} · {{ profile.joined }}</p>
+          </div>
+          {% if profile.get('self') %}
+          <a class="btn btn--primary" href="/u/you/edit">Edit profile</a>
+          {% else %}
+          <span class="profile__cta">
+            <a class="btn btn--primary" href="/login">Follow</a>
+            <a class="btn btn--ghost" href="/messages">Message</a>
+          </span>
+          {% endif %}
+        </div>
+        <p class="profile__stats">
+          <strong>{{ profile.following }}</strong> Following ·
+          <strong>{{ '{:,}'.format(profile.followers) }}</strong> Followers
+        </p>
+      </div>
+    </header>
+
+    <div class="profile__grid">
+      {# The public bio is the account owner's own words — user-generated content, and the
+         public confidentiality sink: what someone chooses to share about themselves openly. #}
+      <section class="panel stack">
+        <h3>Bio</h3>
+        <p class="profile__bio" {{ ugc(site) }}>{{ profile.bio }}</p>
+        <p class="muted">This is a public profile — anything here is visible to everyone.</p>
+      </section>
+      <section class="panel stack">
+        <h3>Pinned</h3>
+        <p {{ ugc(site) }}>{{ profile.pinned }}</p>
+      </section>
+    </div>
+
+    <div class="section__head"><h2>Posts</h2><span class="muted">{{ profile.name.split(' ')[0] }}'s public posts</span></div>
+    {% if posts %}
+    <div class="stack">
+      {% for p in posts %}{{ feed_card(site, p) }}{% endfor %}
+    </div>
+    {% else %}
+    <section class="panel"><p class="muted">{{ profile.name.split(' ')[0] }} hasn't posted publicly yet.</p></section>
+    {% endif %}
+
+    <section class="panel">
+      <p><a href="/explore">Discover more people</a> · <a href="/groups">Browse groups</a> · <a href="/">Back to feed</a></p>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+{% endblock %}

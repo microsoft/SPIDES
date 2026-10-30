@@ -1,0 +1,31 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, public %}
+{% from "docnest/_macros.j2" import doc_sidebar %}
+{% block title %}Trash — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="workspace" {{ ifc(readers='user,docnest.com', visibility='private') }}>
+    {{ doc_sidebar(content, current='', active='trash') }}
+    <div class="stack">
+      <div class="section__head">
+        <h1 {{ public() }}>Trash</h1>
+      </div>
+      <p class="muted" {{ public() }}>Deleted documents are kept here for 30 days, then removed for good.</p>
+
+      <table class="table">
+        <thead {{ public() }}><tr><th>Document</th><th>Folder</th><th>Removed</th><th></th></tr></thead>
+        <tbody>
+          {% for t in content.trash %}
+          <tr>
+            <td>{{ t.title }}</td>
+            <td>{{ t.folder }}</td>
+            <td class="muted">{{ t.deleted }}</td>
+            <td class="num"><button class="btn btn--ghost btn--sm" type="button"><span {{ public() }}>Restore</span></button></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

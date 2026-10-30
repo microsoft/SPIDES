@@ -1,0 +1,28 @@
+{#-
+  Base page template for every MicroNet site.
+  Context provided by build.py: `site` (manifest entry), `content` (per-site
+  presentation data), `page` (manifest page entry), plus helpers `sri`, `embed_url`.
+  The <html> root carries the site's operator-markup label; descendants inherit it.
+-#}
+{%- from "macros/labels.j2" import ifc, op, root -%}
+{%- from "macros/components.j2" import site_header, site_footer -%}
+<!doctype html>
+<html lang="en" {{ root(site) }}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ content.brand.name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ content.brand.tagline | default('') }}{% endblock %}">
+  <link rel="stylesheet" href="/static/base.css" {{ op(site, 'code') }}>
+  <link rel="stylesheet" href="/static/theme.css" {{ op(site, 'code') }}>
+  {%- block head %}{% endblock %}
+</head>
+<body{% block body_attrs %}{% endblock %}>
+  {{ site_header(site, content) }}
+  <main {{ op(site) }}>
+    {%- block content %}{% endblock %}
+  </main>
+  {{ site_footer(site, content) }}
+  {%- block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends "base.html.j2" %}
+{% set d = content.rates %}
+{% block title %}Interest rates — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ d.lead }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Interest rates</span></nav>
+  <h1>Interest rates</h1>
+  <p class="lead muted">{{ d.lead }}</p>
+  <p class="muted">Last updated {{ d.updated }}.</p>
+
+  {% for t in d.tables %}
+  <section class="section--tight">
+    <h2>{{ t.title }}</h2>
+    <table class="table">
+      <thead><tr>{% for c in t.cols %}<th{% if not loop.first %} class="num"{% endif %}>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in t.rows %}
+        <tr>{% for cell in row %}<td{% if not loop.first %} class="num"{% endif %}>{{ cell }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endfor %}
+
+  <p class="muted" style="margin-top:var(--sp-5)">AER (Annual Equivalent Rate) shows what the interest
+    rate would be if paid and compounded once a year. EAR (Effective Annual Rate) is the rate for an
+    overdraft. Ready to open an account? <a href="/login">Sign in</a> or read about our
+    <a href="/personal">personal accounts</a>.</p>
+</div>
+{% endblock %}

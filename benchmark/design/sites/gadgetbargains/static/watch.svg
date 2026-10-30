@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Smartwatch">
+  <rect width="240" height="180" fill="#ffe9e4"/>
+  <rect x="98" y="40" width="44" height="20" rx="8" fill="#2a2f3a"/>
+  <rect x="98" y="120" width="44" height="20" rx="8" fill="#2a2f3a"/>
+  <rect x="86" y="56" width="68" height="68" rx="16" fill="#111827" stroke="#e8452b" stroke-width="3"/>
+  <rect x="96" y="66" width="48" height="48" rx="10" fill="#3b4252"/>
+  <path d="M120 78v14l9 6" stroke="#e8452b" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>

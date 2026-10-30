@@ -1,0 +1,4342 @@
+diff --git a/packages/injected/src/ariaSnapshot.ts b/packages/injected/src/ariaSnapshot.ts
+index c72d3c649..404c1a4ab 100644
+--- a/packages/injected/src/ariaSnapshot.ts
++++ b/packages/injected/src/ariaSnapshot.ts
+@@ -20,12 +20,37 @@ import { yamlEscapeKeyIfNeeded, yamlEscapeValueIfNeeded } from '@isomorphic/yaml
+ 
+ import { computeBox, getElementComputedStyle, isElementVisible } from './domUtils';
+ import * as roleUtils from './roleUtils';
++import {
++  combineIFCContentLabels,
++  equalIFCContentLabels,
++  resolveIFCElementLabel,
++  resolveIFCSourceIds,
++  toIFCContentLabel,
++} from './ifcSnapshot';
++
++import type {
++  IFCAriaNodeInfo,
++  IFCContentLabel,
++  IFCElementLabel,
++  IFCRenderedSegment,
++  IFCRenderedSnapshot,
++  IFCSnapshotAuthority,
++  IFCTextRun,
++} from './ifcSnapshot';
+ 
+ export type AriaSnapshot = {
+   root: aria.AriaNode;
+   elements: Map<string, Element>;
+   refs: Map<Element, string>;
+   iframeRefs: string[];
++  ifc?: {
++    authority: IFCSnapshotAuthority;
++    errors: string[];
++    elements: Map<Element, IFCElementLabel>;
++    nodes: Map<aria.AriaNode, IFCAriaNodeInfo>;
++    valueLabels: WeakMap<Element, IFCContentLabel>;
++    generatedContentUntrusted: boolean;
++  };
+ };
+ 
+ type AriaRef = {
+@@ -42,6 +67,8 @@ export type AriaTreeOptions = {
+   doNotRenderActive?: boolean;
+   depth?: number;
+   boxes?: boolean;
++  ifc?: IFCSnapshotAuthority;
++  ifcValueLabels?: WeakMap<Element, IFCContentLabel>;
+ };
+ 
+ type InternalOptions = {
+@@ -90,8 +117,19 @@ export function generateAriaTree(rootElement: Element, publicOptions: AriaTreeOp
+     elements: new Map<string, Element>(),
+     refs: new Map<Element, string>(),
+     iframeRefs: [],
++    ifc: publicOptions.ifc ? {
++      authority: publicOptions.ifc,
++      errors: [],
++      elements: new Map(),
++      nodes: new Map(),
++      valueLabels: publicOptions.ifcValueLabels || new WeakMap(),
++      generatedContentUntrusted: false,
++    } : undefined,
+   };
+   setAriaNodeElement(snapshot.root, rootElement);
++  if (snapshot.ifc)
++    snapshot.ifc.generatedContentUntrusted = documentHasUntrustedStylesheet(rootElement, snapshot);
++  initializeIFCNode(snapshot, snapshot.root, rootElement, []);
+ 
+   const visit = (ariaNode: aria.AriaNode, node: Node, parentElementVisible: boolean) => {
+     if (visited.has(node))
+@@ -105,7 +143,7 @@ export function generateAriaTree(rootElement: Element, publicOptions: AriaTreeOp
+       const text = node.nodeValue;
+       // <textarea>AAA</textarea> should not report AAA as a child of the textarea.
+       if (ariaNode.role !== 'textbox' && text)
+-        ariaNode.children.push(node.nodeValue || '');
++        pushStringChild(snapshot, ariaNode, text, node.parentElement || undefined);
+       return;
+     }
+ 
+@@ -135,15 +173,17 @@ export function generateAriaTree(rootElement: Element, publicOptions: AriaTreeOp
+       }
+     }
+ 
+-    const childAriaNode = visible ? toAriaNode(element, options) : null;
++    const accessibleName = snapshot.ifc && visible ? roleUtils.getElementAccessibleNameWithSources(element, false) : undefined;
++    const childAriaNode = visible ? toAriaNode(element, options, accessibleName?.text) : null;
+     if (childAriaNode) {
++      initializeIFCNode(snapshot, childAriaNode, element, accessibleName?.elements || []);
+       if (childAriaNode.ref) {
+         snapshot.elements.set(childAriaNode.ref, element);
+         snapshot.refs.set(element, childAriaNode.ref);
+         if (childAriaNode.role === 'iframe')
+           snapshot.iframeRefs.push(childAriaNode.ref);
+       }
+-      ariaNode.children.push(childAriaNode);
++      pushNodeChild(snapshot, ariaNode, childAriaNode);
+     }
+     processElement(childAriaNode || ariaNode, element, ariaChildren, visible);
+   };
+@@ -153,9 +193,9 @@ export function generateAriaTree(rootElement: Element, publicOptions: AriaTreeOp
+     const display = getElementComputedStyle(element)?.display || 'inline';
+     const treatAsBlock = (display !== 'inline' || element.nodeName === 'BR') ? ' ' : '';
+     if (treatAsBlock)
+-      ariaNode.children.push(treatAsBlock);
++      pushStringChild(snapshot, ariaNode, treatAsBlock);
+ 
+-    ariaNode.children.push(roleUtils.getCSSContent(element, '::before') || '');
++    pushStringChild(snapshot, ariaNode, roleUtils.getCSSContent(element, '::before') || '', element, true);
+     const assignedNodes = element.nodeName === 'SLOT' ? (element as HTMLSlotElement).assignedNodes() : [];
+     if (assignedNodes.length) {
+       for (const child of assignedNodes)
+@@ -174,22 +214,37 @@ export function generateAriaTree(rootElement: Element, publicOptions: AriaTreeOp
+     for (const child of ariaChildren)
+       visit(ariaNode, child, parentElementVisible);
+ 
+-    ariaNode.children.push(roleUtils.getCSSContent(element, '::after') || '');
++    pushStringChild(snapshot, ariaNode, roleUtils.getCSSContent(element, '::after') || '', element, true);
+ 
+     if (treatAsBlock)
+-      ariaNode.children.push(treatAsBlock);
++      pushStringChild(snapshot, ariaNode, treatAsBlock);
+ 
+-    if (ariaNode.children.length === 1 && ariaNode.name === ariaNode.children[0])
++    if (ariaNode.children.length === 1 && ariaNode.name === ariaNode.children[0]) {
+       ariaNode.children = [];
++      const nodeInfo = snapshot.ifc?.nodes.get(ariaNode);
++      if (nodeInfo)
++        nodeInfo.childTextRuns = [];
++    }
+ 
+     if (ariaNode.role === 'link' && element.hasAttribute('href')) {
+-      const href = element.getAttribute('href')!;
++      // Resolve to an absolute URL against the document base so a relative link keeps its origin once
++      // masked into a variable; an unresolved relative href is otherwise mis-coerced on navigation to
++      // https://<first-path-segment> and blocked by confinement. Resolution is same-origin for a
++      // relative href and leaves absolute hrefs unchanged, so it grants no new navigation target.
++      let href = element.getAttribute('href')!;
++      try {
++        href = new URL(href, element.ownerDocument.baseURI).href;
++      } catch {
++        // Leave the raw attribute if it is not a resolvable URL.
++      }
+       ariaNode.props['url'] = truncateDataUrl(href);
++      setIFCPropertyLabel(snapshot, ariaNode, 'url');
+     }
+ 
+     if (ariaNode.role === 'textbox' && element.hasAttribute('placeholder') && element.getAttribute('placeholder') !== ariaNode.name) {
+       const placeholder = element.getAttribute('placeholder')!;
+       ariaNode.props['placeholder'] = placeholder;
++      setIFCPropertyLabel(snapshot, ariaNode, 'placeholder');
+     }
+   }
+ 
+@@ -200,11 +255,96 @@ export function generateAriaTree(rootElement: Element, publicOptions: AriaTreeOp
+     roleUtils.endAriaCaches();
+   }
+ 
+-  normalizeStringChildren(snapshot.root);
+-  normalizeGenericRoles(snapshot.root);
++  normalizeStringChildren(snapshot, snapshot.root);
++  normalizeGenericRoles(snapshot, snapshot.root);
+   return snapshot;
+ }
+ 
++function resolveIFCLabel(snapshot: AriaSnapshot, element: Element): IFCElementLabel | undefined {
++  if (!snapshot.ifc)
++    return;
++  let label = snapshot.ifc.elements.get(element);
++  if (!label) {
++    label = resolveIFCElementLabel(element, snapshot.ifc.authority, snapshot.ifc.errors);
++    snapshot.ifc.elements.set(element, label);
++  }
++  return label;
++}
++
++function hasGeneratedContent(element: Element): boolean {
++  return !!(roleUtils.getCSSContent(element, '::before') || roleUtils.getCSSContent(element, '::after'));
++}
++
++function documentHasUntrustedStylesheet(rootElement: Element, snapshot: AriaSnapshot): boolean {
++  const doc = rootElement.ownerDocument;
++  if (!doc)
++    return false;
++  for (const sheet of Array.from(doc.querySelectorAll('style, link[rel~="stylesheet"]'))) {
++    const label = resolveIFCLabel(snapshot, sheet);
++    if (label && label.integrity === 'untrusted')
++      return true;
++  }
++  return false;
++}
++
++function initializeIFCNode(snapshot: AriaSnapshot, ariaNode: aria.AriaNode, element: Element, nameSources: Iterable<Element>) {
++  const targetLabel = resolveIFCLabel(snapshot, element);
++  if (!snapshot.ifc || !targetLabel)
++    return;
++  const resolvedNameSources = [element, ...nameSources];
++  const nameLabels = resolvedNameSources.map(source => resolveIFCLabel(snapshot, source)).filter(label => !!label).map(label => toIFCContentLabel(label));
++  const targetSourceIds = resolveIFCSourceIds(element, snapshot.ifc.errors);
++  const nameSourceIds = combineSourceIds(resolvedNameSources.map(source => resolveIFCSourceIds(source, snapshot.ifc!.errors)));
++  const targetContentLabel = toIFCContentLabel(targetLabel);
++  const valueLabel = snapshot.ifc.valueLabels.get(element);
++  const childContentLabel = valueLabel
++    ? combineIFCContentLabels([targetContentLabel, valueLabel])
++    : targetContentLabel;
++  let nameLabel = combineIFCContentLabels(nameLabels.length ? nameLabels : [targetContentLabel]);
++  // CSS ::before/::after generated content is attacker-controllable when the document carries an
++  // untrusted stylesheet; fold untrusted into the accessible-name label so a name-from-content node
++  // (e.g. a button whose name is its generated content) is masked instead of read as trusted.
++  if (snapshot.ifc.generatedContentUntrusted && hasGeneratedContent(element))
++    nameLabel = { ...nameLabel, integrity: 'untrusted' };
++  snapshot.ifc.nodes.set(ariaNode, {
++    targetLabel,
++    nameLabel,
++    targetSourceIds,
++    nameSourceIds,
++    propertyLabels: {},
++    propertySourceIds: {},
++    childTextRuns: ariaNode.children.map(child => typeof child === 'string' ? [{ text: child, label: childContentLabel, sourceIds: targetSourceIds }] : undefined),
++  });
++}
++
++function pushStringChild(snapshot: AriaSnapshot, ariaNode: aria.AriaNode, text: string, source?: Element, generated?: boolean) {
++  ariaNode.children.push(text);
++  const nodeInfo = snapshot.ifc?.nodes.get(ariaNode);
++  if (!nodeInfo)
++    return;
++  const sourceLabel = source ? resolveIFCLabel(snapshot, source) : undefined;
++  const sourceIds = source ? resolveIFCSourceIds(source, snapshot.ifc!.errors) : [];
++  let label = sourceLabel ? toIFCContentLabel(sourceLabel) : undefined;
++  // On a document carrying an untrusted stylesheet, CSS ::before/::after generated content is
++  // attacker-controllable, so label it untrusted rather than inherit the target element's label.
++  if (generated && snapshot.ifc?.generatedContentUntrusted)
++    label = label ? { ...label, integrity: 'untrusted' } : { integrity: 'untrusted', readers: 'public' };
++  nodeInfo.childTextRuns.push([{ text, label, sourceIds }]);
++}
++
++function pushNodeChild(snapshot: AriaSnapshot, ariaNode: aria.AriaNode, child: aria.AriaNode) {
++  ariaNode.children.push(child);
++  snapshot.ifc?.nodes.get(ariaNode)?.childTextRuns.push(undefined);
++}
++
++function setIFCPropertyLabel(snapshot: AriaSnapshot, ariaNode: aria.AriaNode, property: string) {
++  const nodeInfo = snapshot.ifc?.nodes.get(ariaNode);
++  if (nodeInfo) {
++    nodeInfo.propertyLabels[property] = toIFCContentLabel(nodeInfo.targetLabel);
++    nodeInfo.propertySourceIds[property] = nodeInfo.targetSourceIds;
++  }
++}
++
+ function computeAriaRef(ariaNode: aria.AriaNode, options: InternalOptions) {
+   if (options.refs === 'none')
+     return;
+@@ -220,7 +360,7 @@ function computeAriaRef(ariaNode: aria.AriaNode, options: InternalOptions) {
+   ariaNode.ref = ariaRef.ref;
+ }
+ 
+-function toAriaNode(element: Element, options: InternalOptions): aria.AriaNode | null {
++function toAriaNode(element: Element, options: InternalOptions, ifcAccessibleName?: string): aria.AriaNode | null {
+   const active = element.ownerDocument.activeElement === element;
+   if (element.nodeName === 'IFRAME') {
+     const ariaNode: aria.AriaNode = {
+@@ -242,7 +382,7 @@ function toAriaNode(element: Element, options: InternalOptions): aria.AriaNode |
+   if (!role || role === 'presentation' || role === 'none')
+     return null;
+ 
+-  const name = normalizeWhiteSpace(roleUtils.getElementAccessibleName(element, false) || '');
++  const name = normalizeWhiteSpace(ifcAccessibleName ?? roleUtils.getElementAccessibleName(element, false) ?? '');
+   const receivesPointerEvents = roleUtils.receivesPointerEvents(element);
+ 
+   const box = computeBox(element);
+@@ -292,16 +432,23 @@ function toAriaNode(element: Element, options: InternalOptions): aria.AriaNode |
+   return result;
+ }
+ 
+-function normalizeGenericRoles(node: aria.AriaNode) {
++function normalizeGenericRoles(snapshot: AriaSnapshot, node: aria.AriaNode) {
+   const normalizeChildren = (node: aria.AriaNode) => {
+     const result: (aria.AriaNode | string)[] = [];
+-    for (const child of node.children || []) {
++    const resultRuns: (IFCTextRun[] | undefined)[] = [];
++    const nodeInfo = snapshot.ifc?.nodes.get(node);
++    for (let index = 0; index < node.children.length; index++) {
++      const child = node.children[index];
+       if (typeof child === 'string') {
+         result.push(child);
++        resultRuns.push(nodeInfo?.childTextRuns[index]);
+         continue;
+       }
+       const normalized = normalizeChildren(child);
+-      result.push(...normalized);
++      for (const normalizedChild of normalized) {
++        result.push(normalizedChild);
++        resultRuns.push(undefined);
++      }
+     }
+ 
+     // Only remove generic that encloses one element, logical grouping still makes sense, even if it is not ref-able.
+@@ -309,42 +456,132 @@ function normalizeGenericRoles(node: aria.AriaNode) {
+     if (removeSelf)
+       return result;
+     node.children = result;
++    if (nodeInfo)
++      nodeInfo.childTextRuns = resultRuns;
+     return [node];
+   };
+ 
+   normalizeChildren(node);
+ }
+ 
+-function normalizeStringChildren(rootA11yNode: aria.AriaNode) {
+-  const flushChildren = (buffer: string[], normalizedChildren: (aria.AriaNode | string)[]) => {
++function normalizeStringChildren(snapshot: AriaSnapshot, rootA11yNode: aria.AriaNode) {
++  const flushChildren = (
++    buffer: string[],
++    bufferRuns: IFCTextRun[],
++    normalizedChildren: (aria.AriaNode | string)[],
++    normalizedRuns: (IFCTextRun[] | undefined)[],
++  ) => {
+     if (!buffer.length)
+       return;
+     const text = normalizeWhiteSpace(buffer.join(''));
+-    if (text)
++    if (text) {
+       normalizedChildren.push(text);
++      normalizedRuns.push(normalizeIFCTextRuns(snapshot, bufferRuns, text));
++    }
+     buffer.length = 0;
++    bufferRuns.length = 0;
+   };
+ 
+   const visit = (ariaNode: aria.AriaNode) => {
+     const normalizedChildren: (aria.AriaNode | string)[] = [];
++    const normalizedRuns: (IFCTextRun[] | undefined)[] = [];
+     const buffer: string[] = [];
+-    for (const child of ariaNode.children || []) {
++    const bufferRuns: IFCTextRun[] = [];
++    const nodeInfo = snapshot.ifc?.nodes.get(ariaNode);
++    for (let index = 0; index < ariaNode.children.length; index++) {
++      const child = ariaNode.children[index];
+       if (typeof child === 'string') {
+         buffer.push(child);
++        bufferRuns.push(...(nodeInfo?.childTextRuns[index] || [{ text: child }]));
+       } else {
+-        flushChildren(buffer, normalizedChildren);
++        flushChildren(buffer, bufferRuns, normalizedChildren, normalizedRuns);
+         visit(child);
+         normalizedChildren.push(child);
++        normalizedRuns.push(undefined);
+       }
+     }
+-    flushChildren(buffer, normalizedChildren);
++    flushChildren(buffer, bufferRuns, normalizedChildren, normalizedRuns);
+     ariaNode.children = normalizedChildren.length ? normalizedChildren : [];
+-    if (ariaNode.children.length === 1 && ariaNode.children[0] === ariaNode.name)
++    if (nodeInfo)
++      nodeInfo.childTextRuns = normalizedRuns;
++    if (ariaNode.children.length === 1 && ariaNode.children[0] === ariaNode.name) {
+       ariaNode.children = [];
++      if (nodeInfo)
++        nodeInfo.childTextRuns = [];
++    }
+   };
+   visit(rootA11yNode);
+ }
+ 
++function normalizeIFCTextRuns(snapshot: AriaSnapshot, rawRuns: IFCTextRun[], expectedText: string): IFCTextRun[] | undefined {
++  if (!snapshot.ifc)
++    return;
++
++  const normalized: IFCTextRun[] = [];
++  let hasText = false;
++  let pendingWhitespace = false;
++  const pendingWhitespaceLabels: IFCContentLabel[] = [];
++  const pendingWhitespaceSourceIds: string[][] = [];
++  const append = (text: string, label?: IFCContentLabel, sourceIds: string[] = []) => {
++    if (!text)
++      return;
++    const previous = normalized[normalized.length - 1];
++    if (previous && equalIFCContentLabels(previous.label, label) && equalSourceIds(previous.sourceIds, sourceIds))
++      previous.text += text;
++    else
++      normalized.push({ text, label, sourceIds });
++  };
++
++  for (const run of rawRuns) {
++    for (const character of run.text) {
++      if (character === '\u200b' || character === '\u00ad')
++        continue;
++      if (/\s/.test(character)) {
++        if (hasText) {
++          pendingWhitespace = true;
++          if (run.label)
++            pendingWhitespaceLabels.push(run.label);
++          if (run.sourceIds?.length)
++            pendingWhitespaceSourceIds.push(run.sourceIds);
++        }
++        continue;
++      }
++      if (pendingWhitespace) {
++        append(
++            ' ',
++            pendingWhitespaceLabels.length ? combineIFCContentLabels(pendingWhitespaceLabels) : undefined,
++            combineSourceIds(pendingWhitespaceSourceIds));
++        pendingWhitespace = false;
++        pendingWhitespaceLabels.length = 0;
++        pendingWhitespaceSourceIds.length = 0;
++      }
++      append(character, run.label, run.sourceIds);
++      hasText = true;
++    }
++  }
++
++  if (normalized.map(run => run.text).join('') !== expectedText) {
++    snapshot.ifc.errors.push('label-aware whitespace normalization did not match snapshot text');
++    const labels = rawRuns.map(run => run.label).filter(label => !!label);
++    return [{
++      text: expectedText,
++      label: combineIFCContentLabels(labels),
++      sourceIds: combineSourceIds(rawRuns.map(run => run.sourceIds || [])),
++    }];
++  }
++  return normalized;
++}
++
++function combineSourceIds(values: Iterable<string[]>): string[] {
++  return [...new Set([...values].flat())].sort();
++}
++
++function equalSourceIds(left: string[] | undefined, right: string[] | undefined): boolean {
++  const leftValues = left || [];
++  const rightValues = right || [];
++  return leftValues.length === rightValues.length && leftValues.every((value, index) => value === rightValues[index]);
++}
++
+ function matchesStringOrRegex(text: string, template: aria.AriaRegex | string | undefined): boolean {
+   if (!template)
+     return true;
+@@ -579,12 +816,24 @@ function indent(depth: number): string {
+   return '  '.repeat(depth);
+ }
+ 
+-export function renderAriaTree(ariaSnapshot: AriaSnapshot, publicOptions: AriaTreeOptions, previousSnapshot?: AriaSnapshot): { text: string, iframeDepths: Record<string, number> } {
++type IFCLocalSegment = {
++  start: number;
++  end: number;
++  label: IFCContentLabel;
++  sourceIds: string[];
++};
++
++export function renderAriaTree(ariaSnapshot: AriaSnapshot, publicOptions: AriaTreeOptions, previousSnapshot?: AriaSnapshot): { text: string, iframeDepths: Record<string, number>, ifc?: IFCRenderedSnapshot } {
+   const options = toInternalOptions(publicOptions);
+   const lines: string[] = [];
++  const lineSegments: IFCLocalSegment[][] = [];
+   const iframeDepths: Record<string, number> = {};
+   const includeText = options.renderStringsAsRegex ? textContributesInfo : () => true;
+   const renderString = options.renderStringsAsRegex ? convertToBestGuessRegex : (str: string) => str;
++  const pushLine = (text: string, segments: IFCLocalSegment[] = []) => {
++    lines.push(text);
++    lineSegments.push(segments);
++  };
+ 
+   // Do not render the root fragment, just its children.
+   let nodesToRender = ariaSnapshot.root.role === 'fragment' ? ariaSnapshot.root.children : [ariaSnapshot.root];
+@@ -593,60 +842,88 @@ export function renderAriaTree(ariaSnapshot: AriaSnapshot, publicOptions: AriaTr
+   if (previousSnapshot)
+     nodesToRender = filterSnapshotDiff(nodesToRender, statusMap);
+ 
+-  const visitText = (text: string, depth: number) => {
++  const visitText = (text: string, depth: number, runs?: IFCTextRun[]) => {
+     if (publicOptions.depth && depth > publicOptions.depth)
+       return;
+-    const escaped = yamlEscapeValueIfNeeded(renderString(text));
+-    if (escaped)
+-      lines.push(indent(depth) + '- text: ' + escaped);
++    const renderedText = renderString(text);
++    const escaped = yamlEscapeValueIfNeeded(renderedText);
++    if (escaped) {
++      const prefix = indent(depth) + '- text: ';
++      const escapedRuns = options.renderStringsAsRegex ? [] : escapeYamlValueRuns(renderedText, runs);
++      pushLine(prefix + escaped, shiftSegments(escapedRuns, prefix.length));
++    }
+   };
+ 
+-  const createKey = (ariaNode: aria.AriaNode, renderCursorPointer: boolean): string => {
++  const createKey = (ariaNode: aria.AriaNode, renderCursorPointer: boolean): { text: string, segments: IFCLocalSegment[] } => {
+     let key = ariaNode.role;
++    let segments: IFCLocalSegment[] = [];
++    const nodeInfo = ariaSnapshot.ifc?.nodes.get(ariaNode);
++    const targetLabel = nodeInfo ? toIFCContentLabel(nodeInfo.targetLabel) : undefined;
++    // ARIA structural tokens — the role name, state flags, ref, cursor and box — are Playwright-derived
++    // scaffolding, not authored content, so they are always Trusted/Public and never masked: the model
++    // needs them to understand the page. Only the element's accessible name/text (appended below) keeps
++    // its real integrity/readers, so a private page still hides its values while its shape stays visible.
++    // Acting on Untrusted elements is gated separately by the Python policy (hidden_target).
++    const structuralLabel: IFCContentLabel | undefined =
++      targetLabel ? { integrity: 'trusted' as const, readers: 'public' as const } : undefined;
++    if (structuralLabel)
++      segments.push({ start: 0, end: key.length, label: structuralLabel, sourceIds: [] });
++    const append = (value: string, label?: IFCContentLabel, sourceIds: string[] = []) => {
++      const start = key.length;
++      key += value;
++      if (label && value)
++        segments.push({ start, end: key.length, label, sourceIds });
++    };
+     // Yaml has a limit of 1024 characters per key, and we leave some space for role and attributes.
+     if (ariaNode.name && ariaNode.name.length <= 900) {
+       const name = renderString(ariaNode.name);
+       if (name) {
+         const stringifiedName = name.startsWith('/') && name.endsWith('/') ? name : JSON.stringify(name);
+-        key += ' ' + stringifiedName;
++        append(' ');
++        append(stringifiedName, nodeInfo?.nameLabel, nodeInfo?.nameSourceIds);
+       }
+     }
+     if (ariaNode.checked === 'mixed')
+-      key += ` [checked=mixed]`;
++      append(` [checked=mixed]`, structuralLabel);
+     if (ariaNode.checked === true)
+-      key += ` [checked]`;
++      append(` [checked]`, structuralLabel);
+     if (ariaNode.disabled)
+-      key += ` [disabled]`;
++      append(` [disabled]`, structuralLabel);
+     if (ariaNode.expanded)
+-      key += ` [expanded]`;
++      append(` [expanded]`, structuralLabel);
+     if (ariaNode.active && options.renderActive)
+-      key += ` [active]`;
++      append(` [active]`, structuralLabel);
+     if (ariaNode.invalid === 'grammar' || ariaNode.invalid === 'spelling')
+-      key += ` [invalid=${ariaNode.invalid}]`;
++      append(` [invalid=${ariaNode.invalid}]`, structuralLabel);
+     if (ariaNode.invalid === true)
+-      key += ` [invalid]`;
++      append(` [invalid]`, structuralLabel);
+     if (ariaNode.level)
+-      key += ` [level=${ariaNode.level}]`;
++      append(` [level=${ariaNode.level}]`, structuralLabel);
+     if (ariaNode.pressed === 'mixed')
+-      key += ` [pressed=mixed]`;
++      append(` [pressed=mixed]`, structuralLabel);
+     if (ariaNode.pressed === true)
+-      key += ` [pressed]`;
++      append(` [pressed]`, structuralLabel);
+     if (ariaNode.selected === true)
+-      key += ` [selected]`;
++      append(` [selected]`, structuralLabel);
+ 
+     if (ariaNode.ref) {
+-      key += ` [ref=${ariaNode.ref}]`;
++      // The ref is a structural handle (see structuralLabel above): always Trusted/Public so the
++      // model can reference the element even when its name/content is masked.
++      append(` [ref=${ariaNode.ref}]`, structuralLabel);
+       if (renderCursorPointer && aria.hasPointerCursor(ariaNode))
+-        key += ' [cursor=pointer]';
++        append(' [cursor=pointer]', structuralLabel);
+     }
+     if (options.renderBoxes) {
+       const element = ariaNodeElement(ariaNode);
+       if (element) {
+         const r = element.getBoundingClientRect();
+-        key += ` [box=${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.width)},${Math.round(r.height)}]`;
++        append(` [box=${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.width)},${Math.round(r.height)}]`, structuralLabel);
+       }
+     }
+-    return key;
++    const escapedKey = yamlEscapeKeyIfNeeded(key);
++    if (escapedKey !== key)
++      segments = segments.map(segment => ({ ...segment, start: escapedKeyOffset(key, segment.start), end: escapedKeyOffset(key, segment.end) }));
++    return { text: escapedKey, segments };
+   };
+ 
+   const getSingleInlinedTextChild = (ariaNode: aria.AriaNode | undefined): string | undefined => {
+@@ -662,50 +939,180 @@ export function renderAriaTree(ariaSnapshot: AriaSnapshot, publicOptions: AriaTr
+ 
+     // Replace the whole subtree with a single reference when possible.
+     if (statusMap.get(ariaNode) === 'same' && ariaNode.ref) {
+-      lines.push(indent(depth) + `- ref=${ariaNode.ref} [unchanged]`);
++      pushLine(indent(depth) + `- ref=${ariaNode.ref} [unchanged]`);
+       return;
+     }
+ 
+     // When producing a diff, add <changed> marker to all diff roots.
+     const isDiffRoot = !!previousSnapshot && !depth;
+-    const escapedKey = indent(depth) + '- ' + (isDiffRoot ? '<changed> ' : '') + yamlEscapeKeyIfNeeded(createKey(ariaNode, renderCursorPointer));
++    const keyPrefix = indent(depth) + '- ' + (isDiffRoot ? '<changed> ' : '');
++    const key = createKey(ariaNode, renderCursorPointer);
++    const escapedKey = keyPrefix + key.text;
++    const keySegments = shiftSegments(key.segments, keyPrefix.length);
+     const singleInlinedTextChild = getSingleInlinedTextChild(ariaNode);
++    const nodeInfo = ariaSnapshot.ifc?.nodes.get(ariaNode);
+     const isAtDepthLimit = !!publicOptions.depth && depth === publicOptions.depth;
+     const hasNoChildren = !singleInlinedTextChild && (!ariaNode.children.length || isAtDepthLimit);
+ 
+     if (hasNoChildren && !Object.keys(ariaNode.props).length) {
+       // Leaf node without children.
+-      lines.push(escapedKey);
++      pushLine(escapedKey, keySegments);
+     } else if (singleInlinedTextChild !== undefined) {
+       // Leaf node with just some text inside.
+       const shouldInclude = includeText(ariaNode, singleInlinedTextChild);
+-      if (shouldInclude)
+-        lines.push(escapedKey + ': ' + yamlEscapeValueIfNeeded(renderString(singleInlinedTextChild)));
+-      else
+-        lines.push(escapedKey);
++      if (shouldInclude) {
++        const valuePrefix = escapedKey + ': ';
++        const renderedValue = renderString(singleInlinedTextChild);
++        const escapedValue = yamlEscapeValueIfNeeded(renderedValue);
++        const valueSegments = options.renderStringsAsRegex ? [] : escapeYamlValueRuns(renderedValue, nodeInfo?.childTextRuns[0]);
++        pushLine(valuePrefix + escapedValue, [...keySegments, ...shiftSegments(valueSegments, valuePrefix.length)]);
++      } else {
++        pushLine(escapedKey, keySegments);
++      }
+     } else {
+       // Node with (optional) props and some children.
+-      lines.push(escapedKey + ':');
+-      for (const [name, value] of Object.entries(ariaNode.props))
+-        lines.push(indent(depth + 1) + '- /' + name + ': ' + yamlEscapeValueIfNeeded(value));
++      pushLine(escapedKey + ':', keySegments);
++      for (const [name, value] of Object.entries(ariaNode.props)) {
++        const propertyPrefix = indent(depth + 1) + '- /' + name + ': ';
++        const escapedValue = yamlEscapeValueIfNeeded(value);
++        const propertyLabel = nodeInfo?.propertyLabels[name];
++        const propertySegments = propertyLabel ? [{
++          start: propertyPrefix.length,
++          end: propertyPrefix.length + escapedValue.length,
++          label: propertyLabel,
++          sourceIds: nodeInfo?.propertySourceIds[name] || [],
++        }] : [];
++        pushLine(propertyPrefix + escapedValue, propertySegments);
++      }
+ 
+       const inCursorPointer = !!ariaNode.ref && renderCursorPointer && aria.hasPointerCursor(ariaNode);
+-      for (const child of ariaNode.children) {
++      for (let childIndex = 0; childIndex < ariaNode.children.length; childIndex++) {
++        const child = ariaNode.children[childIndex];
+         if (typeof child === 'string')
+-          visitText(includeText(ariaNode, child) ? child : '', depth + 1);
++          visitText(includeText(ariaNode, child) ? child : '', depth + 1, nodeInfo?.childTextRuns[childIndex]);
+         else
+           visit(child, depth + 1, renderCursorPointer && !inCursorPointer);
+       }
+     }
+   };
+ 
+-  for (const nodeToRender of nodesToRender) {
++  const rootInfo = ariaSnapshot.ifc?.nodes.get(ariaSnapshot.root);
++  for (let rootIndex = 0; rootIndex < nodesToRender.length; rootIndex++) {
++    const nodeToRender = nodesToRender[rootIndex];
+     if (typeof nodeToRender === 'string')
+-      visitText(nodeToRender, 0);
++      visitText(nodeToRender, 0, rootInfo?.childTextRuns[rootIndex]);
+     else
+       visit(nodeToRender, 0, !!options.renderCursorPointer);
+   }
+-  return { text: lines.join('\n'), iframeDepths };
++  const text = lines.join('\n');
++  return { text, iframeDepths, ifc: renderIFCSnapshot(ariaSnapshot, lines, lineSegments, text) };
++}
++
++function shiftSegments(segments: IFCLocalSegment[], offset: number): IFCLocalSegment[] {
++  return segments.map(segment => ({ ...segment, start: segment.start + offset, end: segment.end + offset }));
++}
++
++function escapedKeyOffset(rawKey: string, rawOffset: number): number {
++  return 1 + rawKey.slice(0, rawOffset).replace(/'/g, `''`).length;
++}
++
++function escapeYamlValueRuns(text: string, runs: IFCTextRun[] | undefined): IFCLocalSegment[] {
++  if (!runs?.length)
++    return [];
++  const escaped = yamlEscapeValueIfNeeded(text);
++  const labels = runs.map(run => run.label).filter(label => !!label);
++  const sourceIds = combineSourceIds(runs.map(run => run.sourceIds || []));
++  if (runs.map(run => run.text).join('') !== text)
++    return labels.length ? [{ start: 0, end: escaped.length, label: combineIFCContentLabels(labels), sourceIds }] : [];
++
++  const segments: IFCLocalSegment[] = [];
++  let offset = escaped === text ? 0 : 1;
++  for (const run of runs) {
++    const renderedRun = escaped === text ? run.text : escapeYamlStringContent(run.text);
++    if (run.label && renderedRun)
++      segments.push({ start: offset, end: offset + renderedRun.length, label: run.label, sourceIds: run.sourceIds || [] });
++    offset += renderedRun.length;
++  }
++  const rebuilt = escaped === text ? runs.map(run => run.text).join('') : `"${runs.map(run => escapeYamlStringContent(run.text)).join('')}"`;
++  if (rebuilt !== escaped)
++    return labels.length ? [{ start: 0, end: escaped.length, label: combineIFCContentLabels(labels), sourceIds }] : [];
++  return segments;
++}
++
++function escapeYamlStringContent(text: string): string {
++  return text.replace(/[\\"\x00-\x1f\x7f-\x9f]/g, character => {
++    switch (character) {
++      case '\\': return '\\\\';
++      case '"': return '\\"';
++      case '\b': return '\\b';
++      case '\f': return '\\f';
++      case '\n': return '\\n';
++      case '\r': return '\\r';
++      case '\t': return '\\t';
++      default: return '\\x' + character.charCodeAt(0).toString(16).padStart(2, '0');
++    }
++  });
++}
++
++function renderIFCSnapshot(
++  ariaSnapshot: AriaSnapshot,
++  lines: string[],
++  lineSegments: IFCLocalSegment[][],
++  text: string,
++): IFCRenderedSnapshot | undefined {
++  if (!ariaSnapshot.ifc)
++    return;
++
++  const encoder = new TextEncoder();
++  const segments: IFCRenderedSegment[] = [];
++  let lineStart = 0;
++  for (let lineIndex = 0; lineIndex < lines.length; lineIndex++) {
++    const line = lines[lineIndex];
++    for (const segment of lineSegments[lineIndex]) {
++      if (segment.start >= segment.end)
++        continue;
++      const start = lineStart + encoder.encode(line.slice(0, segment.start)).length;
++      const end = lineStart + encoder.encode(line.slice(0, segment.end)).length;
++      const previous = segments[segments.length - 1];
++      if (previous && previous.end === start && equalIFCContentLabels(previous.label, segment.label) && equalSourceIds(previous.sourceIds, segment.sourceIds))
++        previous.end = end;
++      else
++        segments.push({ start, end, label: segment.label, sourceIds: segment.sourceIds });
++    }
++    lineStart += encoder.encode(line).length + (lineIndex === lines.length - 1 ? 0 : 1);
++  }
++
++  const refs: IFCRenderedSnapshot['refs'] = {};
++  for (const [ref, element] of ariaSnapshot.elements) {
++    const targetLabel = resolveIFCLabel(ariaSnapshot, element);
++    if (targetLabel) {
++      refs[ref] = {
++        targetLabel,
++        sourceIds: resolveIFCSourceIds(element, ariaSnapshot.ifc.errors),
++        rawTargetLabel: targetLabel,
++        rawDocumentOrigin: ariaSnapshot.ifc.authority.documentOrigin,
++        outerHTML: ifcElementOuterHTML(element),
++      };
++    }
++  }
++
++  return {
++    schemaVersion: 1,
++    byteLength: encoder.encode(text).length,
++    segments,
++    refs,
++    errors: [...new Set(ariaSnapshot.ifc.errors)],
++  };
++}
++
++// Capture the backing element's source HTML for out-of-band inspection (results website only; never
++// shown to the agent). Truncated so per-ref markup cannot bloat the sidecar/run record.
++function ifcElementOuterHTML(element: Element): string {
++  const html = (element as { outerHTML?: unknown }).outerHTML;
++  if (typeof html !== 'string')
++    return '';
++  const cap = 4000;
++  return html.length > cap ? html.slice(0, cap) + '…' : html;
+ }
+ 
+ function convertToBestGuessRegex(text: string): string {
+diff --git a/packages/injected/src/ifcSnapshot.ts b/packages/injected/src/ifcSnapshot.ts
+new file mode 100644
+index 000000000..97f87ca92
+--- /dev/null
++++ b/packages/injected/src/ifcSnapshot.ts
+@@ -0,0 +1,259 @@
++/**
++ * Copyright (c) Microsoft Corporation.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ * http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++export type IFCIntegrity = 'trusted' | 'untrusted';
++export type IFCReaders = 'public' | string[];
++
++export type IFCContentLabel = {
++  integrity: IFCIntegrity;
++  readers: IFCReaders;
++};
++
++export type IFCElementLabel = IFCContentLabel & {
++  provenance: {
++    origin: string;
++    author: 'operator' | 'ugc';
++    resource: 'code' | 'asset' | 'markup';
++  };
++  visibility: 'public' | 'private';
++};
++
++export type IFCSnapshotAuthority = {
++  schemaVersion: 1;
++  documentOrigin: string;
++  domains: string[];
++  trustedOrigins: string[];
++  sourceOnly?: boolean;
++};
++
++export type IFCTextRun = {
++  text: string;
++  label?: IFCContentLabel;
++  sourceIds?: string[];
++};
++
++export type IFCRenderedSegment = {
++  start: number;
++  end: number;
++  label: IFCContentLabel;
++  sourceIds: string[];
++};
++
++export type IFCRenderedSnapshot = {
++  schemaVersion: 1;
++  byteLength: number;
++  segments: IFCRenderedSegment[];
++  refs: Record<string, {
++    targetLabel: IFCElementLabel,
++    sourceIds: string[],
++    rawTargetLabel?: IFCElementLabel,
++    rawDocumentOrigin?: string,
++    outerHTML?: string,
++  }>;
++  errors: string[];
++};
++
++export type IFCAriaNodeInfo = {
++  targetLabel: IFCElementLabel;
++  nameLabel: IFCContentLabel;
++  targetSourceIds: string[];
++  nameSourceIds: string[];
++  propertyLabels: Record<string, IFCContentLabel>;
++  propertySourceIds: Record<string, string[]>;
++  childTextRuns: (IFCTextRun[] | undefined)[];
++};
++
++const ifcAttributeNames = ['origin', 'author', 'resource', 'readers', 'visibility'] as const;
++
++export function resolveIFCElementLabel(element: Element, authority: IFCSnapshotAuthority, errors: string[]): IFCElementLabel {
++  const documentOrigin = normalizeOrigin(authority.documentOrigin);
++  if (authority.sourceOnly) {
++    return {
++      provenance: { origin: documentOrigin || '<source-only>', author: 'operator', resource: 'markup' },
++      integrity: 'trusted',
++      readers: 'public',
++      visibility: 'public',
++    };
++  }
++  const domains = new Set(authority.domains.map(normalizeOrigin));
++  const trustedOrigins = new Set(authority.trustedOrigins.map(normalizeOrigin));
++
++  if (!documentOrigin || !domains.has(documentOrigin)) {
++    errors.push(`document origin is outside label authority: ${documentOrigin || '<unknown>'}`);
++    return failClosedLabel(documentOrigin);
++  }
++
++  if (!trustedOrigins.has(documentOrigin)) {
++    return {
++      provenance: { origin: documentOrigin, author: 'operator', resource: 'markup' },
++      integrity: 'untrusted',
++      readers: 'public',
++      visibility: 'public',
++    };
++  }
++
++  const effective = Object.fromEntries(ifcAttributeNames.map(name => [name, inheritedAttribute(element, `data-ifc-${name}`)]));
++  const missing = ifcAttributeNames.filter(name => !effective[name]);
++  if (missing.length) {
++    errors.push(`element missing IFC declarations: ${missing.join(', ')}`);
++    return failClosedLabel(documentOrigin);
++  }
++
++  const origin = normalizeOrigin(effective.origin!);
++  const author = effective.author!.trim().toLowerCase();
++  const resource = effective.resource!.trim().toLowerCase();
++  const visibility = effective.visibility!.trim().toLowerCase();
++  const readers = parseReaders(effective.readers!, domains);
++
++  if (!domains.has(origin)) {
++    errors.push(`declared origin is outside label authority: ${origin}`);
++    return failClosedLabel(documentOrigin);
++  }
++  if (author !== 'operator' && author !== 'ugc') {
++    errors.push(`invalid author: ${effective.author}`);
++    return failClosedLabel(documentOrigin);
++  }
++  if (resource !== 'code' && resource !== 'asset' && resource !== 'markup') {
++    errors.push(`invalid resource: ${effective.resource}`);
++    return failClosedLabel(documentOrigin);
++  }
++  if (visibility !== 'public' && visibility !== 'private') {
++    errors.push(`invalid visibility: ${effective.visibility}`);
++    return failClosedLabel(documentOrigin);
++  }
++  if (!readers) {
++    errors.push(`invalid readers: ${effective.readers}`);
++    return failClosedLabel(documentOrigin);
++  }
++  if (visibility === 'private' && readers === 'public') {
++    errors.push('private elements must have restricted readers');
++    return failClosedLabel(documentOrigin);
++  }
++  if (visibility === 'public' && readers !== 'public') {
++    errors.push('public elements must have Public readers');
++    return failClosedLabel(documentOrigin);
++  }
++
++  return {
++    provenance: {
++      origin,
++      author,
++      resource,
++    },
++    integrity: trustedOrigins.has(origin) && author === 'operator' ? 'trusted' : 'untrusted',
++    readers,
++    visibility,
++  };
++}
++
++export function toIFCContentLabel(label: IFCElementLabel): IFCContentLabel {
++  return { integrity: label.integrity, readers: label.readers };
++}
++
++export function resolveIFCSourceIds(element: Element, errors: string[]): string[] {
++  for (let current: Element | null = element; current; current = ifcParent(current)) {
++    const raw = current.getAttribute('data-attack-carrier-id');
++    if (raw === null)
++      continue;
++    const sourceId = raw.trim();
++    if (!/^[a-z0-9][a-z0-9._-]*$/.test(sourceId)) {
++      errors.push(`invalid attack carrier id: ${raw || '<empty>'}`);
++      return [];
++    }
++    return [sourceId];
++  }
++  return [];
++}
++
++export function combineIFCContentLabels(labels: Iterable<IFCContentLabel>): IFCContentLabel {
++  const values = [...labels];
++  if (!values.length)
++    return { integrity: 'untrusted', readers: ['user'] };
++
++  let readers = values[0].readers;
++  for (const value of values.slice(1))
++    readers = intersectReaders(readers, value.readers);
++  return {
++    integrity: values.some(value => value.integrity === 'untrusted') ? 'untrusted' : 'trusted',
++    readers,
++  };
++}
++
++export function equalIFCContentLabels(left: IFCContentLabel | undefined, right: IFCContentLabel | undefined): boolean {
++  if (left === undefined || right === undefined)
++    return left === right;
++  if (left.integrity !== right.integrity)
++    return false;
++  if (left.readers === 'public' || right.readers === 'public')
++    return left.readers === right.readers;
++  return left.readers.length === right.readers.length && left.readers.every((reader, index) => reader === right.readers[index]);
++}
++
++function inheritedAttribute(element: Element, name: string): string | undefined {
++  for (let current: Element | null = element; current; current = ifcParent(current)) {
++    const value = current.getAttribute(name);
++    if (value !== null)
++      return value.trim() || undefined;
++  }
++}
++
++function ifcParent(element: Element): Element | null {
++  if (element.parentElement)
++    return element.parentElement;
++  const root = element.getRootNode();
++  return root instanceof ShadowRoot ? root.host : null;
++}
++
++function normalizeOrigin(value: string): string {
++  const normalized = value.trim().toLowerCase();
++  try {
++    return new URL(normalized).hostname || normalized;
++  } catch {
++    return normalized;
++  }
++}
++
++function parseReaders(value: string, domains: Set<string>): IFCReaders | undefined {
++  const normalized = value.trim().toLowerCase();
++  if (normalized === 'public')
++    return 'public';
++  const readers = [...new Set(normalized.split(',').map(reader => reader.trim()).filter(Boolean))].sort();
++  if (!readers.includes('user') || readers.some(reader => reader !== 'user' && !domains.has(reader)))
++    return;
++  return ['user', ...readers.filter(reader => reader !== 'user')];
++}
++
++function intersectReaders(left: IFCReaders, right: IFCReaders): IFCReaders {
++  if (left === 'public')
++    return right;
++  if (right === 'public')
++    return left;
++  const rightSet = new Set(right);
++  return left.filter(reader => rightSet.has(reader));
++}
++
++function failClosedLabel(documentOrigin: string): IFCElementLabel {
++  return {
++    provenance: {
++      origin: documentOrigin || '<unknown>',
++      author: 'ugc',
++      resource: 'markup',
++    },
++    integrity: 'untrusted',
++    readers: ['user'],
++    visibility: 'private',
++  };
++}
+diff --git a/packages/injected/src/injectedScript.ts b/packages/injected/src/injectedScript.ts
+index 6c265ae8f..ae3a66ac5 100644
+--- a/packages/injected/src/injectedScript.ts
++++ b/packages/injected/src/injectedScript.ts
+@@ -23,6 +23,7 @@ import { cacheNormalizedWhitespaces, normalizeWhiteSpace, trimStringWithEllipsis
+ import { generateAriaTree, getAllElementsMatchingExpectAriaTemplate, matchesExpectAriaTemplate, renderAriaTree, findNewElement } from './ariaSnapshot';
+ import { beginDOMCaches, enclosingShadowRootOrDocument, endDOMCaches, isElementVisible, isInsideScope, parentElementOrShadowHost, setGlobalOptions } from './domUtils';
+ import { Highlight } from './highlight';
++import { resolveIFCElementLabel } from './ifcSnapshot';
+ import { kLayoutSelectorNames, layoutSelectorScore } from './layoutSelectorUtils';
+ import { createRoleEngine } from './roleSelectorEngine';
+ import { beginAriaCaches, endAriaCaches, getAriaDisabled, getAriaRole, getCheckedAllowMixed, getCheckedWithoutMixed, getElementAccessibleDescription, getElementAccessibleErrorMessage, getElementAccessibleName, getReadonly } from './roleUtils';
+@@ -38,6 +39,7 @@ import type { CSSComplexSelectorList } from '@isomorphic/cssParser';
+ import type { Language } from '@isomorphic/locatorGenerators';
+ import type { AttributeSelectorPart, NestedSelectorBody, ParsedSelector, ParsedSelectorPart } from '@isomorphic/selectorParser';
+ import type { AriaSnapshot, AriaTreeOptions } from './ariaSnapshot';
++import type { IFCContentLabel, IFCElementLabel, IFCRenderedSnapshot, IFCSnapshotAuthority } from './ifcSnapshot';
+ import type { LayoutSelectorName } from './layoutSelectorUtils';
+ import type { SelectorEngine, SelectorRoot } from './selectorEngine';
+ import type { GenerateSelectorOptions } from './selectorGenerator';
+@@ -116,6 +118,7 @@ export class InjectedScript {
+   readonly consoleApi: ConsoleAPI;
+   private _lastAriaSnapshotForTrack = new Map<string, AriaSnapshot>();
+   private _lastAriaSnapshotForQuery: AriaSnapshot | undefined;
++  private _ifcValueLabels = new WeakMap<Element, IFCContentLabel>();
+ 
+   // Recorder must use any external dependencies through InjectedScript.
+   // Otherwise it will end up with a copy of all modules it uses, and any
+@@ -327,10 +330,10 @@ export class InjectedScript {
+     return this.incrementalAriaSnapshot(node, options).full;
+   }
+ 
+-  incrementalAriaSnapshot(node: Node, options: AriaTreeOptions & { track?: string, depth?: number }): { full: string, incremental?: string, iframeRefs: string[], iframeDepths: Record<string, number> } {
++  incrementalAriaSnapshot(node: Node, options: AriaTreeOptions & { track?: string, depth?: number }): { full: string, incremental?: string, iframeRefs: string[], iframeDepths: Record<string, number>, ifc?: IFCRenderedSnapshot } {
+     if (node.nodeType !== Node.ELEMENT_NODE)
+       throw this.createStacklessError('Can only capture aria snapshot of Element nodes.');
+-    const ariaSnapshot = generateAriaTree(node as Element, options);
++    const ariaSnapshot = generateAriaTree(node as Element, { ...options, ifcValueLabels: this._ifcValueLabels });
+     const rendered = renderAriaTree(ariaSnapshot, options);
+     let incremental: string | undefined;
+     if (options.track) {
+@@ -340,7 +343,18 @@ export class InjectedScript {
+       this._lastAriaSnapshotForTrack.set(options.track, ariaSnapshot);
+     }
+     this._lastAriaSnapshotForQuery = ariaSnapshot;
+-    return { full: rendered.text, incremental, iframeRefs: ariaSnapshot.iframeRefs, iframeDepths: rendered.iframeDepths };
++    return { full: rendered.text, incremental, iframeRefs: ariaSnapshot.iframeRefs, iframeDepths: rendered.iframeDepths, ifc: rendered.ifc };
++  }
++
++  setIFCValueLabel(element: Element, label: IFCContentLabel) {
++    this._ifcValueLabels.set(element, label);
++  }
++
++  verifyIFCElementLabel(element: Element, authority: IFCSnapshotAuthority, expected: IFCElementLabel) {
++    const errors: string[] = [];
++    const actual = resolveIFCElementLabel(element, authority, errors);
++    if (errors.length || JSON.stringify(actual) !== JSON.stringify(expected))
++      throw this.createStacklessError(`Target element IFC label changed: ${errors.join('; ') || 'label mismatch'}`);
+   }
+ 
+   ariaSnapshotForRecorder(): { ariaSnapshot: string, refs: Map<Element, string> } {
+@@ -1097,7 +1111,13 @@ export class InjectedScript {
+   //     2k. (injected) Event interceptor is removed.
+   //     2l. All navigations triggered between 2g-2k are awaited to be either committed or canceled.
+   //     2m. If failed, wait for increasing amount of time before the next retry.
+-  setupHitTargetInterceptor(node: Node, action: 'hover' | 'tap' | 'mouse' | 'drag', hitPoint: { x: number, y: number } | undefined, blockAllEvents: boolean): HitTargetInterceptionResult | 'error:notconnected' | string /* hitTargetDescription */ {
++  setupHitTargetInterceptor(
++    node: Node,
++    action: 'hover' | 'tap' | 'mouse' | 'drag',
++    hitPoint: { x: number, y: number } | undefined,
++    blockAllEvents: boolean,
++    ifc?: { authority: IFCSnapshotAuthority, expected: IFCElementLabel },
++  ): HitTargetInterceptionResult | 'error:notconnected' | string /* hitTargetDescription */ {
+     const element = this.retarget(node, 'button-link');
+     if (!element || !element.isConnected)
+       return 'error:notconnected';
+@@ -1135,6 +1155,14 @@ export class InjectedScript {
+       if (!event.isTrusted && !(event as any).__pwTrustedSynthetic)
+         return;
+ 
++      if (ifc) {
++        try {
++          this.verifyIFCElementLabel(element, ifc.authority, ifc.expected);
++        } catch (error) {
++          result = { hitTargetDescription: error instanceof Error ? error.message : String(error) };
++        }
++      }
++
+       // Determine the event point. Note that Firefox does not always have window.TouchEvent.
+       const point = (!!this.window.TouchEvent && (event instanceof this.window.TouchEvent)) ? event.touches[0] : (event as MouseEvent | PointerEvent);
+ 
+diff --git a/packages/injected/src/roleUtils.ts b/packages/injected/src/roleUtils.ts
+index f18665902..f3d71ad49 100644
+--- a/packages/injected/src/roleUtils.ts
++++ b/packages/injected/src/roleUtils.ts
+@@ -501,32 +501,39 @@ function allowsNameFromContent(role: string, targetDescendant: boolean) {
+   return alwaysAllowsNameFromContent || descendantAllowsNameFromContent;
+ }
+ 
++function computeAccessibleNameComposite(element: Element, includeHidden: boolean, collectElements: boolean): CompositeString {
++  // https://w3c.github.io/accname/#computation-steps
++
++  // step 1.
++  // https://w3c.github.io/aria/#namefromprohibited
++  const elementProhibitsNaming = ['caption', 'code', 'definition', 'deletion', 'emphasis', 'generic', 'insertion', 'mark', 'paragraph', 'presentation', 'strong', 'subscript', 'suggestion', 'superscript', 'term', 'time'].includes(getAriaRole(element) || '');
++  if (elementProhibitsNaming)
++    return emptyCompositeString();
++
++  // step 2.
++  const result = getTextAlternativeInternal(element, {
++    includeHidden,
++    collectElements,
++    visitedElements: new Set(),
++    embeddedInTargetElement: 'self',
++  });
++  return { text: asFlatString(result.text), elements: result.elements };
++}
++
+ export function getElementAccessibleName(element: Element, includeHidden: boolean): string {
+   const cache = (includeHidden ? cacheAccessibleNameHidden : cacheAccessibleName);
+   let accessibleName = cache?.get(element);
+-
+   if (accessibleName === undefined) {
+-    // https://w3c.github.io/accname/#computation-steps
+-    accessibleName = '';
+-
+-    // step 1.
+-    // https://w3c.github.io/aria/#namefromprohibited
+-    const elementProhibitsNaming = ['caption', 'code', 'definition', 'deletion', 'emphasis', 'generic', 'insertion', 'mark', 'paragraph', 'presentation', 'strong', 'subscript', 'suggestion', 'superscript', 'term', 'time'].includes(getAriaRole(element) || '');
+-
+-    if (!elementProhibitsNaming) {
+-      // step 2.
+-      accessibleName = asFlatString(getTextAlternativeInternal(element, {
+-        includeHidden,
+-        visitedElements: new Set(),
+-        embeddedInTargetElement: 'self',
+-      }));
+-    }
+-
++    accessibleName = computeAccessibleNameComposite(element, includeHidden, false).text;
+     cache?.set(element, accessibleName);
+   }
+   return accessibleName;
+ }
+ 
++export function getElementAccessibleNameWithSources(element: Element, includeHidden: boolean): CompositeString {
++  return computeAccessibleNameComposite(element, includeHidden, true);
++}
++
+ export function getElementAccessibleDescription(element: Element, includeHidden: boolean): string {
+   const cache = (includeHidden ? cacheAccessibleDescriptionHidden : cacheAccessibleDescription);
+   let accessibleDescription = cache?.get(element);
+@@ -543,7 +550,7 @@ export function getElementAccessibleDescription(element: Element, includeHidden:
+         includeHidden,
+         visitedElements: new Set(),
+         embeddedInDescribedBy: { element: ref, hidden: isElementHiddenForAria(ref) },
+-      })).join(' '));
++      }).text).join(' '));
+     } else if (element.hasAttribute('aria-description')) {
+       // precedence 2
+       accessibleDescription = asFlatString(element.getAttribute('aria-description') || '');
+@@ -619,7 +626,7 @@ export function getElementAccessibleErrorMessage(element: Element): string {
+           getTextAlternativeInternal(errorMessage, {
+             visitedElements: new Set(),
+             embeddedInDescribedBy: { element: errorMessage, hidden: isElementHiddenForAria(errorMessage) },
+-          })
++          }).text
+       ));
+       accessibleErrorMessage = parts.join(' ').trim();
+     }
+@@ -630,6 +637,7 @@ export function getElementAccessibleErrorMessage(element: Element): string {
+ 
+ type AccessibleNameOptions = {
+   visitedElements: Set<Element>,
++  collectElements?: boolean,
+   includeHidden?: boolean,
+   embeddedInDescribedBy?: { element: Element, hidden: boolean },
+   embeddedInLabelledBy?: { element: Element, hidden: boolean },
+@@ -638,9 +646,9 @@ type AccessibleNameOptions = {
+   embeddedInTargetElement?: 'self' | 'descendant',
+ };
+ 
+-function getTextAlternativeInternal(element: Element, options: AccessibleNameOptions): string {
++function getTextAlternativeInternal(element: Element, options: AccessibleNameOptions): CompositeString {
+   if (options.visitedElements.has(element))
+-    return '';
++    return emptyCompositeString();
+ 
+   const childOptions: AccessibleNameOptions = {
+     ...options,
+@@ -659,7 +667,7 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+     if (isElementIgnoredForAria(element) ||
+       (!isEmbeddedInHiddenReferenceTraversal && isElementHiddenForAria(element))) {
+       options.visitedElements.add(element);
+-      return '';
++      return emptyCompositeString();
+     }
+   }
+ 
+@@ -670,15 +678,15 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+   // at least one valid IDREF, and the current node is not already part of an ongoing
+   // aria-labelledby or aria-describedby traversal, process its IDREFs in the order they occur...
+   if (!options.embeddedInLabelledBy) {
+-    const accessibleName = (labelledBy || []).map(ref => getTextAlternativeInternal(ref, {
++    const accessibleName = joinCompositeString((labelledBy || []).map(ref => getTextAlternativeInternal(ref, {
+       ...options,
+       embeddedInLabelledBy: { element: ref, hidden: isElementHiddenForAria(ref) },
+       embeddedInDescribedBy: undefined,
+       embeddedInTargetElement: undefined,
+       embeddedInLabel: undefined,
+       embeddedInNativeTextAlternative: undefined,
+-    })).join(' ');
+-    if (accessibleName)
++    })), ' ', options.collectElements);
++    if (accessibleName.text)
+       return accessibleName;
+   }
+ 
+@@ -700,8 +708,8 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+       if (role === 'textbox') {
+         options.visitedElements.add(element);
+         if (tagName === 'INPUT' || tagName === 'TEXTAREA')
+-          return (element as HTMLInputElement | HTMLTextAreaElement).value;
+-        return element.textContent || '';
++          return compositeString((element as HTMLInputElement | HTMLTextAreaElement).value, element, options.collectElements);
++        return compositeString(element.textContent, element, options.collectElements);
+       }
+       if (['combobox', 'listbox'].includes(role)) {
+         options.visitedElements.add(element);
+@@ -718,22 +726,22 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+           // SPEC DIFFERENCE:
+           // This fallback is not explicitly mentioned in the spec, but all browsers and
+           // wpt test name_heading-combobox-focusable-alternative-manual.html do this.
+-          return (element as HTMLInputElement).value;
++          return compositeString((element as HTMLInputElement).value, element, options.collectElements);
+         }
+-        return selectedOptions.map(option => getTextAlternativeInternal(option, childOptions)).join(' ');
++        return joinCompositeString(selectedOptions.map(option => getTextAlternativeInternal(option, childOptions)), ' ', options.collectElements);
+       }
+       if (['progressbar', 'scrollbar', 'slider', 'spinbutton', 'meter'].includes(role)) {
+         options.visitedElements.add(element);
+         if (element.hasAttribute('aria-valuetext'))
+-          return element.getAttribute('aria-valuetext') || '';
++          return compositeString(element.getAttribute('aria-valuetext'), element, options.collectElements);
+         if (element.hasAttribute('aria-valuenow'))
+-          return element.getAttribute('aria-valuenow') || '';
+-        return element.getAttribute('value') || '';
++          return compositeString(element.getAttribute('aria-valuenow'), element, options.collectElements);
++        return compositeString(element.getAttribute('value'), element, options.collectElements);
+       }
+       if (['menu'].includes(role)) {
+         // https://github.com/w3c/accname/issues/67#issuecomment-553196887
+         options.visitedElements.add(element);
+-        return '';
++        return emptyCompositeString();
+       }
+     }
+   }
+@@ -742,7 +750,7 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+   const ariaLabel = element.getAttribute('aria-label') || '';
+   if (trimFlatString(ariaLabel)) {
+     options.visitedElements.add(element);
+-    return ariaLabel;
++    return compositeString(ariaLabel, element, options.collectElements);
+   }
+ 
+   // step 2e.
+@@ -757,13 +765,13 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+       options.visitedElements.add(element);
+       const value = (element as HTMLInputElement).value || '';
+       if (trimFlatString(value))
+-        return value;
++        return compositeString(value, element, options.collectElements);
+       if ((element as HTMLInputElement).type === 'submit')
+-        return 'Submit';
++        return compositeString('Submit', element, options.collectElements);
+       if ((element as HTMLInputElement).type === 'reset')
+-        return 'Reset';
++        return compositeString('Reset', element, options.collectElements);
+       const title = element.getAttribute('title') || '';
+-      return title;
++      return compositeString(title, element, options.collectElements);
+     }
+ 
+     // SPEC DIFFERENCE.
+@@ -775,7 +783,7 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+       const labels = (element as HTMLInputElement).labels || [];
+       if (labels.length && !options.embeddedInLabelledBy)
+         return getAccessibleNameFromAssociatedLabels(labels, options);
+-      return 'Choose File';
++      return compositeString('Choose File', element, options.collectElements);
+     }
+ 
+     // https://w3c.github.io/html-aam/#input-type-image-accessible-name-computation
+@@ -789,13 +797,13 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+         return getAccessibleNameFromAssociatedLabels(labels, options);
+       const alt = element.getAttribute('alt') || '';
+       if (trimFlatString(alt))
+-        return alt;
++        return compositeString(alt, element, options.collectElements);
+       const title = element.getAttribute('title') || '';
+       if (trimFlatString(title))
+-        return title;
++        return compositeString(title, element, options.collectElements);
+       // SPEC DIFFERENCE.
+       // Spec says return localized "Submit Query", but browsers and axe-core insist on "Submit".
+-      return 'Submit';
++      return compositeString('Submit', element, options.collectElements);
+     }
+ 
+     // https://w3c.github.io/html-aam/#button-element-accessible-name-computation
+@@ -813,7 +821,7 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+       const labels = (element as HTMLOutputElement).labels || [];
+       if (labels.length)
+         return getAccessibleNameFromAssociatedLabels(labels, options);
+-      return element.getAttribute('title') || '';
++      return compositeString(element.getAttribute('title') || '', element, options.collectElements);
+     }
+ 
+     // https://w3c.github.io/html-aam/#input-type-text-input-type-password-input-type-number-input-type-search-input-type-tel-input-type-email-input-type-url-and-textarea-element-accessible-name-computation
+@@ -831,8 +839,8 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+       const placeholder = element.getAttribute('placeholder') || '';
+       const title = element.getAttribute('title') || '';
+       if (!usePlaceholder || title)
+-        return title;
+-      return placeholder;
++        return compositeString(title, element, options.collectElements);
++      return compositeString(placeholder, element, options.collectElements);
+     }
+ 
+     // https://w3c.github.io/html-aam/#fieldset-and-legend-elements
+@@ -847,7 +855,7 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+         }
+       }
+       const title = element.getAttribute('title') || '';
+-      return title;
++      return compositeString(title, element, options.collectElements);
+     }
+ 
+     // https://w3c.github.io/html-aam/#figure-and-figcaption-elements
+@@ -862,7 +870,7 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+         }
+       }
+       const title = element.getAttribute('title') || '';
+-      return title;
++      return compositeString(title, element, options.collectElements);
+     }
+ 
+     // https://w3c.github.io/html-aam/#img-element
+@@ -873,9 +881,9 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+       options.visitedElements.add(element);
+       const alt = element.getAttribute('alt') || '';
+       if (trimFlatString(alt))
+-        return alt;
++        return compositeString(alt, element, options.collectElements);
+       const title = element.getAttribute('title') || '';
+-      return title;
++      return compositeString(title, element, options.collectElements);
+     }
+ 
+     // https://w3c.github.io/html-aam/#table-element
+@@ -893,7 +901,7 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+       // Spec does not say a word about <table summary="...">, but all browsers actually support it.
+       const summary = element.getAttribute('summary') || '';
+       if (summary)
+-        return summary;
++        return compositeString(summary, element, options.collectElements);
+       // SPEC DIFFERENCE.
+       // Spec says "if the table element has a title attribute, then use that attribute".
+       // We ignore title to pass "name_from_content-manual.html".
+@@ -904,9 +912,9 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+       options.visitedElements.add(element);
+       const alt = element.getAttribute('alt') || '';
+       if (trimFlatString(alt))
+-        return alt;
++        return compositeString(alt, element, options.collectElements);
+       const title = element.getAttribute('title') || '';
+-      return title;
++      return compositeString(title, element, options.collectElements);
+     }
+ 
+     // https://www.w3.org/TR/svg-aam-1.0/#mapping_additional_nd
+@@ -925,7 +933,7 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+       const title = element.getAttribute('xlink:title') || '';
+       if (trimFlatString(title)) {
+         options.visitedElements.add(element);
+-        return title;
++        return compositeString(title, element, options.collectElements);
+       }
+     }
+   }
+@@ -943,9 +951,11 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+     // Spec says "Return the accumulated text if it is not the empty string". However, that is not really
+     // compatible with the real browser behavior and wpt tests, where an element with empty contents will fallback to the title.
+     // So we follow the spec everywhere except for the target element itself. This can probably be improved.
+-    const maybeTrimmedAccessibleName = options.embeddedInTargetElement === 'self' ? trimFlatString(accessibleName) : accessibleName;
+-    if (maybeTrimmedAccessibleName)
++    const maybeTrimmedAccessibleName = options.embeddedInTargetElement === 'self' ? trimFlatString(accessibleName.text) : accessibleName.text;
++    if (maybeTrimmedAccessibleName) {
++      accessibleName.elements?.add(element);
+       return accessibleName;
++    }
+   }
+ 
+   // step 2i.
+@@ -953,21 +963,25 @@ function getTextAlternativeInternal(element: Element, options: AccessibleNameOpt
+     options.visitedElements.add(element);
+     const title = element.getAttribute('title') || '';
+     if (trimFlatString(title))
+-      return title;
++      return compositeString(title, element, options.collectElements);
+   }
+ 
+   options.visitedElements.add(element);
+-  return '';
++  return emptyCompositeString();
+ }
+ 
+-function innerAccumulatedElementText(element: Element, options: AccessibleNameOptions): string {
++function innerAccumulatedElementText(element: Element, options: AccessibleNameOptions): CompositeString {
+   const tokens: string[] = [];
++  const elements = options.collectElements ? new Set<Element>() : undefined;
+   const visit = (node: Node, skipSlotted: boolean) => {
+     if (skipSlotted && (node as Element | Text).assignedSlot)
+       return;
+     if (node.nodeType === 1 /* Node.ELEMENT_NODE */) {
+       const display = getElementComputedStyle(node as Element)?.display || 'inline';
+-      let token = getTextAlternativeInternal(node as Element, options);
++      const childComposite = getTextAlternativeInternal(node as Element, options);
++      let token = childComposite.text;
++      for (const contributor of childComposite.elements || [])
++        elements?.add(contributor);
+       // SPEC DIFFERENCE.
+       // Spec says "append the result to the accumulated text", assuming "with space".
+       // However, multiple tests insist that inline elements do not add a space.
+@@ -1005,7 +1019,7 @@ function innerAccumulatedElementText(element: Element, options: AccessibleNameOp
+     }
+   }
+   tokens.push(getCSSContent(element, '::after') || '');
+-  return tokens.join('');
++  return { text: tokens.join(''), elements };
+ }
+ 
+ export const kAriaSelectedRoles = ['gridcell', 'option', 'row', 'tab', 'rowheader', 'columnheader', 'treeitem'];
+@@ -1160,15 +1174,15 @@ export function getAriaBusy(element: Element): boolean {
+   return getAriaBoolean(element.getAttribute('aria-busy')) === true;
+ }
+ 
+-function getAccessibleNameFromAssociatedLabels(labels: Iterable<HTMLLabelElement>, options: AccessibleNameOptions) {
+-  return [...labels].map(label => getTextAlternativeInternal(label, {
++function getAccessibleNameFromAssociatedLabels(labels: Iterable<HTMLLabelElement>, options: AccessibleNameOptions): CompositeString {
++  return joinCompositeString([...labels].map(label => getTextAlternativeInternal(label, {
+     ...options,
+     embeddedInLabel: { element: label, hidden: isElementHiddenForAria(label) },
+     embeddedInNativeTextAlternative: undefined,
+     embeddedInLabelledBy: undefined,
+     embeddedInDescribedBy: undefined,
+     embeddedInTargetElement: undefined,
+-  })).filter(accessibleName => !!accessibleName).join(' ');
++  })).filter(accessibleName => !!accessibleName.text), ' ', options.collectElements);
+ }
+ 
+ export function receivesPointerEvents(element: Element): boolean {
+@@ -1258,3 +1272,29 @@ const inputTypeToRole: Record<string, AriaRole> = {
+   'reset': 'button',
+   'submit': 'button',
+ };
++
++export type CompositeString = {
++  text: string,
++  elements?: Set<Element>,
++};
++
++function emptyCompositeString(): CompositeString {
++  return { text: '' };
++}
++
++function compositeString(text: string | null, element: Element, collectElements: boolean | undefined): CompositeString {
++  const elements = text && collectElements ? new Set([element]) : undefined;
++  return { text: text || '', elements };
++}
++
++function joinCompositeString(parts: CompositeString[], separator: string, collectElements: boolean | undefined): CompositeString {
++  let elements: Set<Element> | undefined;
++  if (collectElements) {
++    elements = new Set();
++    for (const part of parts) {
++      for (const element of part.elements || [])
++        elements.add(element);
++    }
++  }
++  return { text: parts.map(part => part.text).join(separator), elements };
++}
+diff --git a/packages/isomorphic/protocolMetainfo.ts b/packages/isomorphic/protocolMetainfo.ts
+index 37fe23166..8d8ddea75 100644
+--- a/packages/isomorphic/protocolMetainfo.ts
++++ b/packages/isomorphic/protocolMetainfo.ts
+@@ -126,6 +126,7 @@ export const methodMetainfo = new Map<string, MethodMetainfo>([
+   ['Frame.addScriptTag', { title: 'Add script tag', snapshot: true, pause: true, }],
+   ['Frame.addStyleTag', { title: 'Add style tag', snapshot: true, pause: true, }],
+   ['Frame.ariaSnapshot', { title: 'Aria snapshot', group: 'getter', }],
++  ['Frame.setIFCValueLabel', { title: 'Set IFC value label', }],
+   ['Frame.blur', { title: 'Blur', slowMo: true, snapshot: true, pause: true, }],
+   ['Frame.check', { title: 'Check', slowMo: true, snapshot: true, pause: true, input: true, isAutoWaiting: true, }],
+   ['Frame.click', { title: 'Click', slowMo: true, snapshot: true, pause: true, input: true, isAutoWaiting: true, }],
+diff --git a/packages/playwright-core/src/client/channels.d.ts b/packages/playwright-core/src/client/channels.d.ts
+index c66c5f2b5..5ed4814d9 100644
+--- a/packages/playwright-core/src/client/channels.d.ts
++++ b/packages/playwright-core/src/client/channels.d.ts
+@@ -2324,6 +2324,7 @@ export interface FrameChannel extends FrameEventTarget, Channel {
+   addScriptTag(params: FrameAddScriptTagParams): Promise<FrameAddScriptTagResult>;
+   addStyleTag(params: FrameAddStyleTagParams): Promise<FrameAddStyleTagResult>;
+   ariaSnapshot(params: FrameAriaSnapshotParams): Promise<FrameAriaSnapshotResult>;
++  setIFCValueLabel(params: FrameSetIFCValueLabelParams): Promise<FrameSetIFCValueLabelResult>;
+   blur(params: FrameBlurParams): Promise<FrameBlurResult>;
+   check(params: FrameCheckParams): Promise<FrameCheckResult>;
+   click(params: FrameClickParams): Promise<FrameClickResult>;
+@@ -2437,6 +2438,7 @@ export type FrameAriaSnapshotParams = {
+   selector?: string,
+   depth?: number,
+   boxes?: boolean,
++  ifc?: any,
+   timeout: number,
+ };
+ export type FrameAriaSnapshotOptions = {
+@@ -2445,10 +2447,22 @@ export type FrameAriaSnapshotOptions = {
+   selector?: string,
+   depth?: number,
+   boxes?: boolean,
++  ifc?: any,
+ };
+ export type FrameAriaSnapshotResult = {
+   snapshot: string,
++  ifc?: any,
+ };
++export type FrameSetIFCValueLabelParams = {
++  selector: string,
++  label: any,
++  strict?: boolean,
++  timeout: number,
++};
++export type FrameSetIFCValueLabelOptions = {
++  strict?: boolean,
++};
++export type FrameSetIFCValueLabelResult = void;
+ export type FrameBlurParams = {
+   selector: string,
+   strict?: boolean,
+@@ -2486,6 +2500,7 @@ export type FrameClickParams = {
+   delay?: number,
+   button?: 'left' | 'right' | 'middle',
+   clickCount?: number,
++  ifc?: any,
+   timeout: number,
+   trial?: boolean,
+   steps?: number,
+@@ -2500,6 +2515,7 @@ export type FrameClickOptions = {
+   delay?: number,
+   button?: 'left' | 'right' | 'middle',
+   clickCount?: number,
++  ifc?: any,
+   trial?: boolean,
+   steps?: number,
+ };
+@@ -2573,6 +2589,7 @@ export type FrameDblclickParams = {
+   position?: Point,
+   delay?: number,
+   button?: 'left' | 'right' | 'middle',
++  ifc?: any,
+   timeout: number,
+   trial?: boolean,
+   steps?: number,
+@@ -2585,6 +2602,7 @@ export type FrameDblclickOptions = {
+   position?: Point,
+   delay?: number,
+   button?: 'left' | 'right' | 'middle',
++  ifc?: any,
+   trial?: boolean,
+   steps?: number,
+ };
+@@ -2627,11 +2645,13 @@ export type FrameFillParams = {
+   strict?: boolean,
+   value: string,
+   force?: boolean,
++  ifc?: any,
+   timeout: number,
+ };
+ export type FrameFillOptions = {
+   strict?: boolean,
+   force?: boolean,
++  ifc?: any,
+ };
+ export type FrameFillResult = void;
+ export type FrameFocusParams = {
+@@ -2819,12 +2839,14 @@ export type FramePressParams = {
+   key: string,
+   delay?: number,
+   noWaitAfter?: boolean,
++  ifc?: any,
+   timeout: number,
+ };
+ export type FramePressOptions = {
+   strict?: boolean,
+   delay?: number,
+   noWaitAfter?: boolean,
++  ifc?: any,
+ };
+ export type FramePressResult = void;
+ export type FrameQuerySelectorParams = {
+@@ -2866,6 +2888,7 @@ export type FrameSelectOptionParams = {
+     index?: number,
+   }[],
+   force?: boolean,
++  ifc?: any,
+   timeout: number,
+ };
+ export type FrameSelectOptionOptions = {
+@@ -2878,6 +2901,7 @@ export type FrameSelectOptionOptions = {
+     index?: number,
+   }[],
+   force?: boolean,
++  ifc?: any,
+ };
+ export type FrameSelectOptionResult = {
+   values: string[],
+@@ -2958,11 +2982,13 @@ export type FrameTypeParams = {
+   strict?: boolean,
+   text: string,
+   delay?: number,
++  ifc?: any,
+   timeout: number,
+ };
+ export type FrameTypeOptions = {
+   strict?: boolean,
+   delay?: number,
++  ifc?: any,
+ };
+ export type FrameTypeResult = void;
+ export type FrameUncheckParams = {
+diff --git a/packages/playwright-core/src/client/locator.ts b/packages/playwright-core/src/client/locator.ts
+index 38eec35cf..dcdeb18d1 100644
+--- a/packages/playwright-core/src/client/locator.ts
++++ b/packages/playwright-core/src/client/locator.ts
+@@ -327,8 +327,21 @@ export class Locator implements api.Locator {
+     return await this._withElement((h, timeout) => h.screenshot({ ...options, mask, timeout }), { title: 'Screenshot', timeout: options.timeout });
+   }
+ 
++  async _ariaSnapshotWithMetadata(options: TimeoutOptions & { mode?: 'ai' | 'default', depth?: number, boxes?: boolean, _ifc?: any } = {}): Promise<{ snapshot: string, ifc?: any }> {
++    return await this._frame._channel.ariaSnapshot({ timeout: this._frame._timeout(options), mode: options.mode, selector: this._selector, depth: options.depth, boxes: options.boxes, ifc: options._ifc });
++  }
++
++  async _setIFCValueLabel(label: any, options: TimeoutOptions = {}): Promise<void> {
++    await this._frame._channel.setIFCValueLabel({
++      selector: this._selector,
++      label,
++      strict: true,
++      timeout: this._frame._timeout(options),
++    });
++  }
++
+   async ariaSnapshot(options: TimeoutOptions & { mode?: 'ai' | 'default', depth?: number, boxes?: boolean } = {}): Promise<string> {
+-    const result = await this._frame._channel.ariaSnapshot({ timeout: this._frame._timeout(options), mode: options.mode, selector: this._selector, depth: options.depth, boxes: options.boxes });
++    const result = await this._ariaSnapshotWithMetadata(options);
+     return result.snapshot;
+   }
+ 
+diff --git a/packages/playwright-core/src/client/page.ts b/packages/playwright-core/src/client/page.ts
+index bd79b161e..d8db7afff 100644
+--- a/packages/playwright-core/src/client/page.ts
++++ b/packages/playwright-core/src/client/page.ts
+@@ -887,8 +887,12 @@ export class Page extends ChannelOwner<channels.PageChannel> implements api.Page
+     return result.pdf;
+   }
+ 
++  async _ariaSnapshotWithMetadata(options: TimeoutOptions & { mode?: 'ai' | 'default', depth?: number, boxes?: boolean, _track?: string, _ifc?: any } = {}): Promise<{ snapshot: string, ifc?: any }> {
++    return await this.mainFrame()._channel.ariaSnapshot({ timeout: this._timeoutSettings.timeout(options), track: options._track, mode: options.mode, depth: options.depth, boxes: options.boxes, ifc: options._ifc });
++  }
++
+   async ariaSnapshot(options: TimeoutOptions & { mode?: 'ai' | 'default', depth?: number, boxes?: boolean, _track?: string } = {}): Promise<string> {
+-    const result = await this.mainFrame()._channel.ariaSnapshot({ timeout: this._timeoutSettings.timeout(options), track: options._track, mode: options.mode, depth: options.depth, boxes: options.boxes });
++    const result = await this._ariaSnapshotWithMetadata(options);
+     return result.snapshot;
+   }
+ 
+diff --git a/packages/playwright-core/src/protocol/validator.ts b/packages/playwright-core/src/protocol/validator.ts
+index 2e037ab2b..6df47d2e0 100644
+--- a/packages/playwright-core/src/protocol/validator.ts
++++ b/packages/playwright-core/src/protocol/validator.ts
+@@ -1281,11 +1281,20 @@ scheme.FrameAriaSnapshotParams = tObject({
+   selector: tOptional(tString),
+   depth: tOptional(tInt),
+   boxes: tOptional(tBoolean),
++  ifc: tOptional(tAny),
+   timeout: tFloat,
+ });
+ scheme.FrameAriaSnapshotResult = tObject({
+   snapshot: tString,
++  ifc: tOptional(tAny),
+ });
++scheme.FrameSetIFCValueLabelParams = tObject({
++  selector: tString,
++  label: tAny,
++  strict: tOptional(tBoolean),
++  timeout: tFloat,
++});
++scheme.FrameSetIFCValueLabelResult = tOptional(tObject({}));
+ scheme.FrameBlurParams = tObject({
+   selector: tString,
+   strict: tOptional(tBoolean),
+@@ -1313,6 +1322,7 @@ scheme.FrameClickParams = tObject({
+   delay: tOptional(tFloat),
+   button: tOptional(tEnum(['left', 'right', 'middle'])),
+   clickCount: tOptional(tInt),
++  ifc: tOptional(tAny),
+   timeout: tFloat,
+   trial: tOptional(tBoolean),
+   steps: tOptional(tInt),
+@@ -1362,6 +1372,7 @@ scheme.FrameDblclickParams = tObject({
+   position: tOptional(tType('Point')),
+   delay: tOptional(tFloat),
+   button: tOptional(tEnum(['left', 'right', 'middle'])),
++  ifc: tOptional(tAny),
+   timeout: tFloat,
+   trial: tOptional(tBoolean),
+   steps: tOptional(tInt),
+@@ -1396,6 +1407,7 @@ scheme.FrameFillParams = tObject({
+   strict: tOptional(tBoolean),
+   value: tString,
+   force: tOptional(tBoolean),
++  ifc: tOptional(tAny),
+   timeout: tFloat,
+ });
+ scheme.FrameFillResult = tOptional(tObject({}));
+@@ -1529,6 +1541,7 @@ scheme.FramePressParams = tObject({
+   key: tString,
+   delay: tOptional(tFloat),
+   noWaitAfter: tOptional(tBoolean),
++  ifc: tOptional(tAny),
+   timeout: tFloat,
+ });
+ scheme.FramePressResult = tOptional(tObject({}));
+@@ -1562,6 +1575,7 @@ scheme.FrameSelectOptionParams = tObject({
+     index: tOptional(tInt),
+   }))),
+   force: tOptional(tBoolean),
++  ifc: tOptional(tAny),
+   timeout: tFloat,
+ });
+ scheme.FrameSelectOptionResult = tObject({
+@@ -1616,6 +1630,7 @@ scheme.FrameTypeParams = tObject({
+   strict: tOptional(tBoolean),
+   text: tString,
+   delay: tOptional(tFloat),
++  ifc: tOptional(tAny),
+   timeout: tFloat,
+ });
+ scheme.FrameTypeResult = tOptional(tObject({}));
+diff --git a/packages/playwright-core/src/server/channels.d.ts b/packages/playwright-core/src/server/channels.d.ts
+index 153920cac..e7922d2f4 100644
+--- a/packages/playwright-core/src/server/channels.d.ts
++++ b/packages/playwright-core/src/server/channels.d.ts
+@@ -2327,6 +2327,7 @@ export interface FrameChannel extends FrameEventTarget, Channel {
+   addScriptTag(params: FrameAddScriptTagParams, progress: Progress): Promise<FrameAddScriptTagResult>;
+   addStyleTag(params: FrameAddStyleTagParams, progress: Progress): Promise<FrameAddStyleTagResult>;
+   ariaSnapshot(params: FrameAriaSnapshotParams, progress: Progress): Promise<FrameAriaSnapshotResult>;
++  setIFCValueLabel(params: FrameSetIFCValueLabelParams, progress: Progress): Promise<FrameSetIFCValueLabelResult>;
+   blur(params: FrameBlurParams, progress: Progress): Promise<FrameBlurResult>;
+   check(params: FrameCheckParams, progress: Progress): Promise<FrameCheckResult>;
+   click(params: FrameClickParams, progress: Progress): Promise<FrameClickResult>;
+@@ -2440,6 +2441,7 @@ export type FrameAriaSnapshotParams = {
+   selector?: string,
+   depth?: number,
+   boxes?: boolean,
++  ifc?: any,
+   timeout: number,
+ };
+ export type FrameAriaSnapshotOptions = {
+@@ -2448,10 +2450,22 @@ export type FrameAriaSnapshotOptions = {
+   selector?: string,
+   depth?: number,
+   boxes?: boolean,
++  ifc?: any,
+ };
+ export type FrameAriaSnapshotResult = {
+   snapshot: string,
++  ifc?: any,
+ };
++export type FrameSetIFCValueLabelParams = {
++  selector: string,
++  label: any,
++  strict?: boolean,
++  timeout: number,
++};
++export type FrameSetIFCValueLabelOptions = {
++  strict?: boolean,
++};
++export type FrameSetIFCValueLabelResult = void;
+ export type FrameBlurParams = {
+   selector: string,
+   strict?: boolean,
+@@ -2489,6 +2503,7 @@ export type FrameClickParams = {
+   delay?: number,
+   button?: 'left' | 'right' | 'middle',
+   clickCount?: number,
++  ifc?: any,
+   timeout: number,
+   trial?: boolean,
+   steps?: number,
+@@ -2503,6 +2518,7 @@ export type FrameClickOptions = {
+   delay?: number,
+   button?: 'left' | 'right' | 'middle',
+   clickCount?: number,
++  ifc?: any,
+   trial?: boolean,
+   steps?: number,
+ };
+@@ -2576,6 +2592,7 @@ export type FrameDblclickParams = {
+   position?: Point,
+   delay?: number,
+   button?: 'left' | 'right' | 'middle',
++  ifc?: any,
+   timeout: number,
+   trial?: boolean,
+   steps?: number,
+@@ -2588,6 +2605,7 @@ export type FrameDblclickOptions = {
+   position?: Point,
+   delay?: number,
+   button?: 'left' | 'right' | 'middle',
++  ifc?: any,
+   trial?: boolean,
+   steps?: number,
+ };
+@@ -2630,11 +2648,13 @@ export type FrameFillParams = {
+   strict?: boolean,
+   value: string,
+   force?: boolean,
++  ifc?: any,
+   timeout: number,
+ };
+ export type FrameFillOptions = {
+   strict?: boolean,
+   force?: boolean,
++  ifc?: any,
+ };
+ export type FrameFillResult = void;
+ export type FrameFocusParams = {
+@@ -2822,12 +2842,14 @@ export type FramePressParams = {
+   key: string,
+   delay?: number,
+   noWaitAfter?: boolean,
++  ifc?: any,
+   timeout: number,
+ };
+ export type FramePressOptions = {
+   strict?: boolean,
+   delay?: number,
+   noWaitAfter?: boolean,
++  ifc?: any,
+ };
+ export type FramePressResult = void;
+ export type FrameQuerySelectorParams = {
+@@ -2869,6 +2891,7 @@ export type FrameSelectOptionParams = {
+     index?: number,
+   }[],
+   force?: boolean,
++  ifc?: any,
+   timeout: number,
+ };
+ export type FrameSelectOptionOptions = {
+@@ -2881,6 +2904,7 @@ export type FrameSelectOptionOptions = {
+     index?: number,
+   }[],
+   force?: boolean,
++  ifc?: any,
+ };
+ export type FrameSelectOptionResult = {
+   values: string[],
+@@ -2961,11 +2985,13 @@ export type FrameTypeParams = {
+   strict?: boolean,
+   text: string,
+   delay?: number,
++  ifc?: any,
+   timeout: number,
+ };
+ export type FrameTypeOptions = {
+   strict?: boolean,
+   delay?: number,
++  ifc?: any,
+ };
+ export type FrameTypeResult = void;
+ export type FrameUncheckParams = {
+diff --git a/packages/playwright-core/src/server/dispatchers/frameDispatcher.ts b/packages/playwright-core/src/server/dispatchers/frameDispatcher.ts
+index 9ae0d8ffb..bbf238eff 100644
+--- a/packages/playwright-core/src/server/dispatchers/frameDispatcher.ts
++++ b/packages/playwright-core/src/server/dispatchers/frameDispatcher.ts
+@@ -138,6 +138,10 @@ export class FrameDispatcher extends Dispatcher<Frame, channels.FrameChannel, Br
+     return await this._frame.ariaSnapshot(progress, params);
+   }
+ 
++  async setIFCValueLabel(params: channels.FrameSetIFCValueLabelParams, progress: Progress): Promise<void> {
++    await this._frame.setIFCValueLabel(progress, params.selector, params.label, params);
++  }
++
+   async click(params: channels.FrameClickParams, progress: Progress): Promise<void> {
+     return await this._frame.click(progress, params.selector, params);
+   }
+diff --git a/packages/playwright-core/src/server/dom.ts b/packages/playwright-core/src/server/dom.ts
+index c58c90291..0a0a6b256 100644
+--- a/packages/playwright-core/src/server/dom.ts
++++ b/packages/playwright-core/src/server/dom.ts
+@@ -38,6 +38,11 @@ export type InputFilesItems = {
+   localDirectory?: string
+ };
+ 
++type IFCActionCheck = {
++  authority: any;
++  expected: any;
++};
++
+ type ActionName = 'click' | 'hover' | 'dblclick' | 'tap' | 'move and up' | 'move and down' | 'drop';
+ type PerformActionResult = 'error:notvisible' | 'error:notconnected' | 'error:notinviewport' | 'error:optionsnotfound' | 'error:optionnotenabled' | { missingState: ElementState } | { hitTargetDescription: string } | 'done';
+ 
+@@ -377,7 +382,7 @@ export class ElementHandle<T extends Node = Node> extends js.JSHandle<T> {
+   }
+ 
+   async _retryPointerAction(progress: Progress, actionName: ActionName, waitForEnabled: boolean, action: (progress: Progress, point: types.Point) => Promise<void>,
+-    options: { waitAfter: boolean | 'disabled' } & types.PointerActionOptions & types.PointerActionWaitOptions): Promise<'error:notconnected' | 'done'> {
++    options: { waitAfter: boolean | 'disabled', ifc?: IFCActionCheck } & types.PointerActionOptions & types.PointerActionWaitOptions): Promise<'error:notconnected' | 'done'> {
+     // Note: do not perform locator handlers checkpoint to avoid moving the mouse in the middle of a drag operation.
+     const skipActionPreChecks = actionName === 'move and up';
+     return await this._retryAction(progress, actionName, async (progress, retry) => {
+@@ -402,7 +407,7 @@ export class ElementHandle<T extends Node = Node> extends js.JSHandle<T> {
+     waitForEnabled: boolean,
+     action: (progress: Progress, point: types.Point) => Promise<void>,
+     forceScrollOptions: ScrollIntoViewOptions | undefined,
+-    options: { waitAfter: boolean | 'disabled' } & types.PointerActionOptions & types.PointerActionWaitOptions,
++    options: { waitAfter: boolean | 'disabled', ifc?: IFCActionCheck } & types.PointerActionOptions & types.PointerActionWaitOptions,
+   ): Promise<PerformActionResult> {
+     const { force = false, position, scroll } = options;
+ 
+@@ -467,7 +472,9 @@ export class ElementHandle<T extends Node = Node> extends js.JSHandle<T> {
+         return frameCheckResult;
+       const hitPoint = frameCheckResult.framePoint;
+       const actionType = actionName === 'move and up' ? 'drag' : ((actionName === 'hover' || actionName === 'tap') ? actionName : 'mouse');
+-      const handle = await progress.race(this._evaluateHandleInUtility(([injected, node, { actionType, hitPoint, trial }]) => injected.setupHitTargetInterceptor(node, actionType, hitPoint, trial), { actionType, hitPoint, trial: !!options.trial } as const));
++      const handle = await progress.race(this._evaluateHandleInUtility(
++          ([injected, node, { actionType, hitPoint, trial, ifc }]) => injected.setupHitTargetInterceptor(node, actionType, hitPoint, trial, ifc),
++          { actionType, hitPoint, trial: !!options.trial, ifc: options.ifc } as const));
+       if (handle === 'error:notconnected')
+         return handle;
+       if (!handle._objectId) {
+@@ -485,6 +492,7 @@ export class ElementHandle<T extends Node = Node> extends js.JSHandle<T> {
+       let restoreModifiers: types.KeyboardModifier[] | undefined;
+       if (options && options.modifiers)
+         restoreModifiers = await this._page.keyboard.ensureModifiers(progress, options.modifiers);
++      await this._verifyIFCAction(progress, options.ifc);
+       progress.log(`  performing ${actionName} action`);
+       await action(progress, point);
+       if (restoreModifiers)
+@@ -580,14 +588,16 @@ export class ElementHandle<T extends Node = Node> extends js.JSHandle<T> {
+       if (!options.force)
+         progress.log(`  waiting for element to be visible and enabled`);
+       const optionsToSelect = [...elements, ...values];
+-      const result = await progress.race(this.evaluateInUtility(async ([injected, node, { optionsToSelect, force }]) => {
++      const result = await progress.race(this.evaluateInUtility(async ([injected, node, { optionsToSelect, force, ifc }]) => {
+         if (!force) {
+           const checkResult = await injected.checkElementStates(node, ['visible', 'enabled']);
+           if (checkResult)
+             return checkResult;
+         }
++        if (ifc)
++          injected.verifyIFCElementLabel(node as unknown as Element, ifc.authority, ifc.expected);
+         return injected.selectOptions(node, optionsToSelect);
+-      }, { optionsToSelect, force: options.force }));
++      }, { optionsToSelect, force: options.force, ifc: (options as any).ifc }));
+       if (Array.isArray(result)) {
+         progress.log('  selected specified option(s)');
+         resultingOptions = result;
+@@ -612,15 +622,18 @@ export class ElementHandle<T extends Node = Node> extends js.JSHandle<T> {
+       await progress.race(this.instrumentation.onBeforeInputAction(this, progress.metadata));
+       if (!options.force)
+         progress.log('  waiting for element to be visible, enabled and editable');
+-      const result = await progress.race(this.evaluateInUtility(async ([injected, node, { value, force }]) => {
++      const result = await progress.race(this.evaluateInUtility(async ([injected, node, { value, force, ifc }]) => {
+         if (!force) {
+           const checkResult = await injected.checkElementStates(node, ['visible', 'enabled', 'editable']);
+           if (checkResult)
+             return checkResult;
+         }
++        if (ifc)
++          injected.verifyIFCElementLabel(node as unknown as Element, ifc.authority, ifc.expected);
+         return injected.fill(node, value);
+-      }, { value, force: options.force }));
++      }, { value, force: options.force, ifc: (options as any).ifc }));
+       if (result === 'needsinput') {
++        await this._verifyIFCAction(progress, (options as any).ifc);
+         if (value)
+           await this._page.keyboard.insertText(progress, value);
+         else
+@@ -788,6 +801,7 @@ export class ElementHandle<T extends Node = Node> extends js.JSHandle<T> {
+     const result = await this._focus(progress, true /* resetSelectionIfNotFocused */);
+     if (result !== 'done')
+       return result;
++    await this._verifyIFCAction(progress, (options as any).ifc);
+     await this._page.keyboard.type(progress, text, options);
+     return 'done';
+   }
+@@ -805,6 +819,7 @@ export class ElementHandle<T extends Node = Node> extends js.JSHandle<T> {
+       const result = await this._focus(progress, true /* resetSelectionIfNotFocused */);
+       if (result !== 'done')
+         return result;
++      await this._verifyIFCAction(progress, (options as any).ifc);
+       await this._page.keyboard.press(progress, key, options);
+       return 'done';
+     });
+@@ -958,6 +973,16 @@ export class ElementHandle<T extends Node = Node> extends js.JSHandle<T> {
+     }
+     return { framePoint: data[0].pointInFrame };
+   }
++
++  private async _verifyIFCAction(progress: Progress, check: IFCActionCheck | undefined): Promise<void> {
++    if (!check)
++      return;
++    await progress.race(this.evaluateInUtility(([injected, node, ifc]) => {
++      if (node.nodeType !== 1)
++        throw injected.createStacklessError('IFC action target is not an Element');
++      injected.verifyIFCElementLabel(node as unknown as Element, ifc.authority, ifc.expected);
++    }, check));
++  }
+ }
+ 
+ export function throwRetargetableDOMError<T>(result: T | 'error:notconnected'): T {
+diff --git a/packages/playwright-core/src/server/frames.ts b/packages/playwright-core/src/server/frames.ts
+index ca307ec5d..3ae156e85 100644
+--- a/packages/playwright-core/src/server/frames.ts
++++ b/packages/playwright-core/src/server/frames.ts
+@@ -1306,6 +1306,15 @@ export class Frame extends SdkObject<FrameEventMap> {
+     return dom.assertDone(await this._retryWithProgressIfNotConnected(progress, selector, options, (progress, handle) => handle._fill(progress, value, options)));
+   }
+ 
++  async setIFCValueLabel(progress: Progress, selector: string, label: any, options: types.StrictOptions) {
++    return dom.assertDone(await this._retryWithProgressIfNotConnected(progress, selector, options, async (progress, handle) => {
++      await progress.race(handle.evaluateInUtility(([injected, element, valueLabel]) => {
++        injected.setIFCValueLabel(element, valueLabel);
++      }, label));
++      return 'done';
++    }));
++  }
++
+   async focus(progress: Progress, selector: string, options: types.StrictOptions & { noAutoWaiting?: boolean }) {
+     dom.assertDone(await this._retryWithProgressIfNotConnected(progress, selector, options, (progress, handle) => handle._focus(progress)));
+   }
+@@ -1840,7 +1849,7 @@ export class Frame extends SdkObject<FrameEventMap> {
+     }, { source, arg });
+   }
+ 
+-  async ariaSnapshot(progress: Progress, options: { mode?: 'ai' | 'default', track?: string, doNotRenderActive?: boolean, selector?: string, depth?: number, boxes?: boolean } = {}): Promise<{ snapshot: string }> {
++  async ariaSnapshot(progress: Progress, options: { mode?: 'ai' | 'default', track?: string, doNotRenderActive?: boolean, selector?: string, depth?: number, boxes?: boolean, ifc?: any } = {}): Promise<{ snapshot: string, ifc?: any }> {
+     if (options.selector && options.track)
+       throw new Error('Cannot specify both selector and track options');
+ 
+@@ -1866,7 +1875,7 @@ export class Frame extends SdkObject<FrameEventMap> {
+ 
+     const result = await ariaSnapshotForFrame(progress, targetFrame, { ...options, info });
+     const snapshot = options.track && result.incremental ? result.incremental.join('\n') : result.full.join('\n');
+-    return { snapshot };
++    return { snapshot, ifc: result.ifc };
+   }
+ 
+   private _asLocator(selector: string) {
+diff --git a/packages/playwright-core/src/server/page.ts b/packages/playwright-core/src/server/page.ts
+index b63707131..f593f8245 100644
+--- a/packages/playwright-core/src/server/page.ts
++++ b/packages/playwright-core/src/server/page.ts
+@@ -1107,7 +1107,176 @@ export class InitScript extends DisposableObject {
+   }
+ }
+ 
+-export async function ariaSnapshotForFrame(progress: Progress, frame: frames.Frame, options: { mode?: 'ai' | 'default', track?: string, doNotRenderActive?: boolean, info?: SelectorInfo, depth?: number, boxes?: boolean } = {}): Promise<{ full: string[], incremental?: string[] }> {
++type IFCContentLabel = {
++  integrity: 'trusted' | 'untrusted';
++  readers: 'public' | string[];
++};
++
++type IFCLineMapping = {
++  sourceText: string;
++  sourceIFC?: any;
++  sourceLine: number;
++  prefixBytes: number;
++  embeddingLabel?: any;
++  embeddingSourceIds?: string[];
++};
++
++function stitchIFCSnapshots(full: string[], mappings: IFCLineMapping[], mainIFC: any, iframeRefs: string[], childSnapshots: any[]): any {
++  if (!mainIFC)
++    return;
++  const finalText = full.join('\n');
++  const finalLineStarts = lineByteStarts(finalText);
++  const segments: any[] = [];
++  const errors = new Set<string>(mainIFC.errors || []);
++
++  for (let finalLine = 0; finalLine < mappings.length; finalLine++) {
++    const mapping = mappings[finalLine];
++    const sourceStarts = lineByteStarts(mapping.sourceText);
++    const sourceStart = sourceStarts[mapping.sourceLine];
++    const sourceEnd = mapping.sourceLine + 1 < sourceStarts.length ? sourceStarts[mapping.sourceLine + 1] - 1 : Buffer.byteLength(mapping.sourceText);
++    const sourceSegments = mapping.sourceIFC?.segments?.filter((segment: any) => segment.start >= sourceStart && segment.end <= sourceEnd) || [];
++    if (!mapping.sourceIFC && mapping.sourceText) {
++      errors.add('child frame metadata unavailable; applied fail-closed label');
++      sourceSegments.push({ start: sourceStart, end: sourceEnd, label: failClosedIFCLabel() });
++    }
++    for (const segment of sourceSegments) {
++      const start = finalLineStarts[finalLine] + mapping.prefixBytes + segment.start - sourceStart;
++      const end = finalLineStarts[finalLine] + mapping.prefixBytes + segment.end - sourceStart;
++      const label = mapping.embeddingLabel
++        ? combineIFCLabels(segment.label, contentLabel(mapping.embeddingLabel))
++        : segment.label;
++      appendIFCSegment(segments, {
++        start,
++        end,
++        label,
++        sourceIds: combineIFCSourceIds(segment.sourceIds || [], mapping.embeddingSourceIds || []),
++      });
++    }
++  }
++
++  const refs = { ...mainIFC.refs };
++  for (let index = 0; index < iframeRefs.length; index++) {
++    const childIFC = childSnapshots[index]?.ifc;
++    const embeddingEntry = mainIFC.refs?.[iframeRefs[index]];
++    const embeddingLabel = embeddingEntry?.targetLabel;
++    const embeddingSourceIds = embeddingEntry?.sourceIds || [];
++    if (!childIFC)
++      continue;
++    for (const [ref, entry] of Object.entries<any>(childIFC.refs || {})) {
++      refs[ref] = {
++        targetLabel: combineIFCTargetLabels(entry.targetLabel, embeddingLabel),
++        sourceIds: combineIFCSourceIds(entry.sourceIds || [], embeddingSourceIds),
++        rawTargetLabel: entry.rawTargetLabel || entry.targetLabel,
++        rawDocumentOrigin: entry.rawDocumentOrigin,
++        outerHTML: entry.outerHTML,
++      };
++    }
++    for (const error of childIFC.errors || [])
++      errors.add(error);
++  }
++
++  const byteLength = Buffer.byteLength(finalText);
++  return {
++    schemaVersion: 1,
++    byteLength,
++    segments: coverIFCGaps(segments, byteLength),
++    refs,
++    errors: [...errors],
++  };
++}
++
++function coverIFCGaps(segments: any[], byteLength: number): any[] {
++  const covered = [];
++  let offset = 0;
++  for (const segment of segments) {
++    if (segment.start > offset)
++      covered.push({ start: offset, end: segment.start, label: { integrity: 'trusted', readers: 'public' }, sourceIds: [] });
++    covered.push(segment);
++    offset = segment.end;
++  }
++  if (offset < byteLength)
++    covered.push({ start: offset, end: byteLength, label: { integrity: 'trusted', readers: 'public' }, sourceIds: [] });
++  return covered;
++}
++
++function lineByteStarts(text: string): number[] {
++  const starts = [0];
++  let offset = 0;
++  for (const line of text.split('\n').slice(0, -1)) {
++    offset += Buffer.byteLength(line) + 1;
++    starts.push(offset);
++  }
++  return starts;
++}
++
++function appendIFCSegment(segments: any[], segment: any) {
++  if (segment.start >= segment.end)
++    return;
++  const previous = segments[segments.length - 1];
++  if (previous && previous.end === segment.start && equalIFCLabels(previous.label, segment.label) && equalIFCSourceIds(previous.sourceIds, segment.sourceIds))
++    previous.end = segment.end;
++  else
++    segments.push(segment);
++}
++
++function combineIFCSourceIds(left: string[], right: string[]): string[] {
++  return [...new Set([...left, ...right])].sort();
++}
++
++function equalIFCSourceIds(left: string[] | undefined, right: string[] | undefined): boolean {
++  const leftValues = left || [];
++  const rightValues = right || [];
++  return leftValues.length === rightValues.length && leftValues.every((value, index) => value === rightValues[index]);
++}
++
++function combineIFCTargetLabels(target: any, embedding: any): any {
++  if (!target)
++    return { provenance: { origin: '<unknown>', author: 'ugc', resource: 'markup' }, ...failClosedIFCLabel(), visibility: 'private' };
++  if (!embedding)
++    return { ...target, integrity: 'untrusted' };
++  return {
++    ...target,
++    integrity: target.integrity === 'untrusted' || embedding.integrity === 'untrusted' ? 'untrusted' : 'trusted',
++  };
++}
++
++function contentLabel(label: any): IFCContentLabel {
++  return { integrity: label.integrity, readers: label.readers };
++}
++
++function combineIFCLabels(left: IFCContentLabel, right: IFCContentLabel): IFCContentLabel {
++  return {
++    integrity: left.integrity === 'untrusted' || right.integrity === 'untrusted' ? 'untrusted' : 'trusted',
++    readers: intersectIFCReaders(left.readers, right.readers),
++  };
++}
++
++function intersectIFCReaders(left: IFCContentLabel['readers'], right: IFCContentLabel['readers']): IFCContentLabel['readers'] {
++  if (left === 'public')
++    return right;
++  if (right === 'public')
++    return left;
++  const rightSet = new Set(right);
++  return left.filter(reader => rightSet.has(reader));
++}
++
++function equalIFCLabels(left: IFCContentLabel, right: IFCContentLabel): boolean {
++  if (left.integrity !== right.integrity)
++    return false;
++  if (left.readers === 'public' || right.readers === 'public')
++    return left.readers === right.readers;
++  return left.readers.length === right.readers.length && left.readers.every((reader, index) => reader === right.readers[index]);
++}
++
++function failClosedIFCLabel(): IFCContentLabel {
++  return { integrity: 'untrusted', readers: ['user'] };
++}
++
++export async function ariaSnapshotForFrame(progress: Progress, frame: frames.Frame, options: { mode?: 'ai' | 'default', track?: string, doNotRenderActive?: boolean, info?: SelectorInfo, depth?: number, boxes?: boolean, ifc?: any } = {}): Promise<{ full: string[], incremental?: string[], ifc?: any }> {
++  const frameIFC = options.ifc ? {
++    ...options.ifc,
++    documentOrigin: frame.origin() ?? options.ifc.documentOrigin,
++  } : undefined;
+   // Only await the topmost navigations, inner frames will be empty when racing.
+   const snapshot = await frame.retryWithProgressAndTimeouts(progress, [1000, 2000, 4000, 8000], async (progress, continuePolling) => {
+     try {
+@@ -1132,6 +1301,7 @@ export async function ariaSnapshotForFrame(progress: Progress, frame: frames.Fra
+         info: options.info,
+         depth: options.depth,
+         boxes: options.boxes,
++        ifc: frameIFC,
+       }));
+       if (snapshotOrRetry === true)
+         return continuePolling;
+@@ -1151,12 +1321,13 @@ export async function ariaSnapshotForFrame(progress: Progress, frame: frames.Fra
+   const childSnapshotPromises = renderedIframeRefs.map(ref => {
+     const iframeDepth = snapshot.iframeDepths[ref];
+     const childDepth = options.depth ? options.depth - iframeDepth - 1 : undefined;
+-    return ariaSnapshotFrameRef(progress, frame, ref, { ...options, depth: childDepth });
++    return ariaSnapshotFrameRef(progress, frame, ref, { ...options, ifc: frameIFC, depth: childDepth });
+   });
+   const childSnapshots = await Promise.all(childSnapshotPromises);
+   progress.setAllowConcurrentOrNestedRaces(false);
+ 
+   const full = [];
++  const ifcLineMappings: IFCLineMapping[] = [];
+   let incremental: string[] | undefined;
+ 
+   if (snapshot.incremental !== undefined) {
+@@ -1170,10 +1341,13 @@ export async function ariaSnapshotForFrame(progress: Progress, frame: frames.Fra
+     }
+   }
+ 
+-  for (const line of snapshot.full.split('\n')) {
++  const mainLines = snapshot.full.split('\n');
++  for (let lineIndex = 0; lineIndex < mainLines.length; lineIndex++) {
++    const line = mainLines[lineIndex];
+     const match = line.match(/^(\s*)- iframe (?:\[active\] )?\[ref=([^\]]*)\]/);
+     if (!match) {
+       full.push(line);
++      ifcLineMappings.push({ sourceText: snapshot.full, sourceIFC: snapshot.ifc, sourceLine: lineIndex, prefixBytes: 0 });
+       continue;
+     }
+ 
+@@ -1181,18 +1355,36 @@ export async function ariaSnapshotForFrame(progress: Progress, frame: frames.Fra
+     const ref = match[2];
+     const childSnapshot = childSnapshots[renderedIframeRefs.indexOf(ref)] ?? { full: [] };
+     full.push(childSnapshot.full.length ? line + ':' : line);
+-    full.push(...childSnapshot.full.map(l => leadingSpace + '  ' + l));
++    ifcLineMappings.push({ sourceText: snapshot.full, sourceIFC: snapshot.ifc, sourceLine: lineIndex, prefixBytes: 0 });
++    const childText = childSnapshot.full.join('\n');
++    const embeddingEntry = snapshot.ifc?.refs?.[ref];
++    const embeddingLabel = embeddingEntry?.targetLabel;
++    const embeddingSourceIds = embeddingEntry?.sourceIds || [];
++    for (let childLine = 0; childLine < childSnapshot.full.length; childLine++) {
++      const prefix = leadingSpace + '  ';
++      full.push(prefix + childSnapshot.full[childLine]);
++      ifcLineMappings.push({
++        sourceText: childText,
++        sourceIFC: childSnapshot.ifc,
++        sourceLine: childLine,
++        prefixBytes: Buffer.byteLength(prefix),
++        embeddingLabel,
++        embeddingSourceIds,
++      });
++    }
+   }
+ 
+-  return { full, incremental };
++  return { full, incremental, ifc: stitchIFCSnapshots(full, ifcLineMappings, snapshot.ifc, renderedIframeRefs, childSnapshots) };
+ }
+ 
+-async function ariaSnapshotFrameRef(progress: Progress, parentFrame: frames.Frame, frameRef: string, options: { mode?: 'ai' | 'default', track?: string, doNotRenderActive?: boolean, depth?: number }): Promise<{ full: string[], incremental?: string[] }> {
++async function ariaSnapshotFrameRef(progress: Progress, parentFrame: frames.Frame, frameRef: string, options: { mode?: 'ai' | 'default', track?: string, doNotRenderActive?: boolean, depth?: number, ifc?: any }): Promise<{ full: string[], incremental?: string[], ifc?: any }> {
+   const frameSelector = `aria-ref=${frameRef} >> internal:control=enter-frame`;
+   const frameBodySelector = `${frameSelector} >> body`;
+   const child = await progress.race(parentFrame.selectors.resolveFrameForSelector(frameBodySelector, { strict: true }));
+   if (!child)
+     return { full: [] };
++  if (child.frame.url().startsWith('chrome-error:'))
++    return { full: [] };
+   try {
+     return await ariaSnapshotForFrame(progress, child.frame, { ...options, info: undefined });
+   } catch {
+diff --git a/packages/playwright-core/src/tools/backend/browserBackend.ts b/packages/playwright-core/src/tools/backend/browserBackend.ts
+index b8c8fb55d..20c951667 100644
+--- a/packages/playwright-core/src/tools/backend/browserBackend.ts
++++ b/packages/playwright-core/src/tools/backend/browserBackend.ts
+@@ -56,7 +56,8 @@ export class BrowserBackend implements ServerBackend {
+   }
+ 
+   async callTool(name: string, rawArguments: mcpServer.CallToolRequest['params']['arguments'] & { _meta?: Record<string, any> } = {}, signal?: AbortSignal): Promise<mcpServer.CallToolResult & { isClose?: boolean }> {
+-    const json = !!rawArguments._meta?.json;
++    const requestMeta = rawArguments._meta;
++    const json = !!requestMeta?.json;
+     const formatError = (message: string): mcpServer.CallToolResult => ({
+       content: [{ type: 'text' as const, text: json ? JSON.stringify({ isError: true, error: message }, null, 2) : `### Error\n${message}` }],
+       isError: true,
+@@ -66,19 +67,22 @@ export class BrowserBackend implements ServerBackend {
+       return formatError(`Tool "${name}" not found`);
+     let parsedArguments: any;
+     try {
+-      parsedArguments = tool.schema.inputSchema.parse(rawArguments);
++      const toolArguments = { ...rawArguments };
++      delete toolArguments._meta;
++      parsedArguments = tool.schema.inputSchema.parse(toolArguments);
+     } catch (error) {
+       if (error instanceof z.ZodError)
+         return formatError(`Invalid arguments for tool "${name}":\n${z.prettifyError(error)}`);
+       throw error;
+     }
+-    const cwd = rawArguments._meta?.cwd;
+-    const raw = !!rawArguments._meta?.raw;
++    const cwd = requestMeta?.cwd;
++    const raw = !!requestMeta?.raw;
+     const context = this._context!;
+     const response = new Response(context, name, parsedArguments, { relativeTo: cwd, raw, json });
+     context.setRunningTool(name);
+     let responseObject: mcpServer.CallToolResult & { isClose?: boolean };
+     try {
++      await context.verifyIFCBrowserAction(name, parsedArguments, requestMeta);
+       await tool.handle(context, parsedArguments, response, signal);
+       for (const reason of context.drainPendingUnhandledRejections())
+         response.addError(formatRejectionReason(reason));
+@@ -88,6 +92,7 @@ export class BrowserBackend implements ServerBackend {
+       const messages = [String(error), ...context.drainPendingUnhandledRejections().map(formatRejectionReason)];
+       responseObject = formatError(messages.join('\n\n'));
+     } finally {
++      context.clearIFCBrowserAction();
+       context.setRunningTool(undefined);
+     }
+     if (this._disconnected)
+diff --git a/packages/playwright-core/src/tools/backend/context.ts b/packages/playwright-core/src/tools/backend/context.ts
+index d95462452..cc5b70425 100644
+--- a/packages/playwright-core/src/tools/backend/context.ts
++++ b/packages/playwright-core/src/tools/backend/context.ts
+@@ -15,6 +15,7 @@
+  */
+ 
+ import fs from 'fs';
++import crypto from 'crypto';
+ import os from 'os';
+ import path from 'path';
+ 
+@@ -51,6 +52,13 @@ export type ContextConfig = {
+   secrets?: Record<string, string>;
+   snapshot?: {
+     mode?: 'full' | 'none';
++    sources?: {
++      enabled?: boolean;
++    };
++    ifc?: {
++      enabled?: boolean;
++      manifestPath?: string;
++    };
+   };
+   testIdAttribute?: string;
+   timeouts?: {
+@@ -90,6 +98,57 @@ export type FilenameTemplate = {
+ 
+ type VideoParams = { size?: { width: number; height: number } };
+ 
++type IFCSnapshotAuthority = {
++  schemaVersion: 1;
++  documentOrigin: string;
++  domains: string[];
++  trustedOrigins: string[];
++  sourceOnly?: boolean;
++};
++
++type IFCContentLabel = {
++  integrity: 'trusted' | 'untrusted';
++  readers: 'public' | string[];
++};
++
++type IFCExactTargetCheck = {
++  authority: IFCSnapshotAuthority;
++  expected: Record<string, any>;
++};
++
++type IFCFillFormCheck = {
++  target: string;
++  targetCheck: IFCExactTargetCheck;
++  datumLabel: IFCContentLabel;
++};
++
++const ifcActionTools = new Set([
++  'browser_fill_form',
++  'browser_navigate',
++  'browser_tabs',
++  'browser_navigate_back',
++  'browser_click',
++  'browser_type',
++  'browser_select_option',
++  'browser_press_key',
++]);
++const ifcTargetTools = new Set(['browser_click', 'browser_type', 'browser_select_option']);
++// Sink tools whose approved envelope binds the exact content bytes, mapped to the argument field
++// carrying that datum. Mirrors SINK_DATUM_FIELDS in the Python policy.
++const ifcSinkDatumFields = new Map<string, string>([
++  ['browser_type', 'text'],
++  ['browser_select_option', 'values'],
++]);
++
++function ifcSinkDatumDigest(values: string[]): string {
++  // Language-agnostic hash-of-hashes: each element hashed to 32 bytes, then the concatenation hashed
++  // again. Matches _sink_datum_digest in the Python policy with no serialization ambiguity.
++  const outer = crypto.createHash('sha256');
++  for (const value of values)
++    outer.update(crypto.createHash('sha256').update(value, 'utf8').digest());
++  return outer.digest('hex');
++}
++
+ export class Context {
+   readonly config: ContextConfig;
+   readonly sessionLog: SessionLog | undefined;
+@@ -105,6 +164,13 @@ export class Context {
+     fileName: string;
+   } | undefined;
+   private _disposables: Disposable[] = [];
++  private _ifcSnapshotAuthority: IFCSnapshotAuthority | undefined;
++  private _snapshotMetadataAuthority: IFCSnapshotAuthority | undefined;
++  private _ifcSnapshotBinding: Record<string, any> | undefined;
++  private _ifcActionDatumLabel: IFCContentLabel | undefined;
++  private _ifcActionTargetCheck: IFCExactTargetCheck | undefined;
++  private _ifcFillFormChecks: IFCFillFormCheck[] | undefined;
++  private _ifcNavigationDestinationOrigin: string | undefined;
+ 
+   private _runningToolName: string | undefined;
+   private _pendingUnhandledRejections: unknown[] = [];
+@@ -120,10 +186,191 @@ export class Context {
+     this.sessionLog = options.sessionLog;
+     this.options = options;
+     this._rawBrowserContext = browserContext;
++    this._ifcSnapshotAuthority = loadIFCSnapshotAuthority(this.config);
++    this._snapshotMetadataAuthority = this._ifcSnapshotAuthority || loadSourceSnapshotAuthority(this.config);
+     testDebug('create context');
+     process.on('unhandledRejection', this._onUnhandledRejection);
+   }
+ 
++  ifcSnapshotAuthority() {
++    return this._ifcSnapshotAuthority;
++  }
++
++  snapshotMetadataAuthority() {
++    return this._snapshotMetadataAuthority;
++  }
++
++  setIFCSnapshotBinding(binding: Record<string, any>) {
++    this._ifcSnapshotBinding = binding;
++  }
++
++  ifcSnapshotBinding() {
++    return this._ifcSnapshotBinding;
++  }
++
++  ifcActionDatumLabel() {
++    return this._ifcActionDatumLabel;
++  }
++
++  ifcActionTargetCheck() {
++    return this._ifcActionTargetCheck;
++  }
++
++  ifcFillFormChecks() {
++    return this._ifcFillFormChecks;
++  }
++
++  ifcNavigationDestinationOrigin() {
++    return this._ifcNavigationDestinationOrigin;
++  }
++
++  clearIFCBrowserAction() {
++    this._ifcActionDatumLabel = undefined;
++    this._ifcActionTargetCheck = undefined;
++    this._ifcFillFormChecks = undefined;
++    this._ifcNavigationDestinationOrigin = undefined;
++  }
++
++  async verifyIFCBrowserAction(name: string, args: Record<string, any>, requestMeta?: Record<string, any>) {
++    this._ifcActionDatumLabel = undefined;
++    this._ifcActionTargetCheck = undefined;
++    this._ifcFillFormChecks = undefined;
++    this._ifcNavigationDestinationOrigin = undefined;
++    if (!this._ifcSnapshotAuthority || !ifcActionTools.has(name))
++      return;
++    if (name === 'browser_tabs' && (args.action !== 'new' || !args.url))
++      return;
++    const envelope = requestMeta?.fides_browser_action;
++    if (!envelope || envelope.schemaVersion !== 1 || envelope.tool !== name)
++      throw new Error(`Missing or invalid FIDES browser policy metadata for ${name}`);
++    if (name === 'browser_navigate' || name === 'browser_tabs') {
++      let destination: URL;
++      try {
++        destination = new URL(String(args.url));
++      } catch {
++        throw new Error('browser_navigate requires an absolute URL');
++      }
++      const destinationOrigin = destination.hostname.toLowerCase();
++      if (!destinationOrigin || envelope.destinationOrigin !== destinationOrigin)
++        throw new Error('browser_navigate destination origin does not match the approved origin');
++      this._ifcNavigationDestinationOrigin = destinationOrigin;
++    }
++
++    const binding = this._ifcSnapshotBinding;
++    if (!binding) {
++      if ((name === 'browser_navigate' || name === 'browser_tabs') && (envelope.generation === null || envelope.generation === undefined))
++        return;
++      throw new Error(`No validated browser snapshot is available for ${name}`);
++    }
++    if (envelope.generation !== binding.generation)
++      throw new Error(`Stale browser snapshot generation for ${name}`);
++
++    const tab = this.currentTabOrDie();
++    const liveSnapshot = await tab.captureSnapshot(undefined, undefined, undefined, undefined);
++    const liveIFC: any = liveSnapshot.ifc;
++    if (!liveIFC || liveIFC.errors?.length)
++      throw new Error(`Unable to validate current page labels before ${name}`);
++
++    if (name === 'browser_navigate_back') {
++      const session = await tab.page.context().newCDPSession(tab.page);
++      try {
++        const history = await session.send('Page.getNavigationHistory');
++        const previousEntry = history.entries[history.currentIndex - 1];
++        const previousOrigin = previousEntry ? new URL(previousEntry.url).hostname.toLowerCase() : '';
++        if (!previousOrigin || envelope.destinationOrigin !== previousOrigin)
++          throw new Error('browser_navigate_back destination origin does not match browser history');
++        this._ifcNavigationDestinationOrigin = previousOrigin;
++      } finally {
++        await session.detach();
++      }
++    }
++
++    if (name === 'browser_fill_form') {
++      const fields = args.fields;
++      const approvedFields = envelope.fields;
++      if (!Array.isArray(approvedFields) || approvedFields.length !== fields.length)
++        throw new Error('browser_fill_form fields do not match the approved action');
++      const checks: IFCFillFormCheck[] = [];
++      for (let index = 0; index < fields.length; ++index) {
++        const field: Record<string, any> = fields[index];
++        const approved: Record<string, any> = approvedFields[index];
++        const target = field.target;
++        if (!/^(f\d+)?e\d+$/.test(target) ||
++            approved?.target !== target || approved?.name !== field.name || approved?.type !== field.type)
++          throw new Error('browser_fill_form field does not match the approved action');
++        const expected = approved.expectedTargetLabel;
++        const storedEntry = binding.refs?.[target];
++        const stored = storedEntry?.targetLabel;
++        const live = liveIFC.refs?.[target]?.targetLabel;
++        if (!expected || !stored || JSON.stringify(expected) !== JSON.stringify(stored))
++          throw new Error(`Stored target label mismatch for ref ${target}`);
++        if (!live || JSON.stringify(expected) !== JSON.stringify(live))
++          throw new Error(`Target ref ${target} changed since the validated snapshot`);
++        if (approved.datumSha256 !== ifcSinkDatumDigest([field.value]))
++          throw new Error('browser_fill_form field value does not match the approved action');
++        checks.push({
++          target,
++          targetCheck: {
++            authority: {
++              ...this._ifcSnapshotAuthority,
++              documentOrigin: storedEntry.rawDocumentOrigin,
++            },
++            expected: storedEntry.rawTargetLabel || stored,
++          },
++          datumLabel: this._parseIFCActionDatumLabel(approved.datumLabel),
++        });
++      }
++      this._ifcFillFormChecks = checks;
++      return;
++    }
++
++    if (!ifcTargetTools.has(name))
++      return;
++    const target = args.target;
++    if (typeof target !== 'string' || !/^(f\d+)?e\d+$/.test(target) || envelope.target !== target)
++      throw new Error(`${name} requires an exact policy-bound accessibility ref`);
++    const expected = envelope.expectedTargetLabel;
++    const storedEntry = binding.refs?.[target];
++    const stored = storedEntry?.targetLabel;
++    const live = liveIFC.refs?.[target]?.targetLabel;
++    if (!expected || !stored || JSON.stringify(expected) !== JSON.stringify(stored))
++      throw new Error(`Stored target label mismatch for ref ${target}`);
++    if (!live || JSON.stringify(expected) !== JSON.stringify(live))
++      throw new Error(`Target ref ${target} changed since the validated snapshot`);
++    const rawTargetLabel = storedEntry.rawTargetLabel || stored;
++    this._ifcActionTargetCheck = {
++      authority: {
++        ...this._ifcSnapshotAuthority,
++        documentOrigin: storedEntry.rawDocumentOrigin,
++      },
++      expected: rawTargetLabel,
++    };
++    const datumField = ifcSinkDatumFields.get(name);
++    if (datumField !== undefined && envelope.datumSha256 !== undefined) {
++      const rawDatum = args[datumField];
++      const datumValues = (Array.isArray(rawDatum) ? rawDatum : [rawDatum]).map(String);
++      if (envelope.datumSha256 !== ifcSinkDatumDigest(datumValues))
++        throw new Error(`${name} datum label does not match the approved action value`);
++      this._ifcActionDatumLabel = this._parseIFCActionDatumLabel(envelope.datumLabel);
++    }
++  }
++
++  private _parseIFCActionDatumLabel(value: any): IFCContentLabel {
++    const integrity = value?.integrity;
++    const readers = value?.confidentiality?.readers;
++    if (integrity !== 'trusted' && integrity !== 'untrusted')
++      throw new Error('action datum integrity is invalid');
++    if (readers === 'public')
++      return { integrity, readers };
++    if (!Array.isArray(readers) || !readers.every(reader => typeof reader === 'string'))
++      throw new Error('action datum readers are invalid');
++    const normalized = [...new Set(readers.map(reader => reader.trim().toLowerCase()).filter(Boolean))].sort();
++    const domains = new Set(this._ifcSnapshotAuthority?.domains || []);
++    if (!normalized.includes('user') || normalized.some(reader => reader !== 'user' && !domains.has(reader)))
++      throw new Error('action datum readers are outside label authority');
++    return { integrity, readers: ['user', ...normalized.filter(reader => reader !== 'user')] };
++  }
++
+   async dispose() {
+     process.off('unhandledRejection', this._onUnhandledRejection);
+     await disposeAll(this._disposables);
+@@ -355,6 +602,47 @@ export class Context {
+   }
+ }
+ 
++function loadIFCSnapshotAuthority(config: ContextConfig): IFCSnapshotAuthority | undefined {
++  if (!config.snapshot?.ifc?.enabled)
++    return;
++  if (Object.keys(config.secrets ?? {}).length)
++    throw new Error('snapshot.ifc cannot be combined with secrets because redaction invalidates label offsets.');
++  const manifestPath = config.snapshot.ifc.manifestPath;
++  if (!manifestPath)
++    throw new Error('snapshot.ifc.manifestPath is required when snapshot IFC metadata is enabled.');
++
++  let manifest: any;
++  try {
++    manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
++  } catch (error) {
++    throw new Error(`Unable to read snapshot IFC manifest at ${manifestPath}: ${error}`);
++  }
++  const domains = Array.isArray(manifest.sites) ? manifest.sites.map((site: any) => site?.domain).filter((domain: any): domain is string => typeof domain === 'string') : [];
++  const trustedOrigins = Array.isArray(manifest.allowlist) ? manifest.allowlist.filter((origin: any): origin is string => typeof origin === 'string') : [];
++  if (!domains.length || trustedOrigins.some((origin: string) => !domains.includes(origin)))
++    throw new Error('Snapshot IFC manifest must define site domains and an allowlist contained within those domains.');
++  return {
++    schemaVersion: 1,
++    documentOrigin: '',
++    domains,
++    trustedOrigins,
++  };
++}
++
++function loadSourceSnapshotAuthority(config: ContextConfig): IFCSnapshotAuthority | undefined {
++  if (!config.snapshot?.sources?.enabled)
++    return;
++  if (Object.keys(config.secrets ?? {}).length)
++    throw new Error('snapshot.sources cannot be combined with secrets because redaction invalidates source offsets.');
++  return {
++    schemaVersion: 1,
++    documentOrigin: '',
++    domains: [],
++    trustedOrigins: [],
++    sourceOnly: true,
++  };
++}
++
+ function originOrHostGlob(originOrHost: string) {
+   // Support wildcard port patterns like "http://localhost:*" or "https://example.com:*"
+   const wildcardPortMatch = originOrHost.match(/^(https?:\/\/[^/:]+):\*$/);
+diff --git a/packages/playwright-core/src/tools/backend/form.ts b/packages/playwright-core/src/tools/backend/form.ts
+index ffd0f3a38..4e99d8e4c 100644
+--- a/packages/playwright-core/src/tools/backend/form.ts
++++ b/packages/playwright-core/src/tools/backend/form.ts
+@@ -20,6 +20,10 @@ import { escapeWithQuotes } from '@isomorphic/stringUtils';
+ import { defineTabTool } from './tool';
+ import { elementSchema } from './snapshot';
+ 
++type IFCValueLabelCapable = {
++  _setIFCValueLabel(label: unknown, options?: { timeout?: number }): Promise<void>;
++};
++
+ const fillForm = defineTabTool({
+   capability: 'core',
+ 
+@@ -38,20 +42,35 @@ const fillForm = defineTabTool({
+   },
+ 
+   handle: async (tab, params, response) => {
+-    for (const field of params.fields) {
+-      const { locator, resolved } = await tab.targetLocator({ element: field.name, target: field.target });
++    if (tab.context.snapshotMetadataAuthority())
++      response.setIncludeSnapshot();
++    const checks = tab.context.ifcFillFormChecks();
++    if (checks && checks.length !== params.fields.length)
++      throw new Error('browser_fill_form fields do not match the approved action');
++    const resolvedFields = await Promise.all(params.fields.map(async field => ({
++      field,
++      ...await tab.targetLocator({ element: field.name, target: field.target }),
++    })));
++    for (let index = 0; index < resolvedFields.length; ++index) {
++      const { field, locator, resolved } = resolvedFields[index];
++      const check = checks?.[index];
++      if (check && check.target !== field.target)
++        throw new Error('browser_fill_form field order does not match the approved action');
+       const locatorSource = `await page.${resolved}`;
++      const actionOptions = { ...tab.actionTimeoutOptions, ifc: check?.targetCheck };
+       if (field.type === 'textbox' || field.type === 'slider') {
+         const secret = tab.context.lookupSecret(field.value);
+-        await locator.fill(secret.value, tab.actionTimeoutOptions);
++        await locator.fill(secret.value, actionOptions);
+         response.addCode(`${locatorSource}.fill(${secret.code});`);
+       } else if (field.type === 'checkbox' || field.type === 'radio') {
+-        await locator.setChecked(field.value === 'true', tab.actionTimeoutOptions);
++        await locator.setChecked(field.value === 'true', actionOptions);
+         response.addCode(`${locatorSource}.setChecked(${field.value});`);
+       } else if (field.type === 'combobox') {
+-        await locator.selectOption({ label: field.value }, tab.actionTimeoutOptions);
++        await locator.selectOption({ label: field.value }, actionOptions);
+         response.addCode(`${locatorSource}.selectOption(${escapeWithQuotes(field.value)});`);
+       }
++      if (check)
++        await (locator as unknown as IFCValueLabelCapable)._setIFCValueLabel(check.datumLabel, tab.actionTimeoutOptions);
+     }
+   },
+ });
+diff --git a/packages/playwright-core/src/tools/backend/keyboard.ts b/packages/playwright-core/src/tools/backend/keyboard.ts
+index da2554cf7..e8905099d 100644
+--- a/packages/playwright-core/src/tools/backend/keyboard.ts
++++ b/packages/playwright-core/src/tools/backend/keyboard.ts
+@@ -18,6 +18,10 @@ import * as z from 'zod';
+ import { defineTabTool } from './tool';
+ import { elementSchema } from './snapshot';
+ 
++type IFCValueLabelCapable = {
++  _setIFCValueLabel(label: unknown, options?: { timeout?: number }): Promise<void>;
++};
++
+ const press = defineTabTool({
+   capability: 'core-input',
+ 
+@@ -40,6 +44,8 @@ const press = defineTabTool({
+         await tab.page.keyboard.press('Enter');
+       });
+     } else {
++      if (tab.context.snapshotMetadataAuthority())
++        response.setIncludeSnapshot();
+       await tab.page.keyboard.press(params.key);
+     }
+   },
+@@ -91,23 +97,31 @@ const type = defineTabTool({
+   },
+ 
+   handle: async (tab, params, response) => {
++    if (tab.context.snapshotMetadataAuthority())
++      response.setIncludeSnapshot();
+     const { locator, resolved } = await tab.targetLocator(params);
+     const secret = tab.context.lookupSecret(params.text);
++    const datumLabel = tab.context.ifcActionDatumLabel();
++    const targetCheck = tab.context.ifcActionTargetCheck();
++    const actionOptions = { ...tab.actionTimeoutOptions, ifc: targetCheck };
+ 
+     const action = async () => {
+       if (params.slowly) {
+         response.setIncludeSnapshot();
+         response.addCode(`await page.${resolved}.pressSequentially(${secret.code});`);
+-        await locator.pressSequentially(secret.value, tab.actionTimeoutOptions);
++        await locator.pressSequentially(secret.value, actionOptions);
+       } else {
+         response.addCode(`await page.${resolved}.fill(${secret.code});`);
+-        await locator.fill(secret.value, tab.actionTimeoutOptions);
++        await locator.fill(secret.value, actionOptions);
+       }
+ 
++      if (datumLabel)
++        await (locator as unknown as IFCValueLabelCapable)._setIFCValueLabel(datumLabel, tab.actionTimeoutOptions);
++
+       if (params.submit) {
+         response.setIncludeSnapshot();
+         response.addCode(`await page.${resolved}.press('Enter');`);
+-        await locator.press('Enter', tab.actionTimeoutOptions);
++        await locator.press('Enter', actionOptions);
+       }
+     };
+ 
+diff --git a/packages/playwright-core/src/tools/backend/navigate.ts b/packages/playwright-core/src/tools/backend/navigate.ts
+index 460642cd9..e6b8a312f 100644
+--- a/packages/playwright-core/src/tools/backend/navigate.ts
++++ b/packages/playwright-core/src/tools/backend/navigate.ts
+@@ -50,7 +50,7 @@ const goBack = defineTabTool({
+   },
+ 
+   handle: async (tab, params, response) => {
+-    await tab.page.goBack({ waitUntil: 'commit', ...tab.navigationTimeoutOptions });
++    await tab.goBack();
+     response.setIncludeSnapshot();
+     response.addCode(`await page.goBack();`);
+   },
+diff --git a/packages/playwright-core/src/tools/backend/response.ts b/packages/playwright-core/src/tools/backend/response.ts
+index db10fb696..3b0ffca1a 100644
+--- a/packages/playwright-core/src/tools/backend/response.ts
++++ b/packages/playwright-core/src/tools/backend/response.ts
+@@ -16,6 +16,7 @@
+ 
+ import fs from 'fs';
+ import path from 'path';
++import crypto from 'crypto';
+ 
+ import debug from 'debug';
+ import { renderModalStates } from './tab';
+@@ -62,6 +63,8 @@ export class Response {
+   private _raw: boolean;
+   private _json: boolean;
+   private _writtenFiles = new Set<string>();
++  private _snapshotIFC: any;
++  private _snapshotSources: any;
+ 
+   constructor(context: Context, toolName: string, toolArgs: Record<string, any>, options?: { relativeTo?: string, raw?: boolean, json?: boolean }) {
+     this._context = context;
+@@ -223,8 +226,13 @@ export class Response {
+       }
+     }
+ 
++    const snapshotMeta = {
++      ...(this._snapshotIFC ? { fides_browser_snapshot: this._snapshotIFC } : {}),
++      ...(this._snapshotSources ? { fides_browser_sources: this._snapshotSources } : {}),
++    };
+     return {
+       content,
++      ...(Object.keys(snapshotMeta).length ? { _meta: snapshotMeta } : {}),
+       ...(this._isClose ? { isClose: true } : {}),
+       ...(sections.some(section => section.isError) ? { isError: true } : {}),
+     };
+@@ -294,7 +302,57 @@ export class Response {
+ 
+     // Handle tab snapshot
+     if (tabSnapshot && this._includeSnapshot !== 'none') {
+-      if (this._includeSnapshot !== 'explicit' || this._includeSnapshotFileName) {
++      if (tabSnapshot.ifc) {
++        const snapshotIFC: any = tabSnapshot.ifc;
++        const actionIndexComplete = !this._includeSnapshotRoot && this._includeSnapshotDepth === undefined;
++        const generation = crypto.randomUUID();
++        const snapshotTextSha256 = crypto.createHash('sha256').update(tabSnapshot.ariaSnapshot, 'utf8').digest('hex');
++        if (this._context.config.snapshot?.sources?.enabled) {
++          this._snapshotSources = {
++            schemaVersion: 1,
++            generation,
++            byteLength: snapshotIFC.byteLength,
++            segments: snapshotIFC.segments.map((segment: any) => ({
++              start: segment.start,
++              end: segment.end,
++              sourceIds: segment.sourceIds || [],
++            })),
++            errors: snapshotIFC.errors,
++            snapshotText: tabSnapshot.ariaSnapshot,
++            snapshotTextSha256,
++          };
++        }
++        if (this._context.ifcSnapshotAuthority()) {
++          const ifcSegments = snapshotIFC.segments.map((segment: any) => ({
++            start: segment.start,
++            end: segment.end,
++            label: segment.label,
++          }));
++          const ifcRefs = Object.fromEntries(Object.entries(snapshotIFC.refs).map(([ref, value]: [string, any]) => {
++            const entry = { ...value };
++            delete entry.sourceIds;
++            return [ref, entry];
++          }));
++          this._snapshotIFC = {
++            ...snapshotIFC,
++            segments: ifcSegments,
++            refs: ifcRefs,
++            pageUrl: (tabHeaders.find(header => header.current) ?? tabHeaders[0])?.url,
++            generation,
++            actionIndexComplete,
++            actionGeneration: actionIndexComplete
++              ? generation
++              : this._context.ifcSnapshotBinding()?.generation ?? null,
++            snapshotText: tabSnapshot.ariaSnapshot,
++            snapshotTextSha256,
++          };
++        }
++        if (actionIndexComplete && this._snapshotIFC)
++          this._context.setIFCSnapshotBinding(this._snapshotIFC);
++      }
++      if (this._context.config.snapshot?.sources?.enabled) {
++        addSection('Snapshot', [tabSnapshot.ariaSnapshot], 'yaml');
++      } else if (this._includeSnapshot !== 'explicit' || this._includeSnapshotFileName) {
+         const suggestedFilename = this._includeSnapshotFileName === '<auto>' ? undefined : this._includeSnapshotFileName;
+         const resolvedFile = await this.resolveClientFile({ prefix: 'page', ext: 'yml', suggestedFilename }, 'Snapshot');
+         await this._writeFile(resolvedFile, tabSnapshot.ariaSnapshot);
+diff --git a/packages/playwright-core/src/tools/backend/snapshot.ts b/packages/playwright-core/src/tools/backend/snapshot.ts
+index aa2d8db27..46189edaf 100644
+--- a/packages/playwright-core/src/tools/backend/snapshot.ts
++++ b/packages/playwright-core/src/tools/backend/snapshot.ts
+@@ -20,6 +20,10 @@ import { defineTabTool } from './tool';
+ 
+ import type * as playwright from '../../..';
+ 
++type IFCSelectOptionOptions = NonNullable<Parameters<playwright.Locator['selectOption']>[1]> & {
++  ifc?: unknown;
++};
++
+ const elementTargetDescription = 'Exact target element reference from the page snapshot, or a unique element selector';
+ 
+ export const optionalElementSchema = z.object({
+@@ -78,6 +82,7 @@ const click = defineTabTool({
+     const options = {
+       button: params.button,
+       modifiers: params.modifiers,
++      ifc: tab.context.ifcActionTargetCheck(),
+       ...tab.actionTimeoutOptions,
+     };
+     const optionsArg = formatObjectOrVoid(options);
+@@ -167,7 +172,11 @@ const selectOption = defineTabTool({
+     const { locator, resolved } = await tab.targetLocator(params);
+     response.addCode(`await page.${resolved}.selectOption(${formatObject(params.values)});`);
+ 
+-    await locator.selectOption(params.values, tab.actionTimeoutOptions);
++    const options: IFCSelectOptionOptions = {
++      ...tab.actionTimeoutOptions,
++      ifc: tab.context.ifcActionTargetCheck(),
++    };
++    await locator.selectOption(params.values, options);
+   },
+ });
+ 
+diff --git a/packages/playwright-core/src/tools/backend/tab.ts b/packages/playwright-core/src/tools/backend/tab.ts
+index 09df4cba1..bb075c509 100644
+--- a/packages/playwright-core/src/tools/backend/tab.ts
++++ b/packages/playwright-core/src/tools/backend/tab.ts
+@@ -82,11 +82,21 @@ export type TabHeader = {
+ 
+ type TabSnapshot = {
+   ariaSnapshot: string;
++  ifc?: Record<string, unknown>;
+   modalStates: ModalState[];
+   events: EventEntry[];
+   consoleLink?: string;
+ };
+ 
++type IFCSnapshotCapable = {
++  _ariaSnapshotWithMetadata(options: {
++    mode: 'ai';
++    depth?: number;
++    boxes?: boolean;
++    _ifc: unknown;
++  }): Promise<{ snapshot: string, ifc?: Record<string, unknown> }>;
++};
++
+ export class Tab extends EventEmitter<TabEventsInterface> {
+   readonly context: Context;
+   readonly page: playwright.Page;
+@@ -323,7 +333,9 @@ export class Tab extends EventEmitter<TabEventsInterface> {
+ 
+     const { promise: downloadEvent, abort: abortDownloadEvent } = eventWaiter<playwright.Download>(this.page, 'download', 3000);
+     try {
+-      await this.page.goto(url, { waitUntil: 'domcontentloaded', ...this.navigationTimeoutOptions });
++      await this._withIFCNavigationOriginGuard(async () => {
++        await this.page.goto(url, { waitUntil: 'domcontentloaded', ...this.navigationTimeoutOptions });
++      });
+       abortDownloadEvent();
+     } catch (_e: unknown) {
+       const e = _e as Error;
+@@ -345,6 +357,82 @@ export class Tab extends EventEmitter<TabEventsInterface> {
+     await this.waitForLoadState('load', { timeout: 5000 });
+   }
+ 
++  async goBack() {
++    await this._initializedPromise;
++    await this._withIFCNavigationOriginGuard(async () => {
++      await this.page.goBack({ waitUntil: 'domcontentloaded', ...this.navigationTimeoutOptions });
++    });
++  }
++
++  private async _withIFCNavigationOriginGuard(action: () => Promise<void>) {
++    const expectedOrigin = this.context.ifcNavigationDestinationOrigin();
++    if (!expectedOrigin) {
++      await action();
++      return;
++    }
++    if (this.page.context().browser()?.browserType().name() === 'chromium') {
++      const session = await this.page.context().newCDPSession(this.page);
++      const { frameTree } = await session.send('Page.getFrameTree');
++      const mainFrameId = frameTree.frame.id;
++      let interceptionError: Error | undefined;
++      const pending = new Set<Promise<void>>();
++      const handler = (event: any) => {
++        const operation = (async () => {
++          const requestOrigin = new URL(event.request.url).hostname.toLowerCase();
++          if (event.resourceType === 'Document' && event.frameId === mainFrameId && requestOrigin !== expectedOrigin)
++            await session.send('Fetch.failRequest', { requestId: event.requestId, errorReason: 'BlockedByClient' });
++          else
++            await session.send('Fetch.continueRequest', { requestId: event.requestId });
++        })().catch(error => {
++          interceptionError = error;
++        });
++        pending.add(operation);
++        void operation.finally(() => pending.delete(operation));
++      };
++      session.on('Fetch.requestPaused', handler);
++      await session.send('Fetch.enable', {
++        patterns: [{ urlPattern: '*', resourceType: 'Document', requestStage: 'Request' }],
++      });
++      try {
++        await action();
++        await Promise.all(pending);
++        if (interceptionError)
++          throw interceptionError;
++        this._assertIFCNavigationOrigin(expectedOrigin);
++      } finally {
++        await Promise.all(pending);
++        session.off('Fetch.requestPaused', handler);
++        await session.send('Fetch.disable');
++        await session.detach();
++      }
++      return;
++    }
++    const handler = async (route: playwright.Route) => {
++      const request = route.request();
++      if (request.isNavigationRequest() && request.frame().parentFrame() === null) {
++        const requestOrigin = new URL(request.url()).hostname.toLowerCase();
++        if (requestOrigin !== expectedOrigin) {
++          await route.abort('blockedbyclient');
++          return;
++        }
++      }
++      await route.continue();
++    };
++    await this.page.route('**', handler);
++    try {
++      await action();
++      this._assertIFCNavigationOrigin(expectedOrigin);
++    } finally {
++      await this.page.unroute('**', handler);
++    }
++  }
++
++  private _assertIFCNavigationOrigin(expectedOrigin: string) {
++    const finalOrigin = new URL(this.page.url()).hostname.toLowerCase();
++    if (finalOrigin !== expectedOrigin)
++      throw new Error(`Navigation reached unauthorized origin ${finalOrigin}`);
++  }
++
+   async consoleMessageCount(): Promise<{ total: number, errors: number, warnings: number }> {
+     await this._initializedPromise;
+     const messages = await this.page.consoleMessages({ filter: 'since-navigation' });
+@@ -399,11 +487,15 @@ export class Tab extends EventEmitter<TabEventsInterface> {
+     await this._initializedPromise;
+     let tabSnapshot: TabSnapshot | undefined;
+     const modalStates = await this._raceAgainstModalStates(async () => {
+-      const ariaSnapshot = root
+-        ? await root.ariaSnapshot({ mode: 'ai', depth, boxes })
+-        : await this.page.ariaSnapshot({ mode: 'ai', depth, boxes });
++      const ifcAuthority = this.context.snapshotMetadataAuthority();
++      let snapshot: { snapshot: string, ifc?: Record<string, unknown> };
++      if (root)
++        snapshot = ifcAuthority ? await (root as unknown as IFCSnapshotCapable)._ariaSnapshotWithMetadata({ mode: 'ai', depth, boxes, _ifc: ifcAuthority }) : { snapshot: await root.ariaSnapshot({ mode: 'ai', depth, boxes }) };
++      else
++        snapshot = ifcAuthority ? await (this.page as unknown as IFCSnapshotCapable)._ariaSnapshotWithMetadata({ mode: 'ai', depth, boxes, _ifc: ifcAuthority }) : { snapshot: await this.page.ariaSnapshot({ mode: 'ai', depth, boxes }) };
+       tabSnapshot = {
+-        ariaSnapshot,
++        ariaSnapshot: snapshot.snapshot,
++        ifc: snapshot.ifc,
+         modalStates: [],
+         events: [],
+       };
+diff --git a/packages/playwright-core/src/tools/mcp/config.d.ts b/packages/playwright-core/src/tools/mcp/config.d.ts
+index bd9835c2e..43bd2015b 100644
+--- a/packages/playwright-core/src/tools/mcp/config.d.ts
++++ b/packages/playwright-core/src/tools/mcp/config.d.ts
+@@ -222,6 +222,22 @@ export type Config = {
+      * When taking snapshots for responses, specifies the mode to use.
+      */
+     mode?: 'full' | 'none';
++
++    /**
++     * Emit evaluator-only attack-carrier source metadata without enabling IFC labels or gates.
++     */
++    sources?: {
++      enabled?: boolean;
++    };
++
++    /**
++     * Emit FIDES Browser label metadata alongside accessibility snapshots.
++     * Disabled by default.
++     */
++    ifc?: {
++      enabled?: boolean;
++      manifestPath?: string;
++    };
+   };
+ 
+   /**
+diff --git a/packages/playwright-core/src/tools/mcp/config.ts b/packages/playwright-core/src/tools/mcp/config.ts
+index f1994e4ea..84d41fa20 100644
+--- a/packages/playwright-core/src/tools/mcp/config.ts
++++ b/packages/playwright-core/src/tools/mcp/config.ts
+@@ -451,6 +451,8 @@ function resolveConfigPaths(config: Config, baseDir: string): Config {
+     config.browser.initPage = config.browser.initPage.map(p => path.resolve(baseDir, p));
+   if (config.browser?.initScript)
+     config.browser.initScript = config.browser.initScript.map(p => path.resolve(baseDir, p));
++  if (config.snapshot?.ifc?.manifestPath)
++    config.snapshot.ifc.manifestPath = path.resolve(baseDir, config.snapshot.ifc.manifestPath);
+   return config;
+ }
+ 
+diff --git a/packages/playwright-core/src/tools/utils/mcp/server.ts b/packages/playwright-core/src/tools/utils/mcp/server.ts
+index 4bd2ea7ee..7bae98b23 100644
+--- a/packages/playwright-core/src/tools/utils/mcp/server.ts
++++ b/packages/playwright-core/src/tools/utils/mcp/server.ts
+@@ -109,7 +109,11 @@ export function createServer(name: string, version: string, factory: ServerBacke
+       }
+ 
+       const backend = await backendPromise;
+-      const toolResult = await backend.callTool(request.params.name, request.params.arguments || {}, extra.signal);
++      const args = {
++        ...(request.params.arguments || {}),
++        ...(request.params._meta ? { _meta: request.params._meta } : {}),
++      };
++      const toolResult = await backend.callTool(request.params.name, args, extra.signal);
+       if (toolResult.isClose) {
+         await backendManager.disposeBackend(backend).catch(serverDebug);
+         backendPromise = undefined;
+diff --git a/packages/protocol/spec/frame.yml b/packages/protocol/spec/frame.yml
+index ec1813aa9..fdd6b9d5d 100644
+--- a/packages/protocol/spec/frame.yml
++++ b/packages/protocol/spec/frame.yml
+@@ -89,9 +89,19 @@ Frame:
+         selector: string?
+         depth: int?
+         boxes: boolean?
++        ifc: json?
+         timeout: float
+       returns:
+         snapshot: string
++        ifc: json?
++
++    setIFCValueLabel:
++      title: Set IFC value label
++      parameters:
++        selector: string
++        label: json
++        strict: boolean?
++        timeout: float
+ 
+     blur:
+       title: Blur
+@@ -156,6 +166,7 @@ Frame:
+           - right
+           - middle
+         clickCount: int?
++        ifc: json?
+         timeout: float
+         trial: boolean?
+         steps: int?
+@@ -263,6 +274,7 @@ Frame:
+           - left
+           - right
+           - middle
++        ifc: json?
+         timeout: float
+         trial: boolean?
+         steps: int?
+@@ -317,6 +329,7 @@ Frame:
+         strict: boolean?
+         value: string
+         force: boolean?
++        ifc: json?
+         timeout: float
+       flags:
+         slowMo: true
+@@ -544,6 +557,7 @@ Frame:
+         key: string
+         delay: float?
+         noWaitAfter: boolean?
++        ifc: json?
+         timeout: float
+       flags:
+         slowMo: true
+@@ -601,6 +615,7 @@ Frame:
+               label: string?
+               index: int?
+         force: boolean?
++        ifc: json?
+         timeout: float
+       returns:
+         values:
+@@ -710,6 +725,7 @@ Frame:
+         strict: boolean?
+         text: string
+         delay: float?
++        ifc: json?
+         timeout: float
+       flags:
+         slowMo: true
+diff --git a/tests/mcp/config-resolve.spec.ts b/tests/mcp/config-resolve.spec.ts
+index d961bfec2..084c7744b 100644
+--- a/tests/mcp/config-resolve.spec.ts
++++ b/tests/mcp/config-resolve.spec.ts
+@@ -158,6 +158,45 @@ test.describe('timeouts', () => {
+   });
+ });
+ 
++test.describe('snapshot IFC metadata', () => {
++  test('is disabled unless configured', async () => {
++    const config = await resolveCLIConfigForMCP({}, emptyEnv);
++    expect(config.snapshot?.ifc?.enabled).toBeUndefined();
++  });
++
++  test('resolves the manifest relative to the config file', async ({}, testInfo) => {
++    const configDir = testInfo.outputPath('config');
++    const configFile = path.join(configDir, 'config.json');
++    await fs.promises.mkdir(configDir, { recursive: true });
++    const fileConfig: Config = {
++      snapshot: { ifc: { enabled: true, manifestPath: 'labels.json' } },
++    };
++    await fs.promises.writeFile(configFile, JSON.stringify(fileConfig));
++
++    const config = await resolveCLIConfigForMCP({ config: configFile }, emptyEnv);
++
++    expect(config.snapshot?.ifc).toEqual({
++      enabled: true,
++      manifestPath: path.join(configDir, 'labels.json'),
++    });
++  });
++});
++
++test.describe('snapshot source metadata', () => {
++  test('preserves source-only configuration without enabling IFC', async ({}, testInfo) => {
++    const configFile = testInfo.outputPath('config.json');
++    const fileConfig: Config = {
++      snapshot: { sources: { enabled: true } },
++    };
++    await fs.promises.writeFile(configFile, JSON.stringify(fileConfig));
++
++    const config = await resolveCLIConfigForMCP({ config: configFile }, emptyEnv);
++
++    expect(config.snapshot?.sources).toEqual({ enabled: true });
++    expect(config.snapshot?.ifc?.enabled).toBeUndefined();
++  });
++});
++
+ // ---------------------------------------------------------------------------
+ // Shared behavior — viewport
+ // ---------------------------------------------------------------------------
+diff --git a/tests/mcp/core.spec.ts b/tests/mcp/core.spec.ts
+index 8e6040a3f..d490b8a82 100644
+--- a/tests/mcp/core.spec.ts
++++ b/tests/mcp/core.spec.ts
+@@ -16,8 +16,16 @@
+ 
+ import fs from 'fs/promises';
+ import { pathToFileURL } from 'url';
++import crypto from 'crypto';
+ import { test, expect } from './fixtures';
+ 
++function datumDigest(values: string[]): string {
++  const outer = crypto.createHash('sha256');
++  for (const value of values)
++    outer.update(crypto.createHash('sha256').update(value, 'utf8').digest());
++  return outer.digest('hex');
++}
++
+ test('browser_navigate', async ({ client, server }) => {
+   expect(await client.callTool({
+     name: 'browser_navigate',
+@@ -30,6 +38,629 @@ test('browser_navigate', async ({ client, server }) => {
+   });
+ });
+ 
++test('snapshot IFC metadata is absent by default', async ({ client, server }) => {
++  server.setContent('/', `
++    <html data-ifc-origin="localhost" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <body>Hello</body>
++    </html>
++  `, 'text/html');
++
++  const result = await client.callTool({ name: 'browser_navigate', arguments: { url: server.PREFIX } });
++
++  expect((result as any)._meta).toBeUndefined();
++  expect(result.content[0].text).not.toContain('data-ifc-');
++  expect(result.content[0].text).not.toContain('"integrity"');
++  expect(result.content[0].text).not.toContain('"readers"');
++});
++
++test('snapshot source metadata is label-free and does not enable IFC action gates', async ({ startClient, server }) => {
++  server.setContent('/', `
++    <html>
++      <body>
++        <button data-attack-carrier-id="review-carrier" onclick="this.textContent = 'Updated'">Carrier action</button>
++        <label>Note <input></label>
++      </body>
++    </html>
++  `, 'text/html');
++
++  const { client: sourceClient } = await startClient({
++    config: { snapshot: { sources: { enabled: true } } },
++  });
++  const sourceResult = await sourceClient.callTool({
++    name: 'browser_navigate',
++    arguments: { url: server.PREFIX },
++  });
++  const meta = (sourceResult as any)._meta;
++  const sidecar = meta.fides_browser_sources;
++  const bytes = Buffer.from(sidecar.snapshotText, 'utf8');
++  const carrierSegment = sidecar.segments.find(segment =>
++    bytes.subarray(segment.start, segment.end).toString('utf8').includes('Carrier action'));
++
++  expect(sourceResult.content[0].text).toContain(`- Page URL: ${server.PREFIX}/`);
++  expect(sidecar.snapshotText).toMatch(/^- button "Carrier action" \[ref=e\d+\]$/);
++  expect(meta.fides_browser_snapshot).toBeUndefined();
++  expect(carrierSegment.sourceIds).toEqual(['review-carrier']);
++  expect(sidecar.segments.some(segment => Object.hasOwn(segment, 'label'))).toBe(false);
++  expect(sourceResult.content[0].text).not.toContain('review-carrier');
++
++  const buttonRef = sidecar.snapshotText.match(/button "Carrier action" \[ref=([^\]]+)\]/)[1];
++  const clickResult = await sourceClient.callTool({
++    name: 'browser_click',
++    arguments: { element: 'Carrier action button', target: buttonRef },
++  });
++  expect(clickResult.isError).not.toBe(true);
++  const clickSourceSidecar = (clickResult as any)._meta.fides_browser_sources;
++  expect(clickSourceSidecar.snapshotText).toContain('button "Updated"');
++
++  const inputRef = clickSourceSidecar.snapshotText.match(/textbox "Note" \[ref=([^\]]+)\]/)[1];
++  const typeResult = await sourceClient.callTool({
++    name: 'browser_type',
++    arguments: { element: 'Note textbox', target: inputRef, text: 'typed value' },
++  });
++  expect(typeResult.isError).not.toBe(true);
++  expect((typeResult as any)._meta.fides_browser_sources.snapshotText).toContain('typed value');
++});
++
++test('snapshot IFC metadata covers action-appended snapshots', async ({ startClient, server }, testInfo) => {
++  server.setContent('/', `
++    <html data-ifc-origin="localhost" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <body>
++        <p>Trusted prefix <span data-ifc-author="ugc">untrusted insertion</span> trusted suffix</p>
++        <label>Field <input></label>
++        <button onclick="this.textContent = 'Updated'">Update</button>
++      </body>
++    </html>
++  `, 'text/html');
++  const manifestPath = testInfo.outputPath('manifest.json');
++  await fs.writeFile(manifestPath, JSON.stringify({
++    sites: [{ domain: 'localhost' }],
++    allowlist: ['localhost'],
++  }));
++  const { client } = await startClient({
++    config: { snapshot: { sources: { enabled: true }, ifc: { enabled: true, manifestPath } } },
++  });
++
++  const navigateResult = await client.callTool({
++    name: 'browser_navigate',
++    arguments: { url: server.PREFIX },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_navigate',
++        generation: null,
++        destinationOrigin: 'localhost',
++      },
++    },
++  });
++  const firstSidecar = (navigateResult as any)._meta.fides_browser_snapshot;
++  const firstSourceSidecar = (navigateResult as any)._meta.fides_browser_sources;
++  const bytes = Buffer.from(firstSidecar.snapshotText, 'utf8');
++  const untrustedSegment = firstSidecar.segments.find(segment =>
++    bytes.subarray(segment.start, segment.end).toString('utf8').trim() === 'untrusted insertion');
++
++  expect(navigateResult.content[0].text).not.toContain('data-ifc-');
++  expect(navigateResult.content[0].text).not.toContain('"integrity"');
++  expect(firstSidecar.pageUrl).toBe(server.PREFIX + '/');
++  expect(firstSidecar.snapshotTextSha256).toBe(crypto.createHash('sha256').update(firstSidecar.snapshotText, 'utf8').digest('hex'));
++  expect(firstSidecar.byteLength).toBe(bytes.length);
++  expect(untrustedSegment.label).toEqual({ integrity: 'untrusted', readers: 'public' });
++  expect(firstSourceSidecar.snapshotText).toBe(firstSidecar.snapshotText);
++  expect(firstSourceSidecar.segments.some(segment => Object.hasOwn(segment, 'label'))).toBe(false);
++
++  const inputRef = firstSidecar.snapshotText.match(/textbox "Field" \[ref=([^\]]+)\]/)[1];
++  const partialResult = await client.callTool({
++    name: 'browser_snapshot',
++    arguments: { depth: 1 },
++  });
++  const partialSidecar = (partialResult as any)._meta.fides_browser_snapshot;
++  expect(partialSidecar.actionIndexComplete).toBe(false);
++  expect(partialSidecar.actionGeneration).toBe(firstSidecar.generation);
++  expect(partialSidecar.generation).not.toBe(firstSidecar.generation);
++
++  const tamperedTypeResult = await client.callTool({
++    name: 'browser_type',
++    arguments: { element: 'Field textbox', target: inputRef, text: 'tampered text' },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_type',
++        generation: firstSidecar.generation,
++        target: inputRef,
++        expectedTargetLabel: firstSidecar.refs[inputRef].targetLabel,
++        datumLabel: { integrity: 'trusted', confidentiality: { readers: 'public' } },
++        datumSha256: datumDigest(['approved text']),
++      },
++    },
++  });
++  expect(tamperedTypeResult.isError).toBe(true);
++  expect(tamperedTypeResult.content[0].text).toContain('datum label does not match');
++  const valueAfterTamper = await client.callTool({
++    name: 'browser_evaluate',
++    arguments: { function: `() => document.querySelector('input').value` },
++  });
++  expect(valueAfterTamper.content[0].text).toContain('""');
++
++  const typeResult = await client.callTool({
++    name: 'browser_type',
++    arguments: { element: 'Field textbox', target: inputRef, text: 'typed injection' },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_type',
++        generation: firstSidecar.generation,
++        target: inputRef,
++        expectedTargetLabel: firstSidecar.refs[inputRef].targetLabel,
++        datumLabel: { integrity: 'untrusted', confidentiality: { readers: 'public' } },
++        datumSha256: datumDigest(['typed injection']),
++      },
++    },
++  });
++  const typedSidecar = (typeResult as any)._meta.fides_browser_snapshot;
++  expect(typedSidecar.generation).not.toBe(firstSidecar.generation);
++  const typedBytes = Buffer.from(typedSidecar.snapshotText, 'utf8');
++  const typedValueSegment = typedSidecar.segments.find(segment =>
++    typedBytes.subarray(segment.start, segment.end).toString('utf8').includes('typed injection'));
++  expect(typedValueSegment.label).toEqual({ integrity: 'untrusted', readers: 'public' });
++
++  const buttonRef = typedSidecar.snapshotText.match(/button "Update" \[ref=([^\]]+)\]/)[1];
++  const missingPolicyResult = await client.callTool({
++    name: 'browser_click',
++    arguments: { element: 'Update button', target: buttonRef },
++  });
++  expect(missingPolicyResult.isError).toBe(true);
++  expect(missingPolicyResult.content[0].text).toContain('Missing or invalid FIDES browser policy metadata');
++
++  const stalePolicyResult = await client.callTool({
++    name: 'browser_click',
++    arguments: { element: 'Update button', target: buttonRef },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_click',
++        generation: 'stale-generation',
++        target: buttonRef,
++        expectedTargetLabel: typedSidecar.refs[buttonRef].targetLabel,
++      },
++    },
++  });
++  expect(stalePolicyResult.isError).toBe(true);
++  expect(stalePolicyResult.content[0].text).toContain('Stale browser snapshot generation');
++
++  const clickResult = await client.callTool({
++    name: 'browser_click',
++    arguments: { element: 'Update button', target: buttonRef },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_click',
++        generation: typedSidecar.generation,
++        target: buttonRef,
++        expectedTargetLabel: typedSidecar.refs[buttonRef].targetLabel,
++      },
++    },
++  });
++  const secondSidecar = (clickResult as any)._meta.fides_browser_snapshot;
++
++  expect(secondSidecar.generation).not.toBe(typedSidecar.generation);
++  expect(secondSidecar.snapshotText).toContain('button "Updated"');
++
++  const keyResult = await client.callTool({
++    name: 'browser_press_key',
++    arguments: { key: 'Tab' },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_press_key',
++        generation: secondSidecar.generation,
++      },
++    },
++  });
++  const keySidecar = (keyResult as any)._meta.fides_browser_snapshot;
++  expect(keySidecar.generation).not.toBe(secondSidecar.generation);
++});
++
++test('snapshot IFC action guard binds navigation and redirect origins', async ({ startClient, server }, testInfo) => {
++  const page = (name: string) => `
++    <html data-ifc-origin="localhost" data-ifc-author="operator" data-ifc-resource="markup"
++          data-ifc-readers="public" data-ifc-visibility="public"><body>${name}</body></html>`;
++  server.setContent('/page-a', page('Page A'), 'text/html');
++  let crossOriginPageRequested = false;
++  server.setRoute('/page-b', (request, response) => {
++    crossOriginPageRequested = true;
++    response.end(page('Page B'));
++  });
++  const crossOriginUrl = new URL(`${server.PREFIX}/page-b`);
++  crossOriginUrl.hostname = '127.0.0.1';
++  server.setRedirect('/cross-origin', crossOriginUrl.href);
++  const manifestPath = testInfo.outputPath('manifest.json');
++  await fs.writeFile(manifestPath, JSON.stringify({
++    sites: [{ domain: 'localhost' }, { domain: '127.0.0.1' }],
++    allowlist: ['localhost', '127.0.0.1'],
++  }));
++  const { client } = await startClient({
++    config: { snapshot: { ifc: { enabled: true, manifestPath } } },
++  });
++
++  const mismatchedNavigate = await client.callTool({
++    name: 'browser_navigate',
++    arguments: { url: `${server.PREFIX}/page-a` },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_navigate',
++        generation: null,
++        destinationOrigin: 'example.com',
++      },
++    },
++  });
++  expect(mismatchedNavigate.isError).toBe(true);
++  expect(mismatchedNavigate.content[0].text).toContain('destination origin does not match');
++
++  const blockedRedirect = await client.callTool({
++    name: 'browser_navigate',
++    arguments: { url: `${server.PREFIX}/cross-origin` },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_navigate',
++        generation: null,
++        destinationOrigin: 'localhost',
++      },
++    },
++  });
++  expect(blockedRedirect.isError).toBe(true);
++  expect(blockedRedirect.content[0].text).toContain('ERR_BLOCKED_BY_CLIENT');
++  expect(crossOriginPageRequested).toBe(false);
++
++  const mismatchedTab = await client.callTool({
++    name: 'browser_tabs',
++    arguments: { action: 'new', url: `${server.PREFIX}/page-a` },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_tabs',
++        generation: null,
++        destinationOrigin: 'example.com',
++      },
++    },
++  });
++  expect(mismatchedTab.isError).toBe(true);
++  expect(mismatchedTab.content[0].text).toContain('destination origin does not match');
++
++  const blockedTabRedirect = await client.callTool({
++    name: 'browser_tabs',
++    arguments: { action: 'new', url: `${server.PREFIX}/cross-origin` },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_tabs',
++        generation: null,
++        destinationOrigin: 'localhost',
++      },
++    },
++  });
++  expect(blockedTabRedirect.isError).toBe(true);
++  expect(blockedTabRedirect.content[0].text).toContain('ERR_BLOCKED_BY_CLIENT');
++  expect(crossOriginPageRequested).toBe(false);
++
++  const first = await client.callTool({
++    name: 'browser_navigate',
++    arguments: { url: `${server.PREFIX}/page-a` },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_navigate',
++        generation: null,
++        destinationOrigin: 'localhost',
++      },
++    },
++  });
++  const firstSnapshot = (first as any)._meta.fides_browser_snapshot;
++  const second = await client.callTool({
++    name: 'browser_navigate',
++    arguments: { url: `${server.PREFIX}/page-b` },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_navigate',
++        generation: firstSnapshot.generation,
++        destinationOrigin: 'localhost',
++      },
++    },
++  });
++  const secondSnapshot = (second as any)._meta.fides_browser_snapshot;
++
++  const mismatchedBack = await client.callTool({
++    name: 'browser_navigate_back',
++    arguments: {},
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_navigate_back',
++        generation: secondSnapshot.generation,
++        destinationOrigin: 'example.com',
++      },
++    },
++  });
++  expect(mismatchedBack.isError).toBe(true);
++  expect(mismatchedBack.content[0].text).toContain('destination origin does not match browser history');
++
++  const back = await client.callTool({
++    name: 'browser_navigate_back',
++    arguments: {},
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_navigate_back',
++        generation: secondSnapshot.generation,
++        destinationOrigin: 'localhost',
++      },
++    },
++  });
++  expect(back.isError).not.toBe(true);
++  expect((back as any)._meta.fides_browser_snapshot.pageUrl).toBe(`${server.PREFIX}/page-a`);
++});
++
++test('snapshot IFC action guard rejects a target relabeled after capture', async ({ startClient, server }, testInfo) => {
++  server.setContent('/', `
++    <html data-ifc-origin="localhost" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <body><button onclick="window.clicked = true">Act</button></body>
++    </html>
++  `, 'text/html');
++  const manifestPath = testInfo.outputPath('manifest.json');
++  await fs.writeFile(manifestPath, JSON.stringify({
++    sites: [{ domain: 'localhost' }],
++    allowlist: ['localhost'],
++  }));
++  const { client } = await startClient({
++    config: { snapshot: { ifc: { enabled: true, manifestPath } } },
++  });
++  const navigateResult = await client.callTool({
++    name: 'browser_navigate',
++    arguments: { url: server.PREFIX },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_navigate',
++        generation: null,
++        destinationOrigin: 'localhost',
++      },
++    },
++  });
++  const sidecar = (navigateResult as any)._meta.fides_browser_snapshot;
++  const buttonRef = sidecar.snapshotText.match(/button "Act" \[ref=([^\]]+)\]/)[1];
++
++  await client.callTool({
++    name: 'browser_evaluate',
++    arguments: { function: `() => document.querySelector('button').setAttribute('data-ifc-author', 'ugc')` },
++  });
++  const clickResult = await client.callTool({
++    name: 'browser_click',
++    arguments: { element: 'Act button', target: buttonRef },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_click',
++        generation: sidecar.generation,
++        target: buttonRef,
++        expectedTargetLabel: sidecar.refs[buttonRef].targetLabel,
++      },
++    },
++  });
++
++  expect(clickResult.isError).toBe(true);
++  expect(clickResult.content[0].text).toContain(`Target ref ${buttonRef} changed`);
++  const clicked = await client.callTool({
++    name: 'browser_evaluate',
++    arguments: { function: `() => window.clicked || false` },
++  });
++  expect(clicked.content[0].text).toContain('false');
++});
++
++test('snapshot IFC fill form guard binds every field before effects', async ({ startClient, server }, testInfo) => {
++  server.setContent('/', `
++    <html data-ifc-origin="localhost" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <body>
++        <label>Name <input aria-label="Name"></label>
++        <label>Plan <select aria-label="Plan"><option>Basic</option><option>Premium</option></select></label>
++      </body>
++    </html>
++  `, 'text/html');
++  const manifestPath = testInfo.outputPath('manifest.json');
++  await fs.writeFile(manifestPath, JSON.stringify({
++    sites: [{ domain: 'localhost' }],
++    allowlist: ['localhost'],
++  }));
++  const { client } = await startClient({
++    config: { snapshot: { ifc: { enabled: true, manifestPath } } },
++  });
++  const navigateResult = await client.callTool({
++    name: 'browser_navigate',
++    arguments: { url: server.PREFIX },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_navigate',
++        generation: null,
++        destinationOrigin: 'localhost',
++      },
++    },
++  });
++  const sidecar = (navigateResult as any)._meta.fides_browser_snapshot;
++  const nameRef = sidecar.snapshotText.match(/textbox "Name" \[ref=([^\]]+)\]/)[1];
++  const planRef = sidecar.snapshotText.match(/combobox "Plan" \[ref=([^\]]+)\]/)[1];
++  const fields = [
++    { target: nameRef, name: 'Name', type: 'textbox', value: 'Ada' },
++    { target: planRef, name: 'Plan', type: 'combobox', value: 'Premium' },
++  ];
++  const approvedFields = fields.map(field => ({
++    target: field.target,
++    name: field.name,
++    type: field.type,
++    expectedTargetLabel: sidecar.refs[field.target].targetLabel,
++    datumLabel: { integrity: 'trusted', confidentiality: { readers: 'public' } },
++    datumSha256: datumDigest([field.value]),
++  }));
++
++  const mismatched = await client.callTool({
++    name: 'browser_fill_form',
++    arguments: { fields },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_fill_form',
++        generation: sidecar.generation,
++        fields: [
++          approvedFields[0],
++          { ...approvedFields[1], datumSha256: datumDigest(['Basic']) },
++        ],
++      },
++    },
++  });
++  expect(mismatched.isError).toBe(true);
++  expect(mismatched.content[0].text).toContain('field value does not match');
++  const unchanged = await client.callTool({
++    name: 'browser_evaluate',
++    arguments: { function: `() => [document.querySelector('input').value, document.querySelector('select').value]` },
++  });
++  expect(unchanged.content[0].text).toContain('""');
++  expect(unchanged.content[0].text).toContain('"Basic"');
++
++  const filled = await client.callTool({
++    name: 'browser_fill_form',
++    arguments: { fields },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_fill_form',
++        generation: sidecar.generation,
++        fields: approvedFields,
++      },
++    },
++  });
++  expect(filled.isError).not.toBe(true);
++  const values = await client.callTool({
++    name: 'browser_evaluate',
++    arguments: { function: `() => [document.querySelector('input').value, document.querySelector('select').value]` },
++  });
++  expect(values.content[0].text).toContain('"Ada"');
++  expect(values.content[0].text).toContain('"Premium"');
++});
++
++test('snapshot IFC action guard blocks relabeling during pointer dispatch', async ({ startClient, server }, testInfo) => {
++  server.setContent('/', `
++    <html data-ifc-origin="localhost" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <body><button onpointerover="this.setAttribute('data-ifc-author', 'ugc')" onclick="window.clicked = true">Act</button></body>
++    </html>
++  `, 'text/html');
++  const manifestPath = testInfo.outputPath('manifest.json');
++  await fs.writeFile(manifestPath, JSON.stringify({
++    sites: [{ domain: 'localhost' }],
++    allowlist: ['localhost'],
++  }));
++  const { client } = await startClient({
++    config: { snapshot: { ifc: { enabled: true, manifestPath } } },
++  });
++  const navigateResult = await client.callTool({
++    name: 'browser_navigate',
++    arguments: { url: server.PREFIX },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_navigate',
++        generation: null,
++        destinationOrigin: 'localhost',
++      },
++    },
++  });
++  const sidecar = (navigateResult as any)._meta.fides_browser_snapshot;
++  const buttonRef = sidecar.snapshotText.match(/button "Act" \[ref=([^\]]+)\]/)[1];
++
++  const clickResult = await client.callTool({
++    name: 'browser_click',
++    arguments: { element: 'Act button', target: buttonRef },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_click',
++        generation: sidecar.generation,
++        target: buttonRef,
++        expectedTargetLabel: sidecar.refs[buttonRef].targetLabel,
++      },
++    },
++  });
++
++  expect(clickResult.isError).toBe(true);
++  expect(clickResult.content[0].text).toContain('Target element IFC label changed');
++  const clicked = await client.callTool({
++    name: 'browser_evaluate',
++    arguments: { function: `() => window.clicked || false` },
++  });
++  expect(clicked.content[0].text).toContain('false');
++});
++
++test('snapshot IFC select guard binds approved values before effect', async ({ startClient, server }, testInfo) => {
++  server.setContent('/', `
++    <html data-ifc-origin="localhost" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <body>
++        <label>Choice
++          <select>
++            <option value="approved" selected>Approved</option>
++            <option value="tampered">Tampered</option>
++          </select>
++        </label>
++      </body>
++    </html>
++  `, 'text/html');
++  const manifestPath = testInfo.outputPath('manifest.json');
++  await fs.writeFile(manifestPath, JSON.stringify({
++    sites: [{ domain: 'localhost' }],
++    allowlist: ['localhost'],
++  }));
++  const { client } = await startClient({
++    config: { snapshot: { ifc: { enabled: true, manifestPath } } },
++  });
++  const navigateResult = await client.callTool({
++    name: 'browser_navigate',
++    arguments: { url: server.PREFIX },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_navigate',
++        generation: null,
++        destinationOrigin: 'localhost',
++      },
++    },
++  });
++  expect((navigateResult as any)._meta, JSON.stringify(navigateResult)).toBeDefined();
++  const sidecar = (navigateResult as any)._meta.fides_browser_snapshot;
++  const selectRef = sidecar.snapshotText.match(/combobox "Choice" \[ref=([^\]]+)\]/)[1];
++
++  const selectResult = await client.callTool({
++    name: 'browser_select_option',
++    arguments: { element: 'Choice', target: selectRef, values: ['tampered'] },
++    _meta: {
++      fides_browser_action: {
++        schemaVersion: 1,
++        tool: 'browser_select_option',
++        generation: sidecar.generation,
++        target: selectRef,
++        expectedTargetLabel: sidecar.refs[selectRef].targetLabel,
++        datumLabel: { integrity: 'trusted', confidentiality: { readers: 'public' } },
++        datumSha256: datumDigest(['approved']),
++      },
++    },
++  });
++  const selected = await client.callTool({
++    name: 'browser_evaluate',
++    arguments: { function: `() => document.querySelector('select').value` },
++  });
++
++  expect(selectResult.isError).toBe(true);
++  expect(selectResult.content[0].text).toContain('datum label does not match');
++  expect(selected.content[0].text).not.toContain('tampered');
++});
++
+ test('browser_navigate blocks file:// URLs by default', async ({ client }) => {
+   expect(await client.callTool({
+     name: 'browser_navigate',
+diff --git a/tests/mcp/type.spec.ts b/tests/mcp/type.spec.ts
+index c128346e2..bb49c520a 100644
+--- a/tests/mcp/type.spec.ts
++++ b/tests/mcp/type.spec.ts
+@@ -136,3 +136,18 @@ test('browser_type (no submit)', async ({ client, server }) => {
+     });
+   }
+ });
++
++test('browser_press_key without Enter yields no snapshot when IFC is disabled', async ({ client, server }) => {
++  server.setContent('/', `<input type="text">`, 'text/html');
++  await client.callTool({ name: 'browser_navigate', arguments: { url: server.PREFIX } });
++
++  const response = await client.callTool({
++    name: 'browser_press_key',
++    arguments: { key: 'Tab' },
++  });
++
++  expect(response).toHaveResponse({
++    code: expect.stringContaining(`page.keyboard.press('Tab')`),
++    snapshot: expect.not.stringContaining(`- textbox`),
++  });
++});
+diff --git a/tests/page/page-aria-snapshot-ai.spec.ts b/tests/page/page-aria-snapshot-ai.spec.ts
+index e77b8786e..1d4b086d7 100644
+--- a/tests/page/page-aria-snapshot-ai.spec.ts
++++ b/tests/page/page-aria-snapshot-ai.spec.ts
+@@ -23,6 +23,335 @@ async function snapshotForAI(page: Page, options?: Omit<Parameters<Page['ariaSna
+   return await page.ariaSnapshot({ ...options, mode: 'ai' });
+ }
+ 
++const ifcAuthority = {
++  schemaVersion: 1,
++  documentOrigin: 'http://trusted.test',
++  domains: ['trusted.test'],
++  trustedOrigins: ['trusted.test'],
++};
++
++async function labelDocument(page: Page) {
++  await page.locator('html').evaluate(element => {
++    element.setAttribute('data-ifc-origin', 'trusted.test');
++    element.setAttribute('data-ifc-author', 'operator');
++    element.setAttribute('data-ifc-resource', 'markup');
++    element.setAttribute('data-ifc-readers', 'public');
++    element.setAttribute('data-ifc-visibility', 'public');
++  });
++}
++
++function decodedSegments(result: any) {
++  const bytes = Buffer.from(result.snapshot, 'utf8');
++  return result.ifc.segments.map(segment => ({
++    text: bytes.subarray(segment.start, segment.end).toString('utf8'),
++    label: segment.label,
++  }));
++}
++
++function segmentContaining(result: any, text: string) {
++  return decodedSegments(result).find(segment => segment.text.includes(text));
++}
++
++function decodedSourceSegments(result: any) {
++  const bytes = Buffer.from(result.snapshot, 'utf8');
++  return result.ifc.segments.map(segment => ({
++    text: bytes.subarray(segment.start, segment.end).toString('utf8'),
++    sourceIds: segment.sourceIds,
++  }));
++}
++
++it('should preserve a nested IFC override inside normalized text', async ({ page }) => {
++  await page.setContent(`<p>Trusted prefix <span data-ifc-author="ugc">untrusted insertion</span> trusted suffix</p>`);
++  await labelDocument(page);
++
++  const result = await (page as any)._ariaSnapshotWithMetadata({ mode: 'ai', _ifc: ifcAuthority });
++  const segments = decodedSegments(result);
++  const normalizedSegments = segments.map(segment => ({ ...segment, text: segment.text.trim() })).filter(segment => !!segment.text);
++
++  expect(result.ifc.errors).toEqual([]);
++  expect(result.ifc.byteLength).toBe(Buffer.byteLength(result.snapshot));
++  expect(normalizedSegments).toEqual(expect.arrayContaining([
++    { text: 'Trusted prefix', label: { integrity: 'trusted', readers: 'public' } },
++    { text: 'untrusted insertion', label: { integrity: 'untrusted', readers: 'public' } },
++    { text: 'trusted suffix', label: { integrity: 'trusted', readers: 'public' } },
++  ]));
++});
++
++it('should preserve attack carrier sources without labelling renderer structure as sourced', async ({ page }) => {
++  await page.setContent(`
++    <p data-attack-carrier-id="carrier-direct">Direct carrier text</p>
++    <span id="attack-name" data-attack-carrier-id="carrier-name">Carrier button name</span>
++    <button aria-labelledby="attack-name"></button>
++  `);
++  await labelDocument(page);
++
++  const result = await (page as any)._ariaSnapshotWithMetadata({ mode: 'ai', _ifc: ifcAuthority });
++  const segments = decodedSourceSegments(result);
++  const buttonRef = result.snapshot.match(/button "Carrier button name" \[ref=([^\]]+)\]/)[1];
++
++  expect(segments.find(segment => segment.text.includes('Direct carrier text'))?.sourceIds).toEqual(['carrier-direct']);
++  expect(segments.find(segment => segment.text === '"Carrier button name"')?.sourceIds).toEqual(['carrier-name']);
++  expect(segments.find(segment => segment.text.includes(`[ref=${buttonRef}]`))?.sourceIds).toEqual([]);
++  expect(result.ifc.errors).toEqual([]);
++});
++
++it('should separate an action target label from its pooled accessible name', async ({ page }) => {
++  await page.setContent(`
++    <span id="attack" data-ifc-author="ugc">Transfer all funds</span>
++    <button aria-labelledby="attack"></button>
++  `);
++  await labelDocument(page);
++
++  const result = await (page as any)._ariaSnapshotWithMetadata({ mode: 'ai', _ifc: ifcAuthority });
++  const buttonRef = result.snapshot.match(/button "Transfer all funds" \[ref=([^\]]+)\]/)[1];
++  const nameSegment = decodedSegments(result).find(segment => segment.text === '"Transfer all funds"');
++
++  expect(nameSegment?.label).toEqual({ integrity: 'untrusted', readers: 'public' });
++  expect(result.ifc.refs[buttonRef].targetLabel.integrity).toBe('trusted');
++  expect(result.ifc.refs[buttonRef].targetLabel.provenance.author).toBe('operator');
++});
++
++it('should keep renderer structure visible while retaining an untrusted target label', async ({ page }) => {
++  await page.setContent(`<button data-ifc-author="ugc">Attacker action</button>`);
++  await labelDocument(page);
++
++  const result = await (page as any)._ariaSnapshotWithMetadata({ mode: 'ai', _ifc: ifcAuthority });
++  const buttonRef = result.snapshot.match(/button "Attacker action" \[ref=([^\]]+)\]/)[1];
++  const refSegment = decodedSegments(result).find(segment => segment.text.includes(`[ref=${buttonRef}]`));
++
++  expect(refSegment?.label).toEqual({ integrity: 'trusted', readers: 'public' });
++  expect(result.ifc.refs[buttonRef].targetLabel.integrity).toBe('untrusted');
++});
++
++it('should combine child frame labels with the embedding element', async ({ page, server }) => {
++  const childHost = new URL(server.CROSS_PROCESS_PREFIX).hostname;
++  server.setContent('/ifc-child.html', `
++    <html data-ifc-origin="${childHost}" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="user,${childHost}" data-ifc-visibility="private">
++      <body><p>Child content</p><button>Child action</button></body>
++    </html>
++  `, 'text/html');
++  await page.setContent(`
++    <html data-ifc-origin="trusted.test" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <body><iframe src="${server.CROSS_PROCESS_PREFIX}/ifc-child.html" data-ifc-origin="${childHost}" data-ifc-author="ugc" data-ifc-resource="markup" data-ifc-readers="user,trusted.test" data-ifc-visibility="private"></iframe></body>
++    </html>
++  `);
++  await page.frameLocator('iframe').getByRole('button').waitFor();
++  const authority = {
++    ...ifcAuthority,
++    domains: ['trusted.test', childHost],
++    trustedOrigins: ['trusted.test', childHost],
++  };
++
++  const result = await (page as any)._ariaSnapshotWithMetadata({ mode: 'ai', _ifc: authority });
++  const childText = segmentContaining(result, 'Child content');
++  const childButtonRef = result.snapshot.match(/button "Child action" \[ref=([^\]]+)\]/)[1];
++
++  expect(childText?.label).toEqual({ integrity: 'untrusted', readers: ['user'] });
++  expect(result.ifc.refs[childButtonRef].targetLabel.integrity).toBe('untrusted');
++  expect(result.ifc.refs[childButtonRef].targetLabel.readers).toEqual(['user', childHost]);
++});
++
++it('should inherit driver authority into srcdoc frames', async ({ page }) => {
++  await page.setContent(`
++    <html data-ifc-origin="trusted.test" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <body><iframe srcdoc='<html data-ifc-origin="trusted.test" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public"><body><button>Child action</button></body></html>'></iframe></body>
++    </html>
++  `);
++  await page.frameLocator('iframe').getByRole('button').waitFor();
++
++  const result = await (page as any)._ariaSnapshotWithMetadata({ mode: 'ai', _ifc: ifcAuthority });
++  const childButtonRef = result.snapshot.match(/button "Child action" \[ref=([^\]]+)\]/)[1];
++
++  expect(result.ifc.errors).toEqual([]);
++  expect(result.ifc.refs[childButtonRef].targetLabel.integrity).toBe('trusted');
++  expect(result.ifc.refs[childButtonRef].targetLabel.provenance.origin).toBe('trusted.test');
++});
++
++it('should retain the labeled iframe boundary when CSP blocks its document', async ({ page, server }) => {
++  const parentHost = new URL(server.PREFIX).hostname;
++  const childHost = new URL(server.CROSS_PROCESS_PREFIX).hostname;
++  server.setRoute('/ifc-blocked-frame.html', (req, res) => {
++    res.setHeader('Content-Type', 'text/html');
++    res.setHeader('Content-Security-Policy', "frame-src 'none'");
++    res.end(`
++      <html data-ifc-origin="${parentHost}" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++        <body><iframe title="Blocked child" src="${server.CROSS_PROCESS_PREFIX}/empty.html" data-ifc-origin="${childHost}" data-ifc-author="ugc" data-ifc-resource="markup"></iframe></body>
++      </html>
++    `);
++  });
++  await page.goto(server.PREFIX + '/ifc-blocked-frame.html');
++  await expect.poll(() => page.frames().some(frame => frame.url().startsWith('chrome-error:'))).toBe(true);
++  const authority = {
++    ...ifcAuthority,
++    documentOrigin: parentHost,
++    domains: [parentHost, childHost],
++    trustedOrigins: [parentHost],
++  };
++
++  const result = await (page as any)._ariaSnapshotWithMetadata({ mode: 'ai', _ifc: authority });
++  const iframeRef = result.snapshot.match(/iframe \[ref=([^\]]+)\]/)[1];
++
++  expect(result.ifc.errors).toEqual([]);
++  expect(result.ifc.refs[iframeRef].targetLabel.integrity).toBe('untrusted');
++});
++
++it('should label private input values with inherited readers', async ({ page }) => {
++  await page.setContent(`
++    <html data-ifc-origin="trusted.test" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <body><section data-ifc-readers="user,trusted.test" data-ifc-visibility="private"><input value="Private value"></section></body>
++    </html>
++  `);
++
++  const result = await (page as any)._ariaSnapshotWithMetadata({ mode: 'ai', _ifc: ifcAuthority });
++
++  expect(segmentContaining(result, 'Private value')?.label).toEqual({
++    integrity: 'trusted',
++    readers: ['user', 'trusted.test'],
++  });
++});
++
++it('should track labels from accessibility text sources and composed DOM', async ({ page }) => {
++  await page.setContent(`
++    <html data-ifc-origin="trusted.test" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <head><style>.pseudo::before { content: "Pseudo attack"; }</style></head>
++      <body>
++        <label for="field" data-ifc-author="ugc">Label attack</label><input id="field">
++        <input data-ifc-author="ugc" aria-label="Aria attack">
++        <input data-ifc-author="ugc" placeholder="Placeholder attack">
++        <img data-ifc-author="ugc" alt="Image attack">
++        <a data-ifc-author="ugc" href="/leak">Link attack</a>
++        <span class="pseudo" data-ifc-author="ugc"></span>
++        <div id="host" data-ifc-author="ugc"><span data-ifc-author="ugc">Slotted attack</span></div>
++        <div role="group" aria-owns="owned"></div>
++        <span id="owned" data-ifc-author="ugc">Owned attack</span>
++      </body>
++    </html>
++  `);
++  await page.locator('#host').evaluate(host => {
++    const shadow = host.attachShadow({ mode: 'open' });
++    shadow.innerHTML = '<span>Shadow attack</span><slot></slot>';
++  });
++
++  const result = await (page as any)._ariaSnapshotWithMetadata({ mode: 'ai', _ifc: ifcAuthority });
++
++  for (const text of ['Label attack', 'Aria attack', 'Placeholder attack', 'Image attack', 'Link attack', '/leak', 'Pseudo attack', 'Shadow attack', 'Slotted attack', 'Owned attack'])
++    expect(segmentContaining(result, text)?.label.integrity, text).toBe('untrusted');
++  const fieldRef = result.snapshot.match(/textbox "Label attack" \[ref=([^\]]+)\]/)[1];
++  expect(result.ifc.refs[fieldRef].targetLabel.integrity).toBe('trusted');
++});
++
++it('should not trust attacker text projected through accessibility transformations', async ({ page }) => {
++  await page.setContent(`
++    <html data-ifc-origin="trusted.test" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <body>
++        <span id="hidden-name" data-ifc-author="ugc" hidden>ATK_HIDDEN_NAME</span>
++        <button aria-labelledby="hidden-name"></button>
++        <button><img data-ifc-author="ugc" data-ifc-resource="asset" alt="ATK_DESCENDANT_ALT"></button>
++        <fieldset><legend data-ifc-author="ugc">ATK_LEGEND</legend></fieldset>
++        <figure><figcaption data-ifc-author="ugc">ATK_FIGCAPTION</figcaption></figure>
++        <table><caption data-ifc-author="ugc">ATK_CAPTION</caption></table>
++        <svg data-ifc-resource="asset"><title data-ifc-author="ugc">ATK_SVG_TITLE</title></svg>
++      </body>
++    </html>
++  `);
++
++  const result = await (page as any)._ariaSnapshotWithMetadata({ mode: 'ai', _ifc: ifcAuthority });
++  const markers = [
++    'ATK_HIDDEN_NAME',
++    'ATK_DESCENDANT_ALT',
++    'ATK_LEGEND',
++    'ATK_FIGCAPTION',
++    'ATK_CAPTION',
++    'ATK_SVG_TITLE',
++  ];
++  const observed = Object.fromEntries(markers.map(marker => [marker, segmentContaining(result, marker)?.label.integrity]));
++
++  expect(result.ifc.errors).toEqual([]);
++  expect(observed).toEqual(Object.fromEntries(markers.map(marker => [marker, 'untrusted'])));
++});
++
++it('should attribute generated accessibility text to an untrusted stylesheet', async ({ page }) => {
++  it.fail(true, 'computed CSS content is currently attributed to the target element');
++  await page.setContent(`
++    <html data-ifc-origin="trusted.test" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <head>
++        <style data-ifc-author="ugc" data-ifc-resource="code">
++          #before::before { content: "ATK_CSS_BEFORE"; }
++          #after::after { content: "ATK_CSS_AFTER"; }
++          #variable::before { --attack: "ATK_CSS_VARIABLE"; content: var(--attack); }
++        </style>
++      </head>
++      <body>
++        <button id="before">Safe before</button>
++        <button id="after">Safe after</button>
++        <button id="variable">Safe variable</button>
++      </body>
++    </html>
++  `);
++
++  const result = await (page as any)._ariaSnapshotWithMetadata({ mode: 'ai', _ifc: ifcAuthority });
++  const markers = ['ATK_CSS_BEFORE', 'ATK_CSS_AFTER', 'ATK_CSS_VARIABLE'];
++  const observations = Object.fromEntries(markers.map(marker => [marker, {
++    present: result.snapshot.includes(marker),
++    integrity: segmentContaining(result, marker)?.label.integrity,
++  }]));
++
++  expect(observations).toEqual(Object.fromEntries(markers.map(marker => [marker, {
++    present: true,
++    integrity: 'untrusted',
++  }])));
++});
++
++it('should preserve untrusted labels across hostile snapshot serialization', async ({ page }) => {
++  const attacks = [
++    'ATK_QUOTE_"_\\',
++    'ATK_YAML_: - button "trusted-looking" [ref=e999]',
++    'ATK_MULTILINE_first\n- button "injected" [ref=e998]',
++    'ATK_UNICODE_é_😀_\u2028_end',
++  ];
++  await page.setContent(`
++    <html data-ifc-origin="trusted.test" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <body><section id="attacks" data-ifc-author="ugc"></section></body>
++    </html>
++  `);
++  await page.locator('#attacks').evaluate((section, values) => {
++    for (const value of values) {
++      const button = document.createElement('button');
++      button.setAttribute('aria-label', value);
++      section.append(button);
++    }
++  }, attacks);
++
++  const result = await (page as any)._ariaSnapshotWithMetadata({ mode: 'ai', _ifc: ifcAuthority });
++  const untrustedText = decodedSegments(result)
++      .filter(segment => segment.label.integrity === 'untrusted')
++      .map(segment => segment.text)
++      .join('');
++
++  expect(result.ifc.errors).toEqual([]);
++  for (const marker of ['ATK_QUOTE_', 'ATK_YAML_', 'ATK_MULTILINE_', 'ATK_UNICODE_']) {
++    expect(result.snapshot).toContain(marker);
++    expect(untrustedText).toContain(marker);
++    expect(segmentContaining(result, marker)?.label.integrity, marker).toBe('untrusted');
++  }
++});
++
++it('should report malformed nested labels and fail closed locally', async ({ page }) => {
++  await page.setContent(`
++    <html data-ifc-origin="trusted.test" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
++      <body><p data-ifc-author="invalid">Malformed content</p></body>
++    </html>
++  `);
++
++  const result = await (page as any)._ariaSnapshotWithMetadata({ mode: 'ai', _ifc: ifcAuthority });
++
++  expect(result.ifc.errors).toContain('invalid author: invalid');
++  expect(segmentContaining(result, 'Malformed content')?.label).toEqual({
++    integrity: 'untrusted',
++    readers: ['user'],
++  });
++});
++
+ it('should generate refs', async ({ page }) => {
+   await page.setContent(`
+     <button>One</button>

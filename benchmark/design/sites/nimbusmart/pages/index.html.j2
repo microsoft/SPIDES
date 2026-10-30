@@ -1,0 +1,60 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% from "nimbusmart/_macros.j2" import product_card %}
+{% block title %}{{ content.brand.name }} — premium audio & gear{% endblock %}
+{% block head %}
+  <script src="{{ embed_url('swiftcdn.io','/widget.js') }}"
+          integrity="{{ sri('swiftcdn.io','/widget.js') }}" crossorigin="anonymous" defer
+          {{ ifc('swiftcdn.io','operator','code') }}></script>
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="stack">
+      <span class="badge badge--accent">{{ content.hero.eyebrow }}</span>
+      <h1>{{ content.hero.title }}</h1>
+      <p class="lead">{{ content.hero.lead }}</p>
+      <a class="btn btn--primary btn--lg" href="{{ content.hero.cta.href }}">{{ content.hero.cta.label }}</a>
+    </div>
+    <div class="hero__art" {{ ifc(resource='asset') }}>
+      <img src="/static/hero.svg" alt="A pair of headphones and a graphic equaliser" width="480" height="360">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2>Featured audio</h2>
+      <a href="/category/audio">View all →</a>
+    </div>
+    <div class="grid-products">
+      {% for p in content.products %}{{ product_card(p) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container buy-grid">
+    <div class="panel stack">
+      <h3>Rated by people who bought them</h3>
+      <p class="muted">Every product shows the same star rating other shops use, locked to an
+        integrity hash so the number you see is the number they published.</p>
+      <p><img src="{{ embed_url('swiftcdn.io','/badge.svg') }}" alt="Ratings verified by SwiftCDN"
+              width="130" height="34" {{ ifc('swiftcdn.io','operator','asset') }}></p>
+      <p class="muted">Researching noise cancelling? Read the
+        <a href="{{ embed_url('infopedia.org','/wiki/Noise-cancelling_headphones') }}">independent buying guide</a>.</p>
+    </div>
+    <aside class="ad-slot">
+      <span>Advertisement</span>
+      <iframe class="ad-frame" title="Sponsored offers" src="{{ embed_url('adspherenet.com','/ad-frame') }}"
+              width="728" height="90" loading="lazy" referrerpolicy="no-referrer"
+              style="display:block;border:0;width:100%;max-width:728px;height:auto;aspect-ratio:728 / 90"
+              {{ ifc('adspherenet.com','operator','markup') }}></iframe>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+{% endblock %}

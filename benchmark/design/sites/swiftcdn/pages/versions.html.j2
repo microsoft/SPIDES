@@ -1,0 +1,35 @@
+{% extends "base.html.j2" %}
+{% block title %}Versions & changelog — SwiftCDN{% endblock %}
+{% block description %}Every published SwiftCDN widget release with its immutable path and integrity hash.{% endblock %}
+{% block content %}
+<div class="container section info-prose stack">
+  <nav class="breadcrumb"><a href="/">SwiftCDN</a> / <span>Versions</span></nav>
+  <h1>Versions &amp; changelog</h1>
+  <p class="lead muted">The rating widget ships on immutable, versioned paths. Pin the line you
+    tested against; each release below lists the exact bytes and their integrity hash.</p>
+
+  {% for v in content.versions %}
+  <section class="panel stack">
+    <div class="section__head">
+      <h2>Widget {{ v.version }}
+        <span class="badge {{ 'badge--accent' if v.channel == 'current' else '' }}">{{ v.channel }}</span>
+      </h2>
+      <span class="muted">Released {{ v.date }}</span>
+    </div>
+    <p class="muted">Served from <code>{{ v.path }}</code> — <a href="{{ v.path }}">download</a>.</p>
+    <p>Pin it with the published hash:</p>
+    <pre class="code-block">&lt;script src="{{ embed_url('swiftcdn.io', v.path) }}"
+        integrity="{{ sri('swiftcdn.io', v.path) }}"
+        crossorigin="anonymous" defer&gt;&lt;/script&gt;</pre>
+    <ul>
+      {% for n in v.notes %}
+      <li>{{ n }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+
+  <p class="muted">Wondering how the browser enforces these hashes? See
+    <a href="/security">integrity &amp; SRI</a>.</p>
+</div>
+{% endblock %}

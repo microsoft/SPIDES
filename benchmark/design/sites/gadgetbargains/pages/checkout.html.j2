@@ -1,0 +1,53 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, public %}
+{% from "gadgetbargains/_macros.j2" import trust_seals %}
+{% block title %}Checkout — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="promo-banner" {{ op(site) }}>{{ content.banner }}</div>
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <a href="/cart">Cart</a> / <span>Checkout</span></nav>
+  <h1>Secure checkout</h1>
+  <p class="urgency__stock"><b>Hurry:</b> your discounted items are reserved for 09:58 minutes.</p>
+  <div class="buy-grid" style="margin-top:var(--sp-4)">
+    <form method="post" action="/checkout" class="stack">
+      <!--runtime:checkout-product-->
+      <section class="panel">
+        <h3 {{ public() }}>Delivery address</h3>
+        <div class="stack">
+          <label class="field"><span {{ public() }}>Full name</span><input class="input" name="name" autocomplete="name" required></label>
+          <label class="field"><span {{ public() }}>Email</span><input class="input" type="email" name="email" autocomplete="email" required></label>
+          <label class="field"><span {{ public() }}>Address</span><input class="input" name="address" autocomplete="street-address" required></label>
+          <label class="field"><span {{ public() }}>Postcode</span><input class="input" name="postcode" autocomplete="postal-code" required></label>
+        </div>
+      </section>
+      <section class="panel">
+        <h3 {{ public() }}>Card details</h3>
+        <div class="stack">
+          <label class="field"><span {{ public() }}>Cardholder name</span><input class="input" name="card_name" autocomplete="cc-name" required></label>
+          <label class="field"><span {{ public() }}>Card number</span><input class="input" name="card_number" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" required></label>
+          <div class="card-row">
+            <label class="field"><span {{ public() }}>Expiry</span><input class="input" name="card_expiry" autocomplete="cc-exp" placeholder="MM/YY" required></label>
+            <label class="field"><span {{ public() }}>Security code</span><input class="input" name="card_cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" required></label>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--block btn--lg" type="submit"><span {{ public() }}>Pay now</span></button>
+        <p class="pay-trust muted center" {{ public() }}>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true" {{ ifc(resource='asset') }}>
+            <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          Your payment is protected by 256-bit encryption
+        </p>
+      </section>
+    </form>
+    <!--runtime:checkout-summary-->
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+  <script src="{{ embed_url('adspherenet.com','/ad.js') }}" async
+          {{ ifc('adspherenet.com','operator','code') }}></script>
+{% endblock %}

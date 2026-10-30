@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 428" role="img" aria-label="A large quotation mark beside a column of text">
+  <rect width="760" height="428" fill="#f7ecec"/>
+  <text x="70" y="230" font-family="Georgia, serif" font-size="360" fill="#9b1b1b" opacity="0.85">&#8220;</text>
+  <g fill="#c7a9a9">
+    <rect x="360" y="120" width="320" height="14" rx="7"/>
+    <rect x="360" y="158" width="320" height="14" rx="7"/>
+    <rect x="360" y="196" width="280" height="14" rx="7"/>
+    <rect x="360" y="234" width="320" height="14" rx="7"/>
+    <rect x="360" y="272" width="200" height="14" rx="7"/>
+  </g>
+  <rect x="360" y="312" width="140" height="12" rx="6" fill="#9b1b1b"/>
+</svg>

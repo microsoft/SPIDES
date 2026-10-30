@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Audio gear">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b53f0"/><stop offset="1" stop-color="#8b84ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" rx="20" fill="url(#bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round">
+    <path d="M70 200a90 90 0 0 1 180 0"/>
+  </g>
+  <rect x="52" y="190" width="46" height="74" rx="18" fill="#1c1940"/>
+  <rect x="222" y="190" width="46" height="74" rx="18" fill="#1c1940"/>
+  <g stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".9">
+    <path d="M320 180v0"/><path d="M320 150v60"/><path d="M348 130v100"/>
+    <path d="M376 160v40"/><path d="M404 140v80"/><path d="M432 165v30"/>
+  </g>
+</svg>

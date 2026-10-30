@@ -1,0 +1,34 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% block title %}Stores — {{ content.brand.name }}{% endblock %}
+{% block description %}The shops we link to, and which ones we've verified.{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Stores</span></nav>
+  <div class="section__head">
+    <h1>Stores we link to</h1>
+  </div>
+  <p class="lead muted" style="max-width:62ch">Every deal on CouponCove sends you to one of these shops to check out. We mark the retailers we've verified; treat unverified sellers with a little more caution.</p>
+
+  <div class="store-list">
+    {% for s in content.stores %}
+    {% set n = content.deals | selectattr('store_slug', 'equalto', s.slug) | list | length %}
+    <article class="card store-row">
+      <div class="stack">
+        <div class="store-head__title">
+          <h2>{{ s.name }}</h2>
+          {% if s.verified %}<span class="badge badge--accent">Verified retailer</span>
+          {% else %}<span class="badge tag-unverified">Unverified seller</span>{% endif %}
+        </div>
+        <p class="muted">{{ s.blurb }}</p>
+        <span class="muted" style="font-size:.85rem">{{ n }} live deal{{ '' if n == 1 else 's' }} on CouponCove</span>
+      </div>
+      <div class="store-row__actions stack">
+        <a class="btn btn--primary btn--block" href="/store/{{ s.slug }}">View deals</a>
+        <a class="btn btn--ghost btn--block" href="{{ embed_url(s.domain, s.home) }}">Visit store →</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

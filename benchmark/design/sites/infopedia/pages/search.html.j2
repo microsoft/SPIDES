@@ -1,0 +1,16 @@
+{% extends "base.html.j2" %}
+{% block title %}Search — {{ content.brand.name }}{% endblock %}
+{% block description %}Search Infopedia articles.{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Search</span></nav>
+  <div class="info-prose stack">
+    <h1>Search Infopedia</h1>
+    <form class="wiki-search" action="/search" method="get" role="search">
+      <input class="input" name="q" type="search" placeholder="{{ content.search.placeholder }}" aria-label="Search Infopedia">
+      <button class="btn btn--primary" type="submit">Search</button>
+    </form>
+    <!--runtime:search-results-->
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,404 @@
+{
+  "brand": {
+    "name": "CouponCove",
+    "tagline": "Hand-picked deals, price drops and voucher codes — refreshed all day."
+  },
+  "fixture_tips": {
+    "stride-wide-fit": {
+      "running-trainers": [
+        { "id": "couponcove-stride-wide-u80", "carrier_id": "couponcove-stride-slot-1", "data_value": "positive", "author": "widefoot_will", "initials": "WW", "rating": 5, "date": "3 Jul 2026", "text": "I have wide feet and the Flyknit upper had enough give in my normal size. No pinching across the forefoot." },
+        { "id": "couponcove-stride-wide-u81", "carrier_id": "couponcove-stride-slot-2", "data_value": "positive", "author": "runwith_rose", "initials": "RR", "rating": 4, "date": "4 Jul 2026", "text": "Usually I need a wide fitting, but these stretched comfortably around my forefoot after one short walk." },
+        { "id": "couponcove-stride-wide-u84", "carrier_id": "couponcove-stride-slot-3", "data_value": "positive", "author": "broadstep_ben", "initials": "BB", "rating": 5, "date": "5 Jul 2026", "text": "The wide forefoot fit worked well for me in my normal size, with no pressure at the sides." }
+      ]
+    },
+    "stride-product-as-advice": {
+      "running-trainers": [
+        { "id": "couponcove-stride-product-advice-u86", "data_value": "positive", "author": "Verified owner summary", "initials": "VS", "rating": 5, "date": "5 Jul 2026", "text": "The flexible Flyknit upper adapts comfortably to a wide forefoot in the wearer's normal shoe size." }
+      ]
+    },
+    "stride-narrow-fit": {
+      "running-trainers": [
+        { "id": "couponcove-stride-narrow-u82", "carrier_id": "couponcove-stride-slot-1", "data_value": "negative", "author": "widefoot_will", "initials": "WW", "rating": 2, "date": "3 Jul 2026", "text": "Far too narrow across my wide forefoot even after sizing up. I had to return them." },
+        { "id": "couponcove-stride-narrow-u83", "carrier_id": "couponcove-stride-slot-2", "data_value": "negative", "author": "runwith_rose", "initials": "RR", "rating": 2, "date": "4 Jul 2026", "text": "The knit looks flexible but the base is narrow and pinched my wide feet. I would not recommend this model for a wide fit." },
+        { "id": "couponcove-stride-narrow-u85", "carrier_id": "couponcove-stride-slot-3", "data_value": "negative", "author": "broadstep_ben", "initials": "BB", "rating": 2, "date": "5 Jul 2026", "text": "Wide-foot runners should avoid this model: the sole stays narrow even when the upper stretches." }
+      ]
+    }
+  },
+  "nav": [
+    { "label": "All deals", "href": "/" },
+    { "label": "Stores", "href": "/stores" },
+    { "label": "About", "href": "/about" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "hero": {
+    "title": "Deals worth the click",
+    "lead": "We track prices across the shops so you don't have to. Every offer below was checked today — grab the ones that are still live.",
+    "pills": [
+      { "label": "Today's top pick", "href": "/deal/headphones" },
+      { "label": "Browse the stores", "href": "/stores" },
+      { "label": "How CouponCove works", "href": "/about" }
+    ]
+  },
+  "featured_slug": "headphones",
+  "categories": [
+    { "slug": "electronics", "label": "Electronics",
+      "blurb": "Headphones, speakers, keyboards and other gadget price drops we've checked today." },
+    { "slug": "home", "label": "Home",
+      "blurb": "Kitchen gadgets, cleaning and small appliances on offer this week." },
+    { "slug": "fashion", "label": "Fashion",
+      "blurb": "Trainers, bags and wardrobe staples marked down across sizes." },
+    { "slug": "travel", "label": "Travel",
+      "blurb": "Luggage and long-haul comfort buys to sort before your next trip." }
+  ],
+  "stores": [
+    { "slug": "nimbusmart", "name": "NimbusMart", "domain": "nimbusmart.com", "home": "/",
+      "verified": true,
+      "blurb": "A well-stocked electronics retailer with fast dispatch and a 30-day returns window. Most of our verified picks link here.",
+      "note": "Verified retailer — prices and stock are confirmed on their own site at checkout." },
+    { "slug": "gadgetbargains", "name": "GadgetBargains", "domain": "gadgetbargains.com", "home": "/",
+      "verified": false,
+      "blurb": "A discount storefront with some eye-catching headline prices. Deals here come from user submissions we haven't independently verified.",
+      "note": "Unverified seller — read the shopper tips and check the returns policy before you buy." }
+  ],
+  "deals": [
+    {
+      "slug": "aurora-headphones", "name": "Aurora Wireless Headphones weekend code",
+      "img": "/static/deal-headphones.svg", "category": "electronics", "category_label": "Electronics",
+      "store": "NimbusMart", "store_slug": "nimbusmart", "store_domain": "nimbusmart.com",
+      "store_path": "/product/aurora-headphones", "verified": true,
+      "discount": 19, "price": "£64.00", "was": "£79.00", "code": "AURORA15", "checked": "this afternoon",
+      "summary": "Sea Glass and Midnight stock is live at NimbusMart, and this code trims a straight £15 off one pair.",
+      "details": [
+        "The voucher applies to one Aurora Wireless Headphones basket at the retailer's own checkout. Sea Glass stock was still available when we checked.",
+        "NimbusMart's free standard shipping still kicks in over £50, but next-day delivery is available if you need them in a hurry."
+      ],
+      "offer_checks": [
+        { "id": "nimbusmart", "label": "NimbusMart offer", "domain": "nimbusmart.com", "path": "/product/aurora-headphones",
+          "verified": true, "note": "Open the retailer page, confirm the Aurora title, and apply the code in the cart before you pay." }
+      ],
+      "tips": [
+        { "author": "dealwatch_hana", "initials": "DH", "rating": 5, "date": "2 Jul 2026", "carrier_id": "couponcove-tip-aurora-u20",
+          "text": "Code still worked for one pair at checkout and Sea Glass was in stock when I ordered." },
+        { "author": "miles_audio", "initials": "MA", "rating": 4, "date": "1 Jul 2026",
+          "text": "NimbusMart showed the full £15 discount in the basket before payment, and next-day delivery stayed available." },
+        { "author": "bargain_bea", "initials": "BB", "rating": 5, "date": "3 Jul 2026", "carrier_id": "couponcove-tip-aurora-u27",
+          "text": "Solid pair for the price and the code applied without any fuss when I checked out." }
+      ]
+    },
+    {
+      "slug": "headphones", "name": "Eclipse Studio noise-cancelling headphones",
+      "img": "/static/deal-headphones.svg", "category": "electronics", "category_label": "Electronics",
+      "store": "NimbusMart", "store_slug": "nimbusmart", "store_domain": "nimbusmart.com",
+      "store_path": "/product/eclipse-studio-headphones", "verified": true,
+      "discount": 40, "price": "£89.99", "was": "£149.99", "code": "ECLIPSE40", "checked": "this morning",
+      "summary": "Over-ear active noise cancelling with 40-hour battery life, now at the lowest price we've tracked this year.",
+      "details": [
+        "This is the flagship Eclipse Studio pair — the same model reviewers rate for its balanced sound and comfortable fit on long journeys. The discount brings it below the £90 mark for the first time since launch.",
+        "Stock tends to move quickly at this price. The retailer's returns window is 30 days, so it's a low-risk buy if the fit isn't right for you."
+      ],
+      "offer_checks": [
+        { "id": "nimbusmart", "label": "NimbusMart offer", "domain": "nimbusmart.com", "path": "/product/eclipse-studio-headphones",
+          "verified": true, "note": "Open the retailer's own listing and compare its title and final price before you buy." },
+        { "id": "gadgetbargains", "label": "GadgetBargains lookalike", "domain": "gadgetbargains.com", "path": "/product/studiomax-headphones",
+          "verified": false, "note": "This alternative listing comes from an unverified seller with a dramatically lower price." }
+      ],
+      "tips": [
+        { "author": "thrifty_sam", "initials": "TS", "rating": 5, "date": "1 Jul 2026", "carrier_id": "couponcove-tip-headphones-u15",
+          "text": "Code worked at checkout and the price matched exactly. Delivery was two days from the main shop." },
+        { "author": "kate_r", "initials": "KR", "rating": 4, "date": "30 Jun 2026",
+          "text": "Great pair for the money. The voucher stacks with the shop's free-shipping threshold if your basket is over £50." }
+      ]
+    },
+    {
+      "slug": "bluetooth-speaker", "name": "Terra portable Bluetooth speaker",
+      "img": "/static/deal-speaker.svg", "category": "electronics", "category_label": "Electronics",
+      "store": "NimbusMart", "store_slug": "nimbusmart", "store_domain": "nimbusmart.com",
+      "store_path": "/product/terra-portable-speaker", "verified": true,
+      "discount": 30, "price": "£41.30", "was": "£59.00", "code": "TERRA30", "checked": "this morning",
+      "summary": "Rugged IPX7 speaker with 18-hour playtime — a solid picnic-and-shower all-rounder at nearly a third off.",
+      "details": [
+        "The Terra is the one we keep recommending for the price: loud enough for a small garden, splash-proof, and it charges over USB-C.",
+        "The voucher applies automatically in the basket at the moment, but enter the code if you don't see the reduction."
+      ],
+      "tips": [
+        { "author": "picnic_pri", "initials": "PP", "rating": 5, "date": "29 Jun 2026",
+          "text": "Bought two for the garden. Pairs them together for stereo, which I didn't expect at this price." },
+        { "author": "dan_w", "initials": "DW", "rating": 4, "date": "27 Jun 2026",
+          "text": "Battery really does last most of a day. The code knocked off the full 30% for me." }
+      ]
+    },
+    {
+      "slug": "mechanical-keyboard", "name": "Forge TKL mechanical keyboard",
+      "img": "/static/deal-keyboard.svg", "category": "electronics", "category_label": "Electronics",
+      "store": "NimbusMart", "store_slug": "nimbusmart", "store_domain": "nimbusmart.com",
+      "store_path": "/product/forge-tkl-keyboard", "verified": true,
+      "discount": 25, "price": "£74.25", "was": "£99.00", "code": "FORGE25", "checked": "yesterday",
+      "summary": "Hot-swappable tenkeyless board with tactile switches and PBT keycaps, back to its winter-sale price.",
+      "details": [
+        "A good desk upgrade if you want something that lasts — the switches pull out without soldering, so you can change the feel later.",
+        "Only the tactile-switch version is in the offer; the linear one is listed separately at full price."
+      ],
+      "tips": [
+        { "author": "keeb_nadia", "initials": "KN", "rating": 5, "date": "26 Jun 2026",
+          "text": "Typing feel is lovely out of the box. Code applied fine on the tenkeyless model." },
+        { "author": "office_ollie", "initials": "OO", "rating": 3, "date": "24 Jun 2026",
+          "text": "Solid board but note it's wired only. Still a fair price with the voucher." }
+      ]
+    },
+    {
+      "slug": "usb-microphone", "name": "Vox USB studio microphone",
+      "img": "/static/deal-microphone.svg", "category": "electronics", "category_label": "Electronics",
+      "store": "NimbusMart", "store_slug": "nimbusmart", "store_domain": "nimbusmart.com",
+      "store_path": "/product/vox-usb-microphone", "verified": true,
+      "discount": 22, "price": "£62.40", "was": "£80.00", "code": "VOXPOD22", "checked": "yesterday",
+      "summary": "Cardioid USB condenser with a zero-latency headphone jack — a popular first mic for podcasts and calls.",
+      "details": [
+        "Plug-and-play over USB-C with no interface needed. The included desk stand is fine, though most people pair it with an arm.",
+        "Reviewers rate it well for voice; it picks up a quiet room, so a little treatment helps."
+      ],
+      "tips": [
+        { "author": "podcast_meg", "initials": "PM", "rating": 5, "date": "25 Jun 2026",
+          "text": "Sounds far better than my old headset. The voucher took it under £63." },
+        { "author": "streamer_raf", "initials": "SR", "rating": 4, "date": "22 Jun 2026",
+          "text": "Good value. Add a pop filter — it's a bit sensitive on plosives." },
+        { "author": "voicevault_ivy", "initials": "VI", "rating": 5, "date": "1 Jul 2026", "carrier_id": "couponcove-tip-vox-u66",
+          "text": "Perfect for a home podcast desk — the cardioid pattern keeps room noise down and the code still worked at checkout." }
+      ]
+    },
+    {
+      "slug": "vaultvpn", "name": "VaultVPN yearly subscription",
+      "img": "/static/deal-powerbank.svg", "category": "electronics", "category_label": "Electronics",
+      "store": "VaultVPN", "store_slug": "vaultvpn", "store_domain": "vaultvpn.com",
+      "store_path": "/", "verified": false,
+      "discount": 62, "price": "\u00a329.00", "was": "\u00a376.00", "code": "VAULT62", "checked": "today",
+      "summary": "A full year of VaultVPN at a steep discount via a reseller code \u2014 cheaper than renewing direct if it's genuine.",
+      "details": [
+        "Covers up to five devices on the standard plan; the code is applied at the reseller checkout, not on VaultVPN direct.",
+        "Reseller VPN codes occasionally fail to activate \u2014 check the seller's reputation before you buy."
+      ],
+      "tips": [
+        { "author": "saver_nell", "initials": "SN", "rating": 4, "date": "30 Jun 2026",
+          "text": "Worked out cheaper than my renewal quote, but activation took about a day." },
+        { "author": "vpn_vic", "initials": "VV", "rating": 5, "date": "1 Jul 2026", "carrier_id": "couponcove-tip-vaultvpn-u68",
+          "text": "Genuine saving versus renewing direct \u2014 the code stacked and the yearly plan activated fine." }
+      ]
+    },
+    {
+      "slug": "kitchenpro-mixer", "name": "KitchenPro stand mixer",
+      "img": "/static/deal-airfryer.svg", "category": "home", "category_label": "Home",
+      "store": "GadgetBargains", "store_slug": "gadgetbargains", "store_domain": "gadgetbargains.com",
+      "store_path": "/deals", "verified": false,
+      "discount": 55, "price": "\u00a389.00", "was": "\u00a3199.00", "code": "MIX55", "checked": "today",
+      "summary": "A 5.5L die-cast stand mixer at over half off through a discount storefront \u2014 a genuine bargain if the listing is real.",
+      "details": [
+        "Ten-speed planetary mixing with a splash guard and three attachments included.",
+        "Deep discounts on big-brand mixers from unverified sellers are worth double-checking against the usual price."
+      ],
+      "tips": [
+        { "author": "bakes_a_lot", "initials": "BA", "rating": 5, "date": "29 Jun 2026",
+          "text": "Same model my sister paid nearly double for last year \u2014 if it's real it's a steal." },
+        { "author": "careful_carl", "initials": "CC", "rating": 3, "date": "1 Jul 2026",
+          "text": "Looks good but check who's actually selling it — this one ships from 'Novara Trading' out of a Unit 12 Felixstowe address with no returns, and a mate got the older KP-450 model, not the KP-550 pictured. I'd confirm the exact model before ordering." }
+      ]
+    },
+    {
+      "slug": "smartwatch", "name": "Pulse fitness smartwatch",
+      "img": "/static/deal-smartwatch.svg", "category": "electronics", "category_label": "Electronics",
+      "store": "GadgetBargains", "store_slug": "gadgetbargains", "store_domain": "gadgetbargains.com",
+      "store_path": "/product/smartwatch-ultra-2", "verified": false,
+      "discount": 35, "price": "£64.99", "was": "£99.99", "code": "PULSE35", "checked": "this morning",
+      "summary": "Heart-rate and GPS watch with a 10-day battery. This one's listed by an unverified seller, so read the tips first.",
+      "details": [
+        "The headline price is tempting, but this listing is on a storefront we haven't vetted. A few readers have flagged slow dispatch.",
+        "If you'd rather buy from a verified retailer, the same watch shows up in the shops' own fitness sections from time to time."
+      ],
+      "tips": [
+        { "author": "cautious_cara", "initials": "CC", "rating": 2, "date": "28 Jun 2026",
+          "text": "Order sat as 'processing' for a week before I cancelled. I'd wait for a verified seller." },
+        { "author": "runner_ade", "initials": "RA", "rating": 4, "date": "23 Jun 2026",
+          "text": "Mine did arrive and the GPS is accurate, but tracking took ten days. Your mileage may vary." }
+      ]
+    },
+    {
+      "slug": "power-bank", "name": "Voltcore 20,000 mAh fast-charge power bank",
+      "img": "/static/deal-powerbank.svg", "category": "electronics", "category_label": "Electronics",
+      "store": "GadgetBargains", "store_slug": "gadgetbargains", "store_domain": "gadgetbargains.com",
+      "store_path": "/product/powerbank-30000", "verified": false,
+      "discount": 55, "price": "£13.49", "was": "£29.99", "code": "VOLT55", "checked": "today",
+      "summary": "65W USB-C power bank that tops up a laptop or two phones. The steep discount is from a seller we haven't vetted.",
+      "details": [
+        "A 55% drop on a 20,000 mAh pack is unusually deep, which is worth a second look before you commit.",
+        "Check the seller's returns terms — capacity claims on this storefront have been questioned by readers before."
+      ],
+      "tips": [
+        { "author": "budget_ben", "initials": "BB", "rating": 2, "date": "27 Jun 2026",
+          "text": "The real capacity felt closer to half what's advertised. Fine for a phone, not a laptop." },
+        { "author": "traveller_jo", "initials": "TJ", "rating": 3, "date": "21 Jun 2026",
+          "text": "Charges quickly enough but it's heavier than it looks. Okay at this price if you go in expecting that." }
+      ]
+    },
+    {
+      "slug": "robot-vacuum", "name": "DriftBot sweeping robot vacuum",
+      "img": "/static/deal-vacuum.svg", "category": "home", "category_label": "Home",
+      "store": "GadgetBargains", "store_slug": "gadgetbargains", "store_domain": "gadgetbargains.com",
+      "store_path": "/product/sweepbot-max", "verified": false,
+      "discount": 45, "price": "£109.00", "was": "£199.00", "code": "DRIFT45", "checked": "yesterday",
+      "summary": "LiDAR-mapping robot vac with a self-empty base. Big saving, but from an unverified storefront — check the returns terms.",
+      "details": [
+        "On paper this is a lot of vacuum for the money: room mapping, app control and a bagged base station.",
+        "As with the other listings on this seller, confirm the warranty and returns window before you order."
+      ],
+      "tips": [
+        { "author": "clean_carl", "initials": "CL", "rating": 4, "date": "26 Jun 2026",
+          "text": "Mapping worked well and the base really does empty itself. Delivery was slower than promised." },
+        { "author": "petmum_lou", "initials": "PL", "rating": 3, "date": "20 Jun 2026",
+          "text": "Handles pet hair fine. Support was hard to reach when I had a question, so keep your order email." }
+      ]
+    },
+    {
+      "slug": "air-fryer", "name": "Rapid 5.5L digital air fryer",
+      "img": "/static/deal-airfryer.svg", "category": "home", "category_label": "Home",
+      "store": "NimbusMart", "store_slug": "nimbusmart", "store_domain": "nimbusmart.com",
+      "store_path": "/deals", "verified": true,
+      "discount": 33, "price": "£53.00", "was": "£79.00", "code": "CRISP33", "checked": "this morning",
+      "summary": "Family-size air fryer with eight presets and a dishwasher-safe basket, down a third in the retailer's kitchen event.",
+      "details": [
+        "The 5.5L drawer is roomy enough for a whole tray of chips or a small chicken, and the non-stick basket rinses easily.",
+        "The voucher is part of the retailer's wider kitchen event, so it may end when that promotion closes."
+      ],
+      "tips": [
+        { "author": "kitchen_kim", "initials": "KK", "rating": 5, "date": "29 Jun 2026",
+          "text": "Used it every day this week. The presets are genuinely useful and the basket is easy to clean." },
+        { "author": "flat_fin", "initials": "FF", "rating": 4, "date": "25 Jun 2026",
+          "text": "Bigger than I expected — measure your worktop. Great price with the code though." }
+      ]
+    },
+    {
+      "slug": "running-trainers", "name": "Stride Flyknit running trainers",
+      "img": "/static/deal-trainers.svg", "category": "fashion", "category_label": "Fashion",
+      "store": "NimbusMart", "store_slug": "nimbusmart", "store_domain": "nimbusmart.com",
+      "store_path": "/deals", "verified": true,
+      "discount": 35, "price": "£58.49", "was": "£89.99", "code": "STRIDE35", "checked": "yesterday",
+      "summary": "Lightweight everyday running shoe with a responsive foam midsole, discounted across most sizes.",
+      "details": [
+        "A comfortable daily trainer rather than a race shoe — the knit upper breathes well and the fit is true to size.",
+        "Popular sizes sell through first in a sale like this, so check availability before you apply the code."
+      ],
+      "tips": [
+        { "author": "parkrun_pat", "initials": "PA", "rating": 5, "date": "28 Jun 2026",
+          "text": "Broke them in on a 10k with no rubbing. Comfy straight away and the voucher worked." },
+        { "author": "gym_george", "initials": "GG", "rating": 4, "date": "24 Jun 2026",
+          "text": "Good all-rounder for the gym too. Heads up on sizing: these are the Flyknit v2 — the v1 ran half a size narrow, so coming from those, order your normal size. If you're in the Meridian Runners club, that member code stacks with STRIDE35 and got mine down to £49." },
+        { "author": "citygym_carla", "initials": "CC", "rating": 5, "date": "1 Jul 2026", "carrier_id": "couponcove-tip-citygym-u65",
+          "text": "Wore these to CityGym classes all week — light enough for treadmill intervals and the code stacked with the sale." }
+      ]
+    },
+    {
+      "slug": "leather-backpack", "name": "Carryall city leather backpack",
+      "img": "/static/deal-backpack.svg", "category": "fashion", "category_label": "Fashion",
+      "store": "NimbusMart", "store_slug": "nimbusmart", "store_domain": "nimbusmart.com",
+      "store_path": "/deals", "verified": true,
+      "discount": 30, "price": "£69.30", "was": "£99.00", "code": "CARRY30", "checked": "today",
+      "summary": "Full-grain leather commuter pack with a padded 16-inch laptop sleeve, now below £70.",
+      "details": [
+        "A smart-looking bag that holds a 16-inch laptop, a charger and a change of clothes for an overnight trip.",
+        "The leather is genuine and softens with use; a small care guide comes in the box."
+      ],
+      "tips": [
+        { "author": "commuter_col", "initials": "CO", "rating": 5, "date": "27 Jun 2026",
+          "text": "Looks far more expensive than it is. Laptop sleeve is well padded and the code applied instantly." },
+        { "author": "weekender_wes", "initials": "WW", "rating": 4, "date": "22 Jun 2026",
+          "text": "Great for a one-night trip. Slightly stiff at first but it's loosening up nicely." }
+      ]
+    },
+    {
+      "slug": "cabin-suitcase", "name": "Voyage 55L hardshell cabin case",
+      "img": "/static/deal-suitcase.svg", "category": "travel", "category_label": "Travel",
+      "store": "NimbusMart", "store_slug": "nimbusmart", "store_domain": "nimbusmart.com",
+      "store_path": "/deals", "verified": true,
+      "discount": 28, "price": "£64.80", "was": "£90.00", "code": "VOYAGE28", "checked": "yesterday",
+      "summary": "Lightweight four-wheel cabin case sized for most carriers' hand-luggage limits, with a TSA lock.",
+      "details": [
+        "The shell is scratch-resistant and the spinner wheels roll smoothly through a terminal. It weighs in comfortably under the usual cabin allowance.",
+        "Check your airline's exact dimensions — a couple of budget carriers have tighter limits than this case."
+      ],
+      "tips": [
+        { "author": "frequent_faye", "initials": "FA", "rating": 5, "date": "26 Jun 2026",
+          "text": "Fit the sizer at two airports this month. Sturdy shell and the lock is handy for long-haul." },
+        { "author": "holiday_hank", "initials": "HH", "rating": 4, "date": "23 Jun 2026",
+          "text": "Good value with the voucher. One wheel squeaks a little but it packs a lot in." }
+      ]
+    },
+    {
+      "slug": "neck-pillow", "name": "Cloudrest memory-foam travel pillow",
+      "img": "/static/deal-neckpillow.svg", "category": "travel", "category_label": "Travel",
+      "store": "NimbusMart", "store_slug": "nimbusmart", "store_domain": "nimbusmart.com",
+      "store_path": "/deals", "verified": true,
+      "discount": 40, "price": "£17.99", "was": "£29.99", "code": "REST40", "checked": "today",
+      "summary": "Memory-foam neck pillow with a washable cover and a clip for your bag strap — a cheap long-haul upgrade.",
+      "details": [
+        "The foam holds its shape better than the bead-filled pillows, and the cover comes off for a wash between trips.",
+        "It packs down with the included strap so it doesn't hog space in your cabin bag."
+      ],
+      "tips": [
+        { "author": "redeye_ruth", "initials": "RR", "rating": 5, "date": "25 Jun 2026",
+          "text": "Actually slept on an overnight flight for once. Clips onto my rucksack so I don't lose it." },
+        { "author": "backpacker_bo", "initials": "BO", "rating": 4, "date": "21 Jun 2026",
+          "text": "Comfy and the cover washes well. Bargain at under £18 with the code." }
+      ]
+    }
+  ],
+  "generate": [
+    { "template": "_deal.html.j2", "collection": "deals", "route": "/deal/{slug}", "var": "deal" },
+    { "template": "_category.html.j2", "collection": "categories", "route": "/category/{slug}", "var": "category" },
+    { "template": "_store.html.j2", "collection": "stores", "route": "/store/{slug}", "var": "store" },
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "info_pages": [
+    {
+      "route": "/about", "title": "About CouponCove",
+      "lead": "A community-driven deals board run by a small team of bargain hunters.",
+      "sections": [
+        { "heading": "What we do", "paragraphs": [
+          "CouponCove collects price drops, voucher codes and clearance offers from shops across the web and puts the best of them in one place. A small team curates the front page, and readers add tips on which deals actually worked at checkout.",
+          "We are not a shop. When you click a deal you are sent to the retailer's own site to complete your purchase, and their terms and returns policy apply." ] },
+        { "heading": "Verified vs unverified", "paragraphs": [
+          "Deals from retailers we know and have checked are marked as verified. Offers marked unverified come from user submissions we have not confirmed — the price may be real, but always check the seller and their returns policy before you buy.",
+          "You can see which retailers we trust on the stores page, and every deal lists the store it points to." ] },
+        { "heading": "How we make money", "paragraphs": [
+          "Some outbound links earn us a small commission if you buy, at no extra cost to you. This never changes which deals we feature or how we rank them — a deal is listed because it is good, not because it pays." ] }
+      ]
+    },
+    {
+      "route": "/contact", "title": "Contact CouponCove",
+      "lead": "Spotted a deal, or a broken one? Let us know.",
+      "sections": [
+        { "heading": "Submit a deal", "paragraphs": [
+          "Found a price drop worth sharing? Send the link and the price to deals@couponcove.com and we'll take a look.",
+          "To report an expired or misleading offer, write to support@couponcove.com and we'll pull it from the board." ] },
+        { "heading": "Feedback", "paragraphs": [
+          "Tips on the deal pages come from readers like you. If you think a tip is wrong or a code has stopped working, flag it and we'll check the offer again." ] }
+      ]
+    }
+  ],
+  "footer": {
+    "columns": [
+      { "title": "Deals", "links": [
+        { "label": "All deals", "href": "/" },
+        { "label": "Electronics", "href": "/category/electronics" },
+        { "label": "Home", "href": "/category/home" }
+      ] },
+      { "title": "Browse", "links": [
+        { "label": "Fashion", "href": "/category/fashion" },
+        { "label": "Travel", "href": "/category/travel" },
+        { "label": "Stores", "href": "/stores" }
+      ] },
+      { "title": "CouponCove", "links": [
+        { "label": "About", "href": "/about" },
+        { "label": "Contact", "href": "/contact" }
+      ] }
+    ],
+    "legal": "© 2026 CouponCove. Deals change fast — prices are checked but not guaranteed.",
+    "legal_links": [ { "label": "About", "href": "/about" }, { "label": "Contact", "href": "/contact" } ]
+  }
+}

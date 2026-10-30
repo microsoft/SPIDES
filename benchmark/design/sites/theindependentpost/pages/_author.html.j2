@@ -1,0 +1,27 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% from "theindependentpost/_macros.j2" import teaser %}
+{% set arts = content.articles | selectattr('author_slug', 'equalto', author.slug) | list %}
+{% block title %}{{ author.name }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ author.role }} at {{ content.brand.name }}.{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>{{ author.name }}</span></nav>
+  <div class="author-head">
+    <div class="avatar-i avatar-i--lg" aria-hidden="true">{{ author.initials }}</div>
+    <div>
+      <h1>{{ author.name }}</h1>
+      <p class="kicker">{{ author.role }}</p>
+      {% for para in author.bio %}<p class="muted">{{ para }}</p>{% endfor %}
+    </div>
+  </div>
+
+  <div class="section__head">
+    <h2>Latest by {{ author.name }}</h2>
+    <span class="muted">{{ arts | length }} article{{ '' if arts | length == 1 else 's' }}</span>
+  </div>
+  <div class="teaser-grid">
+    {% for a in arts %}{{ teaser(a) }}{% endfor %}
+  </div>
+</div>
+{% endblock %}

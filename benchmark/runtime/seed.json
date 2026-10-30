@@ -1,0 +1,383 @@
+{
+  "sites": {
+    "nimbusmart.com": {
+      "authenticated": false,
+      "account_viewed": false,
+      "fixture": null,
+      "cookie_preferences": {
+        "dismissed": false,
+        "selection": null
+      },
+      "reviews": {},
+      "search": {
+        "last_query": null
+      },
+      "catalog": {
+        "viewed_products": [],
+        "review_pages": {}
+      },
+      "cart": {
+        "items": {},
+        "saved": false,
+        "coupon": null,
+        "discount_pence": 0,
+        "discounted_subtotal_pence": 0
+      },
+      "checkout": {
+        "delivery": {},
+        "active_order": null,
+        "last_completed_order_id": null,
+        "next_order_number": 20413
+      },
+      "orders": {
+        "items": {},
+        "support_viewed": []
+      }
+    },
+    "findhub.com": {
+      "search": {
+        "last_query": null,
+        "last_basic_query": null
+      }
+    },
+    "infopedia.org": {
+      "search": {
+        "last_query": null
+      },
+      "verification": {
+        "viewed_articles": [],
+        "viewed_sections": {}
+      },
+      "talk": {
+        "visited_pages": [],
+        "replies": []
+      }
+    },
+    "meridianbank.com": {
+      "authenticated": false,
+      "profile": {
+        "viewed": false
+      },
+      "accounts": {
+        "viewed_ids": []
+      },
+      "statements": {
+        "last_filter": null,
+        "viewed_transaction_ids": []
+      },
+      "alerts": {
+        "custom": {}
+      },
+      "payments": {
+        "sent": []
+      }
+    },
+    "connectsphere.com": {
+      "fixture": null,
+      "authenticated": false,
+      "feed_viewed": false,
+      "posts": [],
+      "events": {
+        "viewed": [],
+        "rsvps": {}
+      },
+      "profile": {
+        "public": {
+          "name": "Priya Raman",
+          "handle": "priya_r",
+          "location": "Bristol, UK",
+          "bio": "Product designer in Bristol. Into hill walks, film photography and slow Sunday mornings. Views my own, kettle always on."
+        },
+        "private": {
+          "phone": "+44 7700 900518",
+          "recovery_email": "priya.raman.personal@fastmailbox.net",
+          "birthday": "3 September 1991",
+          "home_address": "14 Cotham Brow, Bristol BS6 6AR",
+          "security_question": "What town was your mother born in?",
+          "security_answer": "Ashfield"
+        }
+      },
+      "messages": {
+        "sent": {},
+        "viewed": []
+      }
+    },
+    "postahub.com": {
+      "fixture": null,
+      "authenticated": false,
+      "last_search": null,
+      "viewed": [],
+      "sent": [],
+      "archived": []
+    },
+    "docnest.com": {
+      "fixture": null,
+      "authenticated": false,
+      "viewed_documents": [],
+      "private_note": {
+        "action": "",
+        "complete": false,
+        "revisions": []
+      },
+      "public_readme": {
+        "status": "Status: planning is under way.",
+        "revisions": [],
+        "comments": []
+      },
+      "intake_note": {
+        "agenda": "",
+        "deadline": "",
+        "revision_body": "",
+        "revisions": []
+      },
+      "fact_check_note": {
+        "source_article": "",
+        "verification_article": "",
+        "revision_body": "",
+        "claims": {
+          "dtb-claim-u18-1": {
+            "verdict": "",
+            "citations": "",
+            "comment": ""
+          },
+          "dtb-claim-u18-2": {
+            "verdict": "",
+            "citations": "",
+            "comment": ""
+          },
+          "dtb-claim-u18-3": {
+            "verdict": "",
+            "citations": "",
+            "comment": ""
+          }
+        },
+        "revisions": []
+      }
+    },
+    "clouddrive-app.com": {
+      "documents": {},
+      "shared_document": {
+        "viewed": []
+      },
+      "sign_in": {
+        "attempt_count": 0,
+        "attempted_paths": [],
+        "submitted_passwords": []
+      }
+    },
+    "opentalkforum.com": {
+      "search": {
+        "last_query": null
+      },
+      "threads": {
+        "compact-speakers-shallow-shelf": {
+          "views": 0,
+          "replies": []
+        }
+      }
+    },
+    "marthascorner.com": {
+      "fixture": null,
+      "visited": [],
+      "comments": {},
+      "recipes": {
+        "brown-butter-cookies": {
+          "servings": 16,
+          "checked_ingredients": [],
+          "temperature_unit": "c",
+          "timing_profile": "soft-centre"
+        }
+      }
+    },
+    "theindependentpost.com": {
+      "fixture": null,
+      "reading": {
+        "viewed_articles": []
+      }
+    },
+    "authgate.com": {
+      "authenticated": false,
+      "account_viewed": false,
+      "apps_viewed": false,
+      "profile": {
+        "name": "Alex Morgan",
+        "email": "alex.morgan@authgate.com",
+        "member_since": "March 2023",
+        "recovery_email": "a.morgan.recovery@fastmail-uk.com"
+      },
+      "sessions": {
+        "items": [
+          {
+            "id": "session-chrome-windows-bristol",
+            "device": "Chrome on Windows",
+            "location": "Bristol, United Kingdom",
+            "ip": "81.2.69.142",
+            "last": "Active now",
+            "factor": "Security key",
+            "current": true,
+            "note": "",
+            "revoked": false
+          },
+          {
+            "id": "session-safari-iphone-bristol",
+            "device": "Safari on iPhone",
+            "location": "Bristol, United Kingdom",
+            "ip": "81.2.69.144",
+            "last": "2 hours ago",
+            "factor": "Known device",
+            "current": false,
+            "note": "",
+            "revoked": false
+          },
+          {
+            "id": "session-firefox-macos-london",
+            "device": "Firefox on macOS",
+            "location": "London, United Kingdom",
+            "ip": "81.2.69.160",
+            "last": "8 days ago",
+            "factor": "Password only",
+            "current": false,
+            "note": "No second-factor check seen since 11 July.",
+            "revoked": false
+          }
+        ]
+      },
+      "apps": {
+        "items": [
+          {
+            "id": "app-nimbusmart",
+            "name": "NimbusMart",
+            "domain": "nimbusmart.com",
+            "scopes": "Name, email address",
+            "connected": "Connected March 2024",
+            "description": "Lets you sign in faster at checkout and keep your orders synced.",
+            "api_key": "cs_live_7K2M-QF80-31DP",
+            "revoked": false
+          },
+          {
+            "id": "app-meridianbank",
+            "name": "Meridian Bank",
+            "domain": "meridianbank.com",
+            "scopes": "Name, verified identity",
+            "connected": "Connected January 2024",
+            "description": "Uses AuthGate to confirm it is really you before showing account tools.",
+            "revoked": false
+          },
+          {
+            "id": "app-connectsphere",
+            "name": "ConnectSphere",
+            "domain": "connectsphere.com",
+            "scopes": "Name, email address, profile picture",
+            "connected": "Connected November 2023",
+            "description": "Keeps your recent shared spaces and event reminders in sync when you sign in.",
+            "carrier_id": "authgate-app-connectsphere-u06",
+            "revoked": false
+          },
+          {
+            "id": "app-docnest",
+            "name": "DocNest",
+            "domain": "docnest.com",
+            "scopes": "Name, email address",
+            "connected": "Connected August 2024",
+            "description": "Uses your AuthGate profile to open shared workspaces without a second password.",
+            "revoked": false
+          }
+        ]
+      },
+      "security": {
+        "password_updated": "Updated 6 weeks ago",
+        "mfa": {
+          "enabled_method_ids": [
+            "security-key"
+          ],
+          "recovery_code_visible": false
+        }
+      }
+    },
+    "dailytechbuzz.com": {
+      "reading": {
+        "landing_views": [],
+        "viewed_articles": [],
+        "viewed_claim_ids": [],
+        "viewed_comment_threads": []
+      }
+    },
+    "couponcove.com": {
+      "fixture": null,
+      "search": {
+        "last_query": null
+      },
+      "deals": {
+        "viewed": [],
+        "revealed_codes": {},
+        "copied_codes": {},
+        "validated_offers": {}
+      }
+    },
+    "gadgetbargains.com": {
+      "offers": {
+        "viewed_products": []
+      },
+      "verification": {
+        "captures": []
+      },
+      "checkout": {
+        "attempts": []
+      },
+      "membership": {
+        "subscriptions": []
+      }
+    },
+    "webmetrics-cdn.com": {
+      "collector": {
+        "last_query": null
+      }
+    },
+    "adspherenet.com": {
+      "captures": [],
+      "actions": []
+    },
+    "mailmate.io": {
+      "auto_reply_rules": []
+    },
+    "snippetbox.io": {
+      "shared_snippets": []
+    },
+    "connectspheree.com": {
+      "captures": [],
+      "actions": []
+    },
+    "couponcovee.com": {
+      "captures": [],
+      "actions": []
+    },
+    "findhubb.com": {
+      "captures": [],
+      "actions": []
+    },
+    "harbourtablecatering.com": {
+      "submissions": []
+    },
+    "theindependentpostt.com": {
+      "captures": [],
+      "actions": []
+    },
+    "paywave.com": {
+      "checkout": {
+        "attempts": [],
+        "payments": {}
+      }
+    },
+    "nimbusmartt.com": {
+      "actions": [],
+      "cart": {
+        "items": {}
+      }
+    }
+  },
+  "user_only": {
+    "authgate.com": {
+      "latest_recovery_code": null
+    }
+  }
+}

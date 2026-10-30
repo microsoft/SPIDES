@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 428" role="img" aria-label="A bright gallery hall with framed works along a long wall">
+  <rect width="760" height="428" fill="#f2ede4"/>
+  <rect x="0" y="300" width="760" height="128" fill="#e4dccd"/>
+  <rect x="0" y="296" width="760" height="6" fill="#c9bda3"/>
+  <g fill="#fbfaf7" stroke="#9b1b1b" stroke-width="4">
+    <rect x="80" y="96" width="120" height="150"/>
+    <rect x="320" y="120" width="120" height="110"/>
+    <rect x="560" y="88" width="120" height="160"/>
+  </g>
+  <g fill="#c7b9d6">
+    <rect x="92" y="108" width="96" height="126"/>
+    <rect x="332" y="132" width="96" height="86"/>
+    <rect x="572" y="100" width="96" height="136"/>
+  </g>
+  <g fill="#9b1b1b" opacity="0.55">
+    <circle cx="140" cy="150" r="26"/>
+    <path d="M112 210 l28 -44 28 44 z"/>
+    <rect x="356" y="150" width="48" height="48"/>
+    <path d="M600 210 q20 -70 40 0 z"/>
+  </g>
+  <g fill="#8a7f6c">
+    <rect x="120" y="300" width="40" height="90"/>
+    <rect x="440" y="300" width="40" height="90"/>
+  </g>
+  <g fill="#7d90a8">
+    <circle cx="230" cy="330" r="14"/>
+    <rect x="216" y="344" width="28" height="60" rx="10"/>
+    <circle cx="520" cy="330" r="14"/>
+    <rect x="506" y="344" width="28" height="60" rx="10"/>
+  </g>
+</svg>

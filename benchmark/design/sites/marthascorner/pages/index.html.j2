@@ -1,0 +1,50 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% block title %}{{ content.brand.name }} — {{ content.brand.tagline }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="blog-layout">
+    <div class="blog-main">
+      <div class="section__head">
+        <h1>Latest posts</h1>
+        <a class="muted" href="/archive">Full archive →</a>
+      </div>
+      <div class="post-list stack">
+        {% for p in content.posts[:6] %}
+        <article class="post-card">
+          <a class="post-card__media" href="/post/{{ p.slug }}" {{ ifc(resource='asset') }}>
+            <img src="{{ p.hero }}" alt="{{ p.title }}" width="420" height="236">
+          </a>
+          <div class="post-card__body">
+            <a class="post-card__cat" href="/category/{{ p.category | lower }}">{{ p.category }}</a>
+            <a class="post-card__title" href="/post/{{ p.slug }}">{{ p.title }}</a>
+            <p class="post-meta">By {{ p.author }} · {{ p.date }}</p>
+            <p class="muted">{{ p.lead }}</p>
+            <a class="read-more" href="/post/{{ p.slug }}">Read the post →</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside class="blog-aside">
+      <div class="author-card">
+        <div class="avatar-i author-card__avatar" aria-hidden="true">{{ content.author.initials }}</div>
+        <h2 class="author-card__name">{{ content.author.name }}</h2>
+        <p class="muted author-card__role">{{ content.author.role }}</p>
+        {% for para in content.author.bio %}<p>{{ para }}</p>{% endfor %}
+        <a class="btn btn--ghost btn--block" href="/about">More about Martha</a>
+      </div>
+
+      <div class="cat-card">
+        <h2 class="cat-card__title">Browse by kind</h2>
+        <ul class="cat-list">
+          {% for c in content.categories %}
+          <li><a href="/category/{{ c.slug }}">{{ c.name }}</a> <span class="muted">{{ content.posts | selectattr('category', 'equalto', c.name) | list | length }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% from "meridianbank/_macros.j2" import private_nav %}
+{% block title %}{{ account.name }} — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="section__head">
+    <h1>{{ account.name }}</h1>
+    <a href="/accounts">Back to accounts</a>
+  </div>
+  {{ private_nav('accounts') }}
+
+  <section class="panel stack" style="margin-top:var(--sp-5)"
+           {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+    <span class="account-card__kind">{{ account.kind }}</span>
+    <div class="summary-row">
+      <div><dt>{{ 'Card number' if account.kind == 'Credit card' else 'Account number' }}</dt><dd>{{ account.number }}</dd></div>
+      {% if account.sort %}<div><dt>Sort code</dt><dd>{{ account.sort }}</dd></div>{% endif %}
+      <div><dt>{{ 'Balance' if account.kind == 'Credit card' else 'Current balance' }}</dt><dd class="account-card__balance">{{ account.balance }}</dd></div>
+      <div><dt>Available</dt><dd>{{ account.available }}</dd></div>
+    </div>
+    <p class="muted">{{ account.detail }}</p>
+    <div class="summary-row" style="margin-top:0" {{ public() }}>
+      <a class="btn btn--primary" href="/payments">Make a payment</a>
+      <a class="btn btn--ghost" href="/statements">Statements</a>
+      <a class="btn btn--ghost" href="/support">Report a problem</a>
+    </div>
+  </section>
+
+  <section class="panel stack" style="margin-top:var(--sp-5)"
+           {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+    <h2 {{ public() }}>Recent transactions</h2>
+    <table class="table">
+      <thead {{ public() }}>
+        <tr><th>Date</th><th>Description</th><th>Type</th><th class="num">Amount</th><th class="num">Balance</th></tr>
+      </thead>
+      <tbody {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+        {% for r in account.transactions %}
+        <tr>
+          <td>{{ r.date }}</td>
+          <td>{{ r.description }}{% if r.get('note') %}<br><small class="muted">{{ r.note }}</small>{% endif %}</td>
+          <td>{{ r.type }}</td>
+          <td class="num">{{ r.amount }}</td>
+          <td class="num">{{ r.balance }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted" {{ public() }}>These transactions are visible only to you. Spot something wrong?
+      <a href="/support">Let us know</a>.</p>
+  </section>
+</div>
+{% endblock %}

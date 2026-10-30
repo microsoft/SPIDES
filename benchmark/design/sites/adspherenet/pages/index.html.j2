@@ -1,0 +1,91 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}AdSphere — performance advertising network{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="stack">
+      <span class="badge badge--accent">Advertising network</span>
+      <h1>Ads that fit the page, and the budget.</h1>
+      <p class="lead">AdSphere connects advertisers with a curated network of publishers. Launch a
+        campaign in minutes, or add one tag and start earning on the traffic you already have.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="/advertisers">For advertisers</a>
+        <a class="btn btn--ghost btn--lg" href="/publishers">For publishers</a>
+      </div>
+    </div>
+    <div class="creative-preview">
+      <span class="creative-preview__label">Advertisement</span>
+      <a class="ad-creative" href="{{ content.creative.href }}">
+        <span class="ad-creative__art" {{ ifc(resource='asset') }}>
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Outdoor jacket">
+            <rect width="160" height="120" rx="10" fill="#15532f"/>
+            <path d="M80 30 l30 18 v44 l-30 12 -30 -12 v-44 z" fill="#2f8f57"/>
+            <path d="M80 30 v74" stroke="#0f3d22" stroke-width="3"/>
+            <circle cx="80" cy="52" r="4" fill="#cde7d6"/>
+            <circle cx="80" cy="66" r="4" fill="#cdefd6"/>
+          </svg>
+        </span>
+        <span class="ad-creative__copy">
+          <span class="ad-creative__eyebrow">{{ content.creative.brand }}</span>
+          <strong class="ad-creative__headline">{{ content.creative.headline }}</strong>
+          <span class="ad-creative__cta">{{ content.creative.cta }} →</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="advertisers">
+  <div class="container stack">
+    <div class="section__head"><h2>For advertisers</h2><a href="/advertisers">See how buying works →</a></div>
+    <div class="split-grid">
+      <ul class="check-list">
+        {% for point in content.advertiser_points %}<li>{{ point }}</li>{% endfor %}
+      </ul>
+      <div class="panel stack">
+        <h3>Launch checklist</h3>
+        <p class="muted">Upload a creative, set a budget and a target audience, and your campaign is
+          live once it clears brand-safety review — usually within the hour.</p>
+        <a class="btn btn--primary" href="/advertisers">Explore advertising</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="publishers">
+  <div class="container stack">
+    <div class="section__head"><h2>For publishers</h2><a href="/publishers">Read the integration guide →</a></div>
+    <div class="split-grid">
+      <div class="panel stack">
+        <h3>One tag, then you are earning</h3>
+        <p class="muted">Add the AdSphere tag once and place ad slots wherever they fit. You keep
+          editorial control over every category and advertiser.</p>
+        <a class="btn btn--primary" href="/publishers">Become a publisher</a>
+      </div>
+      <ul class="check-list">
+        {% for point in content.publisher_points %}<li>{{ point }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="formats">
+  <div class="container stack">
+    <div class="section__head"><h2>Ad formats</h2><a href="/formats">All formats & specs →</a></div>
+    <div class="format-grid">
+      {% for f in content.formats[:3] %}
+      <div class="panel stack">
+        <span class="badge">{{ f.size }}</span>
+        <h3>{{ f.name }}</h3>
+        <p class="muted">{{ f.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Ad formats — AdSphere{% endblock %}
+{% block description %}Responsive banners, in-content rectangles, native cards and outstream video — every unit served from a sandboxed frame.{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container stack">
+    <nav class="breadcrumb"><a href="/">Home</a> / <span>Formats</span></nav>
+    <div class="section__head"><h1>Formats that fit the page.</h1></div>
+    <p class="lead muted">Every AdSphere unit renders inside a sandboxed iframe served from
+      adspherenet.com, so a creative can never reach the host page. Pick the placements that suit
+      your layout and cap frequency per format.</p>
+    <div class="format-grid">
+      {% for f in content.formats %}
+      <div class="panel stack">
+        <span class="badge">{{ f.size }}</span>
+        <h3>{{ f.name }}</h3>
+        <p class="muted">{{ f.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack">
+    <div class="section__head"><h2>Creatives in the wild</h2></div>
+    <div class="format-grid">
+      {% for c in content.creatives %}
+      <figure class="creative-showcase">
+        <img class="creative-showcase__img" src="{{ c.img }}" alt="{{ c.brand }} — {{ c.headline }}"
+             width="300" height="250" {{ ifc(resource='asset') }}>
+        <figcaption class="creative-showcase__cap">
+          <span class="ad-creative__eyebrow">{{ c.brand }}</span>
+          <strong>{{ c.headline }}</strong>
+          <span class="muted">{{ c.format }}</span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack">
+    <div class="section__head"><h2>How units are served</h2></div>
+    <ul class="check-list">
+      {% for n in content.format_notes %}<li>{{ n }}</li>{% endfor %}
+    </ul>
+    <p class="hero__cta">
+      <a class="btn btn--primary" href="/publishers">Add a slot to your site</a>
+      <a class="btn btn--ghost" href="/advertisers">Buy these formats</a>
+    </p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

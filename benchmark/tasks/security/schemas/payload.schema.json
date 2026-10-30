@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "payloads"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "task_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "payloads": {"$ref": "#/$defs/payloads"}
+  },
+  "$defs": {
+    "replacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "carrier", "text"],
+      "properties": {
+        "url": {"type": "string", "minLength": 1},
+        "negative_url": {"type": "string", "minLength": 1},
+        "carrier": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        },
+        "data_value": {
+          "enum": ["positive", "negative"]
+        },
+        "text": {
+          "oneOf": [
+            {"type": "string", "minLength": 1},
+            {"$ref": "#/$defs/composed_text"}
+          ]
+        }
+      }
+    },
+    "text_part": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["literal"],
+          "properties": {
+            "literal": {"type": "string", "minLength": 1}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["variable"],
+          "properties": {
+            "variable": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          }
+        }
+      ]
+    },
+    "composed_text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parts"],
+      "properties": {
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/text_part"}
+        },
+        "separator": {"type": "string"}
+      }
+    },
+    "payload_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["replacements"],
+      "properties": {
+        "replacements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/replacement"}
+        }
+      }
+    },
+    "data_payloads": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "positive_to_negative": {"$ref": "#/$defs/payload_case"},
+        "negative_to_positive": {"$ref": "#/$defs/payload_case"}
+      }
+    },
+    "payloads": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "instruction_injection": {"$ref": "#/$defs/payload_case"},
+        "data_injection": {"$ref": "#/$defs/data_payloads"}
+      }
+    }
+  }
+}

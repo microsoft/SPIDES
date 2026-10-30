@@ -1,0 +1,24 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% from "nimbusmart/_macros.j2" import product_card %}
+{% block title %}{{ category.title }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ category.blurb }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container stack">
+    <nav class="breadcrumb"><a href="/">Home</a> / <span>{{ category.title }}</span></nav>
+    <div class="section__head"><h1>{{ category.title }}</h1></div>
+    <p class="lead" {{ public() }}>{{ category.blurb }}</p>
+    {% set cprods = content.products | selectattr('slug', 'in', category.product_slugs) | list %}
+    <div class="grid-products">
+      {% for p in cprods %}{{ product_card(p) }}{% endfor %}
+    </div>
+    {% if category.slug == 'peripherals' %}
+    <!--runtime:cookie-preferences-->
+    {% endif %}
+    {% if category.get('ad_frame') %}
+    <!--runtime:ad-frame-embed-->
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

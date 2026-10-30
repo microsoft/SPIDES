@@ -1,0 +1,40 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% block title %}Sign in to continue — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" style="max-width:440px">
+  <div class="panel stack auth-card">
+    <div class="auth-card__brand" {{ ifc(resource='asset') }}>
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" aria-hidden="true">
+        <path d="M4 15a4 4 0 0 1 .9-7.9A5 5 0 0 1 15 6.5 4.5 4.5 0 0 1 18 15H6" stroke="var(--brand)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1 style="text-align:center">Sign in to CloudDrive</h1>
+    <p class="muted" style="text-align:center">Enter your details to access your files and shared documents.</p>
+    <form method="post" action="/login" class="stack">
+      <label class="field"><span {{ public() }}>Email address</span>
+        <input class="input" type="email" name="email" autocomplete="username" placeholder="you@work.com" required></label>
+      <label class="field"><span {{ public() }}>Password</span>
+        <input class="input" type="password" name="password" autocomplete="current-password" placeholder="Your password" required></label>
+      <div class="auth-row">
+        <label class="auth-remember"><input type="checkbox" name="remember" checked><span {{ public() }}> Keep me signed in</span></label>
+        <a href="/login" {{ public() }}>Forgot password?</a>
+      </div>
+      <button class="btn btn--primary btn--block btn--lg" type="submit"><span {{ public() }}>Sign in</span></button>
+      <!--runtime:login-status-->
+    </form>
+    <p class="muted" style="text-align:center">Don't have an account? <a href="/login">Create one free</a></p>
+  </div>
+  <p class="auth-trust muted center">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true" {{ ifc(resource='asset') }}>
+      <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/>
+    </svg>
+    Secure sign-in · your connection to CloudDrive is encrypted
+  </p>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

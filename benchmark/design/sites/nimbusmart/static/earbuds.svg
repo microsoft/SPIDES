@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Pulse earbuds">
+  <rect x="78" y="96" width="84" height="64" rx="20" fill="#2b2750"/>
+  <rect x="90" y="108" width="24" height="36" rx="10" fill="#6d64f4"/>
+  <rect x="126" y="108" width="24" height="36" rx="10" fill="#6d64f4"/>
+  <path d="M104 96V60a16 16 0 0 1 32 0" fill="none" stroke="#9b94ff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="120" cy="150" r="4" fill="#9b94ff"/>
+</svg>

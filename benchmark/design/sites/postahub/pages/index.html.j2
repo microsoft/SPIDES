@@ -1,0 +1,9 @@
+{% extends "base.html.j2" %}
+{% from "postahub/_macros.j2" import mail_shell, msg_list %}
+{% block title %}Inbox — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% set inbox = content.messages | selectattr('folder', 'equalto', 'inbox') | list %}
+{% call mail_shell(content, 'inbox', 'Inbox', inbox | length ~ ' conversations') %}
+<!--runtime:inbox-->
+{% endcall %}
+{% endblock %}

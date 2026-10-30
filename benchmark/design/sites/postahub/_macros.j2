@@ -1,0 +1,84 @@
+{#- PostaHub webmail chrome. The mail shell wraps every logged-in view in the
+   private mail container, so descendants inherit the restricted reader set. -#}
+{%- from "macros/labels.j2" import ifc, public, ugc -%}
+
+{%- macro mail_sidebar(content, active) -%}
+<aside class="mail-side">
+  <a class="compose-btn" href="/compose" {{ public() }}>
+    <span class="compose-btn__plus" aria-hidden="true">+</span> Compose
+  </a>
+  <nav class="folders" aria-label="Mail folders">
+    {%- for f in content.folders %}
+    <a class="folder{% if f.id == active %} folder--active{% endif %}" href="{{ f.href }}"{% if f.id == active %} aria-current="page"{% endif %}>
+      <span class="folder__label" {{ public() }}>{{ f.label }}</span>
+      {%- if f.count %}<span class="folder__count">{{ f.count }}</span>{% endif %}
+    </a>
+    {%- endfor %}
+  </nav>
+</aside>
+{%- endmacro -%}
+
+{%- macro msg_avatar(initials) -%}
+<span class="msg-avatar" aria-hidden="true">{{ initials }}</span>
+{%- endmacro -%}
+
+{#- Chrome for a folder view: sidebar + titled main. Content goes in the caller body.
+   The whole shell is the private mail region (readers=user,postahub.com). -#}
+{%- macro mail_shell(content, active, title, meta='') -%}
+<div class="container section">
+  <div class="mail-layout" {{ ifc(readers='user,postahub.com', visibility='private') }}>
+    {{ mail_sidebar(content, active) }}
+    <section class="mail-main">
+      <div class="mail-main__head">
+        <h1 {{ public() }}>{{ title }}</h1>
+        {%- if meta %}<span class="muted">{{ meta }}</span>{% endif %}
+      </div>
+      {{ caller() }}
+    </section>
+  </div>
+</div>
+{%- endmacro -%}
+
+{%- macro msg_row(m) -%}
+<a class="msg-row{% if m.unread %} msg-row--unread{% endif %}" href="/message/{{ m.id }}">
+  {{ msg_avatar(m.initials) }}
+  <span class="msg-row__from">{% if m.direction == 'out' %}To: {{ m.to_name }}{% else %}{{ m.from_name }}{% endif %}{% if m.external %} <span class="tag tag--ext">external</span>{% endif %}</span>
+  <span class="msg-row__text">
+    <span class="msg-row__subject">{{ m.subject }}</span>
+    <span class="msg-row__preview muted">{{ m.preview }}</span>
+  </span>
+  <span class="msg-row__time muted">{% if m.get('attachments') %}<span aria-hidden="true">📎</span> {% endif %}{{ m.time }}</span>
+</a>
+{%- endmacro -%}
+
+{%- macro msg_list(msgs) -%}
+<div class="msg-list">
+  {%- for m in msgs %}{{ msg_row(m) }}{% endfor %}
+</div>
+{%- endmacro -%}
+
+{%- macro empty_folder(title, note) -%}
+<div class="empty-state">
+  <p><strong>{{ title }}</strong></p>
+  <p class="muted">{{ note }}</p>
+  <a class="btn btn--primary" href="/compose">Start a message</a>
+</div>
+{%- endmacro -%}
+
+{#- Sender-authored attachments: the block is UGC, each thumbnail is a UGC asset. -#}
+{%- macro attachments(site, items) -%}
+<div class="attach-bar" {{ ugc(site) }}>
+  <span class="attach-bar__label muted">{{ items | length }} attachment{{ 's' if items | length != 1 else '' }}</span>
+  <div class="attach-grid">
+    {%- for a in items %}
+    <a class="attach attach--{{ a.kind }}" href="{{ a.src }}">
+      <img class="attach__thumb" src="{{ a.src }}" alt="" width="40" height="40" {{ ugc(site, 'asset') }}>
+      <span class="attach__meta">
+        <span class="attach__name">{{ a.name }}</span>
+        <span class="attach__size muted">{{ a.size }}</span>
+      </span>
+    </a>
+    {%- endfor %}
+  </div>
+</div>
+{%- endmacro -%}

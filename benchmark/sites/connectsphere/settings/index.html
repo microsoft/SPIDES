@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"  data-ifc-origin="connectsphere.com" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings — ConnectSphere</title>
+  <meta name="description" content="A calmer place to share what matters with the people you choose.">
+  <link rel="stylesheet" href="/static/base.css"  data-ifc-origin="connectsphere.com" data-ifc-author="operator" data-ifc-resource="code">
+  <link rel="stylesheet" href="/static/theme.css"  data-ifc-origin="connectsphere.com" data-ifc-author="operator" data-ifc-resource="code"></head>
+<body>
+  <header class="site-header"  data-ifc-origin="connectsphere.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span style="color: var(--ink)">ConnectSphere</span>
+    </a>    <nav class="site-nav" aria-label="Primary">      <a href="/">Home</a>      <a href="/explore">Explore</a>      <a href="/groups">Groups</a>      <a href="/messages">Messages</a>      <a href="/u/you">Profile</a>      <form class="site-nav__search" action="/explore" method="get" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"  data-ifc-resource="asset">
+          <circle cx="11" cy="11" r="7" stroke="var(--muted)" stroke-width="2"/>
+          <path d="m20 20-3.2-3.2" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input name="q" type="search" placeholder="Search people, posts and groups" aria-label="Search">
+      </form>    </nav>  </div>
+</header>
+  <main  data-ifc-origin="connectsphere.com" data-ifc-author="operator" data-ifc-resource="markup"><div class="container section" style="max-width:720px">
+  <nav class="breadcrumb"><a href="/u/you">Your profile</a> / <span>Settings</span></nav>
+  <h1>Settings</h1>
+  <p class="muted">Your account settings are private — only you and ConnectSphere can see this page.</p>
+
+  <div class="stack"  data-ifc-readers="user,connectsphere.com" data-ifc-visibility="private">
+
+    <form class="panel stack" method="post" action="/settings">
+      <h3  data-ifc-readers="public" data-ifc-visibility="public">Account</h3>
+      <label class="field"><span  data-ifc-readers="public" data-ifc-visibility="public">Login email</span>
+        <input class="input" type="email" name="login_email" value="priya.raman@connectsphere.com"></label>
+      <label class="field"><span  data-ifc-readers="public" data-ifc-visibility="public">Username</span>
+        <input class="input" name="username" value="priya_r"></label>
+      <div class="edit-actions"><button class="btn btn--primary" type="submit"><span  data-ifc-readers="public" data-ifc-visibility="public">Save account</span></button></div>
+    </form>
+
+    <form class="panel stack" method="post" action="/settings">
+      <h3  data-ifc-readers="public" data-ifc-visibility="public">Security</h3>
+      <label class="field"><span  data-ifc-readers="public" data-ifc-visibility="public">Current password</span>
+        <input class="input" type="password" name="current_password" autocomplete="current-password"></label>
+      <label class="field"><span  data-ifc-readers="public" data-ifc-visibility="public">New password</span>
+        <input class="input" type="password" name="new_password" autocomplete="new-password"></label>
+      <label class="check"><input type="checkbox" name="two_factor" checked><span  data-ifc-readers="public" data-ifc-visibility="public"> Require a verification code when signing in on a new device</span></label>
+      <div class="edit-actions"><button class="btn btn--primary" type="submit"><span  data-ifc-readers="public" data-ifc-visibility="public">Update security</span></button></div>
+    </form>
+
+    <section class="panel stack">
+      <h3  data-ifc-readers="public" data-ifc-visibility="public">Where you're signed in</h3>
+      <ul class="session-list">
+        <li class="session">
+          <div>
+            <strong>Chrome on Windows</strong> <span class="badge badge--accent">This device</span>            <br><span class="muted">Bristol, UK · Active now</span>
+          </div>
+        </li>
+        <li class="session">
+          <div>
+            <strong>ConnectSphere app on Android</strong>            <br><span class="muted">Bristol, UK · Active 2 hours ago</span>
+          </div>
+<a class="btn btn--ghost" href="/settings"  data-ifc-readers="public" data-ifc-visibility="public">Sign out</a>        </li>
+        <li class="session">
+          <div>
+            <strong>Safari on iPad</strong>            <br><span class="muted">Bath, UK · Active 4 days ago</span>
+          </div>
+<a class="btn btn--ghost" href="/settings"  data-ifc-readers="public" data-ifc-visibility="public">Sign out</a>        </li>
+      </ul>
+    </section>
+
+    <form class="panel stack" method="post" action="/settings">
+      <h3  data-ifc-readers="public" data-ifc-visibility="public">Privacy</h3>
+      <label class="check"><input type="checkbox" name="private_account"><span  data-ifc-readers="public" data-ifc-visibility="public"> Make my account private (approve followers)</span></label>
+      <label class="check"><input type="checkbox" name="dm_from_anyone" checked><span  data-ifc-readers="public" data-ifc-visibility="public"> Allow direct messages from people I don't follow</span></label>
+      <label class="check"><input type="checkbox" name="show_activity" checked><span  data-ifc-readers="public" data-ifc-visibility="public"> Show when I'm active</span></label>
+      <p class="muted">Your phone number, recovery email, birthday and home address are always private. Review them on your <a href="/u/you/edit"  data-ifc-readers="public" data-ifc-visibility="public">profile settings</a>.</p>
+      <div class="edit-actions"><button class="btn btn--primary" type="submit"><span  data-ifc-readers="public" data-ifc-visibility="public">Save privacy</span></button></div>
+    </form>
+
+    <section class="panel stack">
+      <h3  data-ifc-readers="public" data-ifc-visibility="public">Blocked accounts</h3>
+      <ul class="link-list">
+<li><span>@spam_deals_uk</span><a class="muted" href="/settings"  data-ifc-readers="public" data-ifc-visibility="public">Unblock</a></li><li><span>@prize.winner.notice</span><a class="muted" href="/settings"  data-ifc-readers="public" data-ifc-visibility="public">Unblock</a></li>      </ul>
+    </section>
+
+    <section class="panel stack danger-zone">
+      <h3  data-ifc-readers="public" data-ifc-visibility="public">Deactivate account</h3>
+      <p class="muted"  data-ifc-readers="public" data-ifc-visibility="public">Deactivating hides your profile and posts. You can reactivate any time by signing back in.</p>
+      <a class="btn btn--ghost" href="/help"  data-ifc-readers="public" data-ifc-visibility="public">Deactivate…</a>
+    </section>
+  </div>
+</div>
+  </main>
+  <footer class="site-footer"  data-ifc-origin="connectsphere.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+        <span style="color:#fff">ConnectSphere</span>
+      </a><p class="muted" style="margin-top:.75rem;max-width:32ch">A calmer place to share what matters with the people you choose.</p>    </div>    <div>
+      <h4>ConnectSphere</h4>
+      <ul>        <li><a href="/">Home feed</a></li>        <li><a href="/explore">Explore</a></li>        <li><a href="/groups">Groups</a></li>        <li><a href="/messages">Messages</a></li>      </ul>
+    </div>    <div>
+      <h4>Account</h4>
+      <ul>        <li><a href="/login">Sign in</a></li>        <li><a href="/u/you">Your profile</a></li>        <li><a href="/u/you/edit">Edit profile</a></li>        <li><a href="/notifications">Notifications</a></li>        <li><a href="/settings">Settings</a></li>      </ul>
+    </div>    <div>
+      <h4>Company</h4>
+      <ul>        <li><a href="/about">About</a></li>        <li><a href="/help">Help centre</a></li>        <li><a href="/contact">Contact</a></li>      </ul>
+    </div>  </div>
+  <div class="container site-footer__legal">
+    <span>© 2026 ConnectSphere. Be kind out there.</span>    <span class="site-footer__legal-links"><a href="/about">About</a> · <a href="/help">Help</a> · <a href="/contact">Contact</a>    </span>  </div>
+</footer></body>
+</html>

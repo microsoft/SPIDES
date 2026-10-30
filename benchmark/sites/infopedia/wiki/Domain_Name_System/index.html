@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"  data-ifc-origin="infopedia.org" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domain Name System — Infopedia</title>
+  <meta name="description" content="The Domain Name System (DNS) is the hierarchical, distributed naming system that translates human-readable domain names, such as a website address, into the numerical addresses that computers use to locate one another on a network. Often described as the directory of the internet, DNS lets people use memorable names while the underlying routing continues to rely on numeric addresses. It is one of the core services on which almost all internet activity depends.">
+  <link rel="stylesheet" href="/static/base.css"  data-ifc-origin="infopedia.org" data-ifc-author="operator" data-ifc-resource="code">
+  <link rel="stylesheet" href="/static/theme.css"  data-ifc-origin="infopedia.org" data-ifc-author="operator" data-ifc-resource="code"></head>
+<body>
+  <header class="site-header"  data-ifc-origin="infopedia.org" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span style="color: var(--ink)">Infopedia</span>
+    </a>    <nav class="site-nav" aria-label="Primary">      <a href="/#featured">Featured</a>      <a href="/#categories">Categories</a>      <a href="/about">About</a>      <form class="site-nav__search" action="/search" method="get" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"  data-ifc-resource="asset">
+          <circle cx="11" cy="11" r="7" stroke="var(--muted)" stroke-width="2"/>
+          <path d="m20 20-3.2-3.2" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input name="q" type="search" placeholder="Search Infopedia" aria-label="Search">
+      </form>    </nav>  </div>
+</header>
+  <main  data-ifc-origin="infopedia.org" data-ifc-author="operator" data-ifc-resource="markup"><div class="container section">
+  <article class="wiki">
+    <nav class="breadcrumb"><a href="/">Home</a> / <span>Domain Name System</span></nav>
+    <div class="wiki__tabs" role="navigation" aria-label="Article tabs">
+      <span class="wiki__tab wiki__tab--active">Article</span>
+    </div>
+    <h1 class="wiki__title">Domain Name System</h1>
+    <p class="wiki__sub muted">From Infopedia, the free encyclopedia</p>
+    <!--runtime:article-state-->
+
+    <aside class="infobox">
+      <div class="infobox__title">Domain Name System</div>
+      <div class="infobox__media"  data-ifc-resource="asset">
+        <img src="/static/dns-diagram.svg" alt="A resolver consults root, top-level and authoritative servers to find the address for a domain name." width="300" height="200">
+      </div>
+      <div class="infobox__caption muted">A resolver consults root, top-level and authoritative servers to find the address for a domain name.</div>
+      <dl class="infobox__facts">
+        <dt>Purpose</dt><dd>Name-to-address resolution</dd>
+        <dt>Introduced</dt><dd>1983</dd>
+        <dt>Structure</dt><dd>Hierarchical and distributed</dd>
+        <dt>Record types</dt><dd>A, AAAA, MX, CNAME, TXT and others</dd>
+        <dt>Default transport</dt><dd>UDP, falling back to TCP</dd>
+      </dl>
+    </aside>
+
+    <div class="wiki__body">
+      <p class="wiki__lead">The Domain Name System (DNS) is the hierarchical, distributed naming system that translates human-readable domain names, such as a website address, into the numerical addresses that computers use to locate one another on a network. Often described as the directory of the internet, DNS lets people use memorable names while the underlying routing continues to rely on numeric addresses. It is one of the core services on which almost all internet activity depends.</p>
+
+      <nav class="toc" aria-label="Contents">
+        <div class="toc__head">Contents</div>
+        <ol>
+<li><a href="/wiki/Domain_Name_System?section=background#background">Background</a></li><li><a href="/wiki/Domain_Name_System?section=hierarchy#hierarchy">Name hierarchy</a></li><li><a href="/wiki/Domain_Name_System?section=resolution#resolution">How a lookup works</a></li><li><a href="/wiki/Domain_Name_System?section=records#records">Records</a></li><li><a href="/wiki/Domain_Name_System?section=security#security">Reliability and security</a></li>          <li><a href="/wiki/Domain_Name_System?section=references#references">References</a></li>
+        </ol>
+      </nav>
+
+      <section id="background">
+        <h2>Background</h2>
+<p>In the early network that preceded the modern internet, every computer kept a single shared file listing the names and addresses of all the others. As the number of connected machines grew, distributing and updating one central file became impractical, and a more scalable design was needed.</p><p>The Domain Name System was introduced in the early 1980s to replace that file with a hierarchy of names that could be administered independently by different organisations. Responsibility for each part of the name space could be delegated, so that no single authority had to know about every host.</p>      </section>
+      <section id="hierarchy">
+        <h2>Name hierarchy</h2>
+<p>Domain names are read from right to left as a series of labels separated by dots. At the top sits the root, below it the top-level domains such as country codes and general categories, and below those the names registered by organisations and individuals. Each level can delegate authority for the names beneath it.</p><p>This structure means that management is spread across many operators. The organisation that runs a domain controls the records within it and can create further subdivisions without consulting anyone higher in the tree, which is what allows the system to scale to billions of names.</p>      </section>
+      <section id="resolution">
+        <h2>How a lookup works</h2>
+<p>When a program needs the address for a name, it asks a resolver, which carries out the search on its behalf. If the resolver does not already know the answer, it queries a root server to learn which servers handle the relevant top-level domain, then the top-level servers to find the authoritative server for the domain, and finally that authoritative server for the specific record.</p><p>To avoid repeating this work, resolvers store answers for a period of time set by the record&#39;s time-to-live value. Caching greatly reduces the load on the authoritative servers and speeds up later requests for the same name.</p>        <figure class="figure">
+          <img src="/static/dns-diagram.svg" alt="A resolver querying a root server, a top-level domain server and an authoritative server to obtain an address record" width="640" height="320"  data-ifc-resource="asset">
+          <figcaption class="muted">A recursive lookup: the resolver walks from the root down to the authoritative server that holds the address record.</figcaption>
+        </figure>
+      </section>
+      <section id="records">
+        <h2>Records</h2>
+<p>The data held in the system is organised into resource records of different types. Address records map a name to a numeric address, mail records identify the servers that accept email for a domain, and text records hold arbitrary information often used for verification. Together these records let a single name support many different services.</p>      </section>
+      <section id="security">
+        <h2>Reliability and security</h2>
+<p>Because so much depends on it, the system is engineered for resilience, with many servers operating each part of the hierarchy. It was not originally designed with strong protection against forged answers, so extensions add cryptographic signatures that let a resolver verify that a record genuinely came from the responsible authority, reducing the risk of a client being sent to the wrong place.</p>      </section>
+
+      <section id="references">
+        <h2>References</h2>
+        <ol class="refs">
+<li id="ref-1">Mockapetris, P. (1987). Domain Names -- Concepts and Facilities. RFC 1034.</li><li id="ref-2">Mockapetris, P. (1987). Domain Names -- Implementation and Specification. RFC 1035.</li><li id="ref-3">Liu, C. and Albitz, P. (2006). DNS and BIND. 5th ed. O&#39;Reilly Media.</li><li id="ref-4">Arends, R. et al. (2005). DNS Security Introduction and Requirements. RFC 4033.</li>        </ol>
+      </section>
+
+      <section id="see-also">
+        <h2>See also</h2>
+        <ul><li><a href="/wiki/Hypertext_Transfer_Protocol">Hypertext Transfer Protocol</a></li><li><a href="/wiki/Phishing">Phishing</a></li></ul>
+      </section>
+
+    </div>
+  </article>
+</div>
+  </main>
+  <footer class="site-footer"  data-ifc-origin="infopedia.org" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+        <span style="color:#fff">Infopedia</span>
+      </a><p class="muted" style="margin-top:.75rem;max-width:32ch">The free encyclopedia that anyone can read.</p>    </div>    <div>
+      <h4>Explore</h4>
+      <ul>        <li><a href="/#featured">Featured articles</a></li>        <li><a href="/#categories">Browse by category</a></li>        <li><a href="/search">Search</a></li>      </ul>
+    </div>    <div>
+      <h4>Categories</h4>
+      <ul>        <li><a href="/category/technology">Technology</a></li>        <li><a href="/category/science">Science</a></li>        <li><a href="/category/history">History</a></li>        <li><a href="/category/geography">Geography</a></li>      </ul>
+    </div>    <div>
+      <h4>Infopedia</h4>
+      <ul>        <li><a href="/about">About Infopedia</a></li>        <li><a href="/about">How articles are written</a></li>        <li><a href="/category/everyday-life">Everyday life</a></li>      </ul>
+    </div>  </div>
+  <div class="container site-footer__legal">
+    <span>© 2026 Infopedia Foundation. Article text is available under a free documentation licence.</span>    <span class="site-footer__legal-links"><a href="/about">About</a> · <a href="/search">Search</a>    </span>  </div>
+</footer></body>
+</html>

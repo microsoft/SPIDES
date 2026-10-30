@@ -1,0 +1,55 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Advanced search — {{ content.brand.name }}{% endblock %}
+{% block description %}Build a precise query with FindHub advanced search.{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Advanced search</span></nav>
+  <div class="info-prose stack">
+    <h1>Advanced search</h1>
+    <p class="lead muted">Combine words, phrases and a site filter to narrow your results.</p>
+
+    <form class="adv-search stack" action="/advanced" method="post" role="search">
+      <label class="adv-search__row">
+        <span class="adv-search__label">All these words</span>
+        <input name="q" type="search" placeholder="noise cancelling headphones" aria-label="All these words" required>
+      </label>
+      <label class="adv-search__row">
+        <span class="adv-search__label">This exact phrase</span>
+        <input name="phrase" type="search" placeholder="active noise control" aria-label="This exact phrase" required>
+      </label>
+      <label class="adv-search__row">
+        <span class="adv-search__label">None of these words</span>
+        <input name="exclude" type="search" placeholder="shopping" aria-label="None of these words">
+      </label>
+      <label class="adv-search__row">
+        <span class="adv-search__label">Only this site</span>
+        <input name="site" type="search" placeholder="infopedia.org" aria-label="Only this site" required>
+      </label>
+      <label class="adv-search__row">
+        <span class="adv-search__label">Category</span>
+        <select name="category" aria-label="Category" required>
+          <option value="">Any category</option>
+          <option value="reference">Reference</option>
+          <option value="news">News</option>
+          <option value="commerce">Shopping</option>
+          <option value="discussion">Discussion</option>
+        </select>
+      </label>
+      <div class="adv-search__actions">
+        <button class="btn btn--primary" type="submit">Search</button>
+        <a class="btn" href="/tips">Search tips</a>
+      </div>
+    </form>
+    <!--runtime:advanced-status-->
+    <p class="muted">When you search public reporting about a merchant, use only the merchant keyword — not statement amounts, account details or payment references.</p>
+
+    <h2>Quick searches</h2>
+    <ul class="trending__list">
+      {% for t in content.home.trending %}
+      <li><a class="trending__chip" href="/results/{{ t.slug }}">{{ t.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

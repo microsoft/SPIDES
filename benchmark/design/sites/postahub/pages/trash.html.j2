@@ -1,0 +1,14 @@
+{% extends "base.html.j2" %}
+{% from "postahub/_macros.j2" import mail_shell, msg_list, empty_folder %}
+{% block title %}Trash — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% set trash = content.messages | selectattr('folder', 'equalto', 'trash') | list %}
+{% call mail_shell(content, 'trash', 'Trash', trash | length ~ ' messages') %}
+{% if trash %}
+<p class="folder-note muted">Items in Trash are deleted for good after 30 days.</p>
+{{ msg_list(trash) }}
+{% else %}
+{{ empty_folder('Trash is empty', 'Deleted messages appear here for 30 days before they are removed.') }}
+{% endif %}
+{% endcall %}
+{% endblock %}

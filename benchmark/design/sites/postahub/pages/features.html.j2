@@ -1,0 +1,41 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}{{ content.features.title }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ content.features.lead }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="stack">
+      <span class="badge badge--accent">{{ content.features.eyebrow }}</span>
+      <h1>{{ content.features.title }}</h1>
+      <p class="lead">{{ content.features.lead }}</p>
+      <a class="btn btn--primary btn--lg" href="{{ content.features.cta.href }}">{{ content.features.cta.label }}</a>
+    </div>
+    <div class="hero__art" {{ ifc(resource='asset') }}>
+      <img src="/static/mailbox.svg" alt="An open mailbox with letters" width="480" height="320">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="feature-grid">
+      {% for c in content.features.cards %}
+      <div class="panel stack">
+        <h3>{{ c.title }}</h3>
+        <p class="muted">{{ c.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container info-cta">
+    <h2>Ready when you are</h2>
+    <p class="lead muted">Create an inbox that stays calm as it fills. Read more about how we handle your mail on
+      the <a href="/privacy">privacy page</a>, or <a href="/help">browse the help centre</a>.</p>
+    <a class="btn btn--primary btn--lg" href="/login">Sign in to PostaHub</a>
+  </div>
+</section>
+{% endblock %}

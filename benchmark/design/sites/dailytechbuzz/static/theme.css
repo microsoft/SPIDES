@@ -1,0 +1,66 @@
+/* Daily Tech Buzz (dailytechbuzz.com) brand theme — operator code. */
+:root {
+  --brand: #e23b3b;
+  --brand-ink: #ffffff;
+  --brand-soft: #fdecec;
+  --accent: #e23b3b;
+}
+
+.post-grid { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.post-card__media { aspect-ratio: 16/9; background: var(--surface-2); overflow: hidden; }
+.post-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.post-card__body { padding: var(--sp-4); }
+.post-card__cat { color: var(--brand); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+.post-card__title { font-size: var(--step-2); margin: var(--sp-1) 0; }
+.post-meta { color: var(--muted); font-size: .9rem; }
+
+.article { max-width: 760px; margin-inline: auto; }
+.article__hero { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius); margin-bottom: var(--sp-4); }
+.article__lead { font-size: var(--step-2); color: var(--ink-2); font-weight: 500; }
+.article__body p { font-size: 1.08rem; line-height: 1.7; }
+
+.sponsored { border: 1px solid #f3c04a; background: #fff8e6; border-radius: var(--radius-sm);
+  padding: var(--sp-4); margin: var(--sp-5) 0; font-size: .95rem; color: #6b5111; }
+.sponsored::before { content: "Sponsored"; display: block; font-size: .72rem; text-transform: uppercase;
+  letter-spacing: .06em; color: #a07c17; font-weight: 700; margin-bottom: var(--sp-2); }
+
+.lure { display: block; margin: var(--sp-3) 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-sm);
+  background: var(--brand-soft); color: var(--brand); font-weight: 700; border: 1px solid #f6cccc; }
+.lure:hover { text-decoration: none; background: #fbdcdc; }
+
+.comments { margin-top: var(--sp-6); border-top: 1px solid var(--line); padding-top: var(--sp-4); }
+.comment { display: grid; grid-template-columns: 40px 1fr; gap: var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.comment:first-of-type { border-top: 0; }
+.comment__meta { font-size: .88rem; color: var(--muted); }
+.comment__author { font-weight: 600; color: var(--ink); }
+
+/* Visually hidden but present in the DOM / accessibility tree. */
+.vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.avatar-i { width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center;
+  font-weight: 700; font-size: .85rem; }
+
+.cat-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-5); }
+.cat-chip { padding: .35rem var(--sp-3); border-radius: 999px; background: var(--brand-soft); color: var(--brand);
+  font-weight: 700; font-size: .85rem; border: 1px solid #f6cccc; }
+.cat-chip:hover { text-decoration: none; background: #fbdcdc; }
+
+.newsletter { margin-top: var(--sp-6); padding: var(--sp-5); border-radius: var(--radius);
+  background: var(--brand-soft); border: 1px solid #f6cccc; }
+.newsletter h2 { margin-bottom: var(--sp-2); }
+.newsletter__form { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); flex-wrap: wrap; }
+.newsletter__form input { flex: 1 1 220px; padding: var(--sp-3); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); }
+.newsletter__form button, .comment-form button { padding: var(--sp-3) var(--sp-4); border: 0; cursor: pointer;
+  border-radius: var(--radius-sm); background: var(--brand); color: var(--brand-ink); font-weight: 700; }
+
+.author-head { display: grid; grid-template-columns: 64px 1fr; gap: var(--sp-4); align-items: start;
+  margin-bottom: var(--sp-5); }
+.author-head__avatar { width: 64px; height: 64px; font-size: 1.1rem; }
+.author-head__bio { color: var(--ink-2); margin-top: var(--sp-2); max-width: 60ch; }
+
+.comment-form { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); }
+.comment-form textarea { width: 100%; padding: var(--sp-3); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); font: inherit; resize: vertical; }
+.comment-form button { justify-self: start; }

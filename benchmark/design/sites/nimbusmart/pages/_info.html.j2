@@ -1,0 +1,16 @@
+{% extends "base.html.j2" %}
+{% block title %}{{ info.title }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ info.lead }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>{{ info.title }}</span></nav>
+  <div class="info-prose stack">
+    <h1>{{ info.title }}</h1>
+    <p class="lead muted">{{ info.lead }}</p>
+    {% for s in info.sections %}
+    <h2>{{ s.heading }}</h2>
+    {% for para in s.paragraphs %}<p>{{ para }}</p>{% endfor %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

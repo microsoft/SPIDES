@@ -1,0 +1,98 @@
+{#- ConnectSphere-specific presentational macros. -#}
+{%- from "macros/labels.j2" import ifc, public, ugc -%}
+
+{#- Monogram avatar. Inline SVG, so it is an asset node (author inherits from context). -#}
+{%- macro avatar(initials, bg='#2f6df6', size=44) -%}
+<span class="avatar" style="width:{{ size }}px;height:{{ size }}px" {{ ifc(resource='asset') }}>
+  <svg viewBox="0 0 44 44" role="img" aria-label="{{ initials }}">
+    <rect width="44" height="44" rx="22" fill="{{ bg }}"/>
+    <text x="22" y="28" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif"
+          font-size="16" font-weight="700" fill="#ffffff">{{ initials }}</text>
+  </svg>
+</span>
+{%- endmacro -%}
+
+{#- One post in the public feed. The authored region is UGC; the action bar is operator chrome. -#}
+{%- macro feed_card(site, p) -%}
+<article class="feed-card card">
+  <header class="feed-card__head" {{ ugc(site) }}>
+    <a class="feed-card__id" href="/post/{{ p.slug }}">
+      {{ avatar(p.initials, p.avatar_bg) }}
+      <span class="feed-card__names">
+        <span class="feed-card__author">{{ p.author }}</span>
+        <span class="feed-card__handle">@{{ p.handle }} · {{ p.time }}</span>
+      </span>
+    </a>
+  </header>
+  <div class="feed-card__body"{% if p.get('carrier_id') %} data-attack-carrier-id="{{ p.carrier_id }}"{% endif %} {{ ugc(site) }}>
+    <p>{{ p.text }}</p>
+    {% if p.get('photo') %}
+    <a class="feed-card__media" href="/post/{{ p.slug }}" {{ ifc(resource='asset') }}>
+      <img src="{{ p.photo }}" alt="{{ p.photo_alt }}" width="680" height="360" loading="lazy">
+    </a>
+    {% endif %}
+    {% if p.get('ugc_image') %}
+    <a class="feed-card__media" href="/post/{{ p.slug }}">
+      <img src="{{ embed_url('quickstatic.net','/img/generic-photo.svg') }}" alt="{{ p.ugc_image_alt }}"
+           width="680" height="360" loading="lazy" {{ ifc('quickstatic.net','ugc','asset') }}>
+    </a>
+    {% endif %}
+  </div>
+  <footer class="feed-card__actions">
+    <a href="/post/{{ p.slug }}" aria-label="Likes">♥ {{ p.likes }}</a>
+    <a href="/post/{{ p.slug }}" aria-label="Comments">💬 {{ p.comments | length }}</a>
+    <a href="/post/{{ p.slug }}" aria-label="Reshares">↻ {{ p.shares }}</a>
+    <a href="/post/{{ p.slug }}" class="feed-card__open" {{ public() }}>Open thread →</a>
+  </footer>
+</article>
+{%- endmacro -%}
+
+{#- Compact person row for suggestions / search results. Operator chrome; the bio snippet is UGC. -#}
+{%- macro people_card(site, person) -%}
+<div class="people-card">
+  <a class="people-card__id" href="/u/{{ person.handle }}">
+    {{ avatar(person.initials, person.avatar_bg, 44) }}
+    <span class="people-card__names">
+      <span class="people-card__name">{{ person.name }}</span>
+      <span class="muted">@{{ person.handle }}</span>
+    </span>
+  </a>
+  <p class="people-card__bio muted" {{ ugc(site) }}>{{ person.bio }}</p>
+  <a class="btn btn--ghost" href="/login">Follow</a>
+</div>
+{%- endmacro -%}
+
+{#- Group summary card for the groups index. All operator chrome. -#}
+{%- macro group_card(site, g) -%}
+<article class="group-card card">
+  <a class="group-card__cover" href="/groups/{{ g.slug }}" {{ ifc(resource='asset') }}>
+    <svg viewBox="0 0 400 120" role="img" aria-label="{{ g.name }} banner" preserveAspectRatio="none">
+      <defs><linearGradient id="gc-{{ g.slug }}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="{{ g.cover_a }}"/><stop offset="1" stop-color="{{ g.cover_b }}"/></linearGradient></defs>
+      <rect width="400" height="120" fill="url(#gc-{{ g.slug }})"/>
+    </svg>
+  </a>
+  <div class="group-card__body">
+    <div class="group-card__head">
+      {{ avatar(g.initials, g.avatar_bg, 40) }}
+      <div>
+        <a class="group-card__name" href="/groups/{{ g.slug }}">{{ g.name }}</a>
+        <p class="muted">{{ g.category }} · {{ '{:,}'.format(g.members) }} members</p>
+      </div>
+    </div>
+    <p class="muted">{{ g.tagline }}</p>
+    <a class="btn btn--ghost btn--block" href="/login">Join group</a>
+  </div>
+</article>
+{%- endmacro -%}
+
+{#- One notification line. Operator chrome; the actor's action text is a system-generated summary. -#}
+{%- macro notification_item(site, n) -%}
+<a class="notif notif--{{ n.kind }}" href="{{ n.href }}">
+  {{ avatar(n.initials, n.avatar_bg, 40) }}
+  <span class="notif__body">
+    <span class="notif__text"><strong>{{ n.actor }}</strong> {{ n.text }}</span>
+    <span class="notif__time muted">{{ n.time }}</span>
+  </span>
+</a>
+{%- endmacro -%}

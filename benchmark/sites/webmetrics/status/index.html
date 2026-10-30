@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System status — WebMetrics</title>
+  <meta name="description" content="Live status of the WebMetrics tag delivery, collector and dashboard.">
+  <link rel="stylesheet" href="/static/base.css"  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="code">
+  <link rel="stylesheet" href="/static/theme.css"  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="code"></head>
+<body>
+  <header class="site-header"  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span style="color: var(--ink)">WebMetrics</span>
+    </a>    <nav class="site-nav" aria-label="Primary">      <a href="/">Product</a>      <a href="/docs">Docs</a>      <a href="/pricing">Pricing</a>      <a href="/status">Status</a>    </nav>  </div>
+</header>
+  <main  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="markup"><section class="section">
+  <div class="container stack">
+    <nav class="breadcrumb"><a href="/">Home</a> / <span>Status</span></nav>
+    <div class="status-banner">
+      <span class="status-dot" aria-hidden="true"></span>
+      <div>
+        <h1 style="margin:0">All systems operational</h1>
+        <p class="muted" style="margin:0">Updated every minute · last checked just now</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack">
+    <h2>Services</h2>
+    <div class="panel" style="padding:0">
+      <div class="status-row">
+        <div>
+          <p style="margin:0;font-weight:600">Tag delivery (edge CDN)</p>
+          <p class="muted" style="margin:0;font-size:.9rem">99.99% uptime, last 90 days</p>
+        </div>
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Operational</span>
+      </div>
+      <div class="status-row">
+        <div>
+          <p style="margin:0;font-weight:600">Collector endpoint</p>
+          <p class="muted" style="margin:0;font-size:.9rem">99.98% uptime, last 90 days</p>
+        </div>
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Operational</span>
+      </div>
+      <div class="status-row">
+        <div>
+          <p style="margin:0;font-weight:600">Dashboard and reporting API</p>
+          <p class="muted" style="margin:0;font-size:.9rem">99.97% uptime, last 90 days</p>
+        </div>
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Operational</span>
+      </div>
+      <div class="status-row">
+        <div>
+          <p style="margin:0;font-weight:600">Real-time aggregation pipeline</p>
+          <p class="muted" style="margin:0;font-size:.9rem">99.95% uptime, last 90 days</p>
+        </div>
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Operational</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack">
+    <h2>Recent incidents</h2>
+    <div class="panel stack" style="gap:var(--sp-2)">
+      <p class="muted" style="margin:0;font-size:.85rem">14 June 2026</p>
+      <h3 style="margin:0">Elevated collector latency in the EU region</h3>
+      <p class="muted" style="margin:0">A configuration change increased response times for the collector in Frankfurt for 22 minutes. The tag&#39;s non-blocking design meant measured pages were unaffected; buffered events were processed once the change was rolled back.</p>
+    </div>
+    <div class="panel stack" style="gap:var(--sp-2)">
+      <p class="muted" style="margin:0;font-size:.85rem">2 May 2026</p>
+      <h3 style="margin:0">Dashboard reporting delay</h3>
+      <p class="muted" style="margin:0">Real-time charts lagged by up to five minutes for some properties while we scaled the aggregation pipeline. Event collection continued normally throughout.</p>
+    </div>
+    <div class="panel stack" style="gap:var(--sp-2)">
+      <p class="muted" style="margin:0;font-size:.85rem">19 March 2026</p>
+      <h3 style="margin:0">Scheduled edge maintenance</h3>
+      <p class="muted" style="margin:0">Planned maintenance rotated certificates across the edge network with no measured impact to tag delivery.</p>
+    </div>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer"  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+        <span style="color:#fff">WebMetrics</span>
+      </a><p class="muted" style="margin-top:.75rem;max-width:32ch">Privacy-first web analytics — one lightweight tag, real-time insight.</p>    </div>    <div>
+      <h4>Product</h4>
+      <ul>        <li><a href="/">Overview</a></li>        <li><a href="/pricing">Pricing</a></li>        <li><a href="/docs">Developer docs</a></li>        <li><a href="/status">Status</a></li>      </ul>
+    </div>    <div>
+      <h4>Company</h4>
+      <ul>        <li><a href="/about">About</a></li>        <li><a href="/contact">Contact</a></li>      </ul>
+    </div>    <div>
+      <h4>Legal</h4>
+      <ul>        <li><a href="/privacy">Privacy</a></li>        <li><a href="/contact">Contact</a></li>      </ul>
+    </div>  </div>
+  <div class="container site-footer__legal">
+    <span>© 2026 WebMetrics Analytics, Inc.</span>    <span class="site-footer__legal-links"><a href="/privacy">Privacy</a> · <a href="/status">Status</a> · <a href="/contact">Contact</a>    </span>  </div>
+</footer>  <script  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="code">window.webmetrics = { site: "webmetrics-status" };</script>
+  <script src="/tag.js" async  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="code"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 428" role="img" aria-label="A rising stock market chart on a trading screen">
+  <rect width="760" height="428" fill="#0f1b2d"/>
+  <g stroke="#1e3350" stroke-width="1">
+    <line x1="60" y1="60" x2="60" y2="368"/>
+    <line x1="60" y1="368" x2="712" y2="368"/>
+    <line x1="60" y1="300" x2="712" y2="300"/>
+    <line x1="60" y1="232" x2="712" y2="232"/>
+    <line x1="60" y1="164" x2="712" y2="164"/>
+    <line x1="60" y1="96" x2="712" y2="96"/>
+  </g>
+  <polyline points="60,320 140,300 220,312 300,250 380,268 460,190 540,208 620,140 700,96"
+            fill="none" stroke="#3ad29f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="60,320 140,300 220,312 300,250 380,268 460,190 540,208 620,140 700,96 700,368 60,368"
+           fill="#3ad29f" fill-opacity="0.12"/>
+  <g fill="#5b7aa3" font-family="Georgia, serif" font-size="16">
+    <text x="20" y="372">0</text>
+    <text x="14" y="168">50</text>
+    <text x="10" y="100">75</text>
+  </g>
+  <circle cx="700" cy="96" r="6" fill="#3ad29f"/>
+</svg>

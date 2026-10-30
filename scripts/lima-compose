@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+instance="${LIMA_INSTANCE:-default}"
+
+if ! command -v limactl >/dev/null 2>&1; then
+  echo "limactl is required; install Lima with 'brew install lima'." >&2
+  exit 1
+fi
+
+compose_env=(
+  env
+  "MICRONET_SITE_PORT=${MICRONET_SITE_PORT:-443}"
+  "MICRONET_VIEWER_PORT=${MICRONET_VIEWER_PORT:-3000}"
+)
+if [[ -n "${COMPOSE_PROJECT_NAME:-}" ]]; then
+  compose_env+=("COMPOSE_PROJECT_NAME=$COMPOSE_PROJECT_NAME")
+fi
+
+exec limactl shell --start --workdir "$repo_root" "$instance" \
+  "${compose_env[@]}" \
+  docker compose "$@"

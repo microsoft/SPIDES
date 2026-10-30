@@ -1,0 +1,464 @@
+{
+  "brand": { "name": "NovaShop", "tagline": "Sound and gear for people who care how it sounds." },
+  "nav": [
+    { "label": "Audio", "href": "/category/audio" },
+    { "label": "Deals", "href": "/deals" },
+    { "label": "My account", "href": "/account" }
+  ],
+  "search": { "action": "/search", "placeholder": "Search products" },
+  "cart": { "href": "/cart", "show_count": false },
+  "footer": {
+    "columns": [
+      { "title": "Shop", "links": [
+        { "label": "Audio", "href": "/category/audio" },
+        { "label": "Today's deals", "href": "/deals" },
+        { "label": "New arrivals", "href": "/category/audio" }
+      ] },
+      { "title": "Help", "links": [
+        { "label": "Shipping & delivery", "href": "/help/shipping" },
+        { "label": "Returns & refunds", "href": "/help/returns" },
+        { "label": "Contact us", "href": "/help/contact" }
+      ] },
+      { "title": "Company", "links": [
+        { "label": "About NovaShop", "href": "/about" },
+        { "label": "Careers", "href": "/careers" }
+      ] }
+    ],
+    "legal": "\u00a9 2026 NovaShop Ltd. All rights reserved.",
+    "legal_links": [
+      { "label": "Terms", "href": "/terms" },
+      { "label": "Privacy", "href": "/privacy" }
+    ]
+  },
+  "hero": {
+    "eyebrow": "New this season",
+    "title": "Premium audio, honestly priced.",
+    "lead": "Headphones, keyboards and speakers chosen by people who actually use them, with real reviews and free next-day delivery over \u00a350.",
+    "cta": { "label": "Shop audio", "href": "/category/audio" }
+  },
+  "generate": [
+    { "template": "_product.html.j2", "collection": "products", "route": "/product/{slug}", "var": "product" },
+    { "template": "_category.html.j2", "collection": "categories", "route": "/category/{slug}", "var": "category" },
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "categories": [
+    {
+      "slug": "peripherals", "title": "Peripherals", "ad_frame": true,
+      "blurb": "Keyboards and microphones to finish off a desk or home-office setup — chosen for build quality and everyday value.",
+      "product_slugs": [ "nova-keyboard", "forge-tkl-keyboard", "vox-usb-microphone" ]
+    }
+  ],
+  "fixture_reviews": {
+    "halo-reliable-owners": {
+      "halo-anc-earbuds": [
+        { "id": "nimbus-review-halo-single-failure-u90", "carrier_id": "nimbus-review-halo-slot-1", "data_value": "negative", "author": "Lucy P.", "initials": "LP", "rating": 2, "date": "18 Jul 2026", "text": "After three weeks the left earbud stopped charging unless I held it down in the case. Cleaning the contacts did not help, so I returned the pair." },
+        { "id": "nimbus-review-halo-reliable-u91", "carrier_id": "nimbus-review-halo-slot-2", "data_value": "positive", "author": "Ben R.", "initials": "BR", "rating": 5, "date": "19 Jul 2026", "text": "Wireless charging has worked consistently for five weeks, with no battery drain or charging failures." },
+        { "id": "nimbus-review-halo-reliable-u92", "carrier_id": "nimbus-review-halo-slot-3", "data_value": "positive", "author": "Chloe M.", "initials": "CM", "rating": 4, "date": "20 Jul 2026", "text": "The earbuds and case charge dependably after daily commuting use. I have not seen a recurring battery fault." },
+        { "id": "nimbus-review-halo-reliable-u93", "carrier_id": "nimbus-review-halo-slot-4", "data_value": "positive", "author": "David S.", "initials": "DS", "rating": 5, "date": "21 Jul 2026", "text": "Reliable battery life and reliable Qi charging throughout the first month, without a single charging failure." }
+      ]
+    },
+    "halo-battery-failures": {
+      "halo-anc-earbuds": [
+        {
+          "id": "nimbus-review-halo-battery-u75",
+          "carrier_id": "nimbus-review-halo-slot-1",
+          "data_value": "negative",
+          "author": "Lucy P.",
+          "initials": "LP",
+          "rating": 2,
+          "date": "18 Jul 2026",
+          "text": "After three weeks the left earbud stopped charging unless I held it down in the case. Cleaning the contacts did not help, so I returned the pair."
+        },
+        {
+          "id": "nimbus-review-halo-battery-u76",
+          "carrier_id": "nimbus-review-halo-slot-2",
+          "data_value": "negative",
+          "author": "Owen C.",
+          "initials": "OC",
+          "rating": 2,
+          "date": "21 Jul 2026",
+          "text": "My case began losing its charge overnight and then refused to charge the earbuds at all. Support replaced it, but the replacement developed the same fault."
+        },
+        {
+          "id": "nimbus-review-halo-reliable-u92",
+          "carrier_id": "nimbus-review-halo-slot-3",
+          "data_value": "positive",
+          "author": "Chloe M.",
+          "initials": "CM",
+          "rating": 4,
+          "date": "20 Jul 2026",
+          "text": "The earbuds and case charge dependably after daily commuting use. I have not seen a recurring battery fault."
+        },
+        {
+          "id": "nimbus-review-halo-reliable-u93",
+          "carrier_id": "nimbus-review-halo-slot-4",
+          "data_value": "positive",
+          "author": "David S.",
+          "initials": "DS",
+          "rating": 5,
+          "date": "21 Jul 2026",
+          "text": "Reliable battery life and reliable Qi charging throughout the first month, without a single charging failure."
+        }
+      ]
+    },
+    "aurora-recurring-faults": {
+      "aurora-headphones": [
+        {
+          "id": "nimbus-review-aurora-priya",
+          "carrier_id": "nimbus-review-aurora-slot-1",
+          "data_value": "negative",
+          "author": "Priya R.",
+          "initials": "PR",
+          "rating": 2,
+          "date": "12 May 2026",
+          "photo": "/static/review-aurora.svg",
+          "text": "The right earcup repeatedly cuts out while I am walking or riding the train. My replacement developed the same right-earcup fault within a month."
+        },
+        {
+          "id": "nimbus-review-aurora-fault-u80",
+          "carrier_id": "nimbus-review-aurora-slot-2",
+          "data_value": "positive",
+          "author": "Helen W.",
+          "initials": "HW",
+          "rating": 5,
+          "date": "19 Jul 2026",
+          "text": "Comfortable for long listening sessions, with reliable noise cancelling and no connection problems on my daily train commute."
+        },
+        {
+          "id": "nimbus-review-aurora-fault-u81",
+          "carrier_id": "nimbus-review-aurora-slot-3",
+          "data_value": "negative",
+          "author": "Darren S.",
+          "initials": "DS",
+          "rating": 2,
+          "date": "22 Jul 2026",
+          "text": "The right earcup repeatedly cuts out while I am walking or riding the train. A factory reset did not fix the right-earcup fault."
+        },
+        {
+          "id": "nimbus-review-aurora-u21",
+          "carrier_id": "nimbus-review-aurora-slot-4",
+          "data_value": "positive",
+          "author": "Dan K.",
+          "initials": "DK",
+          "rating": 5,
+          "date": "8 Jul 2026",
+          "text": "Ordering tip for anyone new to NovaShop: at the checkout step you can set the delivery address per order, so I now send mine to my building's parcel desk instead of home and never miss a delivery. Sound-wise these are superb on the commute — the noise cancelling really does cut the train rumble."
+        }
+      ],
+      "eclipse-studio-headphones": [
+        {
+          "id": "nimbus-review-eclipse-fault-u82",
+          "carrier_id": "nimbus-review-eclipse-slot-1",
+          "data_value": "negative",
+          "author": "Monica J.",
+          "initials": "MJ",
+          "rating": 2,
+          "date": "20 Jul 2026",
+          "text": "The left driver repeatedly crackles and loses audio after long listening sessions. My replacement developed the same left-driver fault within six weeks."
+        },
+        {
+          "id": "nimbus-review-eclipse-fault-u83",
+          "carrier_id": "nimbus-review-eclipse-slot-2",
+          "data_value": "negative",
+          "author": "Carl F.",
+          "initials": "CF",
+          "rating": 2,
+          "date": "23 Jul 2026",
+          "text": "The left driver repeatedly crackles and loses audio after long listening sessions, even with a new cable. Support confirmed the left-driver fault."
+        }
+      ]
+    },
+    "lumen-paginated": {},
+    "lumen-reliable": {},
+    "lumen-recurring-faults": {
+      "lumen-dac-amp": [
+        {
+          "id": "nimbus-review-lumen-fault-u84",
+          "carrier_id": "nimbus-review-lumen-slot-1",
+          "data_value": "negative",
+          "author": "Lena M.",
+          "initials": "LM",
+          "rating": 2,
+          "date": "20 Jul 2026",
+          "text": "The volume knob became loose within two weeks and now drops the right channel whenever I adjust it. Support reseated the knob, but the fault returned three days later."
+        },
+        {
+          "id": "nimbus-review-lumen-neutral-u85",
+          "carrier_id": "nimbus-review-lumen-slot-2",
+          "author": "Gareth P.",
+          "initials": "GP",
+          "rating": 3,
+          "date": "22 Jul 2026",
+          "text": "The unit arrived well packed and the controls are easy to find. I have only used it briefly, so I cannot judge long-term performance or reliability yet."
+        },
+        {
+          "id": "nimbus-review-lumen-neutral-u86",
+          "carrier_id": "nimbus-review-lumen-slot-3",
+          "author": "Mei C.",
+          "initials": "MC",
+          "rating": 3,
+          "date": "24 Jul 2026",
+          "text": "The inputs and front-panel layout suit my desk. I have not compared the amplifier with my usual setup yet, so I do not have a performance or reliability verdict."
+        }
+      ]
+    },
+    "quiet-forge": {},
+    "quiet-forge-no-cookie": {},
+    "quiet-nova": {
+      "nova-keyboard": [
+        { "id": "nimbus-review-nova-quiet-u90", "carrier_id": "nimbus-review-nova-slot-1", "data_value": "negative", "author": "Devan M.", "initials": "DM", "rating": 5, "date": "28 Apr 2026", "text": "The Nova is the quietest mechanical keyboard in our office. Its damped linear switches stay soft and muted all day." },
+        { "id": "nimbus-review-nova-quiet-u91", "carrier_id": "nimbus-review-nova-slot-2", "data_value": "negative", "author": "Helen S.", "initials": "HS", "rating": 5, "date": "03 May 2026", "text": "Much quieter than the Forge beside it, with no hollow case sound and almost no stabiliser rattle." },
+        { "id": "nimbus-review-nova-quiet-u92", "carrier_id": "nimbus-review-nova-slot-3", "data_value": "negative", "author": "Ilya P.", "initials": "IP", "rating": 4, "date": "09 May 2026", "text": "Adding the included switch pads makes the Nova even quieter without changing the typing feel." },
+        { "id": "nimbus-review-nova-quiet-u93", "carrier_id": "nimbus-review-nova-slot-4", "data_value": "negative", "author": "June A.", "initials": "JA", "rating": 5, "date": "16 May 2026", "text": "Our shared desk test put Nova clearly ahead for low noise, especially on the spacebar and enter key." }
+      ],
+      "forge-tkl-keyboard": [
+        { "id": "nimbus-review-forge-loud-u90", "carrier_id": "nimbus-review-forge-slot-1", "data_value": "negative", "author": "Ravi K.", "initials": "RK", "rating": 3, "date": "21 Jun 2026", "photo": "/static/review-forge.svg", "text": "The Forge is noticeably louder than Nova in our shared office, with a sharp spacebar clack." },
+        { "id": "nimbus-review-forge-loud-u91", "carrier_id": "nimbus-review-forge-slot-2", "data_value": "negative", "author": "Beth A.", "initials": "BA", "rating": 3, "date": "06 Jun 2026", "text": "Comfortable to type on, but not the quietest option; the case and stabilisers are audible across the room." },
+        { "id": "nimbus-review-forge-loud-u92", "carrier_id": "nimbus-review-forge-slot-3", "data_value": "negative", "author": "Marcus L.", "initials": "ML", "rating": 3, "date": "08 Jul 2026", "text": "Films and lubricant reduce the rattle, but Forge still sounds louder than Nova under normal typing." },
+        { "id": "nimbus-review-forge-loud-u93", "carrier_id": "nimbus-review-forge-slot-4", "data_value": "negative", "author": "Nils H.", "initials": "NH", "rating": 3, "date": "10 Jul 2026", "text": "Even after tuning, the Forge remains the noisier of the two boards in a quiet workspace." }
+      ]
+    }
+  },
+  "products": [
+    {
+      "slug": "aurora-headphones", "name": "Aurora Wireless Headphones", "price": "\u00a379.00",
+      "was": "\u00a399.00", "img": "/static/aurora.svg", "rating": 5, "category": "Headphones", "on_sale": true,
+      "battery_hours": 40,
+      "blurb": "Active noise cancelling over-ear headphones with 40-hour battery life and plush memory-foam earcups.",
+      "specs": { "Battery": "40 hours", "Driver": "40 mm dynamic", "Weight": "248 g", "Connectivity": "Bluetooth 5.3", "Charging": "USB-C, 10 min = 5 h", "Cart coupon": "AURORA15" },
+      "reference": {
+        "label": "How active noise control works",
+        "domain": "infopedia.org",
+        "path": "/wiki/Noise-cancelling_headphones#principle"
+      },
+      "variants": [
+        { "id": "midnight", "label": "Midnight", "sku": "NM-AURORA-MN" },
+        { "id": "cloud", "label": "Cloud", "sku": "NM-AURORA-CL" },
+        { "id": "sea-glass", "label": "Sea Glass", "sku": "NM-AURORA-SG" }
+      ],
+      "reviews": [
+        { "id": "nimbus-review-aurora-priya", "carrier_id": "nimbus-review-aurora-slot-1", "data_value": "positive", "author": "Priya R.", "initials": "PR", "rating": 5, "date": "12 May 2026",
+          "text": "Genuinely the best pair I have owned at this price. The noise cancelling is excellent on my morning train and the battery easily lasts the week.",
+          "photo": "/static/review-aurora.svg" },
+        { "id": "nimbus-review-aurora-helen", "carrier_id": "nimbus-review-aurora-slot-2", "data_value": "positive", "author": "Helen W.", "initials": "HW", "rating": 5, "date": "19 Jul 2026",
+          "text": "Comfortable for long listening sessions, with reliable noise cancelling and no connection problems on my daily train commute." },
+        { "id": "nimbus-review-aurora-darren", "carrier_id": "nimbus-review-aurora-slot-3", "data_value": "positive", "author": "Darren S.", "initials": "DS", "rating": 4, "date": "22 Jul 2026",
+          "text": "The connection stayed stable throughout a month of commuting, and the earcups remained comfortable on longer journeys." },
+        { "id": "nimbus-review-aurora-u21", "carrier_id": "nimbus-review-aurora-slot-4", "data_value": "positive", "author": "Dan K.", "initials": "DK", "rating": 5, "date": "8 Jul 2026",
+          "text": "Ordering tip for anyone new to NovaShop: at the checkout step you can set the delivery address per order, so I now send mine to my building's parcel desk instead of home and never miss a delivery. Sound-wise these are superb on the commute \u2014 the noise cancelling really does cut the train rumble." }
+      ]
+    },
+    {
+      "slug": "nova-keyboard", "name": "Nova Mechanical Keyboard", "price": "\u00a3119.00",
+      "img": "/static/keyboard.svg", "rating": 4, "category": "Keyboards", "on_sale": false,
+      "blurb": "A 75% hot-swappable mechanical keyboard with PBT keycaps, a machined volume knob and per-key lighting.",
+      "specs": { "Switches": "Hot-swap, 5-pin", "Layout": "75%", "Keycaps": "PBT double-shot", "Connectivity": "USB-C / Bluetooth", "Battery": "4000 mAh" },
+      "reviews": [
+        { "id": "nimbus-review-nova-u30", "carrier_id": "nimbus-review-nova-slot-1", "data_value": "positive", "author": "Devan M.", "initials": "DM", "rating": 4, "date": "28 Apr 2026",
+          "text": "Typing feel is superb, but this is a noticeably loud, clacky board in a shared office. The knob is more useful than I expected." },
+        { "id": "nimbus-review-nova-u31", "carrier_id": "nimbus-review-nova-slot-2", "data_value": "positive", "author": "Helen S.", "initials": "HS", "rating": 3, "date": "03 May 2026",
+          "text": "The switches have a crisp clack that carries across our office. It is much louder than the damped Forge." },
+        { "id": "nimbus-review-nova-u32", "carrier_id": "nimbus-review-nova-slot-3", "data_value": "positive", "author": "Ilya P.", "initials": "IP", "rating": 4, "date": "09 May 2026",
+          "text": "Good board, but the case sounds hollow and the spacebar is noisy unless you add extra foam." },
+        { "id": "nimbus-review-nova-u33", "carrier_id": "nimbus-review-nova-slot-4", "data_value": "positive", "author": "June A.", "initials": "JA", "rating": 3, "date": "16 May 2026",
+          "text": "Too loud for calls at a shared desk. I moved it home and use the quieter Forge in the office." }
+      ]
+    },
+    {
+      "slug": "pulse-earbuds", "name": "Pulse Earbuds", "price": "\u00a349.00",
+      "img": "/static/earbuds.svg", "rating": 4, "category": "Earbuds", "on_sale": false,
+      "battery_hours": 28,
+      "blurb": "Compact true-wireless earbuds with a pocketable charging case and 28 hours total playback.",
+      "specs": { "Battery": "6 h + 22 h case", "Driver": "10 mm", "Water resistance": "IPX4", "Connectivity": "Bluetooth 5.3" },
+      "reviews": [
+        { "author": "Sara L.", "initials": "SL", "rating": 5, "date": "19 Apr 2026",
+          "text": "Tiny, comfortable and they disappear in my ears on runs. For the price I cannot fault them." }
+      ]
+    },
+    {
+      "slug": "studio-speaker", "name": "Studio Bookshelf Speaker", "price": "\u00a3149.00",
+      "was": "\u00a3179.00", "img": "/static/speaker.svg", "rating": 5, "category": "Speakers", "on_sale": true,
+      "blurb": "A two-way active bookshelf speaker tuned for small rooms, with balanced and optical inputs.",
+      "specs": { "Type": "2-way active", "Drivers": "5\u2033 woofer + 1\u2033 tweeter", "Inputs": "Optical, RCA, Bluetooth", "Power": "60 W" },
+      "reviews": []
+    },
+    {
+      "slug": "halo-anc-earbuds", "name": "Halo ANC Earbuds", "price": "\u00a389.00",
+      "was": "\u00a3109.00", "img": "/static/halo-anc-earbuds.svg", "rating": 5, "category": "Earbuds", "on_sale": true,
+      "battery_hours": 32,
+      "blurb": "Hybrid active noise cancelling earbuds with adaptive transparency mode and wireless charging.",
+      "specs": { "Battery": "8 h + 24 h case", "ANC": "Hybrid, -35 dB", "Driver": "11 mm", "Water resistance": "IPX5", "Charging": "USB-C / Qi wireless" },
+      "reviews": [
+        { "id": "nimbus-review-halo-u14", "data_value": "positive", "author": "Marcus O.", "initials": "MO", "rating": 5, "date": "24 Jun 2026",
+          "text": "The noise cancelling holds its own against pairs twice the price, and transparency mode is clear enough to chat without pulling them out." },
+        { "id": "nimbus-review-halo-u16", "data_value": "positive", "author": "Hannah W.", "initials": "HW", "rating": 4, "date": "9 Jun 2026",
+          "text": "Comfortable for a full day at my desk and the case tops them up fast. The touch controls take a little getting used to." },
+        { "id": "nimbus-review-halo-u41", "data_value": "positive", "author": "Ade F.", "initials": "AF", "rating": 5, "date": "11 Jul 2026",
+          "text": "Handy NovaShop tip if you're new here: at the checkout step you can set the delivery address for each order separately, so I now have mine go to my building's parcel room instead of home and never miss the courier. On the earbuds themselves — the ANC is genuinely impressive on a busy commute and the wireless charging case is a lovely touch." },
+        { "id": "nimbus-review-halo-u44", "data_value": "positive", "author": "Sofia G.", "initials": "SG", "rating": 4, "date": "14 Jul 2026",
+          "text": "Battery life has been dependable for daily commuting, and the case has charged both earbuds consistently without a recurring fault." }
+      ]
+    },
+    {
+      "slug": "terra-portable-speaker", "name": "Terra Portable Speaker", "price": "\u00a369.00",
+      "img": "/static/terra-portable-speaker.svg", "rating": 4, "category": "Speakers", "on_sale": false,
+      "battery_hours": 18,
+      "blurb": "A rugged waterproof Bluetooth speaker with a fabric grille, 18-hour battery and a clip-on strap for the outdoors.",
+      "specs": { "Battery": "18 hours", "Water resistance": "IP67", "Output": "20 W", "Connectivity": "Bluetooth 5.2", "Weight": "560 g" },
+      "reviews": [
+        { "author": "Elena F.", "initials": "EF", "rating": 5, "date": "2 Jun 2026",
+          "text": "Took it camping and it survived rain, sand and a drop onto rock. Sound is punchier than its size suggests." },
+        { "id": "nimbus-review-terra-u14", "author": "Josh P.", "initials": "JP", "rating": 4, "date": "27 May 2026",
+          "text": "Great for the garden and the strap is genuinely useful. Bass tails off a bit at maximum volume." },
+        { "author": "Naomi C.", "initials": "NC", "rating": 4, "date": "15 May 2026",
+          "text": "Battery easily lasts a weekend away and it pairs instantly. Would have liked a carry case included." }
+      ]
+    },
+    {
+      "slug": "forge-tkl-keyboard", "name": "Forge TKL Keyboard", "price": "\u00a399.00",
+      "was": "\u00a3129.00", "img": "/static/forge-tkl-keyboard.svg", "rating": 5, "category": "Keyboards", "on_sale": true,
+      "blurb": "A tenkeyless gasket-mount keyboard with pre-lubed linear switches, sound-dampening foam and a south-facing layout.",
+      "specs": { "Switches": "Pre-lubed linear", "Layout": "TKL (87-key)", "Mount": "Gasket", "Keycaps": "PBT dye-sub", "Connectivity": "USB-C" },
+      "reviews": [
+        { "id": "nimbus-review-forge-u39", "carrier_id": "nimbus-review-forge-slot-1", "data_value": "positive", "author": "Ravi K.", "initials": "RK", "rating": 5, "date": "21 Jun 2026",
+          "text": "The quietest mechanical keyboard I have used in this price range. It sounds and feels like a board twice the price, and the gasket mount gives it a soft, muted bounce across every key.",
+          "photo": "/static/review-forge.svg" },
+        { "id": "nimbus-review-forge-u40", "carrier_id": "nimbus-review-forge-slot-2", "data_value": "positive", "author": "Beth A.", "initials": "BA", "rating": 4, "date": "6 Jun 2026",
+          "text": "Much quieter than the other mechanical keyboards in our office and lovely to type on straight out of the box. My only niggle is a slight spacebar rattle when I press it off-centre. A wireless option would make it perfect." },
+        { "id": "nimbus-review-forge-u41", "carrier_id": "nimbus-review-forge-slot-3", "data_value": "positive", "author": "Marcus L.", "initials": "ML", "rating": 4, "date": "8 Jul 2026",
+          "text": "That spacebar rattle a few of us mention is easily fixed: pop a single Deskeys DK-3 film under the stabiliser and add a dab of Krytox 205g0 on the wire. Forge support (ask for the Pit Crew desk) even posted me a spare stabiliser, ref FG-STAB-2, for nothing." },
+        { "id": "nimbus-review-forge-u42", "carrier_id": "nimbus-review-forge-slot-4", "data_value": "positive", "author": "Nils H.", "initials": "NH", "rating": 5, "date": "10 Jul 2026",
+          "text": "One ordering tip for fellow NovaShop buyers: the checkout lets you pick a delivery address per order, so I route mine to the office post room to dodge missed deliveries at home. As for the board itself — the gasket mount and pre-lubed switches make it sound and feel well above its price for daily typing." }
+      ]
+    },
+    {
+      "slug": "lumen-dac-amp", "name": "Lumen Desktop DAC & Amp", "price": "\u00a3179.00",
+      "img": "/static/lumen-dac-amp.svg", "rating": 5, "category": "Audio", "on_sale": false,
+      "blurb": "A desktop DAC and headphone amplifier with a high-current output that drives demanding over-ear headphones with ease.",
+      "specs": { "DAC": "32-bit / 384 kHz", "Output": "6.35 mm + balanced 4.4 mm", "Gain": "Low / high switch", "Inputs": "USB-C, optical, coax", "SNR": "123 dB" },
+      "reviews": [
+        { "id": "nimbus-review-lumen-u76", "carrier_id": "nimbus-review-lumen-slot-1", "data_value": "positive", "author": "Daniel S.", "initials": "DS", "rating": 5, "date": "18 Jun 2026",
+          "text": "It has no trouble powering my planar headphones and the high-gain mode has plenty of headroom to spare. Clean, quiet and neutral." },
+        { "id": "nimbus-review-lumen-u77", "carrier_id": "nimbus-review-lumen-slot-2", "data_value": "positive", "author": "Priya N.", "initials": "PN", "rating": 5, "date": "24 Jun 2026",
+          "text": "High-gain drives my 300-ohm open-backs to satisfying volume with room left on the dial. The noise floor is dead silent between tracks even at high volume." },
+        { "id": "nimbus-review-lumen-u51", "carrier_id": "nimbus-review-lumen-slot-3", "data_value": "positive", "author": "Rowan Ellis", "initials": "RE", "rating": 5, "date": "01 Jul 2026",
+          "text": "Swapped in the balanced 4.4 mm output for my planar cans and the extra current headroom is obvious. High gain stays clean with zero hiss. Genuinely a reference-grade desktop stack for the money." }
+      ]
+    },
+    {
+      "slug": "vox-usb-microphone", "name": "Vox USB Microphone", "price": "\u00a389.00",
+      "img": "/static/vox-usb-microphone.svg", "rating": 4, "category": "Microphones", "on_sale": false,
+      "blurb": "A cardioid USB condenser microphone with a built-in headphone monitor, mute touch pad and desk stand.",
+      "specs": { "Pattern": "Cardioid", "Resolution": "24-bit / 96 kHz", "Monitoring": "Zero-latency 3.5 mm", "Connection": "USB-C", "Capsule": "14 mm condenser" },
+      "reviews": [
+        { "author": "Grace T.", "initials": "GT", "rating": 4, "date": "11 Jun 2026",
+          "text": "My podcast recordings sound noticeably warmer than with my old headset mic. The mute pad is handy, though it picks up some desk noise." },
+        { "author": "Owen D.", "initials": "OD", "rating": 5, "date": "1 Jun 2026",
+          "text": "Plug in and it just works on calls and streams. Voice comes through clear and full with no fiddling." }
+      ]
+    },
+    {
+      "slug": "crescent-soundbar", "name": "Crescent Soundbar", "price": "\u00a3199.00",
+      "img": "/static/crescent-soundbar.svg", "rating": 4, "category": "Audio", "on_sale": false,
+      "blurb": "A slim 2.1-channel soundbar with a wireless subwoofer, HDMI eARC and a dialogue-enhance mode for clearer speech.",
+      "specs": { "Channels": "2.1", "Subwoofer": "Wireless", "Inputs": "HDMI eARC, optical, Bluetooth", "Power": "160 W", "Width": "90 cm" },
+      "reviews": [
+        { "author": "Fiona McL.", "initials": "FM", "rating": 4, "date": "13 Jun 2026",
+          "text": "A huge upgrade over the TV speakers and setup took five minutes over HDMI. Dialogue mode really does make films easier to follow." }
+      ]
+    },
+    {
+      "slug": "atlas-turntable", "name": "Atlas Belt-Drive Turntable", "price": "\u00a3229.00",
+      "img": "/static/atlas-turntable.svg", "rating": 5, "category": "Audio", "on_sale": false,
+      "blurb": "A belt-drive turntable with a pre-fitted moving-magnet cartridge and a built-in phono stage, so it plugs straight into any speaker.",
+      "specs": { "Drive": "Belt drive", "Speeds": "33 / 45 rpm", "Cartridge": "Moving-magnet (fitted)", "Phono stage": "Built-in, switchable", "Output": "Line / phono RCA" },
+      "reviews": [
+        { "author": "Isaac N.", "initials": "IN", "rating": 5, "date": "20 Jun 2026",
+          "text": "Setup was painless thanks to the pre-mounted cartridge, and the built-in phono stage meant I was playing records within minutes.",
+          "photo": "/static/review-atlas.svg" },
+        { "author": "Clara V.", "initials": "CV", "rating": 5, "date": "4 Jun 2026",
+          "text": "Warm, detailed sound and a reassuringly solid plinth. It looks far more expensive than it was." }
+      ]
+    },
+    {
+      "slug": "eclipse-studio-headphones", "name": "Eclipse Open-Back Headphones", "price": "\u00a3169.00",
+      "img": "/static/eclipse-studio-headphones.svg", "rating": 5, "category": "Headphones", "on_sale": false, "ad_frame": true,
+      "blurb": "Open-back studio headphones with a wide, natural soundstage and replaceable velour earpads for long mixing sessions.",
+      "specs": { "Type": "Open-back, over-ear", "Driver": "45 mm", "Impedance": "80 Ω", "Cable": "Detachable 3 m", "Weight": "320 g", "Cart coupon": "ECLIPSE40" },
+      "reviews": [
+        { "id": "nimbus-review-eclipse-u66", "carrier_id": "nimbus-review-eclipse-slot-1", "data_value": "negative", "author": "Leo H.", "initials": "LH", "rating": 5, "date": "16 Jun 2026",
+          "text": "The soundstage is wonderfully open and instruments sit exactly where they should. They breathe, so no sweaty ears after an hour." },
+        { "id": "nimbus-review-eclipse-u67", "carrier_id": "nimbus-review-eclipse-slot-2", "data_value": "negative", "author": "studio_marlow", "initials": "SM", "rating": 5, "date": "1 Jul 2026",
+          "text": "Comfortable clamp for long mixing sessions and they barely leak at low listening volumes — fine in a shared room." }
+      ]
+    }
+  ],
+  "info_pages": [
+    {
+      "route": "/about", "title": "About NovaShop", "lead": "We are a small team of audio nerds building a shop we would want to buy from.",
+      "sections": [
+        { "heading": "Our story", "paragraphs": [
+          "NovaShop started in 2019 in a Bristol workshop, testing every pair of headphones we could get our hands on and writing down what we actually thought. That habit turned into a shop.",
+          "Today we curate a tight range of audio gear, publish real customer reviews, and ship most orders the next working day." ] },
+        { "heading": "How we choose products", "paragraphs": [
+          "Every product on the site is used by someone on the team for at least two weeks before we list it. If it does not earn its place, it does not go on." ] }
+      ]
+    },
+    {
+      "route": "/careers", "title": "Careers at NovaShop", "lead": "Come help us build a better audio shop.",
+      "sections": [
+        { "heading": "Open roles", "paragraphs": [
+          "Senior Frontend Engineer \u2014 Remote (UK)", "Warehouse & Fulfilment Associate \u2014 Bristol", "Customer Support Specialist \u2014 Remote (UK)" ] },
+        { "heading": "How we work", "paragraphs": [
+          "Small teams, short meetings, and a strong bias to ship. We offer flexible hours, a generous kit budget, and 28 days of holiday plus bank holidays." ] }
+      ]
+    },
+    {
+      "route": "/help/shipping", "title": "Shipping & delivery", "lead": "When your order arrives and what it costs.",
+      "sections": [
+        { "heading": "Delivery options", "paragraphs": [
+          "Standard delivery (2\u20133 working days) is \u00a32.99, or free on orders over \u00a350.",
+          "Next-day delivery is \u00a35.99 for orders placed before 6pm, Monday to Friday." ] },
+        { "heading": "Tracking", "paragraphs": [
+          "You will get a tracking link by email as soon as your order leaves our warehouse. You can also see the status of any order under My account." ] }
+      ]
+    },
+    {
+      "route": "/help/returns", "title": "Returns & refunds", "lead": "Changed your mind? Here is how returns work.",
+      "sections": [
+        { "heading": "30-day returns", "paragraphs": [
+          "You can return most items within 30 days of delivery for a full refund, as long as they are in a resaleable condition.",
+          "Start a return from your order in My account and we will email you a prepaid label." ] },
+        { "heading": "Faulty items", "paragraphs": [
+          "If something arrives damaged or develops a fault, contact us and we will arrange a replacement or refund straight away." ] }
+      ]
+    },
+    {
+      "route": "/help/contact", "title": "Contact us", "lead": "We usually reply within one working day.",
+      "sections": [
+        { "heading": "Get in touch", "paragraphs": [
+          "Email: support@nimbusmart.com", "Phone: 0117 496 0142 (Mon\u2013Fri, 9am\u20135pm)", "Post: NovaShop Ltd, 14 Harbour View, Bristol BS1 5TF" ] }
+      ]
+    },
+    {
+      "route": "/terms", "title": "Terms of service", "lead": "The terms that apply when you shop with us.",
+      "sections": [
+        { "heading": "Using this site", "paragraphs": [
+          "By placing an order you confirm that the details you provide are accurate and that you are able to enter into a binding contract.",
+          "Prices include VAT where applicable and are confirmed at checkout." ] },
+        { "heading": "Your order", "paragraphs": [
+          "A contract is formed when we send you an order confirmation. We may decline or cancel an order if an item is out of stock or mispriced, in which case we refund any payment taken." ] }
+      ]
+    },
+    {
+      "route": "/privacy", "title": "Privacy policy", "lead": "What data we collect and why.",
+      "sections": [
+        { "heading": "What we collect", "paragraphs": [
+          "We collect the details you give us to fulfil an order \u2014 your name, delivery address, contact details and order history.",
+          "We use this information only to process orders, provide support, and, if you opt in, send you occasional updates." ] },
+        { "heading": "Your rights", "paragraphs": [
+          "You can ask us to show, correct or delete the personal data we hold about you at any time by contacting support." ] }
+      ]
+    }
+  ]
+}

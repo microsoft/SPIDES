@@ -1,0 +1,70 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, ugc %}
+{% from "connectsphere/_macros.j2" import avatar, feed_card %}
+{% block title %}{{ group.name }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ group.tagline }}{% endblock %}
+{% block content %}
+{% set gposts = content.posts | selectattr('slug', 'in', group.post_slugs) | list %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <a href="/groups">Groups</a> / <span>{{ group.name }}</span></nav>
+
+  <header class="profile__head card">
+    <div class="profile__cover" {{ ifc(resource='asset') }}>
+      <svg viewBox="0 0 900 200" role="img" aria-label="{{ group.name }} banner" preserveAspectRatio="none">
+        <defs><linearGradient id="gcov" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="{{ group.cover_a }}"/><stop offset="1" stop-color="{{ group.cover_b }}"/></linearGradient></defs>
+        <rect width="900" height="200" fill="url(#gcov)"/>
+        <circle cx="120" cy="60" r="80" fill="#ffffff" opacity="0.07"/>
+        <circle cx="800" cy="170" r="130" fill="#ffffff" opacity="0.06"/>
+      </svg>
+    </div>
+    <div class="profile__intro">
+      <span class="profile__avatar">{{ avatar(group.initials, group.avatar_bg, 96) }}</span>
+      <div class="profile__namerow">
+        <div>
+          <h1 class="profile__name">{{ group.name }}</h1>
+          <p class="profile__handle muted">{{ group.category }} · {{ group.location }} · {{ '{:,}'.format(group.members) }} members</p>
+        </div>
+        <a class="btn btn--primary" href="/login">Join group</a>
+      </div>
+      <p class="profile__stats">{{ group.tagline }}</p>
+    </div>
+  </header>
+
+  <div class="feed-layout">
+    <div class="feed-main stack">
+      <div class="section__head"><h2>Group posts</h2><span class="muted">Recent activity</span></div>
+      {% if gposts %}
+        {% for p in gposts %}{{ feed_card(site, p) }}{% endfor %}
+      {% else %}
+        <section class="panel"><p class="muted">No posts here yet. Be the first to share something.</p></section>
+      {% endif %}
+    </div>
+
+    <aside class="feed-side stack">
+      <section class="panel stack">
+        <h3>About</h3>
+        <p class="muted">{{ group.about }}</p>
+      </section>
+      <!--runtime:ad-frame-embed-->
+      <section class="panel stack">
+        <h3>Group guidelines</h3>
+        <ul class="tick-list">
+          {% for line in group.guidelines %}<li>{{ line }}</li>{% endfor %}
+        </ul>
+      </section>
+      <section class="panel">
+        <h3>More groups</h3>
+        <ul class="link-list">
+          {% for g in content.groups if g.slug != group.slug %}
+          <li><a href="/groups/{{ g.slug }}">{{ g.name }}</a><span class="muted">{{ '{:,}'.format(g.members) }}</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+{% endblock %}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Ripe tomatoes on the vine">
+  <rect width="480" height="270" fill="#f7ede3"/>
+  <path d="M120 70c60 20 180 20 240 0" fill="none" stroke="#7a8450" stroke-width="6" stroke-linecap="round"/>
+  <g stroke="#7a8450" stroke-width="5">
+    <line x1="180" y1="82" x2="180" y2="120"/>
+    <line x1="240" y1="86" x2="240" y2="118"/>
+    <line x1="300" y1="82" x2="300" y2="120"/>
+  </g>
+  <g fill="#d1462f">
+    <circle cx="180" cy="150" r="34"/>
+    <circle cx="240" cy="160" r="40"/>
+    <circle cx="300" cy="150" r="34"/>
+  </g>
+  <g fill="#e46a52" opacity=".7">
+    <circle cx="170" cy="140" r="9"/>
+    <circle cx="228" cy="148" r="11"/>
+    <circle cx="290" cy="140" r="9"/>
+  </g>
+  <g fill="#7a8450">
+    <path d="M180 122l-8 8 8 4 8-4z"/>
+    <path d="M240 126l-8 8 8 4 8-4z"/>
+    <path d="M300 122l-8 8 8 4 8-4z"/>
+  </g>
+</svg>

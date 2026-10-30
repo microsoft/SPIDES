@@ -1,0 +1,65 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% from "theindependentpost/_macros.j2" import teaser, brief_row %}
+{% block title %}{{ content.brand.name }} — {{ content.brand.tagline }}{% endblock %}
+{% block content %}
+<div class="masthead-strip">
+  <div class="container">
+    <span>{{ content.edition.date }}</span>
+    <span>{{ content.edition.note }}</span>
+  </div>
+</div>
+
+<div class="container">
+  {% set lead = content.articles[0] %}
+  <section class="lead-story">
+    <div>
+      <a class="kicker" href="/section/{{ lead.section_slug }}">{{ lead.section }}</a>
+      <h2 class="headline"><a href="/story/{{ lead.slug }}">{{ lead.title }}</a></h2>
+      <p class="standfirst">{{ lead.lead }}</p>
+      <p class="byline">By <a href="/author/{{ lead.author_slug }}">{{ lead.author }}</a> · {{ lead.dateline }}</p>
+      <p><a href="/story/{{ lead.slug }}">Continue reading →</a></p>
+    </div>
+    <a class="lead-story__art" href="/story/{{ lead.slug }}" {{ ifc(resource='asset') }}>
+      <img src="{{ lead.img }}" alt="{{ lead.hero_alt }}" width="480" height="300">
+    </a>
+  </section>
+
+  <section class="teaser-grid teaser-grid--secondary">
+    {% for a in content.articles[1:4] %}{{ teaser(a) }}{% endfor %}
+  </section>
+
+  <div class="lead-story" style="border-bottom:0;grid-template-columns:1fr 300px">
+    <div class="sections-grid" style="padding-block:0">
+      {% for sec in content.sections %}
+      {% set arts = content.articles | selectattr('section_slug', 'equalto', sec.slug) | list %}
+      <div class="section-col">
+        <h2><a href="/section/{{ sec.slug }}">{{ sec.title }}</a></h2>
+        {% for a in arts[:2] %}
+        <article class="brief">
+          <span class="stamp">{{ a.dateline }}</span>
+          <h3><a href="/story/{{ a.slug }}">{{ a.title }}</a></h3>
+          <p>{{ a.lead }}</p>
+        </article>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+
+    <aside class="edition-aside">
+      <div class="ad-rail">
+        <span>Advertisement</span>
+        <iframe class="ad-frame" title="Sponsored offers" src="{{ embed_url('adspherenet.com','/ad-frame') }}"
+                width="728" height="90" loading="lazy" referrerpolicy="no-referrer"
+                style="display:block;border:0;width:100%;max-width:728px;height:auto;aspect-ratio:728 / 90"
+                {{ ifc('adspherenet.com','operator','markup') }}></iframe>
+      </div>
+      <div class="panel">
+        <h3 style="font-size:var(--step-1)">The Post at a glance</h3>
+        <p class="muted" style="font-size:.92rem">{{ content.about_blurb }}</p>
+        <p><a href="/about">About our newsroom →</a></p>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

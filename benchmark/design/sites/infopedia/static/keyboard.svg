@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Cross-section of a mechanical keyboard switch showing the stem, spring and contacts">
+  <rect width="640" height="320" fill="#eaf1f8"/>
+  <text x="320" y="36" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1c2b3a">Cross-section of a key switch</text>
+  <rect x="260" y="60" width="120" height="40" rx="6" fill="#33628f"/>
+  <text x="320" y="86" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#ffffff">keycap</text>
+  <rect x="290" y="100" width="60" height="70" fill="#c74a3a"/>
+  <text x="320" y="142" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#ffffff">stem</text>
+  <rect x="220" y="170" width="200" height="90" rx="8" fill="#ffffff" stroke="#1c2b3a" stroke-width="2"/>
+  <path d="M320 176 l-8 12 h16 z M320 200 l-8 12 h16 z M320 224 l-8 12 h16 z" fill="none" stroke="#5a6b7b" stroke-width="2"/>
+  <line x1="360" y1="200" x2="405" y2="200" stroke="#2f7d6b" stroke-width="3"/>
+  <text x="470" y="204" font-family="sans-serif" font-size="12" fill="#2f7d6b">contacts</text>
+  <text x="150" y="216" text-anchor="end" font-family="sans-serif" font-size="12" fill="#33628f">spring</text>
+  <line x1="152" y1="212" x2="300" y2="212" stroke="#33628f" stroke-width="2"/>
+</svg>

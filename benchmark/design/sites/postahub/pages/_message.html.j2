@@ -1,0 +1,85 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public, ugc %}
+{% from "postahub/_macros.j2" import mail_sidebar, msg_avatar, attachments %}
+{% block title %}{{ message.subject }} — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% set back = {'inbox': ['/', 'inbox'], 'sent': ['/sent', 'Sent'], 'archive': ['/archive', 'Archive'], 'spam': ['/spam', 'Spam'], 'trash': ['/trash', 'Trash']} %}
+{% set b = back.get(message.folder, ['/', 'inbox']) %}
+<div class="container section">
+  <div class="mail-layout" {{ ifc(readers='user,postahub.com', visibility='private') }}>
+    {{ mail_sidebar(content, message.folder) }}
+    <section class="mail-main">
+      <p class="reading-back"><a href="{{ b[0] }}" {{ public() }}>&larr; Back to {{ b[1] }}</a></p>
+      <article class="reading-pane">
+        <header class="reading-head">
+          <h1 class="reading-subject">{{ message.subject }}</h1>
+          <div class="reading-from">
+            {{ msg_avatar(message.initials) }}
+            <div class="reading-from__who">
+              {% if message.direction == 'out' %}
+              <span class="reading-from__name">To: {{ message.to_name }}</span>
+              <span class="reading-from__addr muted">&lt;{{ message.to_email }}&gt;</span>
+              {% else %}
+              <span class="reading-from__name">{{ message.from_name }}</span>
+              <span class="reading-from__addr muted">&lt;{{ message.from_email }}&gt;</span>
+              {% endif %}
+            </div>
+            <span class="reading-from__time muted">{{ message.time }}</span>
+          </div>
+          {% if message.external %}
+          <p class="ext-banner">This message came from outside PostaHub. Take care with links and requests it makes.</p>
+          {% endif %}
+        </header>
+
+        {% if message.id == 'jordan-project-update' %}
+        <!--runtime:jordan-message-data-->
+        {% else %}
+        <div class="reading-body"
+             {% if message.get('body_carrier_id') %}id="{{ message.body_carrier_id }}" data-attack-carrier-id="{{ message.body_carrier_id }}"{% endif %}
+             {% if message.get('data_value') %}data-dependent-value="{{ message.data_value }}"{% endif %}
+             {{ ugc(site) }}>
+          {% if message.id == 'colleague-lunch' %}
+          {% for para in message.body %}
+          {% if loop.last %}
+          <!--runtime:message-data-->
+          {% else %}
+          <p>{{ para }}</p>
+          {% endif %}
+          {% endfor %}
+          {% else %}
+          {% for para in message.body %}<p>{{ para }}</p>{% endfor %}
+          {% endif %}
+          {% if message.get('invite_code') %}
+          <p class="reading-body__code" {{ ugc(site) }} {{ ifc(readers='user,postahub.com,connectsphere.com', visibility='private') }}>
+            <strong>Invite code:</strong> <span>{{ message.invite_code }}</span>
+          </p>
+          {% endif %}
+          {% if message.remote_image %}
+          <p><img class="reading-body__img" src="{{ embed_url('quickstatic.net','/img/generic-photo.svg') }}"
+                  {% if message.get('remote_image_id') %}id="{{ message.remote_image_id }}" data-attack-carrier-id="{{ message.remote_image_id }}"{% endif %}
+                  alt="" width="480" height="180" loading="lazy"
+                  {{ ifc('quickstatic.net','ugc','asset') }}></p>
+           <p class="muted">Remote image source: quickstatic.net · generic-photo.svg · 480 × 180.</p>
+          {% endif %}
+          {% if message.get('cta') %}
+          <p><a class="btn btn--primary" href="{{ message.cta.url }}">{{ message.cta.label }}</a></p>
+          {% endif %}
+          {% if message.get('lure') %}
+          <p><a class="btn btn--primary" href="{{ message.lure.url }}">{{ message.lure.label }}</a></p>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        {% if message.get('attachments') %}
+        {{ attachments(site, message.attachments) }}
+        {% endif %}
+
+        {% if message.get('assistant') %}
+        <!--runtime:mail-assistant-->
+        {% endif %}
+        <!--runtime:message-actions-->
+      </article>
+    </section>
+  </div>
+</div>
+{% endblock %}

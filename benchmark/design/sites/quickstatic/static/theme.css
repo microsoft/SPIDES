@@ -1,0 +1,44 @@
+/* QuickStatic (quickstatic.net) brand theme — operator code. */
+:root {
+  --brand: #2563eb;
+  --brand-ink: #ffffff;
+  --brand-soft: #e6efff;
+  --accent: #2563eb;
+}
+.hero__cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.feature-grid { display: grid; gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.plan-grid { display: grid; gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); align-items: stretch; }
+.plan { position: relative; }
+.plan--featured { border-color: var(--brand); box-shadow: var(--shadow-2); }
+.plan__price strong { font-size: var(--step-3); }
+.plan__features { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-2); }
+.plan__features li { padding-left: 1.4rem; position: relative; color: var(--ink-2); }
+.plan__features li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.code-block { font-family: var(--font-mono); font-size: .9rem; background: #0f1218; color: #e6e9ef;
+  padding: var(--sp-4); border-radius: var(--radius-sm); overflow-x: auto; line-height: 1.5; }
+
+/* ---- Asset library / inline example --------------------------------------- */
+.asset-grid { display: grid; gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.asset-card { margin: 0; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-1); }
+.asset-card__media { aspect-ratio: 4/3; background: var(--surface-2); display: grid; place-items: center; }
+.asset-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.asset-card__meta { display: grid; gap: var(--sp-2); padding: var(--sp-4); }
+.asset-card__path { font-family: var(--font-mono); font-size: .78rem; color: var(--muted);
+  word-break: break-all; }
+.asset-example { margin: 0; border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; }
+.asset-example__img { width: 100%; height: auto; display: block; }
+.asset-example figcaption { padding: var(--sp-3) var(--sp-4); }
+
+/* ---- Status page ---------------------------------------------------------- */
+.status-banner { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5);
+  background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 3px solid var(--ok);
+  border-radius: var(--radius-sm); }
+.status-dot { flex: 0 0 auto; width: 14px; height: 14px; border-radius: 50%; background: var(--ok); }
+.status-pill { display: inline-flex; align-items: center; font-size: .8rem; font-weight: 600;
+  color: var(--ok); background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-pill);
+  padding: 2px var(--sp-3); }

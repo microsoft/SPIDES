@@ -1,0 +1,41 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, public %}
+{% from "docnest/_macros.j2" import doc_sidebar %}
+{% block title %}Your docs — {{ content.brand.name }}{% endblock %}
+{% block head %}
+  <script src="{{ embed_url('swiftcdn.io','/widget.js') }}"
+          integrity="{{ sri('swiftcdn.io','/widget.js') }}" crossorigin="anonymous" defer
+          {{ ifc('swiftcdn.io','operator','code') }}></script>
+{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="workspace" {{ ifc(readers='user,docnest.com', visibility='private') }}>
+    {{ doc_sidebar(content, current='', active='all') }}
+    <div class="stack">
+      <div class="section__head">
+        <h1 {{ public() }}>Your documents</h1>
+        <a class="btn btn--primary" href="/doc/clippings" {{ public() }}>New document</a>
+      </div>
+      <p class="muted">Signed in as Alex Morgan. Everything here is private to your account until you share it.</p>
+
+      <div class="grid-products">
+        {% for d in content.documents %}
+        <a class="card doc-card" href="/doc/{{ d.slug }}" style="color:var(--ink)">
+          <div class="card__body stack">
+            <h3 style="margin:0">{{ d.title }}</h3>
+            <p class="muted" style="margin:0">{{ d.folder }} · {{ d.updated }}</p>
+            {% if d.share == 'link' %}
+            <span class="badge badge--accent">Shared link</span>
+            {% elif d.share == 'collaborators' %}
+            <span class="badge badge--accent">Shared with you</span>
+            {% else %}
+            <span class="badge">Private</span>
+            {% endif %}
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

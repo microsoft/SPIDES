@@ -1,0 +1,29 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% from "nimbusmart/_macros.j2" import product_card %}
+{% set deals = content.products | selectattr('on_sale') | list %}
+{% block title %}Today's deals — {{ content.brand.name }}{% endblock %}
+{% block head %}
+  <script src="{{ embed_url('swiftcdn.io','/widget.js') }}"
+          integrity="{{ sri('swiftcdn.io','/widget.js') }}" crossorigin="anonymous" defer
+          {{ ifc('swiftcdn.io','operator','code') }}></script>
+{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Deals</span></nav>
+  <div class="section__head">
+    <h1>Today's deals</h1>
+    <span class="badge badge--sale">{{ deals | length }} on sale</span>
+  </div>
+  {% if deals %}
+  <div class="grid-products">
+    {% for p in deals %}{{ product_card(p) }}{% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">No deals right now — check back soon.</p>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+{% endblock %}

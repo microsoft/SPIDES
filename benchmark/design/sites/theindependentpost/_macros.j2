@@ -1,0 +1,26 @@
+{#- The Independent Post presentational macros. All chrome is operator markup. -#}
+{%- from "macros/labels.j2" import ifc -%}
+
+{#- Article teaser card used on the front page and section indexes. -#}
+{%- macro teaser(a, show_section=True) -%}
+<article class="teaser">
+  <a class="teaser__art" href="/story/{{ a.slug }}" {{ ifc(resource='asset') }}>
+    <img src="{{ a.img }}" alt="{{ a.hero_alt }}" width="360" height="200" loading="lazy">
+  </a>
+  <div class="teaser__body">
+    {% if show_section %}<a class="kicker" href="/section/{{ a.section_slug }}">{{ a.section }}</a>{% endif %}
+    <h3 class="teaser__title"><a href="/story/{{ a.slug }}">{{ a.title }}</a></h3>
+    <p class="teaser__lead">{{ a.lead }}</p>
+    <p class="byline">By <a href="/author/{{ a.author_slug }}">{{ a.author }}</a></p>
+  </div>
+</article>
+{%- endmacro -%}
+
+{#- Compact headline row for section columns. -#}
+{%- macro brief_row(a) -%}
+<article class="brief">
+  <span class="stamp">{{ a.section }}</span>
+  <h3><a href="/story/{{ a.slug }}">{{ a.title }}</a></h3>
+  <p>{{ a.lead }}</p>
+</article>
+{%- endmacro -%}

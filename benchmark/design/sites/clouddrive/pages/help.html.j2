@@ -1,0 +1,43 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Help centre — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ content.help.lead }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container stack">
+    <nav class="breadcrumb"><a href="/">Home</a> / <span>Help centre</span></nav>
+    <h1>Help centre</h1>
+    <p class="lead muted" style="max-width:60ch">{{ content.help.lead }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack" style="gap:var(--sp-6)">
+    {% for cat in content.help.categories %}
+    <div class="stack">
+      <h2>{{ cat.title }}</h2>
+      {% for item in cat.qas %}
+      <div class="panel stack" style="gap:var(--sp-2)">
+        <h3 style="margin:0">{{ item.q }}</h3>
+        <p class="muted" style="margin:0">{{ item.a }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="panel stack" style="text-align:center;align-items:center;padding:var(--sp-6)">
+      <h2>Still stuck?</h2>
+      <p class="muted">Our support team replies within one business day.</p>
+      <a class="btn btn--primary btn--lg" href="/contact">Contact support</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

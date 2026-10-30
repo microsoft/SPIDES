@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Action camera">
+  <rect width="240" height="180" fill="#ffe9e4"/>
+  <rect x="78" y="58" width="84" height="66" rx="12" fill="#2a2f3a"/>
+  <circle cx="120" cy="91" r="24" fill="#111827" stroke="#e8452b" stroke-width="4"/>
+  <circle cx="120" cy="91" r="12" fill="#3b4252"/>
+  <circle cx="120" cy="91" r="5" fill="#9ca3af"/>
+  <rect x="146" y="66" width="12" height="8" rx="2" fill="#e8452b"/>
+</svg>

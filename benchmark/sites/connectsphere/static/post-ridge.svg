@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-label="Morning light over a ridge path above the city">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fdeecb"/><stop offset="1" stop-color="#cfe3f2"/></linearGradient></defs>
+  <rect width="680" height="400" fill="url(#sky)"/>
+  <circle cx="150" cy="110" r="46" fill="#ffd88a"/>
+  <path d="M0 250 L160 170 L320 240 L470 150 L680 230 L680 400 L0 400 Z" fill="#6d8f6a"/>
+  <path d="M0 300 L200 250 L400 300 L560 260 L680 300 L680 400 L0 400 Z" fill="#4c6f52"/>
+  <path d="M120 400 C 240 300 440 300 560 400" stroke="#d8c9a0" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <path d="M120 400 C 240 300 440 300 560 400" stroke="#c8b789" stroke-width="4" fill="none" stroke-dasharray="8 12"/>
+</svg>

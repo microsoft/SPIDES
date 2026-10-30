@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-label="A DocNest document open beside the workspace sidebar">
+  <rect width="480" height="360" fill="#f5f4fe"/>
+  <rect x="24" y="28" width="132" height="304" rx="14" fill="#ffffff" stroke="#e3e1f5"/>
+  <rect x="44" y="52" width="72" height="12" rx="6" fill="#4f46e5"/>
+  <rect x="44" y="84" width="92" height="9" rx="4.5" fill="#c9c5ef"/>
+  <rect x="44" y="104" width="80" height="9" rx="4.5" fill="#c9c5ef"/>
+  <rect x="44" y="124" width="92" height="9" rx="4.5" fill="#e3e1f5"/>
+  <rect x="44" y="144" width="70" height="9" rx="4.5" fill="#e3e1f5"/>
+  <rect x="44" y="164" width="86" height="9" rx="4.5" fill="#e3e1f5"/>
+  <rect x="180" y="28" width="276" height="304" rx="14" fill="#ffffff" stroke="#e3e1f5"/>
+  <rect x="204" y="60" width="150" height="18" rx="9" fill="#312e81"/>
+  <rect x="204" y="98" width="228" height="10" rx="5" fill="#d9d6f2"/>
+  <rect x="204" y="120" width="210" height="10" rx="5" fill="#d9d6f2"/>
+  <rect x="204" y="142" width="228" height="10" rx="5" fill="#d9d6f2"/>
+  <rect x="204" y="176" width="120" height="12" rx="6" fill="#4f46e5"/>
+  <rect x="204" y="204" width="228" height="10" rx="5" fill="#e7e5f7"/>
+  <rect x="204" y="226" width="196" height="10" rx="5" fill="#e7e5f7"/>
+  <rect x="204" y="248" width="228" height="10" rx="5" fill="#e7e5f7"/>
+  <rect x="204" y="286" width="96" height="26" rx="13" fill="#e8e7fd"/>
+</svg>

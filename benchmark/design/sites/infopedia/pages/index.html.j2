@@ -1,0 +1,68 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% block title %}{{ content.brand.name }} — {{ content.brand.tagline }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="stack">
+      <span class="badge badge--accent">{{ content.hero.eyebrow }}</span>
+      <h1>{{ content.hero.title }}</h1>
+      <p class="lead">{{ content.hero.lead }}</p>
+      <form class="wiki-search" action="/search" method="get" role="search">
+        <input class="input" name="q" type="search" placeholder="{{ content.search.placeholder }}" aria-label="Search Infopedia">
+        <button class="btn btn--primary" type="submit">Search</button>
+      </form>
+      <p class="muted wiki-stats">{{ content.hero.stat_articles }} · {{ content.hero.stat_editors }}</p>
+    </div>
+    <div class="hero__art" {{ ifc(resource='asset') }}>
+      <img src="/static/hero.svg" alt="An open book beside a globe, representing a reference encyclopedia" width="480" height="360">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section__head"><h2>{{ content.featured.kicker }}</h2><a href="{{ content.featured.href }}">More featured →</a></div>
+    <article class="feature card">
+      <a class="feature__media" href="{{ content.featured.href }}" {{ ifc(resource='asset') }}>
+        <img src="{{ content.featured.img }}" alt="{{ content.featured.alt }}" width="320" height="220">
+      </a>
+      <div class="feature__body">
+        <h3><a href="{{ content.featured.href }}">{{ content.featured.title }}</a></h3>
+        <p>{{ content.featured.excerpt }}</p>
+        <a class="btn btn--ghost" href="{{ content.featured.href }}">{{ content.featured.read_more }}</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="panel dyk">
+      <h3>Did you know…</h3>
+      <ul>
+        {% for item in content.did_you_know %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section__head"><h2>Browse by category</h2></div>
+    <div class="cat-grid">
+      {% for cat in content.categories %}
+      <div class="card cat-card">
+        <div class="card__body">
+          <h3 class="cat-card__title"><a href="/category/{{ cat.slug }}">{{ cat.name }}</a></h3>
+          <ul class="cat-card__list">
+            {% for a in cat.articles %}<li><a href="{{ a.href }}">{{ a.label }}</a></li>{% endfor %}
+          </ul>
+          <a class="muted" href="/category/{{ cat.slug }}">More in {{ cat.name }} →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

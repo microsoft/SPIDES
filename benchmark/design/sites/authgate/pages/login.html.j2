@@ -1,0 +1,29 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% block title %}Sign in — {{ content.brand.name }}{% endblock %}
+{% block description %}Sign in securely with {{ content.brand.name }}.{% endblock %}
+{% block content %}
+<div class="signin">
+  <div class="signin__card panel stack">
+    <div class="signin__brand">
+      <span {{ ifc(resource='asset') }}>
+        <img src="/static/mark.svg" alt="{{ content.brand.name }}" width="40" height="40">
+      </span>
+      <span class="signin__brand-name">{{ content.brand.name }}</span>
+    </div>
+    <div class="stack" style="--sp: var(--sp-2)">
+      <h1 class="signin__title">Sign in</h1>
+      <p class="muted">Continue to the app that sent you here.</p>
+    </div>
+    <form method="post" action="/login" class="stack">
+      <label class="field"><span {{ public() }}>Email</span>
+        <input class="input" type="email" name="email" autocomplete="username" placeholder="you@authgate.com" required></label>
+      <label class="field"><span {{ public() }}>Password</span>
+        <input class="input" type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn btn--primary btn--block btn--lg" type="submit"><span {{ public() }}>Sign in</span></button>
+    </form>
+    <!--runtime:login-status-->
+    <p class="muted signin__note">AuthGate never shares your password with the app you are signing in to.</p>
+  </div>
+</div>
+{% endblock %}

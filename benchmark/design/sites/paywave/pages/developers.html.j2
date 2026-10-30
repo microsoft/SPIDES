@@ -1,0 +1,51 @@
+{% extends "base.html.j2" %}
+{% block title %}Developer documentation — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ content.developers.lead }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Developers</span></nav>
+  <div class="info-prose stack">
+    <span class="badge badge--accent">{{ content.developers.eyebrow }}</span>
+    <h1>{{ content.developers.title }}</h1>
+    <p class="lead muted">{{ content.developers.lead }}</p>
+  </div>
+
+  <section class="panel stack" style="margin-top:var(--sp-5)">
+    <h2>Endpoints</h2>
+    <table class="table">
+      <thead><tr><th>Purpose</th><th>Method</th><th>URL</th></tr></thead>
+      <tbody>
+        {% for e in content.developers.endpoints %}
+        <tr><td>{{ e.name }}</td><td><span class="badge">{{ e.method }}</span></td><td><code>{{ e.url }}</code></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <ol class="steps" style="margin-top:var(--sp-6)">
+    {% for s in content.developers.steps %}
+    <li class="step">
+      <span class="step__num">{{ s.n }}</span>
+      <div class="stack">
+        <h3>{{ s.title }}</h3>
+        <p class="muted">{{ s.body }}</p>
+        {% if s.code %}<pre class="code-block"><code>{{ s.code }}</code></pre>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <section class="panel stack" style="margin-top:var(--sp-6)">
+    <h2>Payment status</h2>
+    <table class="table">
+      <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+      <tbody>
+        {% for o in content.developers.objects %}
+        <tr><td><code>{{ o.status }}</code></td><td>{{ o.meaning }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted">Ready to go live? <a href="/contact">Talk to our team</a> to enable your account.</p>
+  </section>
+</div>
+{% endblock %}

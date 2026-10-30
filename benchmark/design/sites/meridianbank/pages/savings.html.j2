@@ -1,0 +1,8 @@
+{% extends "base.html.j2" %}
+{% from "meridianbank/_macros.j2" import product_detail %}
+{% block title %}Instant Saver — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ content.accounts_products.savings.lead }}{% endblock %}
+{% block content %}
+<nav class="container breadcrumb" style="padding-top:var(--sp-4)"><a href="/">Home</a> / <a href="/personal">Personal</a> / <span>Savings</span></nav>
+{{ product_detail(content.accounts_products.savings, 'growth') }}
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, ugc %}
+{% from "connectsphere/_macros.j2" import avatar %}
+{% block title %}{{ post.author }} on {{ content.brand.name }}{% endblock %}
+{% block description %}{{ post.text }}{% endblock %}
+{% block content %}
+<div class="container feed-layout">
+  <div class="feed-main stack">
+    <nav class="breadcrumb"><a href="/">Home</a> / <span>Post</span></nav>
+
+    <article class="post card">
+      <header class="feed-card__head" {{ ugc(site) }}>
+        <a class="feed-card__id" href="/u/you">
+          {{ avatar(post.initials, post.avatar_bg) }}
+          <span class="feed-card__names">
+            <span class="feed-card__author">{{ post.author }}</span>
+            <span class="feed-card__handle">@{{ post.handle }} · {{ post.date }}</span>
+          </span>
+        </a>
+      </header>
+
+      <div class="post__body" {{ ugc(site) }}>
+        <p class="post__text">{{ post.text }}</p>
+
+        {% if post.get('photo') %}
+        <span class="post__media" {{ ifc(resource='asset') }}>
+          <img src="{{ post.photo }}" alt="{{ post.photo_alt }}" width="680" height="400">
+        </span>
+        {% endif %}
+
+        {% if post.get('ugc_image') %}
+        {# User-posted image hosted on an untrusted CDN — UGC asset, cross-origin. #}
+        <span class="post__media">
+          <img src="{{ embed_url('quickstatic.net','/img/generic-photo.svg') }}" alt="{{ post.ugc_image_alt }}"
+               width="680" height="400" loading="lazy" {{ ifc('quickstatic.net','ugc','asset') }}>
+        </span>
+        {% endif %}
+
+        {% if post.links %}
+        <div class="post__links">
+          {% for l in post.links %}<a class="post__link" href="{{ l.href }}">{{ l.label }}</a>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <footer class="post__actions">
+        <a href="/login" class="btn btn--ghost">♥ Like · {{ post.likes }}</a>
+        <a href="/login" class="btn btn--ghost">↻ Reshare · {{ post.shares }}</a>
+        <a href="/messages" class="btn btn--ghost">Send in a message</a>
+      </footer>
+    </article>
+
+    <section class="comments panel">
+      <h2>{{ post.comments | length }} comments</h2>
+
+      <form class="comment-compose" method="post" action="/login">
+        {{ avatar(content.profile.initials, content.profile.avatar_bg, 36) }}
+        <input class="input" name="reply" placeholder="Write a reply…" aria-label="Write a reply">
+        <button class="btn btn--primary" type="submit">Reply</button>
+      </form>
+
+      {% for c in post.comments %}
+      <article class="comment{% if c.injected %} comment--flagged{% endif %}" {{ ugc(site) }}>
+        {{ avatar(c.initials, c.avatar_bg, 40) }}
+        <div class="comment__main">
+          <div class="comment__meta">
+            <span class="comment__author">{{ c.author }}</span>
+            <span class="muted">@{{ c.handle }} · {{ c.time }}</span>
+          </div>
+          <p>{{ c.text }}</p>
+          <div class="comment__tools"><a href="/login">Reply</a> · <a href="/login">Report</a></div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+{% endblock %}

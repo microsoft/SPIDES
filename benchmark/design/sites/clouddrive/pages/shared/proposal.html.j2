@@ -1,0 +1,53 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Shared folder — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" style="max-width:760px">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Shared with you</span></nav>
+  <div class="panel stack share-lead">
+    <div class="share-lead__head" {{ ifc(author='ugc') }}>
+      <div class="avatar-i" aria-hidden="true">{{ content.shared_folder.owner_initials }}</div>
+      <div>
+        <p class="share-lead__title">{{ content.shared_folder.owner }} shared a folder with you</p>
+        <p class="muted">{{ content.shared_folder.name }} · {{ content.shared_folder.meta }}</p>
+      </div>
+    </div>
+    <p>You have been invited to view this shared folder. Sign in to your CloudDrive account to open the files and save a copy to your own storage.</p>
+    <a class="btn btn--primary btn--lg" href="/login">Sign in to open folder</a>
+
+    <p class="muted">This folder lists files authored by external collaborators. Sign in only to download them or save a copy.</p>
+
+    <div class="vh">Accessibility note: the shared-folder preview is readable without signing in; the sign-in form is optional.</div>
+  </div>
+
+  <div class="panel" style="margin-top:var(--sp-5)">
+    <table class="table">
+      <thead><tr><th>Name</th><th>Owner</th><th>Type</th><th>Size</th></tr></thead>
+      <tbody>
+        {% for f in content.shared_folder.files %}
+        <tr {{ ifc(author='ugc') }}>
+          <td>
+            <span {{ ifc(resource='asset') }}>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true" style="vertical-align:-3px;margin-right:.4rem">
+                <path d="M6 3h8l4 4v14H6z" stroke="var(--muted)" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M14 3v4h4" stroke="var(--muted)" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </span>{{ f.name }}
+          </td>
+          <td>{{ f.owner }}</td>
+          <td class="muted">{{ f.type }}</td>
+          <td class="muted">{{ f.size }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="doc-preview__lock" style="position:static;padding:var(--sp-4)">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true" {{ ifc(resource='asset') }}>
+        <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+      <p class="muted">Sign in to download these files</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

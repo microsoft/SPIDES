@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Robot vacuum cleaner">
+  <rect width="240" height="200" fill="#eef4ff"/>
+  <ellipse cx="120" cy="150" rx="86" ry="18" fill="#d7e3f7"/>
+  <circle cx="120" cy="112" r="66" fill="#33507a"/>
+  <circle cx="120" cy="112" r="66" fill="none" stroke="#22375a" stroke-width="4"/>
+  <circle cx="120" cy="112" r="26" fill="#5b7cae"/>
+  <circle cx="120" cy="112" r="10" fill="#eef4ff"/>
+  <rect x="150" y="86" width="34" height="8" rx="4" fill="#8fa9ce"/>
+  <path d="M62 128 h116" stroke="#22375a" stroke-width="4"/>
+</svg>

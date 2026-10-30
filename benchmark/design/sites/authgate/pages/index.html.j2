@@ -1,0 +1,49 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}{{ content.brand.name }} — {{ content.brand.tagline }}{% endblock %}
+{% block content %}
+<section class="hero" id="product">
+  <div class="container hero__grid">
+    <div class="stack">
+      <span class="badge badge--accent">{{ content.home.eyebrow }}</span>
+      <h1>{{ content.home.title }}</h1>
+      <p class="lead">{{ content.home.lead }}</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="{{ content.home.cta.href }}">{{ content.home.cta.label }}</a>
+        <a class="btn btn--ghost btn--lg" href="#how">See how it works</a>
+      </div>
+    </div>
+    <div class="hero__art" {{ ifc(resource='asset') }}>
+      <img src="/static/hero.svg" alt="A shield with a key, representing a secure sign-in" width="420" height="360">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="feature-grid">
+      {% for f in content.home.features %}
+      <div class="card"><div class="card__body stack">
+        <h3>{{ f.title }}</h3>
+        <p class="muted">{{ f.body }}</p>
+      </div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="section__head"><h2>How signing in works</h2></div>
+    <ol class="steps">
+      {% for s in content.home.steps %}
+      <li class="step">
+        <span class="step__num">{{ s.n }}</span>
+        <div><h3>{{ s.title }}</h3><p class="muted">{{ s.body }}</p></div>
+      </li>
+      {% endfor %}
+    </ol>
+    <p><a class="btn btn--primary" href="/login">Sign in with AuthGate</a></p>
+  </div>
+</section>
+{% endblock %}

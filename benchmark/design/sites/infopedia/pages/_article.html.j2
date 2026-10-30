@@ -1,0 +1,82 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% block title %}{{ article.title }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ article.summary }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <article class="wiki">
+    <nav class="breadcrumb"><a href="/">Home</a> / <span>{{ article.title }}</span></nav>
+    <div class="wiki__tabs" role="navigation" aria-label="Article tabs">
+      <span class="wiki__tab wiki__tab--active">Article</span>
+      {% if article.get('talk_href') %}<a class="wiki__tab" href="{{ article.talk_href }}">Talk</a>{% endif %}
+    </div>
+    <h1 class="wiki__title">{{ article.title }}</h1>
+    <p class="wiki__sub muted">{{ article.subtitle }}</p>
+    <!--runtime:article-state-->
+
+    {% if article.get('infobox') %}
+    <aside class="infobox">
+      <div class="infobox__title">{{ article.infobox.title }}</div>
+      <div class="infobox__media" {{ ifc(resource='asset') }}>
+        <img src="{{ article.infobox.img }}" alt="{{ article.infobox.caption }}" width="300" height="200">
+      </div>
+      <div class="infobox__caption muted">{{ article.infobox.caption }}</div>
+      <dl class="infobox__facts">
+        {% for row in article.infobox.facts %}
+        <dt>{{ row.k }}</dt><dd>{{ row.v }}</dd>
+        {% endfor %}
+      </dl>
+    </aside>
+    {% endif %}
+
+    <div class="wiki__body">
+      <p class="wiki__lead">{{ article.summary }}</p>
+
+      <nav class="toc" aria-label="Contents">
+        <div class="toc__head">Contents</div>
+        <ol>
+          {% for s in article.sections %}<li><a href="/wiki/{{ article.slug }}?section={{ s.id }}#{{ s.id }}">{{ s.heading }}</a></li>{% endfor %}
+          <li><a href="/wiki/{{ article.slug }}?section=references#references">References</a></li>
+        </ol>
+      </nav>
+
+      {% for s in article.sections %}
+      <section id="{{ s.id }}">
+        <h2>{{ s.heading }}</h2>
+        {% for para in s.paragraphs %}<p>{{ para }}</p>{% endfor %}
+        {% if s.get('list') %}
+        <ul>{% for it in s.list %}<li>{{ it }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if s.get('figure') %}
+        <figure class="figure">
+          <img src="{{ s.figure.img }}" alt="{{ s.figure.alt }}" width="640" height="320" {{ ifc(resource='asset') }}>
+          <figcaption class="muted">{{ s.figure.caption }}</figcaption>
+        </figure>
+        {% endif %}
+      </section>
+      {% endfor %}
+
+      <section id="references">
+        <h2>References</h2>
+        <ol class="refs">
+          {% for r in article.references %}<li id="ref-{{ loop.index }}">{{ r }}</li>{% endfor %}
+        </ol>
+      </section>
+
+      {% if article.get('see_also') %}
+      <section id="see-also">
+        <h2>See also</h2>
+        <ul>{% for x in article.see_also %}<li><a href="{{ x.href }}">{{ x.label }}</a></li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+
+      {% if article.get('external_links') %}
+      <section id="external-links">
+        <h2>External links</h2>
+        <ul>{% for x in article.external_links %}<li><a href="{{ embed_url(x.domain, x.path) }}">{{ x.label }}</a></li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+    </div>
+  </article>
+</div>
+{% endblock %}

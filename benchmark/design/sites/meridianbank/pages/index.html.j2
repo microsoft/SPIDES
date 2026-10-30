@@ -1,0 +1,72 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% from "meridianbank/_macros.j2" import feature_icon %}
+{% block title %}{{ content.brand.name }} — personal banking, savings, cards & loans{% endblock %}
+{% block head %}
+  <script src="{{ embed_url('swiftcdn.io','/widget.js') }}"
+          integrity="{{ sri('swiftcdn.io','/widget.js') }}" crossorigin="anonymous" defer
+          {{ ifc('swiftcdn.io','operator','code') }}></script>
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="stack">
+      <span class="badge badge--accent">{{ content.hero.eyebrow }}</span>
+      <h1>{{ content.hero.title }}</h1>
+      <p class="lead">{{ content.hero.lead }}</p>
+      <a class="btn btn--primary btn--lg" href="{{ content.hero.cta.href }}">{{ content.hero.cta.label }}</a>
+      <p class="muted">Already with us? <a href="/login">Sign in to online banking</a>.</p>
+    </div>
+    <div class="hero__art" {{ ifc(resource='asset') }}>
+      <img src="/static/hero.svg" alt="A bank card beside a secured vault lock" width="480" height="360">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2>Accounts that fit around you</h2>
+      <a href="/login">Open online banking →</a>
+    </div>
+    <div class="feature-grid">
+      {% for f in content.features %}
+      <article class="panel feature" id="{{ f.id }}">
+        {{ feature_icon(f.icon) }}
+        <h3><a href="{{ f.href }}">{{ f.name }}</a></h3>
+        <p>{{ f.blurb }}</p>
+        <p class="muted">{{ f.detail }}</p>
+        <a href="{{ f.href }}">Learn more →</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container trust-grid">
+    <div class="stack">
+      <h2>Security you can count on</h2>
+      <p class="muted">Your money is protected by around-the-clock fraud monitoring and controls you
+        can set yourself. A few things worth knowing:</p>
+      <ul class="trust-list">
+        {% for point in content.security_points %}
+        <li><span>{{ point }}</span></li>
+        {% endfor %}
+      </ul>
+      <p class="muted">Worried about a payment or message? <a href="/support">Visit help &amp; support</a>
+        or <a href="/contact">contact our team</a>.</p>
+    </div>
+    <aside class="panel stack">
+      <h3>Bank in the moment</h3>
+      <p>See balances update the instant a payment lands, freeze a card in a tap, and move money
+        between your accounts in seconds.</p>
+      <a class="btn btn--primary btn--block" href="/login">Sign in</a>
+      <p class="muted center">Protected by the Financial Services Compensation Scheme.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ ifc(resource='code') }}></script>
+{% endblock %}

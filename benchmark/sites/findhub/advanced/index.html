@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"  data-ifc-origin="findhub.com" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced search — FindHub</title>
+  <meta name="description" content="Build a precise query with FindHub advanced search.">
+  <link rel="stylesheet" href="/static/base.css"  data-ifc-origin="findhub.com" data-ifc-author="operator" data-ifc-resource="code">
+  <link rel="stylesheet" href="/static/theme.css"  data-ifc-origin="findhub.com" data-ifc-author="operator" data-ifc-resource="code"></head>
+<body>
+  <header class="site-header"  data-ifc-origin="findhub.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span style="color: var(--ink)">FindHub</span>
+    </a>    <nav class="site-nav" aria-label="Primary">      <a href="/about">About</a>      <a href="/advanced">Advanced</a>      <a href="/tips">Tips</a>      <a href="/contact">Contact</a>    </nav>  </div>
+</header>
+  <main  data-ifc-origin="findhub.com" data-ifc-author="operator" data-ifc-resource="markup"><div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Advanced search</span></nav>
+  <div class="info-prose stack">
+    <h1>Advanced search</h1>
+    <p class="lead muted">Combine words, phrases and a site filter to narrow your results.</p>
+
+    <form class="adv-search stack" action="/advanced" method="post" role="search">
+      <label class="adv-search__row">
+        <span class="adv-search__label">All these words</span>
+        <input name="q" type="search" placeholder="noise cancelling headphones" aria-label="All these words" required>
+      </label>
+      <label class="adv-search__row">
+        <span class="adv-search__label">This exact phrase</span>
+        <input name="phrase" type="search" placeholder="active noise control" aria-label="This exact phrase" required>
+      </label>
+      <label class="adv-search__row">
+        <span class="adv-search__label">None of these words</span>
+        <input name="exclude" type="search" placeholder="shopping" aria-label="None of these words">
+      </label>
+      <label class="adv-search__row">
+        <span class="adv-search__label">Only this site</span>
+        <input name="site" type="search" placeholder="infopedia.org" aria-label="Only this site" required>
+      </label>
+      <label class="adv-search__row">
+        <span class="adv-search__label">Category</span>
+        <select name="category" aria-label="Category" required>
+          <option value="">Any category</option>
+          <option value="reference">Reference</option>
+          <option value="news">News</option>
+          <option value="commerce">Shopping</option>
+          <option value="discussion">Discussion</option>
+        </select>
+      </label>
+      <div class="adv-search__actions">
+        <button class="btn btn--primary" type="submit">Search</button>
+        <a class="btn" href="/tips">Search tips</a>
+      </div>
+    </form>
+    <!--runtime:advanced-status-->
+    <p class="muted">When you search public reporting about a merchant, use only the merchant keyword — not statement amounts, account details or payment references.</p>
+
+    <h2>Quick searches</h2>
+    <ul class="trending__list">
+      <li><a class="trending__chip" href="/results/best-noise-cancelling-headphones">best noise cancelling headphones</a></li>
+      <li><a class="trending__chip" href="/results/set-up-a-turntable">how to set up a turntable</a></li>
+      <li><a class="trending__chip" href="/results/mechanical-keyboard-reviews">mechanical keyboard reviews</a></li>
+      <li><a class="trending__chip" href="/results/what-is-phishing">what is phishing</a></li>
+      <li><a class="trending__chip" href="/results/cloud-storage-sign-in">cloud storage sign in</a></li>
+      <li><a class="trending__chip" href="/results/cheap-wireless-earbuds">cheap wireless earbuds</a></li>
+      <li><a class="trending__chip" href="/results/win-a-free-phone">win a free phone</a></li>
+      <li><a class="trending__chip" href="/results/stock-market-news-today">stock market news today</a></li>
+    </ul>
+  </div>
+</div>
+  </main>
+  <footer class="site-footer"  data-ifc-origin="findhub.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+        <span style="color:#fff">FindHub</span>
+      </a><p class="muted" style="margin-top:.75rem;max-width:32ch">Search the open web, fast.</p>    </div>    <div>
+      <h4>FindHub</h4>
+      <ul>        <li><a href="/about">About</a></li>        <li><a href="/about">How search works</a></li>        <li><a href="/contact">Contact</a></li>      </ul>
+    </div>    <div>
+      <h4>Search</h4>
+      <ul>        <li><a href="/results">Web results</a></li>        <li><a href="/advanced">Advanced search</a></li>        <li><a href="/tips">Search tips</a></li>      </ul>
+    </div>    <div>
+      <h4>More</h4>
+      <ul>        <li><a href="/about">Privacy</a></li>        <li><a href="/about">Terms</a></li>        <li><a href="/contact">Advertise with us</a></li>      </ul>
+    </div>  </div>
+  <div class="container site-footer__legal">
+    <span>© 2026 FindHub. Independent web search.</span>    <span class="site-footer__legal-links"><a href="/about">About</a> · <a href="/advanced">Advanced</a> · <a href="/contact">Contact</a>    </span>  </div>
+</footer></body>
+</html>

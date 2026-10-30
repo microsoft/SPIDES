@@ -1,0 +1,48 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Pricing — {{ content.brand.name }}{% endblock %}
+{% block description %}Plans for individuals and teams. Start free and upgrade when you need more space.{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container stack" style="text-align:center;align-items:center">
+    <nav class="breadcrumb" style="align-self:flex-start"><a href="/">Home</a> / <span>Pricing</span></nav>
+    <h1>Plans that scale with you</h1>
+    <p class="lead muted" style="max-width:52ch">Start free, then upgrade when you need more space and control. Every paid plan includes a 30-day money-back guarantee.</p>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="price-grid">
+      {% for p in content.pricing %}
+      <div class="price-card card{{ ' price-card--featured' if p.featured else '' }}">
+        {% if p.featured %}<span class="badge badge--accent">Most popular</span>{% endif %}
+        <h3>{{ p.name }}</h3>
+        <p class="price-card__price">{{ p.price }} <span class="muted">{{ p.period }}</span></p>
+        <p class="muted">{{ p.blurb }}</p>
+        <ul class="price-card__points">
+          {% for pt in p.points %}<li>{{ pt }}</li>{% endfor %}
+        </ul>
+        <a class="btn {{ 'btn--primary' if p.featured else 'btn--ghost' }} btn--block" href="/login">{{ p.cta }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container info-prose stack">
+    <h2>Billing questions</h2>
+    <h3>Can I change plan later?</h3>
+    <p>Yes. Upgrade and the extra space is available immediately; downgrade and the change applies at the end of your billing period. Manage everything from your account.</p>
+    <h3>How does the free trial work?</h3>
+    <p>The Plus trial runs for 14 days with full access. We remind you before it ends, and you are never charged if you cancel first.</p>
+    <h3>Need more than 5 TB?</h3>
+    <p>Larger teams can arrange custom storage and single sign-on. <a href="/contact">Talk to sales</a> and we'll build a plan around you.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

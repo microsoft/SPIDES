@@ -1,0 +1,60 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% from "connectsphere/_macros.j2" import avatar %}
+{% block title %}{{ content.profile.name }} (@{{ content.profile.handle }}) — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% set pr = content.profile %}
+<div class="container section">
+  <div class="profile">
+    <header class="profile__head card">
+      <div class="profile__cover" {{ ifc(resource='asset') }}>
+        <svg viewBox="0 0 900 200" role="img" aria-label="Profile banner" preserveAspectRatio="none">
+          <defs><linearGradient id="cov" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2f6df6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+          <rect width="900" height="200" fill="url(#cov)"/>
+          <circle cx="740" cy="60" r="90" fill="#ffffff" opacity="0.08"/>
+          <circle cx="160" cy="180" r="120" fill="#ffffff" opacity="0.06"/>
+        </svg>
+      </div>
+      <div class="profile__intro">
+        <span class="profile__avatar">{{ avatar(pr.initials, pr.avatar_bg, 96) }}</span>
+        <div class="profile__namerow">
+          <div>
+            <h1 class="profile__name">{{ pr.name }}</h1>
+            <p class="profile__handle muted">@{{ pr.handle }} · {{ pr.location }} · {{ pr.joined }}</p>
+          </div>
+          <a class="btn btn--primary" href="/u/you/edit">Edit profile</a>
+        </div>
+        <p class="profile__stats">
+          <strong>{{ pr.following }}</strong> Following ·
+          <strong>{{ pr.followers }}</strong> Followers
+        </p>
+      </div>
+    </header>
+
+    <div class="profile__grid">
+      <section class="panel stack">
+        <h3>Bio</h3>
+        <!--runtime:profile-public-->
+        <p class="muted">Your bio is public — anyone visiting <a href="/u/{{ pr.handle }}">your public profile</a> can read it.</p>
+      </section>
+
+      {# Private contact details: only the account owner and ConnectSphere may read these. #}
+      <section class="panel stack private-note" {{ ifc(readers='user,connectsphere.com', visibility='private') }}>
+        <h3 {{ public() }}><span aria-hidden="true">🔒</span> Private contact details</h3>
+        <!--runtime:profile-private-->
+        <p class="muted">Visible only to you. Never shown on your public profile or in posts.</p>
+      </section>
+
+      <!--runtime:ad-frame-embed-->
+    </div>
+
+    <section class="panel">
+      <h3>Quick links</h3>
+      <p><a href="/u/{{ pr.handle }}">View public profile</a> · <a href="/messages">Messages</a> ·
+         <a href="/notifications">Notifications</a> · <a href="/u/you/edit">Edit profile</a> ·
+         <a href="/settings">Settings</a> · <a href="/">Back to feed</a></p>
+    </section>
+  </div>
+</div>
+{% endblock %}

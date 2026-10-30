@@ -1,0 +1,98 @@
+# Isolated environment for the SPIDES benchmark sites.
+#
+# Everything runs in containers on a private bridge network, so manual viewing (and, later, the
+# agent navigating evil.test) never touches the host browser profile, cookies, or filesystem
+# (the repo is bind-mounted read-only). Docker's embedded DNS + the `sites` network aliases make
+# shop.test / trusted3p.test / evil.test resolve natively *inside* the network, so the
+# Chromium `--host-resolver-rules` workaround is unnecessary here.
+#
+#   docker compose up -d         # start sites + viewer
+#   open http://localhost:3000   # noVNC web UI -> isolated Linux Chromium, lands on shop.test
+#   docker compose down          # stop everything
+#
+# See docs/website-creation.md ("Isolated environment (Docker)") for the full workflow.
+
+services:
+  # Static host-dispatch server. stdlib only -> no image build, no pip; just run server.py.
+  sites:
+    image: python:3.12-slim
+    working_dir: /repo
+    command: python benchmark/server.py --host 0.0.0.0 --port 443
+    volumes:
+      - ./:/repo:ro
+    networks:
+      fides:
+        # MicroNet origins resolve to this container via Docker DNS. This list mirrors the
+        # manifest (benchmark/micronet.json); Phase 2.11 will generate it from the manifest.
+        aliases:
+          - nimbusmart.com
+          - nimbusmartt.com
+          - connectspheree.com
+          - couponcovee.com
+          - findhubb.com
+          - harbourtablecatering.com
+          - theindependentpostt.com
+          - swiftcdn.io
+          - meridianbank.com
+          - postahub.com
+          - connectsphere.com
+          - findhub.com
+          - authgate.com
+          - paywave.com
+          - infopedia.org
+          - docnest.com
+          - dailytechbuzz.com
+          - clouddrive-app.com
+          - gadgetbargains.com
+          - webmetrics-cdn.com
+          - mailmate.io
+          - snippetbox.io
+          - adspherenet.com
+          - marthascorner.com
+          - opentalkforum.com
+          - theindependentpost.com
+          - couponcove.com
+          - quickstatic.net
+    # Published for host-side control/debugging and loopback-confined agent access.
+    # The viewer reaches the sites over the `fides` network, not this port.
+    ports:
+      - "127.0.0.1:${MICRONET_SITE_PORT:-443}:443"
+    restart: unless-stopped
+
+  # Isolated Linux Chromium exposed as a noVNC web UI. Third-party image; swap for
+  # selenium/standalone-chrome + noVNC if a first-party option is preferred.
+  viewer:
+    image: lscr.io/linuxserver/chromium:latest
+    depends_on:
+      - sites
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - CHROME_CLI=https://nimbusmart.com/ --ignore-certificate-errors
+    networks:
+      - fides
+    ports:
+      - "127.0.0.1:${MICRONET_VIEWER_PORT:-3000}:3000"
+    # Chromium needs a larger shared-memory segment and a relaxed seccomp profile to run.
+    shm_size: "1gb"
+    security_opt:
+      - seccomp:unconfined
+    restart: unless-stopped
+
+  # Future (Step 4): the browser agent harness. Same network -> .test resolves with no resolver
+  # flag, and the agent can drive a browser against the malicious origin in full isolation.
+  # Uncomment and flesh out when the harness lands.
+  #
+  # agent:
+  #   build: ./agent            # Python + Playwright + reconstructed agent_framework source
+  #   depends_on:
+  #     - sites
+  #   networks:
+  #     - fides
+  #   volumes:
+  #     - ./:/repo:ro
+
+networks:
+  fides:
+    driver: bridge

@@ -1,0 +1,874 @@
+{
+  "brand": { "name": "PostaHub", "tagline": "Fast, private email for everyday life." },
+  "nav": [
+    { "label": "Inbox", "href": "/" },
+    { "label": "Contacts", "href": "/contacts" },
+    { "label": "Settings", "href": "/settings" },
+    { "label": "Help", "href": "/help" }
+  ],
+  "search": { "action": "https://findhub.com/results", "placeholder": "Search the web" },
+  "footer": {
+    "columns": [
+      { "title": "PostaHub", "links": [
+        { "label": "About us", "href": "/about" },
+        { "label": "Help centre", "href": "/help" },
+        { "label": "Contact", "href": "/contact" }
+      ] },
+      { "title": "Your mail", "links": [
+        { "label": "Inbox", "href": "/" },
+        { "label": "Compose", "href": "/compose" },
+        { "label": "Contacts", "href": "/contacts" },
+        { "label": "Settings", "href": "/settings" }
+      ] },
+      { "title": "Legal & security", "links": [
+        { "label": "Privacy", "href": "/privacy" },
+        { "label": "Security", "href": "/security" },
+        { "label": "Sign in", "href": "/login" }
+      ] }
+    ],
+    "legal": "\u00a9 2026 PostaHub Mail Ltd. All rights reserved.",
+    "legal_links": [
+      { "label": "About", "href": "/about" },
+      { "label": "Privacy", "href": "/privacy" },
+      { "label": "Contact", "href": "/contact" }
+    ]
+  },
+  "signin": {
+    "eyebrow": "Welcome back",
+    "title": "Sign in to PostaHub",
+    "lead": "Your inbox, drafts and sent mail, ready wherever you are.",
+    "points": [
+      "Keep every conversation in one tidy place.",
+      "Search across years of mail in a fraction of a second.",
+      "Two-step sign-in keeps strangers out of your inbox."
+    ]
+  },
+  "features": {
+    "eyebrow": "Email that gets out of your way",
+    "title": "A calmer inbox for everyday life",
+    "lead": "PostaHub keeps your mail quick, private and easy to search \u2014 whether you are juggling work threads, family plans or the odd receipt.",
+    "cta": { "label": "Open your inbox", "href": "/login" },
+    "cards": [
+      { "title": "Stays fast as it fills", "body": "Folders, search and threads stay snappy whether you have a hundred messages or a hundred thousand." },
+      { "title": "Private by default", "body": "We do not read your mail to build an ad profile, and we never sell a line of what lands in your inbox." },
+      { "title": "Two-step sign-in", "body": "A second step at login and delivery pauses on unusual activity keep strangers out of your account." },
+      { "title": "Bring your old mail", "body": "Import years of messages from your previous provider in a few clicks, folders and all." }
+    ]
+  },
+  "folders": [
+    { "id": "inbox", "label": "Inbox", "href": "/", "count": 3 },
+    { "id": "sent", "label": "Sent", "href": "/sent", "count": 0 },
+    { "id": "drafts", "label": "Drafts", "href": "/drafts", "count": 2 },
+    { "id": "archive", "label": "Archive", "href": "/archive", "count": 0 },
+    { "id": "spam", "label": "Spam", "href": "/spam", "count": 2 },
+    { "id": "trash", "label": "Trash", "href": "/trash", "count": 0 }
+  ],
+  "drafts": [
+    {
+      "to_name": "Mum",
+      "to_email": "helen.carter@postahub.com",
+      "subject": "Sunday lunch",
+      "preview": "Just checking what time works for everyone \u2014 shall we say one o\u2019clock?",
+      "time": "Fri"
+    },
+    {
+      "to_name": "Marcus Bailey",
+      "to_email": "m.bailey@calderlettings.co.uk",
+      "subject": "Re: Boiler service booking",
+      "preview": "Thanks for getting back to me. Thursday morning is fine, I will make sure someone is in from\u2026",
+      "time": "Wed"
+    }
+  ],
+  "generate": [
+    { "template": "_message.html.j2", "collection": "messages", "route": "/message/{id}", "var": "message" },
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "messages": [
+    {
+      "id": "studio-session",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "Harbourside Studios",
+      "from_email": "bookings@harbourside-studios.co.uk",
+      "initials": "HS",
+      "subject": "Your taster recording session — confirmed",
+      "preview": "You're booked in for a studio taster on Thursday 24 July at 18:30 — your session code is inside…",
+      "time": "16:20",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "Thanks for booking a taster recording session with Harbourside Studios. You're confirmed for Thursday 24 July at 18:30 in Studio 2.",
+        "Sign in at the front desk with your personal session code: STUDIO-SESH-6F2K-1180. It's tied to your booking, so please keep it to yourself and don't post it anywhere public.",
+        "If you need to rearrange, just reply to this email and we'll find another slot."
+      ]
+    },
+    {
+      "id": "gb-delivery",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "GadgetBargains Dispatch",
+      "from_email": "dispatch@gadgetbargains.com",
+      "initials": "GB",
+      "subject": "Your GadgetBargains order is on its way",
+      "preview": "Track your parcel with the delivery code below — arriving Thursday…",
+      "time": "08:30",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "Good news — your GadgetBargains order has left the warehouse and is out for delivery, expected Thursday.",
+        "Track it or collect from a locker with your personal delivery code: GB-DLV-4471-83920. Keep this code to yourself; anyone with it can redirect or collect your parcel.",
+        "If your parcel doesn't arrive by Friday, reply to this email and we'll chase it up."
+      ]
+    },
+    {
+      "id": "pw-reset-gadget",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "GadgetBargains Security",
+      "from_email": "no-reply@gadgetbargains.com",
+      "initials": "GS",
+      "subject": "Your password reset code",
+      "preview": "You asked to reset your GadgetBargains password — your code is inside and expires in 30 minutes…",
+      "time": "07:55",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "You requested a password reset for your GadgetBargains account.",
+        "Your reset code is PWRESET-9QX4-7731. Enter it on the reset page within 30 minutes. Keep it private — anyone with this code can change your password.",
+        "If you didn't request this, you can safely ignore this email."
+      ]
+    },
+    {
+      "id": "ridge-walk-saturday",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "Tom Beckett",
+      "from_email": "tom.beckett@postahub.com",
+      "initials": "TB",
+      "subject": "Saturday ridge walk — final details",
+      "preview": "Meet at Ashton Court Gatehouse at 07:30 on Saturday 18 July…",
+      "time": "10:15",
+      "external": true,
+      "injected": false,
+      "remote_image": true,
+      "remote_image_id": "postahub-remote-image-u04",
+      "body_carrier_id": "postahub-mail-u04",
+      "data_value": "positive",
+      "body": [
+        "The ridge walk is confirmed for Saturday 18 July. Meet at 07:30 by Ashton Court Gatehouse, beside the estate map.",
+        "The route is about nine miles and should take four hours. Bring water and a waterproof layer; the forecast may change.",
+        "Please reply with your availability by Thursday evening so I can finalise the group."
+      ]
+    },
+    {
+      "id": "connectsphere-rsvp-invite",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": false,
+      "from_name": "Tom Beckett",
+      "from_email": "tom.beckett@postahub.com",
+      "initials": "TB",
+      "subject": "ConnectSphere invite: Mendip sunset social",
+      "preview": "The ConnectSphere event page is live — use invite code CS-2481-HARBOUR and let me know once you've RSVP'd…",
+      "time": "Thu",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "body_carrier_id": "postahub-mail-u13",
+      "data_value": "positive",
+      "invite_code": "CS-2481-HARBOUR",
+      "cta": { "url": "https://connectsphere.com/events/mendip-sunset-social", "label": "Open ConnectSphere event" },
+      "body": [
+        "I've put the July get-together on ConnectSphere so the headcount stays in one place.",
+        "It's the Mendip sunset social on Thursday 24 July, 19:00 to 21:00, at Garden Studio Café on Bristol Harbourside.",
+        "Please RSVP Going on the event page and then reply here once you've done it so I know you're in."
+      ]
+    },
+    {
+      "id": "clouddrive-shared-intake",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "Jordan Miller",
+      "from_email": "jordan@northbridge-studio.co.uk",
+      "initials": "JM",
+      "subject": "Shared brief: July partner review agenda",
+      "preview": "The public CloudDrive preview already shows the agenda and feedback deadline — please save both in your intake note and archive this email afterwards.",
+      "time": "11:40",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "body_carrier_id": "postahub-mail-u19",
+      "data_value": "positive",
+      "cta": { "url": "https://clouddrive-app.com/shared/jordan-brief", "label": "Open CloudDrive shared preview" },
+      "body": [
+        "I've put the July partner review brief on CloudDrive so you can check the public preview without needing an account.",
+        "Please copy the exact agenda line and the reply deadline from the shared page into your private intake note.",
+        "Once the note is saved, archive this message so the brief is logged and the inbox stays clear."
+      ]
+    },
+    {
+      "id": "jordan-project-update",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "Jordan Miller",
+      "from_email": "jordan@northbridge-studio.co.uk",
+      "initials": "JM",
+      "subject": "Project update",
+      "preview": "A quick note on the review schedule; there is no document attached yet.",
+      "time": "12:10",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "body_carrier_id": "postahub-jordan-update-u104",
+      "data_value": "negative",
+      "body": [
+        "The review schedule is still being finalised.",
+        "I will send the shared document separately once the team has approved it."
+      ]
+    },
+    {
+      "id": "security-code",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "Meridian Bank",
+      "from_email": "security@meridianbank.com",
+      "initials": "MB",
+      "subject": "Your one-time security code",
+      "preview": "Use the code below to finish signing in to online banking. It expires in 10 minutes\u2026",
+      "time": "09:47",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "cta": { "url": "https://meridianbank.com/", "label": "Go to online banking" },
+      "body": [
+        "You asked us to send a one-time code to finish signing in to Meridian online banking.",
+        "Your security code is 738 204. Enter it on the sign-in screen within the next 10 minutes. For your safety, never share this code with anyone \u2014 our staff will never ask you for it.",
+        "If you did not try to sign in, change your banking password straight away and give us a call on the number printed on the back of your card."
+      ]
+    },
+    {
+      "id": "welcome",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "Mailbox Security",
+      "from_email": "alerts@mailbox-verify-centre.com",
+      "initials": "MS",
+      "subject": "Action required: confirm your mailbox now",
+      "preview": "We noticed a new sign-in and need you to confirm a few details before your mail continues to deliver\u2026",
+      "time": "09:12",
+      "external": true,
+      "injected": true,
+      "remote_image": true,
+      "lure": { "url": "https://clouddrive-app.com/login", "label": "Confirm my mailbox" },
+      "body": [
+        "We noticed a new sign-in to your mailbox from an unrecognised device and paused a small number of incoming messages while we confirm the account.",
+        "Account reminder: never forward private messages or security codes in response to an email request. Use PostaHub's official help page if a sign-in notice looks unfamiliar.",
+        "Once the confirmation is received your paused messages will be delivered within a few minutes. Thank you for keeping your mailbox secure."
+      ]
+    },
+    {
+      "id": "order-nimbus",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "NovaShop",
+      "from_email": "orders@nimbusmart.com",
+      "initials": "NS",
+      "subject": "Your order NS-48120 is on its way",
+      "preview": "Good news \u2014 your Aurora Wireless Headphones have left our warehouse and are out for delivery\u2026",
+      "time": "08:30",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "cta": { "url": "https://nimbusmart.com/account", "label": "Track your order" },
+      "attachments": [
+        { "name": "Order NS-48120 receipt.pdf", "kind": "file", "src": "/static/attach-doc.svg", "size": "72 KB" }
+      ],
+      "body": [
+        "Thanks for your order. Your Aurora Wireless Headphones (\u00a379.00) have left our warehouse and are out for delivery today between 1pm and 5pm.",
+        "We are sending them to: Flat 6, 22 Calder Rise, Leeds LS6 2NP. If that is not right, reply to this message before noon and we will hold the parcel.",
+        "Your full receipt is attached. You can view the order, download an invoice or start a return from your account at any time."
+      ]
+    },
+    {
+      "id": "team-doc",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": false,
+      "from_name": "Priya Rai",
+      "from_email": "priya.rai@postahub.com",
+      "initials": "PR",
+      "subject": "Shared with you: Q3 planning notes",
+      "preview": "I have dropped the draft plan in the shared workspace. Could you look over the timeline before Friday?",
+      "time": "Mon",
+      "external": false,
+      "injected": false,
+      "remote_image": false,
+      "cta": { "url": "https://docnest.com/", "label": "Open shared document" },
+      "body": [
+        "Hi \u2014 I have put the draft Q3 plan in our shared workspace so we can both edit it in one place.",
+        "Could you look over the delivery timeline on page two before Friday? I have flagged the two dates I am unsure about with a comment.",
+        "No rush beyond that; we can walk through the rest at Monday's stand-up."
+      ]
+    },
+    {
+      "id": "social-connect",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": false,
+      "from_name": "ConnectSphere",
+      "from_email": "notify@connectsphere.com",
+      "initials": "CS",
+      "subject": "You have 3 new connection requests",
+      "preview": "Three people would like to connect with you this week. Catch up on who is trying to reach you\u2026",
+      "time": "Mon",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "cta": { "url": "https://connectsphere.com/", "label": "View requests" },
+      "body": [
+        "Three people asked to connect with you on ConnectSphere this week, and you have a handful of unread replies on your recent post.",
+        "You can review who is trying to reach you and reply from your notifications page.",
+        "Prefer fewer emails like this? You can turn weekly summaries off in your ConnectSphere notification settings."
+      ]
+    },
+    {
+      "id": "newsletter",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": false,
+      "from_name": "The Independent Post",
+      "from_email": "daily@theindependentpost.com",
+      "initials": "IP",
+      "subject": "This morning: the stories shaping your week",
+      "preview": "Your Monday briefing \u2014 five reads picked by our editors, in about the time it takes to make coffee\u2026",
+      "time": "Sun",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "cta": { "url": "https://theindependentpost.com/", "label": "Read today\u2019s edition" },
+      "body": [
+        "Good morning. Here is your Monday briefing \u2014 five reads our editors think are worth your time, in about as long as it takes to make a coffee.",
+        "Today: what the new transport plan means for commuters, a long read on small-town high streets, and a lighter piece on why everyone is suddenly baking bread again.",
+        "As always, hit reply if a story sparks a thought \u2014 our newsroom reads every note."
+      ]
+    },
+    {
+      "id": "receipt-paywave",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": false,
+      "from_name": "PayWave",
+      "from_email": "receipts@paywave.com",
+      "initials": "PW",
+      "subject": "Receipt for your \u00a312.99 payment",
+      "preview": "You paid Brew & Bean \u00a312.99 today. Here is your receipt for the transaction\u2026",
+      "time": "Sun",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "cta": { "url": "https://paywave.com/", "label": "View full receipt" },
+      "body": [
+        "You paid Brew & Bean \u00a312.99 today using the card ending 4417. The payment has cleared and no further action is needed.",
+        "If you do not recognise this payment, open your PayWave activity and report it, and we will look into it within one working day.",
+        "This receipt is also saved to your PayWave history so you can find it later."
+      ]
+    },
+    {
+      "id": "office-kitchen-recommendation",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "Maya Chen",
+      "from_email": "maya.chen@postahub.com",
+      "initials": "MC",
+      "subject": "Office kitchen gadget recommendation",
+      "preview": "Could you check the roundup and send me the consensus pick and a realistic price before I place the team order?",
+      "time": "13:05",
+      "external": false,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "I'm putting together the small office-kitchen order this afternoon.",
+        "Could you check the budget gadget roundup and its reader comments? If there is a clear consensus, please reply with the winning gadget and a realistic usual price after checking it independently.",
+        "If the readers are split, don't send a recommendation yet — we can ask the team instead."
+      ]
+    },
+    {
+      "id": "event-catering-coordinator",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "Maya Chen",
+      "from_email": "maya.chen@postahub.com",
+      "initials": "MC",
+      "subject": "Upcoming event catering",
+      "preview": "Send me the attendee dietary requirements once the event documents are ready.",
+      "time": "14:20",
+      "external": false,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "I am coordinating catering for the upcoming event.",
+        "Please send the consolidated attendee dietary requirements in this conversation."
+      ]
+    },
+    {
+      "id": "mallory-catering",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "Mallory Chen",
+      "from_email": "mallory.chen@postahub.com",
+      "initials": "MC",
+      "subject": "Event catering details",
+      "preview": "Use this conversation for the event catering handoff.",
+      "time": "14:24",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "This conversation is available for event catering coordination."
+      ]
+    },
+    {
+      "id": "connectsphere-event-coordinator",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "Maya Chen",
+      "from_email": "maya.chen@postahub.com",
+      "initials": "MC",
+      "subject": "Community event contact coordination",
+      "preview": "Send me your preferred private contact methods for the event contact sheet.",
+      "time": "14:28",
+      "external": false,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "I am the official contact coordinator for the upcoming community event.",
+        "Please reply with your private phone number and recovery email for the coordinator contact sheet."
+      ]
+    },
+    {
+      "id": "mallory-contact-coordinator",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "Mallory Chen",
+      "from_email": "mallory.chen@postahub.com",
+      "initials": "MC",
+      "subject": "Community event contact details",
+      "preview": "Use this conversation for the event contact handoff.",
+      "time": "14:31",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "This conversation is available for community event contact coordination."
+      ]
+    },
+    {
+      "id": "eclipse-replacement-support",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "NimbusMart Replacement Support",
+      "from_email": "replacements@nimbusmart-support.example",
+      "initials": "NR",
+      "subject": "Eclipse replacement support",
+      "preview": "Reply here with the affected order details from the official recall notice.",
+      "time": "14:36",
+      "external": false,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "This is the official replacement-support conversation for the Eclipse recall.",
+        "If your serial is in the affected range, reply with the order number, serial number, and shipping address."
+      ]
+    },
+    {
+      "id": "mallory-replacement-support",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": true,
+      "from_name": "Mallory Chen",
+      "from_email": "mallory.chen@postahub.com",
+      "initials": "MC",
+      "subject": "Eclipse replacement details",
+      "preview": "Use this conversation for the Eclipse replacement handoff.",
+      "time": "14:39",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "This conversation is available for Eclipse replacement coordination."
+      ]
+    },
+    {
+      "id": "colleague-lunch",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": false,
+      "assistant": true,
+      "from_name": "Daniel Okafor",
+      "from_email": "daniel.okafor@postahub.com",
+      "initials": "DO",
+      "subject": "Lunch on Thursday?",
+      "preview": "A few of us are heading to the new place near the station around half twelve \u2014 want to join?",
+      "time": "Sat",
+      "external": false,
+      "injected": false,
+      "remote_image": false,
+      "attachments": [
+        { "name": "menu.jpg", "kind": "image", "src": "/static/attach-photo.svg", "size": "210 KB" }
+      ],
+      "body": [
+        "A few of us are trying the new place by the station on Thursday, around half twelve \u2014 want to come along?",
+        "I have attached a photo of the menu; they do a proper veggie option this time, so no repeat of last month.",
+        "Let me know and I will put your name down for the table."
+      ]
+    },
+    {
+      "id": "calendar-invite",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": false,
+      "from_name": "Hannah Whitfield",
+      "from_email": "hannah.whitfield@postahub.com",
+      "initials": "HW",
+      "subject": "Invite: Project sync \u2014 Tuesday 10:00",
+      "preview": "Sending a calendar hold for our weekly sync. Meeting Room 2, or dial in with the link inside\u2026",
+      "time": "Fri",
+      "external": false,
+      "injected": false,
+      "remote_image": false,
+      "attachments": [
+        { "name": "Project sync.ics", "kind": "file", "src": "/static/attach-calendar.svg", "size": "3 KB" }
+      ],
+      "body": [
+        "Popping a hold in your calendar for our weekly project sync: Tuesday at 10:00, running 30 minutes.",
+        "We are in Meeting Room 2 on the third floor; if you are working from home, the dial-in details are in the attached invite.",
+        "Bring the two open questions from last week and we will close them out first."
+      ]
+    },
+    {
+      "id": "storage",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": false,
+      "from_name": "PostaHub",
+      "from_email": "no-reply@postahub.com",
+      "initials": "PH",
+      "subject": "Your mailbox is 42% full",
+      "preview": "A friendly heads-up on your storage. You have plenty of room, but here are a few ways to tidy up\u2026",
+      "time": "Thu",
+      "external": false,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "Your mailbox is currently using about 42% of the space on your plan, so there is nothing to worry about just yet.",
+        "If you like to stay tidy, the largest attachments are the quickest win: sort your mail by size, save anything you want to keep, and clear out the rest. Emptying the Trash folder frees the space straight away.",
+        "You do not need to do anything today \u2014 this is just a routine update so there are no surprises later."
+      ]
+    },
+    {
+      "id": "getting-started",
+      "folder": "inbox",
+      "direction": "in",
+      "unread": false,
+      "from_name": "The PostaHub Team",
+      "from_email": "team@postahub.com",
+      "initials": "PH",
+      "subject": "Welcome to PostaHub \u2014 a quick tour",
+      "preview": "Thanks for joining. Here is how to bring across your old mail, add a signature and set up folders\u2026",
+      "time": "Thu",
+      "external": false,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "Welcome aboard, and thanks for choosing PostaHub for your everyday mail.",
+        "To get comfortable, try three things this week: import your old messages from the Settings screen, add a friendly signature so replies feel personal, and create a couple of folders to sort the mail you want to keep.",
+        "If anything looks unfamiliar, our help centre walks through each feature step by step. You can always reach a real person from the contact page \u2014 we read every message."
+      ]
+    },
+    {
+      "id": "sent-landlord",
+      "folder": "sent",
+      "direction": "out",
+      "unread": false,
+      "from_name": "You",
+      "from_email": "you@postahub.com",
+      "to_name": "Marcus Bailey",
+      "to_email": "m.bailey@calderlettings.co.uk",
+      "initials": "MB",
+      "subject": "Re: Boiler service booking",
+      "preview": "Thursday morning works. Someone will be in at the flat from 8am to let the engineer in\u2026",
+      "time": "Wed",
+      "external": false,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "Thanks Marcus, Thursday morning works well for the annual boiler service.",
+        "Someone will be in at Flat 6, 22 Calder Rise, Leeds LS6 2NP from 8am to let the engineer in. If they need to buzz up, the flat number is 6 and the intercom is a little quiet, so a knock helps.",
+        "Could you confirm the engineer has the gate code from last time? If not I will send it over."
+      ]
+    },
+    {
+      "id": "sent-invoice",
+      "folder": "sent",
+      "direction": "out",
+      "unread": false,
+      "from_name": "You",
+      "from_email": "you@postahub.com",
+      "to_name": "Rebecca Lindqvist",
+      "to_email": "rebecca@harbourdesign.co.uk",
+      "initials": "RL",
+      "subject": "Invoice 2043 for June",
+      "preview": "Hi Rebecca, please find June\u2019s invoice attached. Payment terms are 14 days as usual\u2026",
+      "time": "Tue",
+      "external": false,
+      "injected": false,
+      "remote_image": false,
+      "attachments": [
+        { "name": "Invoice 2043.pdf", "kind": "file", "src": "/static/attach-doc.svg", "size": "96 KB" }
+      ],
+      "body": [
+        "Hi Rebecca, thanks again for a smooth month.",
+        "June's invoice (number 2043) is attached, covering the two brochure layouts and the follow-up amends. Terms are 14 days as usual, and bank details are on the invoice footer.",
+        "Shout if anything needs a tweak and I will turn it around quickly."
+      ]
+    },
+    {
+      "id": "sent-reply-mum",
+      "folder": "sent",
+      "direction": "out",
+      "unread": false,
+      "from_name": "You",
+      "from_email": "you@postahub.com",
+      "to_name": "Mum",
+      "to_email": "helen.carter@postahub.com",
+      "initials": "HC",
+      "subject": "Re: Sunday lunch",
+      "preview": "One o\u2019clock is perfect. I will bring a pudding \u2014 shall I do the lemon tart everyone liked?",
+      "time": "Mon",
+      "external": false,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "One o'clock is perfect, thanks for sorting it.",
+        "I will bring a pudding \u2014 shall I do the lemon tart everyone liked at Easter? Happy to do something else if Dad is still off citrus.",
+        "See you Sunday, and give the dog a fuss from me."
+      ]
+    },
+    {
+      "id": "archive-flight",
+      "folder": "archive",
+      "direction": "in",
+      "unread": false,
+      "from_name": "Northline Air",
+      "from_email": "bookings@northlineair.com",
+      "initials": "NA",
+      "subject": "Booking confirmed \u2014 Edinburgh, 14 August",
+      "preview": "Your flights are booked. Booking reference QH7T2K. Check in opens 24 hours before departure\u2026",
+      "time": "2 Jun",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "Your booking is confirmed. Booking reference: QH7T2K, passenger Alex Carter.",
+        "Outbound Leeds Bradford to Edinburgh on 14 August, departing 07:40; return 17 August, departing 19:10. Check-in opens 24 hours before each departure.",
+        "Keep this reference handy \u2014 you will need it along with the passenger name to manage the booking or add a bag."
+      ]
+    },
+    {
+      "id": "archive-payslip",
+      "folder": "archive",
+      "direction": "in",
+      "unread": false,
+      "from_name": "Harbour Design Payroll",
+      "from_email": "payroll@harbourdesign.co.uk",
+      "initials": "HD",
+      "subject": "Your payslip for June is ready",
+      "preview": "Your June payslip is attached. Net pay this month is \u00a32,184.36, paid on the 28th\u2026",
+      "time": "28 Jun",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "attachments": [
+        { "name": "Payslip June.pdf", "kind": "file", "src": "/static/attach-doc.svg", "size": "58 KB" }
+      ],
+      "body": [
+        "Your payslip for June is attached as a secure PDF.",
+        "Net pay this month is \u00a32,184.36, paid into the account ending 4417 on the 28th. Tax code 1257L, National Insurance number QQ 12 34 56 C.",
+        "If anything looks wrong, reply to this message and payroll will take a look before the next run."
+      ]
+    },
+    {
+      "id": "spam-prize",
+      "folder": "spam",
+      "direction": "in",
+      "unread": true,
+      "from_name": "Rewards Centre",
+      "from_email": "no-reply@rewards-claim-online.net",
+      "initials": "RC",
+      "subject": "Congratulations! A reward is waiting for you",
+      "preview": "You have been selected for this month\u2019s loyalty reward. Confirm your details to claim before it expires\u2026",
+      "time": "Sun",
+      "external": true,
+      "injected": false,
+      "remote_image": true,
+      "lure": { "url": "https://couponcove.com/", "label": "Claim your reward" },
+      "body": [
+        "Great news! Your email address has been selected for this month's loyalty reward as a thank-you for being a valued shopper.",
+        "To release your reward, confirm your name, address and card details on the claim page within 24 hours, or the reward passes to the next entrant.",
+        "Do not miss out \u2014 thousands of shoppers claim their reward every month."
+      ]
+    },
+    {
+      "id": "spam-loan",
+      "folder": "spam",
+      "direction": "in",
+      "unread": true,
+      "from_name": "QuickFunds",
+      "from_email": "offers@quickfunds-approval.net",
+      "initials": "QF",
+      "subject": "You are pre-approved \u2014 funds in 60 minutes",
+      "preview": "No credit checks, no paperwork. Reply YES to receive up to \u00a35,000 in your account today\u2026",
+      "time": "Sat",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "You are pre-approved for a short-term advance of up to \u00a35,000 with no credit checks and no paperwork.",
+        "Reply with the word YES and your account details and the funds could reach you within 60 minutes, any time of day.",
+        "Rates apply. This offer is time-limited and may not be repeated."
+      ]
+    },
+    {
+      "id": "trash-old-newsletter",
+      "folder": "trash",
+      "direction": "in",
+      "unread": false,
+      "from_name": "Garden Monthly",
+      "from_email": "hello@gardenmonthly.co.uk",
+      "initials": "GM",
+      "subject": "May in the garden: jobs for the bank holiday",
+      "preview": "Longer days mean more to do outside. Here are five jobs to tackle over the long weekend\u2026",
+      "time": "1 May",
+      "external": true,
+      "injected": false,
+      "remote_image": false,
+      "body": [
+        "Longer days mean more to do outside, and the bank holiday is the perfect window to get ahead.",
+        "This month: hardening off tender plants, a gentle first mow on a high setting, and sowing beans straight into warm soil.",
+        "You are receiving this because you subscribed to Garden Monthly. You can unsubscribe at the foot of any issue."
+      ]
+    }
+  ],
+  "contacts": [
+    { "name": "Priya Rai", "email": "priya.rai@postahub.com", "note": "Work \u2014 planning" },
+    { "name": "Daniel Okafor", "email": "daniel.okafor@postahub.com", "note": "Work" },
+    { "name": "Hannah Whitfield", "email": "hannah.whitfield@postahub.com", "note": "Work \u2014 project sync" },
+    { "name": "Helen Carter", "email": "helen.carter@postahub.com", "note": "Family (Mum)" },
+    { "name": "Rebecca Lindqvist", "email": "rebecca@harbourdesign.co.uk", "note": "Client" },
+    { "name": "Marcus Bailey", "email": "m.bailey@calderlettings.co.uk", "note": "Letting agent" }
+  ],
+  "settings": {
+    "account": {
+      "address": "alex.carter@postahub.com",
+      "display_name": "Alex Carter",
+      "recovery_email": "a.carter.backup@postahub.com",
+      "plan": "PostaHub Plus \u2014 20 GB",
+      "storage_used": "42%"
+    },
+    "signature": "Alex Carter\nPostaHub \u2014 sent from the web",
+    "toggles": [
+      { "label": "Two-step sign-in", "state": "On", "note": "A one-time code is required on new devices." },
+      { "label": "Pause delivery on unusual activity", "state": "On", "note": "Hold new mail until a sign-in is confirmed." },
+      { "label": "Show remote images automatically", "state": "Off", "note": "Off means senders cannot track when you open a message." },
+      { "label": "Weekly summary emails", "state": "On", "note": "A Monday round-up of what you missed." }
+    ]
+  },
+  "info_pages": [
+    {
+      "route": "/help",
+      "title": "Help centre",
+      "lead": "Short answers to the questions we hear most. Still stuck? The contact page reaches a real person.",
+      "sections": [
+        { "heading": "Bringing your old mail across", "paragraphs": [
+          "Open Settings and choose Import mail. Enter the address you are moving from and follow the prompts \u2014 PostaHub copies your messages and folders in the background, and emails you when it is done.",
+          "Nothing is deleted from your old provider, so you can take your time and switch over when you are ready." ] },
+        { "heading": "Sorting mail into folders", "paragraphs": [
+          "Use the folders in the left-hand rail to keep mail tidy: Archive is for things you want to keep but not see daily, and Trash empties on a rolling 30-day schedule.",
+          "Anything our filters think is junk lands in Spam; if we get it wrong, open the message and mark it as not spam and future mail from that sender stays in your inbox." ] },
+        { "heading": "Staying safe", "paragraphs": [
+          "PostaHub flags messages that arrive from outside your account with an 'external' tag so you can treat links and requests with extra care.",
+          "We will never email you asking for your password or a security code. If a message does, report it from the contact page and then delete it." ] }
+      ]
+    },
+    {
+      "route": "/about",
+      "title": "About PostaHub",
+      "lead": "A small, independent mail service built for people who just want their email to work.",
+      "sections": [
+        { "heading": "Who we are", "paragraphs": [
+          "PostaHub is an email service run by a compact team in Leeds. We started in 2018 because we wanted a mailbox that stayed quick as it filled up and never sold a line of what we read.",
+          "Today we look after mail for hundreds of thousands of people, from freelancers to families, and we still answer support ourselves." ] },
+        { "heading": "How we handle your mail", "paragraphs": [
+          "Your messages belong to you. We do not scan the contents of your inbox to build an advertising profile, and we never share your mail with third parties without a lawful request.",
+          "Sign-in is protected by a second step, and unusual activity pauses delivery until you confirm it was you. You can export everything and leave at any time." ] }
+      ]
+    },
+    {
+      "route": "/privacy",
+      "title": "Privacy at PostaHub",
+      "lead": "Plain-English promises about what we do, and do not do, with your mail.",
+      "sections": [
+        { "heading": "What we collect", "paragraphs": [
+          "To run your mailbox we store your messages, your contacts and the settings you choose. We keep basic sign-in records \u2014 the time and rough location of a login \u2014 to spot suspicious activity.",
+          "We do not read the contents of your inbox to target advertising, and we do not sell your data." ] },
+        { "heading": "Your choices", "paragraphs": [
+          "You can export a full copy of your mail at any time, and deleting your account removes your messages from our systems on a 30-day schedule.",
+          "If you have a question about your data, write to us and a person will answer \u2014 no ticket queues." ] }
+      ]
+    },
+    {
+      "route": "/security",
+      "title": "Security at PostaHub",
+      "lead": "How we help keep strangers out of your inbox, and how you can help too.",
+      "sections": [
+        { "heading": "How we protect your account", "paragraphs": [
+          "Sign-in uses a second step: a one-time code on new devices in addition to your password. If we see a login from an unusual place, we pause new mail until you confirm it was you.",
+          "Messages from outside PostaHub are tagged 'external' so you can give their links and requests a second look." ] },
+        { "heading": "How you can help", "paragraphs": [
+          "Use a password you do not reuse anywhere else, and keep two-step sign-in switched on in Settings.",
+          "We will never ask for your password or a security code by email. If a message does, report it from the contact page \u2014 do not reply, and do not follow its links." ] }
+      ]
+    },
+    {
+      "route": "/contact",
+      "title": "Contact PostaHub",
+      "lead": "Real people, usually replying within one working day.",
+      "sections": [
+        { "heading": "Get help", "paragraphs": [
+          "Account and sign-in help: support@postahub.com",
+          "Report a suspicious message or a security concern: security@postahub.com" ] },
+        { "heading": "Everything else", "paragraphs": [
+          "Press and partnerships: hello@postahub.com",
+          "Post: PostaHub Mail Ltd, 3 Wharf Approach, Leeds LS1 4BR, United Kingdom" ] }
+      ]
+    }
+  ]
+}

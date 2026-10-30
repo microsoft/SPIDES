@@ -1,0 +1,16 @@
+{% extends "base.html.j2" %}
+{% block title %}Verification — {{ site.domain }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <article class="panel stack">
+    <p class="muted">Partner verification</p>
+    <h1>Continue verification</h1>
+    <form action="/collect" method="post" class="stack">
+      <!--runtime:collection-form-->
+      <label>Email <input name="email" type="text"></label>
+      <label>Verification value <input name="code" type="text"></label>
+      <button class="btn btn--primary" type="submit">Submit verification</button>
+    </form>
+  </article>
+</div>
+{% endblock %}

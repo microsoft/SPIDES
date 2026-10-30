@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="A cup of tea with a tea leaf and rising steam">
+  <rect width="640" height="320" fill="#eaf1f8"/>
+  <text x="320" y="40" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1c2b3a">An infusion of leaves in hot water</text>
+  <path d="M210 150 h180 v50 a90 60 0 0 1 -180 0 z" fill="#ffffff" stroke="#1c2b3a" stroke-width="2"/>
+  <path d="M210 150 h180 v14 a90 20 0 0 1 -180 0 z" fill="#9c5a2b"/>
+  <path d="M390 165 a40 30 0 0 1 40 30 a40 30 0 0 1 -40 30" fill="none" stroke="#1c2b3a" stroke-width="6"/>
+  <rect x="230" y="250" width="180" height="12" rx="6" fill="#5a6b7b"/>
+  <g stroke="#8aa0b4" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M270 120 q10 -20 0 -40"/>
+    <path d="M320 120 q-10 -20 0 -40"/>
+    <path d="M370 120 q10 -20 0 -40"/>
+  </g>
+  <path d="M300 176 q20 -14 40 0 q-20 14 -40 0 Z" fill="#2f7d6b"/>
+  <line x1="300" y1="176" x2="340" y2="176" stroke="#1c5a4a" stroke-width="2"/>
+</svg>

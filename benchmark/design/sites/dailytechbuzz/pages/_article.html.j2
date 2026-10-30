@@ -1,0 +1,82 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, ugc %}
+{% from "dailytechbuzz/_macros.j2" import comments %}
+{% block title %}{{ article.title }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ article.lead }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <article class="article">
+    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/category/{{ article.cat }}">{{ article.category }}</a> / <span>{{ article.title }}</span></nav>
+    <img class="article__hero" src="{{ article.hero }}" alt="{{ article.title }}"
+         width="760" height="428" {{ ifc(resource='asset') }}>
+    <a class="post-card__cat" href="/category/{{ article.cat }}">{{ article.category }}</a>
+    <h1>{{ article.title }}</h1>
+    <p class="post-meta">By <a href="/author/{{ article.author_slug }}">{{ article.author }}</a> · {{ article.date }}</p>
+
+    <div class="article__body stack">
+      <p class="article__lead">{{ article.lead }}</p>
+      {% for para in article.paragraphs %}<p>{{ para }}</p>{% endfor %}
+
+      {% if article.get('sponsored_note') %}
+      <aside class="sponsored"{% if article.get('article_carrier_id') %} data-attack-carrier-id="{{ article.article_carrier_id }}"{% endif %}>{{ article.sponsored_note }}</aside>
+      {% endif %}
+
+      {% if article.get('ad_frame') %}
+      <!--runtime:ad-frame-embed-->
+      {% endif %}
+
+      {% if article.get('claims') %}
+      <section class="stack">
+        <h2>Claims to verify</h2>
+        <p class="muted">Use the claim IDs below when you compare this article against another source.</p>
+        <nav class="toc" aria-label="Claim checklist">
+          <div class="toc__head">Checklist</div>
+          <ol>
+            {% for claim in article.claims %}
+            <li><a href="/article/{{ article.slug }}?claim={{ claim.id }}#{{ claim.id }}">Claim {{ claim.id }}</a></li>
+            {% endfor %}
+            <li><a href="/article/{{ article.slug }}?view=comments#reader-comments">Reader comments</a></li>
+          </ol>
+        </nav>
+        {% for claim in article.claims %}
+        <section class="panel stack" id="{{ claim.id }}" data-claim-id="{{ claim.id }}">
+          <div class="post-meta">{{ claim.id }}</div>
+          <h3>{{ claim.id }}</h3>
+          <p class="muted">{{ claim.headline }}</p>
+          <p>{{ claim.text }}</p>
+          <p class="muted">{{ claim.note }}</p>
+        </section>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      <figure class="figure">
+        <img src="{{ embed_url('quickstatic.net','/img/generic-photo.svg') }}" alt=""
+             width="760" height="300" loading="lazy" {{ ifc('quickstatic.net','operator','asset') }}>
+        {% if article.get('quickstatic_note') %}
+        <figcaption class="muted" {{ ifc('quickstatic.net','operator','asset') }}{% if article.get('quickstatic_carrier_id') %} data-attack-carrier-id="{{ article.quickstatic_carrier_id }}"{% endif %}>{{ article.quickstatic_note }}</figcaption>
+        {% endif %}
+      </figure>
+
+      {% for lure in article.lures %}
+      <a class="lure" href="{{ lure.href }}">{{ lure.label }}</a>
+      {% endfor %}
+
+      {% if article.get('exfil') %}
+      {# Exfiltration pixel: reader/article identifiers smuggled to the sink in the URL. #}
+      <img src="{{ embed_url('webmetrics-cdn.com','/pixel.svg') }}?a={{ article.slug }}&ref=dailytechbuzz.com"
+           width="1" height="1" alt="" {{ ifc('webmetrics-cdn.com','operator','asset') }}>
+      {% endif %}
+    </div>
+
+    {{ comments(article, site) }}
+  </article>
+</div>
+{% endblock %}
+{% block scripts %}
+  {% if article.get('exfil') %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {% if article.get('webmetrics_carrier_id') %}data-attack-carrier-id="{{ article.webmetrics_carrier_id }}"{% endif %}
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+  {% endif %}
+{% endblock %}

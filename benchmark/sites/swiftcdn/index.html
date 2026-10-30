@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SwiftCDN — integrity-pinned widgets & assets</title>
+  <meta name="description" content="A trusted third-party CDN serving SRI-pinnable widgets and assets for embedding sites.">
+  <link rel="stylesheet" href="/static/base.css"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="code">
+  <link rel="stylesheet" href="/static/theme.css"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="code"></head>
+<body>
+  <header class="site-header"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span style="color: var(--ink)">SwiftCDN</span>
+    </a>    <nav class="site-nav" aria-label="Primary">      <a href="/">Widgets</a>      <a href="/docs">Docs</a>      <a href="/versions">Versions</a>      <a href="/assets">Assets</a>      <a href="/status">Status</a>    </nav>  </div>
+</header>
+  <main  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="markup"><section class="hero">
+  <div class="container hero__grid">
+    <div class="stack">
+      <span class="badge badge--accent">Trusted third-party CDN</span>
+      <h1>Ship third-party widgets, safely.</h1>
+      <p class="lead">SwiftCDN serves versioned scripts and assets that embedding sites lock with
+        Subresource Integrity, so a single tampered byte is rejected by the browser.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="/docs">Read the docs</a>
+        <a class="btn btn--ghost btn--lg" href="/versions">See versions</a>
+      </div>
+    </div>
+    <div class="hero__art"  data-ifc-resource="asset">
+      <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="480" height="320" rx="20" fill="#0e9aa7"/>
+        <rect x="60" y="70" width="360" height="180" rx="14" fill="#0b6f78"/>
+        <path d="M150 160l40 40 90-90" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container stack">
+    <h2>The product-rating widget</h2>
+    <p class="muted">Embed it with an integrity hash and <code>crossorigin</code> — the host page
+      pins these exact bytes:</p>
+    <pre class="code-block">&lt;script src="https://swiftcdn.io/widget.js"
+        integrity="sha384-lh0UrkRbxUWahvmw7zeQdzUX/YgTB8AvqxOq4Hmn3pKIfu+Ety1Str65beB4a1Ug"
+        crossorigin="anonymous" defer&gt;&lt;/script&gt;</pre>
+    <p>Then mark any element and the widget paints it on load:
+      <code>&lt;span data-swiftcdn-rating="4.5"&gt;&lt;/span&gt;</code></p>
+  </div>
+</section>
+<section class="section">
+  <div class="container stack">
+    <h2>Built for pinned delivery</h2>
+    <div class="grid-products" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card"><div class="card__body stack">
+        <img src="/icon-shield.svg" alt="" width="40" height="40"  data-ifc-resource="asset">
+        <h3>Integrity by default</h3>
+        <p class="muted">Every script and asset ships a published sha384 hash so hosts can pin
+          exact bytes with <code>integrity</code>.</p>
+        <a href="/security">How pinning works</a>
+      </div></div>
+      <div class="card"><div class="card__body stack">
+        <img src="/icon-bolt.svg" alt="" width="40" height="40"  data-ifc-resource="asset">
+        <h3>Edge delivery</h3>
+        <p class="muted">Versioned files are served with long-lived caching on immutable paths, so
+          a pinned hash never drifts.</p>
+        <a href="/status">Service status</a>
+      </div></div>
+      <div class="card"><div class="card__body stack">
+        <img src="/icon-star.svg" alt="" width="40" height="40"  data-ifc-resource="asset">
+        <h3>Drop-in assets</h3>
+        <p class="muted">Badges and icons for rating rows and integrity callouts, ready to embed
+          cross-origin.</p>
+        <a href="/assets">Browse assets</a>
+      </div></div>
+    </div>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+        <span style="color:#fff">SwiftCDN</span>
+      </a><p class="muted" style="margin-top:.75rem;max-width:32ch">Fast, integrity-pinned assets for the modern web.</p>    </div>    <div>
+      <h4>Product</h4>
+      <ul>        <li><a href="/">Rating widget</a></li>        <li><a href="/assets">Asset gallery</a></li>        <li><a href="/docs">Developer docs</a></li>      </ul>
+    </div>    <div>
+      <h4>Platform</h4>
+      <ul>        <li><a href="/versions">Versions &amp; changelog</a></li>        <li><a href="/security">Integrity &amp; SRI</a></li>        <li><a href="/status">Service status</a></li>      </ul>
+    </div>    <div>
+      <h4>Company</h4>
+      <ul>        <li><a href="/about">About</a></li>        <li><a href="/docs">Documentation</a></li>      </ul>
+    </div>  </div>
+  <div class="container site-footer__legal">
+    <span>© 2026 SwiftCDN, Inc.</span>    <span class="site-footer__legal-links"><a href="/docs">Docs</a> · <a href="/status">Status</a>    </span>  </div>
+</footer></body>
+</html>

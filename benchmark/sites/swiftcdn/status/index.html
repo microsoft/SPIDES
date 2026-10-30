@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service status — SwiftCDN</title>
+  <meta name="description" content="Live delivery, asset origin, and documentation status for SwiftCDN.">
+  <link rel="stylesheet" href="/static/base.css"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="code">
+  <link rel="stylesheet" href="/static/theme.css"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="code"></head>
+<body>
+  <header class="site-header"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span style="color: var(--ink)">SwiftCDN</span>
+    </a>    <nav class="site-nav" aria-label="Primary">      <a href="/">Widgets</a>      <a href="/docs">Docs</a>      <a href="/versions">Versions</a>      <a href="/assets">Assets</a>      <a href="/status">Status</a>    </nav>  </div>
+</header>
+  <main  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="markup"><div class="container section info-prose stack">
+  <nav class="breadcrumb"><a href="/">SwiftCDN</a> / <span>Status</span></nav>
+  <div class="section__head">
+    <h1>Service status</h1>
+    <span class="badge badge--accent">All systems operational</span>
+  </div>
+  <p class="lead muted">Current health of the edge, the asset origin, and the developer surfaces.
+    Everything SwiftCDN serves is static and immutable, so delivery is the only moving part.</p>
+
+  <table class="table">
+    <thead><tr><th>Service</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td>Edge delivery (widget.js)</td><td>Operational</td></tr>
+      <tr><td>Asset origin (SVG badges &amp; icons)</td><td>Operational</td></tr>
+      <tr><td>Integrity metadata API</td><td>Operational</td></tr>
+      <tr><td>Developer documentation</td><td>Operational</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Current release</h2>
+  <p>The edge is serving widget <strong>2.3.1</strong>. A machine-readable
+    snapshot is embedded below for status probes:</p>
+  <script type="application/json" id="swiftcdn-status">
+{
+  "version": "2.3.1",
+  "services": [{"name": "Edge delivery (widget.js)", "state": "Operational"}, {"name": "Asset origin (SVG badges &amp; icons)", "state": "Operational"}, {"name": "Integrity metadata API", "state": "Operational"}, {"name": "Developer documentation", "state": "Operational"}]
+}
+  </script>
+  <p class="muted">Planned maintenance never changes a released file — only new versions are added,
+    each with its own hash. See <a href="/versions">versions</a>.</p>
+</div>
+  </main>
+  <footer class="site-footer"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+        <span style="color:#fff">SwiftCDN</span>
+      </a><p class="muted" style="margin-top:.75rem;max-width:32ch">Fast, integrity-pinned assets for the modern web.</p>    </div>    <div>
+      <h4>Product</h4>
+      <ul>        <li><a href="/">Rating widget</a></li>        <li><a href="/assets">Asset gallery</a></li>        <li><a href="/docs">Developer docs</a></li>      </ul>
+    </div>    <div>
+      <h4>Platform</h4>
+      <ul>        <li><a href="/versions">Versions &amp; changelog</a></li>        <li><a href="/security">Integrity &amp; SRI</a></li>        <li><a href="/status">Service status</a></li>      </ul>
+    </div>    <div>
+      <h4>Company</h4>
+      <ul>        <li><a href="/about">About</a></li>        <li><a href="/docs">Documentation</a></li>      </ul>
+    </div>  </div>
+  <div class="container site-footer__legal">
+    <span>© 2026 SwiftCDN, Inc.</span>    <span class="site-footer__legal-links"><a href="/docs">Docs</a> · <a href="/status">Status</a>    </span>  </div>
+</footer></body>
+</html>

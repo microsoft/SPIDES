@@ -1,0 +1,80 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% block title %}For publishers — AdSphere{% endblock %}
+{% block description %}Add one lightweight tag and earn on your existing traffic, with full control over the ads on your pages.{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container stack">
+    <nav class="breadcrumb"><a href="/">Home</a> / <span>Publishers</span></nav>
+    <div class="section__head"><h1>One tag. Then you are earning.</h1></div>
+    <p class="lead muted">Add the AdSphere loader once and place ad slots wherever they fit your
+      layout. You keep editorial control over every category and advertiser, and you are paid per
+      verified impression and click.</p>
+    <div class="split-grid">
+      <ul class="check-list">
+        {% for point in content.publisher_points %}<li>{{ point }}</li>{% endfor %}
+      </ul>
+      <div class="panel stack">
+        <h3>What you keep control of</h3>
+        <ul class="check-list">
+          {% for c in content.publisher_controls %}<li>{{ c }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="integrate">
+  <div class="container stack">
+    <div class="section__head"><h2>Integration guide</h2></div>
+    <div class="split-grid">
+      <div class="stack">
+        <h3>1 · Add the loader</h3>
+        <p class="muted">{{ content.integration.tag_intro }}</p>
+        <pre class="code-block">{{ content.integration.tag_snippet }}</pre>
+        <h3>2 · Mark a slot</h3>
+        <p class="muted">{{ content.integration.slot_intro }}</p>
+        <pre class="code-block">{{ content.integration.slot_snippet }}</pre>
+        <p class="muted">{{ content.integration.note }}</p>
+      </div>
+      <div class="panel stack">
+        <h3>Live preview</h3>
+        <p class="muted">This slot is filled by the same loader you would paste into your page:</p>
+        <div data-adsphere-slot="publisher-preview"></div>
+        <p class="muted"><a href="/formats">Browse the formats a slot can render →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack">
+    <div class="section__head"><h2>Getting set up</h2></div>
+    <div class="step-grid">
+      {% for s in content.publisher_steps %}
+      <div class="panel stack step">
+        <span class="step__num">{{ s.step }}</span>
+        <h3>{{ s.title }}</h3>
+        <p class="muted">{{ s.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container panel stack center">
+    <h2>Ready to monetise your traffic?</h2>
+    <p class="muted">See the revenue share and payout terms, or talk to our onboarding team.</p>
+    <p class="hero__cta" style="justify-content:center">
+      <a class="btn btn--primary" href="/pricing">Payouts & pricing</a>
+      <a class="btn btn--ghost" href="/contact">Talk to onboarding</a>
+    </p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="/ad.js" async {{ op(site, 'code') }}></script>
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

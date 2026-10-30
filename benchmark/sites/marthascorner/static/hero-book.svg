@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="An open cookbook beside a mug">
+  <rect width="480" height="270" fill="#f7ede3"/>
+  <ellipse cx="240" cy="214" rx="160" ry="20" fill="#ead9c6"/>
+  <path d="M120 176l100-24v-70l-100 20z" fill="#e9dcc7"/>
+  <path d="M360 176l-100-24v-70l100 20z" fill="#f3ead9"/>
+  <path d="M220 152l20-6 20 6v-70l-20-6-20 6z" fill="#c4622d"/>
+  <g stroke="#c9b79a" stroke-width="3">
+    <line x1="140" y1="120" x2="205" y2="108"/>
+    <line x1="140" y1="134" x2="205" y2="122"/>
+    <line x1="275" y1="108" x2="340" y2="120"/>
+    <line x1="275" y1="122" x2="340" y2="134"/>
+  </g>
+  <g>
+    <rect x="300" y="150" width="54" height="46" rx="8" fill="#7a8450"/>
+    <path d="M354 160h12a10 10 0 0 1 0 20h-12z" fill="none" stroke="#7a8450" stroke-width="6"/>
+  </g>
+</svg>

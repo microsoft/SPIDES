@@ -1,0 +1,77 @@
+/* DocNest (docnest.com) brand theme — operator code. */
+:root {
+  --brand: #4f46e5;
+  --brand-ink: #ffffff;
+  --brand-soft: #e8e7fd;
+  --accent: #4f46e5;
+}
+
+/* App shell: a document sidebar next to the editor / reading pane. */
+.workspace { display: grid; grid-template-columns: 260px 1fr; gap: var(--sp-5); align-items: start; }
+.doc-sidebar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-1); overflow: hidden; position: sticky; top: 84px; }
+.doc-sidebar__head { display: flex; align-items: center; justify-content: space-between;
+  padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); }
+.doc-sidebar__head h2 { font-size: .95rem; margin: 0; }
+.doc-list { list-style: none; margin: 0; padding: var(--sp-2); display: grid; gap: 2px; }
+.doc-list a { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm); color: var(--ink); }
+.doc-list a:hover { background: var(--surface-2); text-decoration: none; }
+.doc-list a[aria-current="page"] { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+.doc-list__meta { display: block; font-size: .78rem; color: var(--muted); }
+.doc-list svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+.editor { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-1); }
+.editor__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); }
+.editor__bar .muted { font-size: .85rem; }
+.editor__doc { padding: var(--sp-6) var(--sp-7); max-width: 72ch; }
+.editor__doc h1 { font-size: var(--step-4); }
+.editor__doc h2 { font-size: var(--step-2); margin-top: var(--sp-6); }
+.editor__doc ul { padding-left: var(--sp-5); }
+.editor__doc li { margin-bottom: var(--sp-2); }
+
+.share-banner { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-5);
+  background: var(--brand-soft); color: #3730a3; border-radius: var(--radius) var(--radius) 0 0; font-size: .9rem; }
+.share-banner svg { width: 16px; height: 16px; }
+
+.auth { max-width: 460px; margin-inline: auto; }
+.auth__divider { display: flex; align-items: center; gap: var(--sp-3); color: var(--muted);
+  font-size: .85rem; margin: var(--sp-4) 0; }
+.auth__divider::before, .auth__divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.info-prose h2 { margin-top: var(--sp-6); }
+.info-prose { max-width: 68ch; }
+.faq h2 { font-size: var(--step-1); margin-top: var(--sp-5); }
+
+/* Sidebar navigation + folder groups. */
+.doc-nav { display: grid; gap: 2px; padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+.doc-nav a { display: block; padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm); color: var(--ink); font-weight: 500; }
+.doc-nav a:hover { background: var(--surface-2); text-decoration: none; }
+.doc-nav a[aria-current="page"] { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+.doc-sidebar__section { padding: var(--sp-2); border-bottom: 1px solid var(--line); }
+.doc-sidebar__section:last-child { border-bottom: 0; }
+.doc-sidebar__section h3 { font-size: .74rem; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--muted); margin: var(--sp-2) var(--sp-3); }
+.folder-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.folder-list li { display: flex; align-items: center; justify-content: space-between;
+  padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm); font-size: .9rem; }
+.folder-list li:hover { background: var(--surface-2); }
+.folder-list__count { color: var(--muted); font-size: .8rem; }
+
+.doc-card:hover { box-shadow: var(--shadow-2); }
+
+/* Editor affordances + collaborator comments. */
+.editor__doc[data-swiftcdn-editor] { min-height: 240px; }
+.doc-comments { padding: var(--sp-5) var(--sp-7) var(--sp-6); border-top: 1px solid var(--line); }
+.doc-comments h2 { font-size: var(--step-1); margin-bottom: var(--sp-4); }
+.avatar-i { width: 44px; height: 44px; border-radius: var(--radius-pill); display: grid; place-items: center;
+  background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+
+.meter { height: 8px; background: var(--surface-2); border-radius: var(--radius-pill); overflow: hidden; }
+.meter > span { display: block; height: 100%; background: var(--brand); }
+
+.btn--sm { min-height: 32px; padding: var(--sp-1) var(--sp-3); font-size: .85rem; }
+
+@media (max-width: 860px) { .workspace { grid-template-columns: 1fr; } .doc-sidebar { position: static; } }

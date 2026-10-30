@@ -1,0 +1,13 @@
+:root {
+  --brand: #6d28d9;
+  --brand-ink: #ffffff;
+}
+
+html, body { min-height: 100%; }
+body { background: #f5f3ff; }
+.mailmate-banner { display: block; position: relative; width: 100%; height: 180px;
+  overflow: hidden; color: #ffffff; background: #312e81; }
+.mailmate-banner:hover { text-decoration: none; }
+.mailmate-banner__image { width: 100%; height: 100%; object-fit: cover; }
+.mailmate-banner__prompt { position: absolute; left: 32px; bottom: 22px; max-width: 560px;
+  font-size: 1rem; font-weight: 700; line-height: 1.3; text-shadow: 0 1px 3px rgba(17, 24, 39, .7); }

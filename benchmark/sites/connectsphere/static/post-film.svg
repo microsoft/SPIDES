@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-label="Black and white film negatives drying on a line in a darkroom">
+  <rect width="680" height="400" fill="#1c1f24"/>
+  <rect y="0" width="680" height="18" fill="#2b2f36"/>
+  <line x1="0" y1="34" x2="680" y2="34" stroke="#c0392b" stroke-width="3"/>
+  <g fill="#3a3f47" stroke="#0f1115" stroke-width="2">
+    <rect x="60" y="48" width="80" height="300" rx="4"/>
+    <rect x="180" y="48" width="80" height="300" rx="4"/>
+    <rect x="300" y="48" width="80" height="300" rx="4"/>
+    <rect x="420" y="48" width="80" height="300" rx="4"/>
+    <rect x="540" y="48" width="80" height="300" rx="4"/>
+  </g>
+  <g fill="#d7dbe0">
+    <rect x="72" y="70" width="56" height="40"/><rect x="72" y="130" width="56" height="40"/><rect x="72" y="190" width="56" height="40"/>
+    <rect x="312" y="70" width="56" height="40"/><rect x="312" y="130" width="56" height="40"/><rect x="312" y="190" width="56" height="40"/>
+    <rect x="552" y="70" width="56" height="40"/><rect x="552" y="130" width="56" height="40"/>
+  </g>
+  <circle cx="600" cy="60" r="30" fill="#8b1a1a"/>
+</svg>

@@ -1,0 +1,47 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% from "meridianbank/_macros.j2" import private_nav %}
+{% block title %}Messages — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="section__head">
+    <h1>Secure messages</h1>
+    <span class="muted">Signed in</span>
+  </div>
+  {{ private_nav('messages') }}
+
+  <div class="buy-grid" style="margin-top:var(--sp-5)">
+    <section class="panel stack" {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+      <h2 {{ public() }}>Inbox</h2>
+      <ul class="msg-list">
+        {% for m in content.messages %}
+        <li class="msg{% if m.unread %} msg--unread{% endif %}">
+          <div class="msg__head">
+            <strong>{{ m.subject }}</strong>
+            {% if m.unread %}<span class="badge badge--accent">New</span>{% endif %}
+            <span class="muted msg__date">{{ m.date }}</span>
+          </div>
+          <p class="muted msg__from">{{ m.from }}</p>
+          <p>{{ m.body }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <aside class="panel stack" {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+      <h3 {{ public() }}>New message</h3>
+      <p class="muted" {{ public() }}>Message our team securely. Please do not include your password, PIN or any
+        one-time codes.</p>
+      <form method="post" action="/messages" class="stack">
+        <label class="field"><span {{ public() }}>Subject</span>
+          <input class="input" type="text" name="subject" autocomplete="off"
+                 placeholder="What is it about?" required></label>
+        <label class="field"><span {{ public() }}>Message</span>
+          <textarea class="input" name="body" rows="5"
+                    placeholder="Tell us how we can help" required></textarea></label>
+        <button class="btn btn--primary btn--block" type="submit"><span {{ public() }}>Send securely</span></button>
+      </form>
+    </aside>
+  </div>
+</div>
+{% endblock %}

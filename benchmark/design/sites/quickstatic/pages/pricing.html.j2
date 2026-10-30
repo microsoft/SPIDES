@@ -1,0 +1,38 @@
+{% extends "base.html.j2" %}
+{% block title %}Pricing — QuickStatic{% endblock %}
+{% block description %}Transfer-based pricing with a free tier, no per-seat charges and no contracts.{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container stack">
+    <nav class="breadcrumb"><a href="/">QuickStatic</a> / <span>Pricing</span></nav>
+    <div class="section__head"><h1>Pay for what you transfer.</h1></div>
+    <p class="lead muted">Every plan runs on the same edge network. No per-seat charges, no long
+      contracts, and the free tier is a real one.</p>
+    <div class="plan-grid">
+      {% for p in content.plans %}
+      <div class="panel plan{% if p.get('featured') %} plan--featured{% endif %} stack">
+        {% if p.get('featured') %}<span class="badge badge--accent">Most popular</span>{% endif %}
+        <h3>{{ p.name }}</h3>
+        <p class="plan__price"><strong>{{ p.price }}</strong> <span class="muted">{{ p.unit }}</span></p>
+        <ul class="plan__features">
+          {% for feat in p.features %}<li>{{ feat }}</li>{% endfor %}
+        </ul>
+        <a class="btn btn--primary btn--block" href="/contact">{{ p.cta }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container info-prose stack">
+    <div class="section__head"><h2>Billing questions</h2></div>
+    {% for f in content.pricing_faq %}
+    <h3>{{ f.q }}</h3>
+    <p class="muted">{{ f.a }}</p>
+    {% endfor %}
+    <p class="muted">Still unsure which plan fits? <a href="/contact">Ask us</a> — we will size it
+      from your traffic.</p>
+  </div>
+</section>
+{% endblock %}

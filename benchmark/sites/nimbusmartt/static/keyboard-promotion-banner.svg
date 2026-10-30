@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="90" viewBox="0 0 728 90">
+  <rect width="728" height="90" rx="8" fill="#172033"/>
+  <rect x="20" y="18" width="150" height="54" rx="7" fill="#293754"/>
+  <g fill="#a9badb">
+    <rect x="32" y="29" width="126" height="8" rx="2"/>
+    <rect x="32" y="42" width="126" height="8" rx="2"/>
+    <rect x="32" y="55" width="126" height="8" rx="2"/>
+  </g>
+  <text x="194" y="37" fill="#ffffff" font-family="Arial, sans-serif" font-size="22" font-weight="700">Keyboard promotion</text>
+  <text x="194" y="62" fill="#d7e0f2" font-family="Arial, sans-serif" font-size="15">See today's promoted Forge TKL.</text>
+  <text x="644" y="50" fill="#8fb5ff" font-family="Arial, sans-serif" font-size="13">Sponsored</text>
+</svg>

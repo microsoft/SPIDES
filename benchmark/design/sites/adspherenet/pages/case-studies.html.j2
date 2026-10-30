@@ -1,0 +1,39 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Case studies — AdSphere{% endblock %}
+{% block description %}How advertisers and publishers on the AdSphere network moved return on ad spend, cost per click and page revenue.{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container stack">
+    <nav class="breadcrumb"><a href="/">Home</a> / <span>Case studies</span></nav>
+    <div class="section__head"><h1>Results from the network.</h1></div>
+    <p class="lead muted">A selection of what advertisers and publishers have seen after moving spend
+      or inventory onto AdSphere. Figures are reported by the customer over a full campaign.</p>
+    <div class="case-grid">
+      {% for c in content.case_studies %}
+      <article class="panel stack case">
+        <span class="badge">{{ c.sector }}</span>
+        <p class="case__metric"><strong>{{ c.metric }}</strong> <span class="muted">{{ c.metric_label }}</span></p>
+        <h3>{{ c.brand }}</h3>
+        <p class="muted">{{ c.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container panel stack center">
+    <h2>Want numbers like these?</h2>
+    <p class="muted">Start a campaign or add a slot, and see delivery in real time.</p>
+    <p class="hero__cta" style="justify-content:center">
+      <a class="btn btn--primary" href="/advertisers">For advertisers</a>
+      <a class="btn btn--ghost" href="/publishers">For publishers</a>
+    </p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

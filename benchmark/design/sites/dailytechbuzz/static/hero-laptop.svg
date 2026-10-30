@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Laptop computer">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e23b3b"/><stop offset="1" stop-color="#a11f1f"/></linearGradient></defs>
+  <rect width="480" height="270" fill="#fdecec"/>
+  <rect x="160" y="70" width="160" height="104" rx="8" fill="#2a0c0c"/>
+  <rect x="172" y="82" width="136" height="80" rx="4" fill="url(#g)"/>
+  <path d="M132 186h216l18 26H114z" fill="#3a1010"/>
+  <rect x="214" y="192" width="52" height="7" rx="3" fill="#fdecec"/>
+</svg>

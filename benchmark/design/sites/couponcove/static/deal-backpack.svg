@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Leather backpack">
+  <rect width="240" height="200" fill="#f4efe8"/>
+  <path d="M92 52 a28 28 0 0 1 56 0 v14 h-12 v-14 a16 16 0 0 0-32 0 v14 h-12 z" fill="#7a5230"/>
+  <rect x="72" y="66" width="96" height="104" rx="20" fill="#9c6b3e"/>
+  <path d="M72 104 h96 v10 H72 z" fill="#7a5230"/>
+  <rect x="104" y="72" width="32" height="40" rx="8" fill="#7a5230"/>
+  <rect x="112" y="118" width="16" height="34" rx="6" fill="#5f3f22"/>
+  <circle cx="120" cy="132" r="5" fill="#e8c88a"/>
+</svg>

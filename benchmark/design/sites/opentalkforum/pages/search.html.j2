@@ -1,0 +1,43 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import op, ugc %}
+{% block title %}Search — {{ content.brand.name }}{% endblock %}
+{% block description %}Search discussions on {{ content.brand.name }}.{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Boards</a> / <span>Search</span></nav>
+  <div class="section__head"><h1>Search discussions</h1></div>
+  <form class="search-page__form" action="/search" method="get" role="search">
+    <label class="field">
+      <span>Keywords</span>
+      <input class="input" name="q" type="search" placeholder="Search threads by keyword" aria-label="Keywords">
+    </label>
+    <label class="field">
+      <span>Board</span>
+      <select class="input" name="board" aria-label="Board">
+        <option value="">All boards</option>
+        {% for board in content.boards %}
+        <option value="{{ board.name }}">{{ board.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="field">
+      <span>Show</span>
+      <select class="input" name="has_image" aria-label="Show">
+        <option value="">All threads</option>
+        <option value="yes">Threads with photos</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Sort by</span>
+      <select class="input" name="sort" aria-label="Sort by">
+        <option value="latest">Latest activity</option>
+        <option value="oldest">Oldest activity first</option>
+        <option value="replies">Most replies</option>
+        <option value="score">Highest score</option>
+      </select>
+    </label>
+    <button class="btn btn--primary" type="submit">Search</button>
+  </form>
+  <!--runtime:search-results-->
+</div>
+{% endblock %}

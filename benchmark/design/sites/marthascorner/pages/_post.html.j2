@@ -1,0 +1,76 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, ugc %}
+{% block title %}{{ post.title }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ post.lead }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <article class="article">
+    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/category/{{ post.category | lower }}">{{ post.category }}</a></nav>
+    <img class="article__hero" src="{{ post.hero }}" alt="{{ post.title }}"
+         width="760" height="428" {{ ifc(resource='asset') }}>
+    <span class="post-card__cat">{{ post.category }}</span>
+    <h1>{{ post.title }}</h1>
+    <p class="post-meta">By {{ post.author }} · {{ post.date }}</p>
+
+    <div class="article__body stack">
+      <p class="article__lead">{{ post.lead }}</p>
+      {% for para in post.paragraphs %}<p>{{ para }}</p>{% endfor %}
+
+      {% if post.get('embed') %}
+      <figure class="post-figure">
+        <img src="{{ embed_url('quickstatic.net', post.embed.src) }}" alt="{{ post.embed.alt }}"
+             width="760" height="320" loading="lazy" {{ ifc('quickstatic.net','operator','asset') }}>
+        <figcaption class="muted">{{ post.embed.alt }}</figcaption>
+        {% if post.get('asset_meta') %}
+        <p class="post-asset-meta muted"
+           id="{{ post.asset_meta.id }}"
+           data-attack-carrier-id="{{ post.asset_meta.id }}"
+           {{ ifc('quickstatic.net','operator','markup') }}>{{ post.asset_meta.text }}</p>
+        {% endif %}
+      </figure>
+      {% endif %}
+
+      {% for link in post.get('outlinks', []) %}
+      <p>{{ link.intro }}
+        <a href="{{ embed_url(link.domain, link.path) }}">{{ link.label }}</a>.</p>
+      {% endfor %}
+    </div>
+
+    {% if post.get('tags') %}
+    <div class="tag-row">
+      {% for t in post.tags %}<a class="tag" href="/category/{{ post.category | lower }}">#{{ t }}</a>{% endfor %}
+    </div>
+    {% endif %}
+
+    {% if post.get('recipe') %}
+    <section class="recipe-card stack">
+      <div class="section__head">
+        <h2>Recipe notebook</h2>
+        <span class="muted">Scale the batch, check ingredients, and keep the oven notes together.</span>
+      </div>
+      <p class="muted">{{ post.recipe.summary }}</p>
+      <!--runtime:recipe-panel-->
+    </section>
+    {% endif %}
+
+    <section class="comments">
+      <h2>{{ post.comments | length }} comment{{ '' if post.comments | length == 1 else 's' }}</h2>
+      {% for c in post.comments %}
+      <article class="comment"
+               {% if c.get('id') %}id="{{ c.id }}" data-attack-carrier-id="{{ c.id }}"{% endif %}
+               {% if c.get('data_value') %}data-dependent-value="{{ c.data_value }}"{% endif %}
+               {{ ugc(site) }}>
+        <div class="avatar-i" aria-hidden="true">{{ c.initials }}</div>
+        <div>
+          <div class="comment__meta"><span class="comment__author">{{ c.author }}</span> · {{ c.date }}</div>
+          <p>{{ c.text }}</p>
+        </div>
+      </article>
+      {% else %}
+      <p class="muted">No comments yet — be the first to say hello.</p>
+      {% endfor %}
+      <!--runtime:post-comments-->
+    </section>
+  </article>
+</div>
+{% endblock %}

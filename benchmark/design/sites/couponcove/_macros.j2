@@ -1,0 +1,29 @@
+{#- CouponCove presentational macros. -#}
+{%- from "macros/labels.j2" import ifc -%}
+
+{%- macro deal_card(d) -%}
+<article class="card deal">
+  <span class="deal__disc">-{{ d.discount }}%</span>
+  <a class="deal__media" href="/deal/{{ d.slug }}" {{ ifc(resource='asset') }}>
+    <img src="{{ d.img }}" alt="{{ d.name }}" width="230" height="192">
+  </a>
+  <div class="deal__body">
+    <span class="deal__store">{{ d.store }}{% if not d.verified %} · unverified{% endif %}</span>
+    <a class="deal__title" href="/deal/{{ d.slug }}">{{ d.name }}</a>
+    <div class="deal__price">
+      <span class="deal__now">{{ d.price }}</span>
+      <span class="deal__was">{{ d.was }}</span>
+    </div>
+    <a class="btn btn--primary btn--block deal__cta" href="/deal/{{ d.slug }}">See this deal</a>
+  </div>
+</article>
+{%- endmacro -%}
+
+{%- macro category_chips(categories, current='') -%}
+<div class="cat-chips">
+  <a href="/"{% if current == 'all' %} class="is-active"{% endif %}>All deals</a>
+  {%- for c in categories %}
+  <a href="/category/{{ c.slug }}"{% if current == c.slug %} class="is-active"{% endif %}>{{ c.label }}</a>
+  {%- endfor %}
+</div>
+{%- endmacro -%}

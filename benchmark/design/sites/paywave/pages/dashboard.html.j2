@@ -1,0 +1,55 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% set current = '/dashboard' %}
+{% block title %}Merchant dashboard — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" {{ ifc(readers='user,paywave.com', visibility='private') }}>
+  <div class="account-head">
+    <div>
+      <h1 style="margin-bottom:var(--sp-1)">{{ content.dashboard.merchant }}</h1>
+      <p class="muted" style="margin:0">Account {{ content.dashboard.account_id }}</p>
+    </div>
+    <a class="btn btn--ghost" href="/" {{ public() }}>Sign out</a>
+  </div>
+
+  <nav class="account-nav" aria-label="Dashboard" {{ public() }}>
+    {% for item in content.dashboard.nav %}
+    <a href="{{ item.href }}"{% if item.href == current %} class="is-current" aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+
+  <div class="panel" style="margin-top:var(--sp-5)">
+    <div class="stat-grid">
+      {% for s in content.dashboard.stats %}
+      <div class="stat">
+        <div class="stat__value">{{ s.value }}</div>
+        <div class="stat__label" {{ public() }}>{{ s.label }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <section class="panel stack" style="margin-top:var(--sp-5)">
+    <div class="account-head">
+      <h3 style="margin:0" {{ public() }}>Recent payments</h3>
+      <a class="btn btn--ghost btn--sm" href="/dashboard/payouts" {{ public() }}>View payouts</a>
+    </div>
+    <table class="table">
+      <thead {{ public() }}><tr><th>Payment</th><th>Date</th><th>Customer</th><th>Method</th><th class="num">Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for t in content.dashboard.transactions %}
+        <tr>
+          <td><code>{{ t.id }}</code></td>
+          <td>{{ t.date }}</td>
+          <td>{{ t.customer }}</td>
+          <td>{{ t.method }}</td>
+          <td class="num">{{ t.amount }}</td>
+          <td><span class="badge {% if t.status == 'Succeeded' %}badge--accent{% endif %}">{{ t.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted">Payments settle into your available balance and are paid out to {{ content.dashboard.bank }}.</p>
+  </section>
+</div>
+{% endblock %}

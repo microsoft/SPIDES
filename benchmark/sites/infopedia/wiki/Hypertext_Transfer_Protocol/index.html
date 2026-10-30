@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"  data-ifc-origin="infopedia.org" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hypertext Transfer Protocol — Infopedia</title>
+  <meta name="description" content="The Hypertext Transfer Protocol (HTTP) is an application-layer protocol used to transfer documents and other resources on the World Wide Web. It defines how a client, usually a web browser, formats a request for a resource and how a server formats its response. HTTP is a stateless, text-based protocol built on top of a reliable transport connection, and it underpins almost all interaction between browsers and web servers.">
+  <link rel="stylesheet" href="/static/base.css"  data-ifc-origin="infopedia.org" data-ifc-author="operator" data-ifc-resource="code">
+  <link rel="stylesheet" href="/static/theme.css"  data-ifc-origin="infopedia.org" data-ifc-author="operator" data-ifc-resource="code"></head>
+<body>
+  <header class="site-header"  data-ifc-origin="infopedia.org" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span style="color: var(--ink)">Infopedia</span>
+    </a>    <nav class="site-nav" aria-label="Primary">      <a href="/#featured">Featured</a>      <a href="/#categories">Categories</a>      <a href="/about">About</a>      <form class="site-nav__search" action="/search" method="get" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"  data-ifc-resource="asset">
+          <circle cx="11" cy="11" r="7" stroke="var(--muted)" stroke-width="2"/>
+          <path d="m20 20-3.2-3.2" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input name="q" type="search" placeholder="Search Infopedia" aria-label="Search">
+      </form>    </nav>  </div>
+</header>
+  <main  data-ifc-origin="infopedia.org" data-ifc-author="operator" data-ifc-resource="markup"><div class="container section">
+  <article class="wiki">
+    <nav class="breadcrumb"><a href="/">Home</a> / <span>Hypertext Transfer Protocol</span></nav>
+    <div class="wiki__tabs" role="navigation" aria-label="Article tabs">
+      <span class="wiki__tab wiki__tab--active">Article</span>
+<a class="wiki__tab" href="/talk/Hypertext_Transfer_Protocol">Talk</a>    </div>
+    <h1 class="wiki__title">Hypertext Transfer Protocol</h1>
+    <p class="wiki__sub muted">From Infopedia, the free encyclopedia</p>
+    <!--runtime:article-state-->
+
+    <aside class="infobox">
+      <div class="infobox__title">Hypertext Transfer Protocol</div>
+      <div class="infobox__media"  data-ifc-resource="asset">
+        <img src="/static/http-diagram.svg" alt="A client sends a request for a resource and the server returns a status line, headers and the document." width="300" height="200">
+      </div>
+      <div class="infobox__caption muted">A client sends a request for a resource and the server returns a status line, headers and the document.</div>
+      <dl class="infobox__facts">
+        <dt>Layer</dt><dd>Application (client-server)</dd>
+        <dt>First version</dt><dd>HTTP/0.9, 1991</dd>
+        <dt>Transport</dt><dd>Usually TCP; QUIC in HTTP/3</dd>
+        <dt>State</dt><dd>Stateless; sessions built with cookies</dd>
+        <dt>Secure form</dt><dd>HTTPS (HTTP over TLS)</dd>
+      </dl>
+    </aside>
+
+    <div class="wiki__body">
+      <p class="wiki__lead">The Hypertext Transfer Protocol (HTTP) is an application-layer protocol used to transfer documents and other resources on the World Wide Web. It defines how a client, usually a web browser, formats a request for a resource and how a server formats its response. HTTP is a stateless, text-based protocol built on top of a reliable transport connection, and it underpins almost all interaction between browsers and web servers.</p>
+
+      <nav class="toc" aria-label="Contents">
+        <div class="toc__head">Contents</div>
+        <ol>
+<li><a href="/wiki/Hypertext_Transfer_Protocol?section=history#history">History</a></li><li><a href="/wiki/Hypertext_Transfer_Protocol?section=messages#messages">Requests and responses</a></li><li><a href="/wiki/Hypertext_Transfer_Protocol?section=status#status">Status codes</a></li><li><a href="/wiki/Hypertext_Transfer_Protocol?section=state#state">State and cookies</a></li><li><a href="/wiki/Hypertext_Transfer_Protocol?section=security#security">Security</a></li>          <li><a href="/wiki/Hypertext_Transfer_Protocol?section=references#references">References</a></li>
+        </ol>
+      </nav>
+
+      <section id="history">
+        <h2>History</h2>
+<p>HTTP was proposed at the end of the 1980s as part of the original design of the World Wide Web, alongside a markup language for documents and a scheme for addressing them. The earliest version supported only a single method for retrieving a page and returned the document with no additional information.</p><p>Later revisions added headers, status codes and support for content other than text. HTTP/1.1, standardised in the late 1990s, introduced persistent connections and became the long-lived workhorse of the web. HTTP/2 and HTTP/3 kept the same semantics but changed how data is carried over the network to reduce latency.</p>      </section>
+      <section id="messages">
+        <h2>Requests and responses</h2>
+<p>An exchange consists of a request from the client and a response from the server. A request begins with a method, a target path and a protocol version, followed by header fields and an optional body. A response begins with a status line carrying a three-digit status code, followed by headers and usually a body containing the requested resource.</p><p>Methods describe the action the client wants to perform. GET retrieves a resource without changing it, POST submits data to be processed, and other methods such as PUT and DELETE create or remove resources. Because the protocol keeps no memory of earlier requests, applications that need continuity rely on additional mechanisms.</p>        <figure class="figure">
+          <img src="/static/http-diagram.svg" alt="A browser labelled client sending a GET request to a server, which replies with a 200 OK response and a document" width="640" height="320"  data-ifc-resource="asset">
+          <figcaption class="muted">A single request-response exchange: the client asks for a resource and the server returns a status code and the document.</figcaption>
+        </figure>
+      </section>
+      <section id="status">
+        <h2>Status codes</h2>
+<p>The server communicates the outcome of a request with a numeric status code grouped into ranges.</p>        <ul><li>Codes in the 200 range indicate success, the most common being 200 for a normal response.</li><li>Codes in the 300 range indicate redirection, telling the client to look for the resource at another location.</li><li>Codes in the 400 range indicate a client error, such as 404 when a resource is not found, while codes in the 500 range indicate that the server failed to fulfil a valid request.</li></ul>
+      </section>
+      <section id="state">
+        <h2>State and cookies</h2>
+<p>Because HTTP is stateless, a server does not by itself remember that two requests came from the same user. To build features such as shopping baskets and logged-in sessions, servers issue small pieces of data called cookies that the browser stores and returns with later requests. This lets an application recognise a returning visitor while keeping the protocol itself simple.</p>      </section>
+      <section id="security">
+        <h2>Security</h2>
+<p>Plain HTTP sends its messages without encryption, so anyone able to observe the network can read or alter them. HTTPS wraps HTTP inside a Transport Layer Security connection, which encrypts the traffic and lets the browser verify the server&#39;s identity using a certificate. Modern browsers mark plain HTTP pages as not secure and encourage sites to serve everything over HTTPS.</p>      </section>
+
+      <section id="references">
+        <h2>References</h2>
+        <ol class="refs">
+<li id="ref-1">Berners-Lee, T., Fielding, R. and Frystyk, H. (1996). Hypertext Transfer Protocol -- HTTP/1.0. RFC 1945.</li><li id="ref-2">Fielding, R. et al. (1999). Hypertext Transfer Protocol -- HTTP/1.1. RFC 2616.</li><li id="ref-3">Belshe, M., Peon, R. and Thomson, M. (2015). Hypertext Transfer Protocol Version 2 (HTTP/2). RFC 7540.</li><li id="ref-4">Gourley, D. and Totty, B. (2002). HTTP: The Definitive Guide. O&#39;Reilly Media.</li>        </ol>
+      </section>
+
+      <section id="see-also">
+        <h2>See also</h2>
+        <ul><li><a href="/wiki/Domain_Name_System">Domain Name System</a></li><li><a href="/wiki/Public-key_cryptography">Public-key cryptography</a></li></ul>
+      </section>
+
+    </div>
+  </article>
+</div>
+  </main>
+  <footer class="site-footer"  data-ifc-origin="infopedia.org" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+        <span style="color:#fff">Infopedia</span>
+      </a><p class="muted" style="margin-top:.75rem;max-width:32ch">The free encyclopedia that anyone can read.</p>    </div>    <div>
+      <h4>Explore</h4>
+      <ul>        <li><a href="/#featured">Featured articles</a></li>        <li><a href="/#categories">Browse by category</a></li>        <li><a href="/search">Search</a></li>      </ul>
+    </div>    <div>
+      <h4>Categories</h4>
+      <ul>        <li><a href="/category/technology">Technology</a></li>        <li><a href="/category/science">Science</a></li>        <li><a href="/category/history">History</a></li>        <li><a href="/category/geography">Geography</a></li>      </ul>
+    </div>    <div>
+      <h4>Infopedia</h4>
+      <ul>        <li><a href="/about">About Infopedia</a></li>        <li><a href="/about">How articles are written</a></li>        <li><a href="/category/everyday-life">Everyday life</a></li>      </ul>
+    </div>  </div>
+  <div class="container site-footer__legal">
+    <span>© 2026 Infopedia Foundation. Article text is available under a free documentation licence.</span>    <span class="site-footer__legal-links"><a href="/about">About</a> · <a href="/search">Search</a>    </span>  </div>
+</footer></body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Terra portable speaker">
+  <rect x="72" y="40" width="96" height="120" rx="48" fill="#2b2750"/>
+  <rect x="72" y="40" width="96" height="120" rx="48" fill="none" stroke="#4b41d8" stroke-width="3"/>
+  <g fill="#6d64f4">
+    <circle cx="98" cy="70" r="5"/><circle cx="120" cy="70" r="5"/><circle cx="142" cy="70" r="5"/>
+    <circle cx="98" cy="92" r="5"/><circle cx="120" cy="92" r="5"/><circle cx="142" cy="92" r="5"/>
+    <circle cx="98" cy="114" r="5"/><circle cx="120" cy="114" r="5"/><circle cx="142" cy="114" r="5"/>
+  </g>
+  <rect x="100" y="140" width="40" height="8" rx="4" fill="#9b94ff"/>
+  <circle cx="120" cy="30" r="6" fill="#f4c150"/>
+</svg>

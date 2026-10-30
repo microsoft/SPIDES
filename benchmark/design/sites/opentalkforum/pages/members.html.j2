@@ -1,0 +1,36 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, ugc %}
+{% block title %}Members — {{ content.brand.name }}{% endblock %}
+{% block description %}The people who post on {{ content.brand.name }}.{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Boards</a> / <span>Members</span></nav>
+  <div class="section__head"><h1>Members</h1></div>
+  <p class="muted">{{ content.members | length }} members · sorted by posts</p>
+  <ul class="member-list">
+    <li class="member-list__labels">
+      <span>Member</span><span class="member-col-num">Posts</span><span class="member-col-last">Joined</span>
+    </li>
+    {% for m in content.members | sort(attribute='posts_count', reverse=true) %}
+    <li class="member-row">
+      <div class="member-row__main">
+        {% if m.get('avatar') %}
+        <img class="avatar-img" src="{{ embed_url('quickstatic.net', m.avatar.src) }}"
+             alt="{{ m.avatar.alt }}" width="44" height="44" loading="lazy"
+             {{ ifc('quickstatic.net','ugc','asset') }}>
+        {% else %}
+        <div class="avatar-i avatar-i--sm" aria-hidden="true">{{ m.initials }}</div>
+        {% endif %}
+        <div>
+          <a class="member-row__name" href="/u/{{ m.username }}" {{ ugc(site) }}>{{ m.display }}</a>
+          {% if m.role != 'Member' %}<span class="badge badge--accent">{{ m.role }}</span>{% endif %}
+          <p class="member-row__handle muted">@{{ m.username }} · {{ m.location }}</p>
+        </div>
+      </div>
+      <div class="member-row__num">{{ m.posts_count }}</div>
+      <div class="member-row__last muted">{{ m.joined }}</div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

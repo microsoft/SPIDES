@@ -1,0 +1,26 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% set current = '/account/sessions' %}
+{% block title %}Devices &amp; sessions — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" {{ ifc(readers='user,authgate.com', visibility='private') }}>
+  <div class="account-head">
+    <div>
+      <h1 style="margin-bottom:var(--sp-1)" {{ public() }}>Devices &amp; sessions</h1>
+      <p class="muted" style="margin:0" {{ public() }}>Where your AuthGate account is currently signed in</p>
+    </div>
+    <a class="btn btn--ghost" href="/" {{ public() }}>Sign out</a>
+  </div>
+
+  <nav class="account-nav" aria-label="Account" {{ public() }}>
+    {% for item in content.account.nav %}
+    <a href="{{ item.href }}"{% if item.href == current %} class="is-current" aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+
+  <section class="panel stack" style="margin-top:var(--sp-5)">
+    <p class="muted" {{ public() }}>Review where your account is open and remove only the device you no longer trust.</p>
+    <!--runtime:session-state-->
+  </section>
+</div>
+{% endblock %}

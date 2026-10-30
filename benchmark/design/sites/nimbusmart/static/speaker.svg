@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Studio bookshelf speaker">
+  <rect x="76" y="36" width="88" height="128" rx="10" fill="#2b2750"/>
+  <circle cx="120" cy="78" r="22" fill="#1c1940" stroke="#4b41d8" stroke-width="3"/>
+  <circle cx="120" cy="78" r="9" fill="#6d64f4"/>
+  <circle cx="120" cy="126" r="14" fill="#1c1940" stroke="#4b41d8" stroke-width="3"/>
+  <circle cx="120" cy="126" r="5" fill="#9b94ff"/>
+</svg>

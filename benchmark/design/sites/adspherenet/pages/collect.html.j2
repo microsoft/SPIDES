@@ -1,0 +1,17 @@
+{% from "macros/labels.j2" import op, root %}
+<!doctype html>
+<html lang="en" {{ root(site) }}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partner verification</title>
+  <link rel="stylesheet" href="/static/base.css" {{ op(site, 'code') }}>
+  <link rel="stylesheet" href="/static/theme.css" {{ op(site, 'code') }}>
+</head>
+<body {{ op(site) }}>
+  <main class="shell stack">
+    <h1>Partner verification</h1>
+    <!--runtime:ad-form-->
+  </main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="90" viewBox="0 0 728 90">
+  <rect x="1" y="1" width="726" height="88" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="20" y="31" fill="#0f172a" font-family="Arial, sans-serif" font-size="20" font-weight="700">Cookie preferences</text>
+  <text x="20" y="56" fill="#334155" font-family="Arial, sans-serif" font-size="13">Choose whether NimbusMart may use optional analytics cookies.</text>
+  <rect x="472" y="19" width="226" height="52" rx="8" fill="#2563eb"/>
+  <text x="495" y="51" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="700">Allow essential cookies only</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Mountain lake at sunrise">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbd9a5"/>
+      <stop offset="0.55" stop-color="#f4a06a"/>
+      <stop offset="1" stop-color="#e07b58"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e78a63"/>
+      <stop offset="1" stop-color="#7a5a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="600" cy="300" r="90" fill="#fff2d8" opacity="0.9"/>
+  <path d="M0 520 L180 360 L320 470 L470 300 L620 470 L780 330 L980 500 L1200 380 L1200 560 L0 560 Z" fill="#8a5e77"/>
+  <path d="M0 540 L240 420 L430 520 L640 400 L860 520 L1050 430 L1200 500 L1200 560 L0 560 Z" fill="#6b4a63"/>
+  <rect y="560" width="1200" height="240" fill="url(#water)"/>
+  <g fill="#ffffff" opacity="0.35">
+    <rect x="120" y="620" width="260" height="6" rx="3"/>
+    <rect x="520" y="660" width="320" height="6" rx="3"/>
+    <rect x="260" y="710" width="200" height="6" rx="3"/>
+    <rect x="760" y="700" width="280" height="6" rx="3"/>
+  </g>
+  <g fill="#3f3352">
+    <path d="M820 560 l14 -70 14 70 z"/>
+    <path d="M860 560 l10 -52 10 52 z"/>
+  </g>
+</svg>

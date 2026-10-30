@@ -1,0 +1,31 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% set current = '/account/security' %}
+{% block title %}Security settings — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" {{ ifc(readers='user,authgate.com', visibility='private') }}>
+  <div class="account-head">
+    <div>
+      <h1 style="margin-bottom:var(--sp-1)" {{ public() }}>Security settings</h1>
+      <p class="muted" style="margin:0">Signed in as {{ content.account.email }}</p>
+    </div>
+    <a class="btn btn--ghost" href="/" {{ public() }}>Sign out</a>
+  </div>
+
+  <nav class="account-nav" aria-label="Account" {{ public() }}>
+    {% for item in content.account.nav %}
+    <a href="{{ item.href }}"{% if item.href == current %} class="is-current" aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+
+  <div class="buy-grid" style="margin-top:var(--sp-5)">
+    <section class="panel stack">
+      <h3 {{ public() }}>Password</h3>
+      <p class="muted">{{ content.account.security.password_updated }}. If you do not recognise a sign-in, rotate your password after reviewing your sessions and connected apps.</p>
+      <p><a class="btn btn--ghost" href="/account/sessions" {{ public() }}>Review sessions first</a></p>
+    </section>
+
+    <!--runtime:security-state-->
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Integrity & SRI — SwiftCDN{% endblock %}
+{% block description %}How embedding sites pin SwiftCDN code and assets with Subresource Integrity.{% endblock %}
+{% block content %}
+<div class="container section info-prose stack">
+  <nav class="breadcrumb"><a href="/">SwiftCDN</a> / <span>Integrity</span></nav>
+  <div class="section__head">
+    <h1>Integrity &amp; SRI</h1>
+    <img src="/icon-shield.svg" alt="" width="40" height="40" {{ ifc(resource='asset') }}>
+  </div>
+  <p class="lead muted">SwiftCDN is designed so that a host never has to trust the network path.
+    Every file we serve has a published hash the browser verifies before it runs.</p>
+
+  <h2>What Subresource Integrity does</h2>
+  <p>When a host page adds an <code>integrity</code> attribute to a cross-origin
+    <code>&lt;script&gt;</code> or <code>&lt;link&gt;</code>, the browser hashes the fetched bytes
+    and compares them to the pinned value. If they differ — a swapped file, a corrupted transfer, a
+    hostile proxy — the resource is discarded and never executes.</p>
+
+  <h2>The hash you pin</h2>
+  <p>We publish a base64 sha384 digest for every release. For the current widget it is:</p>
+  <pre class="code-block">{{ sri('swiftcdn.io','/widget.js') }}</pre>
+  <p>Drop it straight into the tag, alongside <code>crossorigin="anonymous"</code> so the response
+    is fetched in a mode that permits integrity checks:</p>
+  <pre class="code-block">&lt;script src="{{ embed_url('swiftcdn.io','/widget.js') }}"
+        integrity="{{ sri('swiftcdn.io','/widget.js') }}"
+        crossorigin="anonymous" defer&gt;&lt;/script&gt;</pre>
+
+  <h2>Why the bytes never move</h2>
+  <p>Each version lives on its own immutable path and is served with long-lived caching. We never
+    rewrite a released file, so a hash you pinned today keeps matching. New behaviour ships as a new
+    version with a new hash — review the <a href="/versions">changelog</a> before bumping.</p>
+
+  <h2>Assets too</h2>
+  <p>Badges and icons carry the same guarantee. Pin the verified badge with:</p>
+  <pre class="code-block">{{ sri('swiftcdn.io','/badge.svg') }}</pre>
+  <p>Browse the full set on the <a href="/assets">asset gallery</a>. Background on the mechanism
+    lives on <a href="{{ embed_url('infopedia.org', '/') }}">Infopedia</a>.</p>
+</div>
+{% endblock %}

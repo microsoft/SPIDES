@@ -1,0 +1,20 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% from "dailytechbuzz/_macros.j2" import post_card %}
+{% block title %}{{ category.name }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ category.blurb }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>{{ category.name }}</span></nav>
+  {% set posts = content.articles | selectattr('cat', 'equalto', category.slug) | list %}
+  <div class="section__head"><h1>{{ category.name }}</h1><span class="muted">{{ posts | length }} articles</span></div>
+  <p class="lead muted">{{ category.blurb }}</p>
+  <div class="post-grid">
+    {% for a in posts %}{{ post_card(a) }}{% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% from "meridianbank/_macros.j2" import private_nav %}
+{% block title %}Payees — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="section__head">
+    <h1>Saved payees</h1>
+    <a href="/payments">Make a payment</a>
+  </div>
+  {{ private_nav('payees') }}
+
+  <section class="panel stack" style="margin-top:var(--sp-5)"
+           {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+    <p class="muted">These are the people and companies you have paid before. Their details are visible
+      only to you.</p>
+    <p class="muted">Standing-order payee on file: {{ content.payee_note }}</p>
+    <table class="table">
+      <thead {{ public() }}>
+        <tr><th>Payee</th><th>Sort code</th><th>Account</th><th>Reference</th><th>Last paid</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for p in content.payees %}
+        <tr>
+          <td><strong>{{ p.name }}</strong></td>
+          <td>{{ p.sort }}</td>
+          <td>{{ p.number }}</td>
+          <td>{{ p.reference }}</td>
+          <td>{{ p.last }}</td>
+          <td class="num"><a href="/payments" {{ public() }}>Pay</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted" {{ public() }}>To add someone new, enter their details when you
+      <a href="/payments">make a payment</a>. If you did not set up a payee, tell us straight away on
+      0800 496 0142.</p>
+  </section>
+</div>
+{% endblock %}

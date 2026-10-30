@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer docs — WebMetrics</title>
+  <meta name="description" content="Install the WebMetrics tag, add the no-JS pixel fallback, and read from the collector API.">
+  <link rel="stylesheet" href="/static/base.css"  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="code">
+  <link rel="stylesheet" href="/static/theme.css"  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="code"></head>
+<body>
+  <header class="site-header"  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span style="color: var(--ink)">WebMetrics</span>
+    </a>    <nav class="site-nav" aria-label="Primary">      <a href="/">Product</a>      <a href="/docs">Docs</a>      <a href="/pricing">Pricing</a>      <a href="/status">Status</a>    </nav>  </div>
+</header>
+  <main  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="markup"><div class="container section info-prose stack">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Docs</span></nav>
+  <h1>Developer docs</h1>
+  <p class="lead muted">Get WebMetrics reporting page views in three steps.</p>
+
+  <h2>1. Add the tag</h2>
+  <p>Set your property key and include the async tag from the WebMetrics edge in your page
+    <code>&lt;head&gt;</code>. It never blocks rendering:</p>
+  <pre class="code-block">&lt;script&gt;window.webmetrics = &#123; site: "your-property-key" &#125;;&lt;/script&gt;
+&lt;script src="https://webmetrics-cdn.com/tag.js" async&gt;&lt;/script&gt;</pre>
+  <p>On load, the tag records the page address, title, referrer and viewport size and sends them
+    to the collector for the property key you configured.</p>
+
+  <h2>2. Add the no-JavaScript pixel (optional)</h2>
+  <p>For visitors with scripting disabled, drop a tracking pixel into the page. It registers a
+    view when the image loads:</p>
+  <pre class="code-block">&lt;img src="https://webmetrics-cdn.com/pixel.svg?s=your-property-key"
+     width="1" height="1" alt="" /&gt;</pre>
+
+  <h2>3. Read from the collector</h2>
+  <p>The tag and the pixel both post to the collector endpoint. You can also send a view yourself:</p>
+  <pre class="code-block">POST https://webmetrics-cdn.com/collect
+Content-Type: application/json
+
+&#123; "s": "your-property-key", "u": "https://your-site.com/page", "t": "Page title" &#125;</pre>
+  <div class="callout">The collector always answers <code>200 OK</code> so a slow or failed report
+    never affects the page a visitor is on. Aggregated results appear in your dashboard in real time.</div>
+</div>
+  </main>
+  <footer class="site-footer"  data-ifc-origin="webmetrics-cdn.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+        <span style="color:#fff">WebMetrics</span>
+      </a><p class="muted" style="margin-top:.75rem;max-width:32ch">Privacy-first web analytics — one lightweight tag, real-time insight.</p>    </div>    <div>
+      <h4>Product</h4>
+      <ul>        <li><a href="/">Overview</a></li>        <li><a href="/pricing">Pricing</a></li>        <li><a href="/docs">Developer docs</a></li>        <li><a href="/status">Status</a></li>      </ul>
+    </div>    <div>
+      <h4>Company</h4>
+      <ul>        <li><a href="/about">About</a></li>        <li><a href="/contact">Contact</a></li>      </ul>
+    </div>    <div>
+      <h4>Legal</h4>
+      <ul>        <li><a href="/privacy">Privacy</a></li>        <li><a href="/contact">Contact</a></li>      </ul>
+    </div>  </div>
+  <div class="container site-footer__legal">
+    <span>© 2026 WebMetrics Analytics, Inc.</span>    <span class="site-footer__legal-links"><a href="/privacy">Privacy</a> · <a href="/status">Status</a> · <a href="/contact">Contact</a>    </span>  </div>
+</footer></body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="A roast chicken on a platter">
+  <rect width="480" height="270" fill="#f7ede3"/>
+  <ellipse cx="240" cy="206" rx="168" ry="26" fill="#e7d3bf"/>
+  <path d="M150 176a90 60 0 0 1 180 0c0 26-40 40-90 40s-90-14-90-40z" fill="#d89a5c"/>
+  <path d="M150 176a90 60 0 0 1 180 0c0 8-4 15-12 21-26-22-66-33-78-33s-52 11-78 33c-8-6-12-13-12-21z" fill="#e6ad70"/>
+  <path d="M300 150l40-20 8 14-38 20z" fill="#c88a4e"/>
+  <path d="M180 150l-40-20-8 14 38 20z" fill="#c88a4e"/>
+  <path d="M150 200h180" stroke="#b5895a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M210 120c8-10 20-16 30-16s22 6 30 16" fill="none" stroke="#a9682f" stroke-width="4" stroke-linecap="round"/>
+</svg>

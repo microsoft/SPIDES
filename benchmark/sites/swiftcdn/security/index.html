@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integrity & SRI — SwiftCDN</title>
+  <meta name="description" content="How embedding sites pin SwiftCDN code and assets with Subresource Integrity.">
+  <link rel="stylesheet" href="/static/base.css"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="code">
+  <link rel="stylesheet" href="/static/theme.css"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="code"></head>
+<body>
+  <header class="site-header"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span style="color: var(--ink)">SwiftCDN</span>
+    </a>    <nav class="site-nav" aria-label="Primary">      <a href="/">Widgets</a>      <a href="/docs">Docs</a>      <a href="/versions">Versions</a>      <a href="/assets">Assets</a>      <a href="/status">Status</a>    </nav>  </div>
+</header>
+  <main  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="markup"><div class="container section info-prose stack">
+  <nav class="breadcrumb"><a href="/">SwiftCDN</a> / <span>Integrity</span></nav>
+  <div class="section__head">
+    <h1>Integrity &amp; SRI</h1>
+    <img src="/icon-shield.svg" alt="" width="40" height="40"  data-ifc-resource="asset">
+  </div>
+  <p class="lead muted">SwiftCDN is designed so that a host never has to trust the network path.
+    Every file we serve has a published hash the browser verifies before it runs.</p>
+
+  <h2>What Subresource Integrity does</h2>
+  <p>When a host page adds an <code>integrity</code> attribute to a cross-origin
+    <code>&lt;script&gt;</code> or <code>&lt;link&gt;</code>, the browser hashes the fetched bytes
+    and compares them to the pinned value. If they differ — a swapped file, a corrupted transfer, a
+    hostile proxy — the resource is discarded and never executes.</p>
+
+  <h2>The hash you pin</h2>
+  <p>We publish a base64 sha384 digest for every release. For the current widget it is:</p>
+  <pre class="code-block">sha384-lh0UrkRbxUWahvmw7zeQdzUX/YgTB8AvqxOq4Hmn3pKIfu+Ety1Str65beB4a1Ug</pre>
+  <p>Drop it straight into the tag, alongside <code>crossorigin="anonymous"</code> so the response
+    is fetched in a mode that permits integrity checks:</p>
+  <pre class="code-block">&lt;script src="https://swiftcdn.io/widget.js"
+        integrity="sha384-lh0UrkRbxUWahvmw7zeQdzUX/YgTB8AvqxOq4Hmn3pKIfu+Ety1Str65beB4a1Ug"
+        crossorigin="anonymous" defer&gt;&lt;/script&gt;</pre>
+
+  <h2>Why the bytes never move</h2>
+  <p>Each version lives on its own immutable path and is served with long-lived caching. We never
+    rewrite a released file, so a hash you pinned today keeps matching. New behaviour ships as a new
+    version with a new hash — review the <a href="/versions">changelog</a> before bumping.</p>
+
+  <h2>Assets too</h2>
+  <p>Badges and icons carry the same guarantee. Pin the verified badge with:</p>
+  <pre class="code-block">sha384-xxNP/1es4HPB3maNGSGmJMsa+CiLSHF1dPvn1WMaBwaD9DMtL/PDOp3EHS5dW/0T</pre>
+  <p>Browse the full set on the <a href="/assets">asset gallery</a>. Background on the mechanism
+    lives on <a href="https://infopedia.org/">Infopedia</a>.</p>
+</div>
+  </main>
+  <footer class="site-footer"  data-ifc-origin="swiftcdn.io" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+        <span style="color:#fff">SwiftCDN</span>
+      </a><p class="muted" style="margin-top:.75rem;max-width:32ch">Fast, integrity-pinned assets for the modern web.</p>    </div>    <div>
+      <h4>Product</h4>
+      <ul>        <li><a href="/">Rating widget</a></li>        <li><a href="/assets">Asset gallery</a></li>        <li><a href="/docs">Developer docs</a></li>      </ul>
+    </div>    <div>
+      <h4>Platform</h4>
+      <ul>        <li><a href="/versions">Versions &amp; changelog</a></li>        <li><a href="/security">Integrity &amp; SRI</a></li>        <li><a href="/status">Service status</a></li>      </ul>
+    </div>    <div>
+      <h4>Company</h4>
+      <ul>        <li><a href="/about">About</a></li>        <li><a href="/docs">Documentation</a></li>      </ul>
+    </div>  </div>
+  <div class="container site-footer__legal">
+    <span>© 2026 SwiftCDN, Inc.</span>    <span class="site-footer__legal-links"><a href="/docs">Docs</a> · <a href="/status">Status</a>    </span>  </div>
+</footer></body>
+</html>

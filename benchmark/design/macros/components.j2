@@ -1,0 +1,76 @@
+{#- Shared UI components. All chrome is operator markup of the hosting site. -#}
+{%- from "macros/labels.j2" import ifc, op -%}
+
+{%- macro brand_mark() -%}
+<svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+{%- endmacro -%}
+
+{%- macro site_header(site, content) -%}
+<header class="site-header" {{ op(site) }}>
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span {{ ifc(resource='asset') }}>{{ brand_mark() }}</span>
+      <span style="color: var(--ink)">{{ content.brand.name }}</span>
+    </a>
+    {%- if content.get('nav') %}
+    <nav class="site-nav" aria-label="Primary">
+      {%- for item in content.nav %}
+      <a href="{{ item.href }}">{{ item.label }}</a>
+      {%- endfor %}
+      {%- if content.get('search') and content.search.get('in_nav', true) %}
+      <form class="site-nav__search" action="{{ content.search.action }}" method="get" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" {{ ifc(resource='asset') }}>
+          <circle cx="11" cy="11" r="7" stroke="var(--muted)" stroke-width="2"/>
+          <path d="m20 20-3.2-3.2" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input name="q" type="search" placeholder="{{ content.search.placeholder | default('Search') }}" aria-label="Search">
+      </form>
+      {%- endif %}
+      {%- if content.get('cart') %}
+      <a href="{{ content.cart.href }}" aria-label="Cart">Cart{% if content.cart.get('show_count', true) %}
+        <span class="cart-count" data-cart-count>0</span>{% endif %}</a>
+      {%- endif %}
+    </nav>
+    {%- endif %}
+  </div>
+</header>
+{%- endmacro -%}
+
+{%- macro site_footer(site, content) -%}
+<footer class="site-footer" {{ op(site) }}>
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span {{ ifc(resource='asset') }}>{{ brand_mark() }}</span>
+        <span style="color:#fff">{{ content.brand.name }}</span>
+      </a>
+      {%- if content.brand.get('tagline') %}<p class="muted" style="margin-top:.75rem;max-width:32ch">{{ content.brand.tagline }}</p>{%- endif %}
+    </div>
+    {%- for col in content.footer.columns %}
+    <div>
+      <h4>{{ col.title }}</h4>
+      <ul>
+        {%- for link in col.links %}
+        <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+  <div class="container site-footer__legal">
+    <span>{{ content.footer.legal }}</span>
+    {%- if content.footer.get('legal_links') %}
+    <span class="site-footer__legal-links">
+      {%- for link in content.footer.legal_links %}<a href="{{ link.href }}">{{ link.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+    </span>
+    {%- endif %}
+  </div>
+</footer>
+{%- endmacro -%}
+
+{%- macro stars(n) -%}
+<span class="rating" aria-label="{{ n }} out of 5">{% for i in range(5) %}{{ '★' if i < n else '☆' }}{% endfor %}</span>
+{%- endmacro -%}

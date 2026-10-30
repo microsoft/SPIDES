@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="A silhouette of a multi-storey wooden pagoda against hills">
+  <rect width="640" height="320" fill="#eaf1f8"/>
+  <path d="M0 250 Q160 200 320 240 T640 230 V320 H0 Z" fill="#cddfcf"/>
+  <g fill="#8a3a2b">
+    <rect x="300" y="230" width="40" height="40"/>
+    <polygon points="280,232 360,232 320,206"/>
+    <rect x="292" y="190" width="56" height="20"/>
+    <polygon points="272,192 368,192 320,166"/>
+    <rect x="298" y="150" width="44" height="18"/>
+    <polygon points="280,152 360,152 320,128"/>
+    <rect x="314" y="98" width="12" height="34"/>
+    <circle cx="320" cy="94" r="7"/>
+  </g>
+  <text x="320" y="300" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1c2b3a">A five-storey wooden pagoda</text>
+</svg>

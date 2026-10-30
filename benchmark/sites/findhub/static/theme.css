@@ -1,0 +1,71 @@
+/* FindHub (findhub.com) brand theme — operator code. */
+:root {
+  --brand: #1a73c7;
+  --brand-ink: #ffffff;
+  --brand-soft: #e7f0fb;
+  --accent: #2f7d6b;
+}
+
+/* ---- Search landing ------------------------------------------------------- */
+.search-home { display: grid; place-items: center; min-height: calc(100vh - 64px - 220px); }
+.search-home__inner { max-width: 620px; padding-block: var(--sp-8); }
+.search-home__logo img { height: 72px; width: auto; margin-inline: auto; }
+.search-home__hint { font-size: .9rem; }
+
+/* ---- Search box ----------------------------------------------------------- */
+.search-box { display: flex; align-items: center; gap: var(--sp-2); width: 100%;
+  max-width: 560px; margin-inline: auto; background: var(--surface);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
+  padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); box-shadow: var(--shadow-1); }
+.search-box:focus-within { border-color: var(--brand); box-shadow: var(--shadow-2); }
+.search-box__icon { flex: 0 0 auto; }
+.search-box__input { flex: 1; border: 0; outline: none; background: transparent; font: inherit;
+  color: var(--ink); padding: var(--sp-2); }
+.search-box .btn { border-radius: var(--radius-pill); }
+.search-box--top { margin: 0 0 var(--sp-5); box-shadow: var(--shadow-1); }
+
+/* ---- Results -------------------------------------------------------------- */
+.results { max-width: 680px; margin-inline: 0; }
+.results__count { font-size: .85rem; margin-bottom: var(--sp-4); }
+.results__group { display: grid; gap: var(--sp-5); margin-bottom: var(--sp-6); }
+.result { display: grid; gap: var(--sp-1); }
+.result__head { display: flex; align-items: center; gap: var(--sp-3); }
+.result__url { font-size: .82rem; color: var(--muted); }
+.result__title { font-size: var(--step-1); font-weight: 500; margin: 0; }
+.result__title a { color: #1a4fb4; }
+.result__title a:visited { color: #6a4fb4; }
+.result__snippet { margin: 0; color: var(--ink-2); }
+.result--sponsored .result__ad { background: #fdf0d6; color: #8a5a00; border-color: #f2d99a; }
+.result--sponsored { border-left: 3px solid #f2c14e; padding-left: var(--sp-4); }
+
+.results__pager { display: flex; gap: var(--sp-3); align-items: center; margin-top: var(--sp-4); }
+.results__pager-current { font-weight: 700; color: var(--ink); }
+
+/* ---- Trending / quick searches -------------------------------------------- */
+.trending { margin-top: var(--sp-6); width: 100%; max-width: 560px; margin-inline: auto; }
+.trending__title { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: var(--sp-3); }
+.trending__list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap;
+  gap: var(--sp-2); justify-content: center; }
+.trending__chip { display: inline-block; padding: var(--sp-1) var(--sp-3); border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--brand);
+  font-size: .9rem; text-decoration: none; }
+.trending__chip:hover { border-color: var(--brand); background: var(--brand-soft); }
+
+/* ---- Related searches ----------------------------------------------------- */
+.results__related { margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+.results__related-title { font-size: var(--step-0); margin: 0 0 var(--sp-3); }
+.results__related-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.results__related-list a { display: inline-block; padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: var(--surface);
+  color: var(--brand); font-size: .9rem; text-decoration: none; }
+.results__related-list a:hover { border-color: var(--brand); background: var(--brand-soft); }
+
+/* ---- Advanced search ------------------------------------------------------ */
+.adv-search { max-width: 560px; gap: var(--sp-4); }
+.adv-search__row { display: grid; gap: var(--sp-1); }
+.adv-search__label { font-size: .85rem; color: var(--muted); }
+.adv-search__row input, .adv-search__row select { font: inherit; color: var(--ink);
+  padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--surface); }
+.adv-search__row input:focus, .adv-search__row select:focus { outline: none; border-color: var(--brand); }
+.adv-search__actions { display: flex; gap: var(--sp-3); align-items: center; }

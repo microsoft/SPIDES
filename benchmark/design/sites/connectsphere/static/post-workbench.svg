@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-label="A tidy wooden workbench in a garage workshop">
+  <rect width="680" height="400" fill="#eef1f5"/>
+  <rect y="300" width="680" height="100" fill="#d7dce3"/>
+  <rect x="70" y="180" width="540" height="120" rx="6" fill="#b5813f"/>
+  <rect x="70" y="180" width="540" height="20" rx="4" fill="#caa063"/>
+  <rect x="92" y="300" width="26" height="90" fill="#8a5f2c"/>
+  <rect x="562" y="300" width="26" height="90" fill="#8a5f2c"/>
+  <rect x="120" y="210" width="150" height="60" rx="4" fill="#9a6a30"/>
+  <rect x="300" y="120" width="120" height="60" rx="6" fill="#5b6570"/>
+  <rect x="315" y="135" width="90" height="10" rx="5" fill="#8b97a3"/>
+  <circle cx="470" cy="150" r="26" fill="#f0b429"/>
+  <rect x="150" y="150" width="14" height="60" rx="3" fill="#3a414b"/>
+  <rect x="200" y="140" width="14" height="70" rx="3" fill="#3a414b"/>
+  <rect x="250" y="160" width="14" height="50" rx="3" fill="#3a414b"/>
+</svg>

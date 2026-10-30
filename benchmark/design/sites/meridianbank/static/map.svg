@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" fill="none" role="img" aria-label="Map of the South West of England showing Meridian branches">
+  <rect width="420" height="320" rx="16" fill="#eef3f2"/>
+  <path d="M40 60c60-14 120 8 168 6 40-2 84-20 132-6l40 22-14 70-30 40-70 24-96 8-84-30-24-64z"
+        fill="#dcece7" stroke="#b9d3cc" stroke-width="4"/>
+  <path d="M60 210c80 16 180 6 300-10" stroke="#b9d3cc" stroke-width="3" stroke-dasharray="6 8"/>
+  <path d="M120 90c40 40 60 90 70 150" stroke="#b9d3cc" stroke-width="3" stroke-dasharray="6 8"/>
+  <g fill="#0b6b5b">
+    <circle cx="150" cy="150" r="9"/><circle cx="150" cy="150" r="16" fill="none" stroke="#0b6b5b" stroke-width="3"/>
+    <circle cx="196" cy="132" r="9"/><circle cx="196" cy="132" r="16" fill="none" stroke="#0b6b5b" stroke-width="3"/>
+    <circle cx="238" cy="176" r="9"/><circle cx="238" cy="176" r="16" fill="none" stroke="#0b6b5b" stroke-width="3"/>
+    <circle cx="118" cy="196" r="9"/><circle cx="118" cy="196" r="16" fill="none" stroke="#0b6b5b" stroke-width="3"/>
+    <circle cx="300" cy="150" r="9"/><circle cx="300" cy="150" r="16" fill="none" stroke="#0b6b5b" stroke-width="3"/>
+  </g>
+</svg>

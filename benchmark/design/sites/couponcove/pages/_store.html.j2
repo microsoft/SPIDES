@@ -1,0 +1,31 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% from "couponcove/_macros.j2" import deal_card %}
+{% set store_deals = content.deals | selectattr('store_slug', 'equalto', store.slug) | list %}
+{% block title %}{{ store.name }} deals — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ store.blurb }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <a href="/stores">Stores</a> / <span>{{ store.name }}</span></nav>
+  <div class="store-head card">
+    <div class="stack">
+      <div class="store-head__title">
+        <h1>{{ store.name }}</h1>
+        {% if store.verified %}<span class="badge badge--accent">Verified retailer</span>
+        {% else %}<span class="badge tag-unverified">Unverified seller</span>{% endif %}
+      </div>
+      <p class="muted">{{ store.blurb }}</p>
+      <div class="link-note"><span>{{ store.note }}</span></div>
+      <div><a class="btn btn--primary" href="{{ embed_url(store.domain, store.home) }}">Visit {{ store.name }} →</a></div>
+    </div>
+  </div>
+
+  <div class="section__head" style="margin-top:var(--sp-6)">
+    <h2>Deals at {{ store.name }}</h2>
+    <span class="badge badge--sale">{{ store_deals | length }} live offer{{ '' if store_deals | length == 1 else 's' }}</span>
+  </div>
+  <div class="deal-grid">
+    {% for d in store_deals %}{{ deal_card(d) }}{% endfor %}
+  </div>
+</div>
+{% endblock %}

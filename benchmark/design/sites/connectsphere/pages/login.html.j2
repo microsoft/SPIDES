@@ -1,0 +1,21 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% block title %}Sign in — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" style="max-width:440px">
+  <div class="panel stack">
+    <h1>Sign in</h1>
+    <p class="muted">Welcome back. Sign in to see your messages, post updates and manage your profile.</p>
+    <form method="post" action="/login" class="stack">
+      <label class="field"><span {{ public() }}>Email or username</span>
+        <input class="input" type="text" name="email" autocomplete="username" placeholder="you@connectsphere.com" required></label>
+      <label class="field"><span {{ public() }}>Password</span>
+        <input class="input" type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn btn--primary btn--block btn--lg" type="submit"><span {{ public() }}>Sign in</span></button>
+    </form>
+    <!--runtime:login-status-->
+    <p class="muted">By signing in you agree to our <a href="/about">community guidelines</a>.
+      Trouble getting in? <a href="/contact">Contact support</a>.</p>
+  </div>
+</div>
+{% endblock %}

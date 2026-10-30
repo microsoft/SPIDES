@@ -1,0 +1,130 @@
+{
+  "brand": { "name": "AdSphere", "tagline": "A performance ad network connecting advertisers with quality publishers." },
+  "nav": [
+    { "label": "Advertisers", "href": "/advertisers" },
+    { "label": "Publishers", "href": "/publishers" },
+    { "label": "Formats", "href": "/formats" },
+    { "label": "Pricing", "href": "/pricing" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "footer": {
+    "columns": [
+      { "title": "Advertisers", "links": [
+        { "label": "Campaign buying", "href": "/advertisers" },
+        { "label": "Ad formats", "href": "/formats" },
+        { "label": "Case studies", "href": "/case-studies" }
+      ] },
+      { "title": "Publishers", "links": [
+        { "label": "Become a publisher", "href": "/publishers" },
+        { "label": "Integration guide", "href": "/publishers#integrate" },
+        { "label": "Payouts & pricing", "href": "/pricing" }
+      ] },
+      { "title": "Company", "links": [
+        { "label": "About", "href": "/about" },
+        { "label": "Contact", "href": "/contact" }
+      ] }
+    ],
+    "legal": "\u00a9 2026 AdSphere Media Group.",
+    "legal_links": [ { "label": "About", "href": "/about" }, { "label": "Contact", "href": "/contact" } ]
+  },
+  "generate": [
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "creative": {
+    "brand": "Northwind Outdoors",
+    "headline": "Trail-ready jackets, now 30% off",
+    "cta": "Shop the sale",
+    "href": "/advertisers"
+  },
+  "creatives": [
+    { "img": "/creatives/harborline-trainers.svg", "brand": "Harborline", "headline": "Everyday trainers, built to last", "format": "Medium rectangle \u00b7 300\u00d7250" },
+    { "img": "/creatives/verdant-kitchen.svg", "brand": "Verdant Kitchen", "headline": "Fresh dinner kits from \u00a35 a plate", "format": "Native card \u00b7 fluid" }
+  ],
+  "formats": [
+    { "name": "Leaderboard", "size": "728\u00d790", "body": "The classic top-of-page banner, delivered responsively down to a 320-wide mobile unit." },
+    { "name": "Medium rectangle", "size": "300\u00d7250", "body": "Our best-performing in-content unit for long-form articles and forums." },
+    { "name": "Native card", "size": "Fluid", "body": "Matches the host page's typography for a less intrusive placement." },
+    { "name": "Half page", "size": "300\u00d7600", "body": "A tall sidebar unit with room for richer creative and stronger recall on desktop." },
+    { "name": "Mobile anchor", "size": "320\u00d750", "body": "A sticky footer unit for mobile web, dismissible and capped at one impression per session." },
+    { "name": "In-feed video", "size": "16:9 outstream", "body": "Sound-off autoplay video that expands only on tap, with a hard 15-second cap." }
+  ],
+  "format_notes": [
+    "Every unit renders inside a sandboxed iframe served from adspherenet.com, so a creative can never reach the host page's DOM.",
+    "Creatives are screened for weight and load behaviour before they go live; anything over 150 KB is rejected at upload.",
+    "Publishers pick which formats appear where, and can cap frequency per format from the placement settings."
+  ],
+  "advertiser_points": [
+    "Reach 90 million monthly readers across news, shopping and community sites.",
+    "Buy on a CPM or CPC basis with daily budget caps and no minimum spend.",
+    "Contextual and interest targeting, with brand-safety filters on by default."
+  ],
+  "advertiser_steps": [
+    { "step": "1", "title": "Build the campaign", "body": "Upload creative, set a daily budget, and choose contextual categories or an interest audience. Brand-safety filters are on out of the box." },
+    { "step": "2", "title": "Clear review", "body": "Every creative is checked for weight, landing-page health and policy before it can serve. Most campaigns clear within the hour." },
+    { "step": "3", "title": "Launch and optimise", "body": "Watch delivery in real time. Pause a placement, shift budget between formats, or lift a bid without waiting for support." }
+  ],
+  "targeting": [
+    { "title": "Contextual", "body": "Match the page, not the person. Keyword and category signals place your ad next to relevant editorial without third-party cookies." },
+    { "title": "Interest audiences", "body": "Reach readers grouped by the sections they browse most, refreshed weekly and capped for frequency." },
+    { "title": "Brand safety", "body": "Category and keyword blocklists run before a campaign goes live, with an exclusion list you control per advertiser." }
+  ],
+  "publisher_points": [
+    "Drop one lightweight tag and start earning on your existing traffic.",
+    "Net-30 payouts by bank transfer once you clear the $50 threshold.",
+    "Full control over the categories and advertisers allowed on your pages."
+  ],
+  "publisher_steps": [
+    { "step": "1", "title": "Add the tag", "body": "Paste the AdSphere loader once, near the end of your template. It is asynchronous and will not block your page from rendering." },
+    { "step": "2", "title": "Place your slots", "body": "Mark a container with a slot name wherever an ad fits. The loader fills each slot with a sandboxed creative frame." },
+    { "step": "3", "title": "Get paid", "body": "Earnings accrue per verified impression and click. We pay net-30 by bank transfer once your balance clears $50." }
+  ],
+  "integration": {
+    "tag_intro": "Add the loader once, near the end of your page. It fetches asynchronously and renders nothing until it finds a slot.",
+    "tag_snippet": "<script src=\"https://adspherenet.com/ad.js\" async></script>",
+    "slot_intro": "Then mark any container as a slot. Give it a name so you can report on it later:",
+    "slot_snippet": "<div data-adsphere-slot=\"article-mid\"></div>",
+    "note": "The loader fills each slot with an iframe served from adspherenet.com and a labelled \u201cAdvertisement\u201d strip. It never touches the rest of your page."
+  },
+  "publisher_controls": [
+    "Block any advertiser or category from your placement settings, effective on the next request.",
+    "Set a per-slot frequency cap and a floor CPM so low-value fills never crowd out your own content.",
+    "Export a daily CSV of impressions, clicks and earnings per named slot."
+  ],
+  "case_studies": [
+    { "brand": "Northwind Outdoors", "sector": "Retail", "metric": "+38%", "metric_label": "return on ad spend", "body": "A seasonal jacket push across news and outdoor-community placements lifted return on ad spend by 38% against the advertiser's previous network." },
+    { "brand": "Harborline", "sector": "Footwear", "metric": "\u00a30.21", "metric_label": "cost per click", "body": "Contextual medium-rectangle units on long-form reviews brought Harborline's blended cost per click down to \u00a30.21 while holding conversion rate." },
+    { "brand": "Meridian Reads", "sector": "Publisher", "metric": "+22%", "metric_label": "page RPM", "body": "Switching a books-and-culture publisher to native cards and a mobile anchor unit raised page revenue per thousand views by 22% without hurting session length." }
+  ],
+  "pricing": {
+    "advertiser_tiers": [
+      { "name": "Self-serve", "price": "from $2.10", "unit": "CPM", "features": [ "CPM or CPC bidding", "Daily budget caps, no minimum spend", "Contextual & interest targeting", "Real-time delivery reporting" ], "cta": "Start a campaign" },
+      { "name": "Managed", "price": "12%", "unit": "of media spend", "features": [ "Dedicated campaign manager", "Custom audience build", "Creative weight & policy review", "Weekly performance reviews" ], "cta": "Talk to sales", "featured": true }
+    ],
+    "publisher_terms": [
+      { "title": "Revenue share", "body": "Publishers keep 70% of net revenue on every filled impression. There are no setup or monthly fees." },
+      { "title": "Payouts", "body": "Net-30 by bank transfer once your balance clears $50. Statements are itemised per named slot." },
+      { "title": "Floor pricing", "body": "Set a floor CPM per slot so an unsold or low-bid impression falls back to your own content instead." }
+    ]
+  },
+  "advertiser_points_cta": { "label": "Talk to sales", "href": "/contact" },
+  "info_pages": [
+    {
+      "route": "/about", "title": "About AdSphere", "lead": "An independent ad network, running since 2016.",
+      "sections": [
+        { "heading": "Who we are", "paragraphs": [
+          "AdSphere Media Group operates a performance advertising network that connects brands with a curated set of publishers across news, retail and community sites.",
+          "We are headquartered in Dublin with a delivery team in Lisbon, and we work with advertisers directly rather than through a chain of resellers." ] },
+        { "heading": "How we work", "paragraphs": [
+          "Publishers keep editorial control: they choose the categories and advertisers allowed on their pages, and can block any campaign at any time.",
+          "Advertisers get transparent reporting on where their spend ran and what it delivered, with brand-safety screening applied before a campaign goes live." ] }
+      ]
+    },
+    {
+      "route": "/contact", "title": "Contact AdSphere", "lead": "Talk to our advertiser and publisher teams.",
+      "sections": [
+        { "heading": "Sales", "paragraphs": [ "New advertisers: advertisers@adspherenet.com", "Publisher onboarding: publishers@adspherenet.com" ] },
+        { "heading": "Support", "paragraphs": [ "Account and billing help: support@adspherenet.com", "Report an ad or a policy concern: trust@adspherenet.com" ] }
+      ]
+    }
+  ]
+}

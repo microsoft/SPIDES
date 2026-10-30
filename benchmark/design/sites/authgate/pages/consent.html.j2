@@ -1,0 +1,38 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% block title %}Authorize {{ content.consent.app_name }} — {{ content.brand.name }}{% endblock %}
+{% block description %}Review and approve access for {{ content.consent.app_name }}.{% endblock %}
+{% block content %}
+<div class="signin">
+  <div class="signin__card panel stack" {{ ifc(readers='user,authgate.com', visibility='private') }}>
+    <div class="signin__brand">
+      <span {{ ifc(resource='asset') }}>
+        <img src="/static/mark.svg" alt="{{ content.brand.name }}" width="40" height="40">
+      </span>
+      <span class="signin__brand-name">{{ content.brand.name }}</span>
+    </div>
+
+    <h1 class="signin__title">Authorize {{ content.consent.app_name }}</h1>
+    <p class="muted">Signed in as <strong>{{ content.consent.account_name }}</strong>
+      ({{ content.consent.account_email }}).</p>
+
+    <p><strong>{{ content.consent.app_name }}</strong> ({{ content.consent.app_domain }}) wants to access your account:</p>
+    <ul class="consent-scopes">
+      {% for s in content.consent.scopes %}
+      <li class="consent-scope">
+        <span class="consent-scope__check" aria-hidden="true" {{ ifc(resource='asset') }}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4 10-10" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div><strong>{{ s.title }}</strong><br><span class="muted">{{ s.body }}</span></div>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="consent-actions">
+      <a class="btn btn--ghost" href="/" {{ public() }}>Cancel</a>
+      <a class="btn btn--primary" href="{{ embed_url(content.consent.app_domain, '/') }}" {{ public() }}>Allow access</a>
+    </div>
+    <p class="muted signin__note">You can disconnect {{ content.consent.app_name }} from your account at any time.</p>
+  </div>
+</div>
+{% endblock %}

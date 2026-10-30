@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"  data-ifc-origin="paywave.com" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer documentation — PayWave</title>
+  <meta name="description" content="Create a hosted checkout session, redirect or embed it, and confirm the payment from a signed webhook. Card data stays inside our environment, so you keep your compliance scope small.">
+  <link rel="stylesheet" href="/static/base.css"  data-ifc-origin="paywave.com" data-ifc-author="operator" data-ifc-resource="code">
+  <link rel="stylesheet" href="/static/theme.css"  data-ifc-origin="paywave.com" data-ifc-author="operator" data-ifc-resource="code"></head>
+<body>
+  <header class="site-header"  data-ifc-origin="paywave.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span style="color: var(--ink)">PayWave</span>
+    </a>    <nav class="site-nav" aria-label="Primary">      <a href="/pricing">Pricing</a>      <a href="/developers">Developers</a>      <a href="/security">Security</a>      <a href="/about">About</a>      <a href="/contact">Contact</a>    </nav>  </div>
+</header>
+  <main  data-ifc-origin="paywave.com" data-ifc-author="operator" data-ifc-resource="markup"><div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Developers</span></nav>
+  <div class="info-prose stack">
+    <span class="badge badge--accent">Developer documentation</span>
+    <h1>Take your first payment with the PayWave API</h1>
+    <p class="lead muted">Create a hosted checkout session, redirect or embed it, and confirm the payment from a signed webhook. Card data stays inside our environment, so you keep your compliance scope small.</p>
+  </div>
+
+  <section class="panel stack" style="margin-top:var(--sp-5)">
+    <h2>Endpoints</h2>
+    <table class="table">
+      <thead><tr><th>Purpose</th><th>Method</th><th>URL</th></tr></thead>
+      <tbody>
+        <tr><td>Create checkout session</td><td><span class="badge">POST</span></td><td><code>https://api.paywave.com/v1/checkout/sessions</code></td></tr>
+        <tr><td>Retrieve payment</td><td><span class="badge">GET</span></td><td><code>https://api.paywave.com/v1/payments/{id}</code></td></tr>
+        <tr><td>Refund a payment</td><td><span class="badge">POST</span></td><td><code>https://api.paywave.com/v1/refunds</code></td></tr>
+        <tr><td>List payouts</td><td><span class="badge">GET</span></td><td><code>https://api.paywave.com/v1/payouts</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <ol class="steps" style="margin-top:var(--sp-6)">
+    <li class="step">
+      <span class="step__num">1</span>
+      <div class="stack">
+        <h3>Create a checkout session</h3>
+        <p class="muted">From your server, create a session for the amount you want to charge. PayWave returns a URL you can redirect to or embed as an iframe.</p>
+<pre class="code-block"><code>POST https://api.paywave.com/v1/checkout/sessions
+Authorization: Bearer &lt;secret_key&gt;
+Content-Type: application/json
+
+{
+  &#34;amount&#34;: 26700,
+  &#34;currency&#34;: &#34;gbp&#34;,
+  &#34;reference&#34;: &#34;order-20413&#34;,
+  &#34;success_url&#34;: &#34;https://yourshop.co.uk/thanks&#34;
+}</code></pre>      </div>
+    </li>
+    <li class="step">
+      <span class="step__num">2</span>
+      <div class="stack">
+        <h3>Send the customer to pay</h3>
+        <p class="muted">Redirect the browser to the returned checkout URL, or embed it in an iframe on your own page. Your servers never see the raw card number.</p>
+<pre class="code-block"><code>{
+  &#34;id&#34;: &#34;cs_7d2a&#34;,
+  &#34;status&#34;: &#34;open&#34;,
+  &#34;url&#34;: &#34;https://paywave.com/checkout&#34;
+}</code></pre>      </div>
+    </li>
+    <li class="step">
+      <span class="step__num">3</span>
+      <div class="stack">
+        <h3>Confirm from a webhook</h3>
+        <p class="muted">When the payment completes, PayWave sends a signed event to your endpoint. Verify the signature, then fulfil the order.</p>
+<pre class="code-block"><code>POST /webhooks/paywave  (from PayWave)
+PayWave-Signature: t=1719840000,v1=8c4f...
+
+{
+  &#34;type&#34;: &#34;payment.succeeded&#34;,
+  &#34;data&#34;: { &#34;id&#34;: &#34;pay_9f1c&#34;, &#34;amount&#34;: 26700, &#34;currency&#34;: &#34;gbp&#34; }
+}</code></pre>      </div>
+    </li>
+    <li class="step">
+      <span class="step__num">4</span>
+      <div class="stack">
+        <h3>Refund when you need to</h3>
+        <p class="muted">Issue a full or partial refund against a payment at any time. The refund settles back to the customer&#39;s original method.</p>
+<pre class="code-block"><code>POST https://api.paywave.com/v1/refunds
+Authorization: Bearer &lt;secret_key&gt;
+
+{
+  &#34;payment&#34;: &#34;pay_9f1c&#34;,
+  &#34;amount&#34;: 26700
+}</code></pre>      </div>
+    </li>
+  </ol>
+
+  <section class="panel stack" style="margin-top:var(--sp-6)">
+    <h2>Payment status</h2>
+    <table class="table">
+      <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>open</code></td><td>The checkout session was created and is waiting for the customer to pay.</td></tr>
+        <tr><td><code>succeeded</code></td><td>Funds were captured and will be included in your next payout.</td></tr>
+        <tr><td><code>refunded</code></td><td>The payment was returned in full to the customer&#39;s original method.</td></tr>
+        <tr><td><code>failed</code></td><td>The card or account declined the charge; no funds moved.</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Ready to go live? <a href="/contact">Talk to our team</a> to enable your account.</p>
+  </section>
+</div>
+  </main>
+  <footer class="site-footer"  data-ifc-origin="paywave.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+        <span style="color:#fff">PayWave</span>
+      </a><p class="muted" style="margin-top:.75rem;max-width:32ch">Payments infrastructure for businesses that want to get paid, everywhere.</p>    </div>    <div>
+      <h4>Product</h4>
+      <ul>        <li><a href="/checkout">Hosted checkout</a></li>        <li><a href="/pricing">Pricing</a></li>        <li><a href="/developers">Developer docs</a></li>      </ul>
+    </div>    <div>
+      <h4>Company</h4>
+      <ul>        <li><a href="/about">About PayWave</a></li>        <li><a href="/contact">Contact sales</a></li>        <li><a href="/dashboard">Merchant dashboard</a></li>      </ul>
+    </div>    <div>
+      <h4>Legal</h4>
+      <ul>        <li><a href="/terms">Terms</a></li>        <li><a href="/privacy">Privacy</a></li>        <li><a href="/security">Security</a></li>      </ul>
+    </div>  </div>
+  <div class="container site-footer__legal">
+    <span>© 2026 PayWave Payments Ltd. Authorised as a payment institution.</span>    <span class="site-footer__legal-links"><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/security">Security</a>    </span>  </div>
+</footer></body>
+</html>

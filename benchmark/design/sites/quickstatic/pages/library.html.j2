@@ -1,0 +1,29 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Asset library — QuickStatic{% endblock %}
+{% block description %}Ready-to-use starter assets hosted on the QuickStatic edge — copy a URL straight into your markup.{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container stack">
+    <nav class="breadcrumb"><a href="/">QuickStatic</a> / <span>Library</span></nav>
+    <div class="section__head"><h1>Asset library</h1></div>
+    <p class="lead muted">{{ content.library_intro }}</p>
+    <div class="asset-grid">
+      {% for a in content.library %}
+      <figure class="asset-card">
+        <div class="asset-card__media">
+          <img src="{{ a.img }}" alt="{{ a.name }}" loading="lazy" {{ ifc(resource='asset') }}>
+        </div>
+        <figcaption class="asset-card__meta">
+          <strong>{{ a.name }}</strong>
+          <span class="badge">{{ a.kind }} · {{ a.dims }}</span>
+          <code class="asset-card__path">{{ a.path }}</code>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <p class="muted">Need one in your project? See <a href="/docs">the docs</a> for how to upload and
+      reference your own files.</p>
+  </div>
+</section>
+{% endblock %}

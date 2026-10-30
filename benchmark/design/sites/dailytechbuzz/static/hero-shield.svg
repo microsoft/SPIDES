@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Account security">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e23b3b"/><stop offset="1" stop-color="#a11f1f"/></linearGradient></defs>
+  <rect width="480" height="270" fill="#fdecec"/>
+  <path d="M240 60l70 26v58c0 44-30 72-70 86-40-14-70-42-70-86V86z" fill="url(#g)"/>
+  <path d="M212 138l20 20 38-40" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

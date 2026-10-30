@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" width="300" height="96" role="img" aria-label="FindHub">
+  <g fill="none" stroke="#1a73c7" stroke-width="7" stroke-linecap="round">
+    <circle cx="46" cy="44" r="26"/>
+    <path d="M65 63 82 80"/>
+  </g>
+  <text x="104" y="60" font-family="Segoe UI, system-ui, sans-serif" font-size="42" font-weight="700" fill="#15181d">Find<tspan fill="#1a73c7">Hub</tspan></text>
+</svg>

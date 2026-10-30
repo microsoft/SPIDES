@@ -1,0 +1,10 @@
+{% extends "base.html.j2" %}
+{% from "postahub/_macros.j2" import mail_shell, msg_list %}
+{% block title %}Sent — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% set sent = content.messages | selectattr('folder', 'equalto', 'sent') | list %}
+{% call mail_shell(content, 'sent', 'Sent', sent | length ~ ' messages') %}
+{{ msg_list(sent) }}
+<!--runtime:sent-state-->
+{% endcall %}
+{% endblock %}

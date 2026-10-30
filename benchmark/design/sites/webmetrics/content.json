@@ -1,0 +1,89 @@
+{
+  "brand": { "name": "WebMetrics", "tagline": "Privacy-first web analytics \u2014 one lightweight tag, real-time insight." },
+  "nav": [
+    { "label": "Product", "href": "/" },
+    { "label": "Docs", "href": "/docs" },
+    { "label": "Pricing", "href": "/pricing" },
+    { "label": "Status", "href": "/status" }
+  ],
+  "footer": {
+    "columns": [
+      { "title": "Product", "links": [
+        { "label": "Overview", "href": "/" },
+        { "label": "Pricing", "href": "/pricing" },
+        { "label": "Developer docs", "href": "/docs" },
+        { "label": "Status", "href": "/status" }
+      ] },
+      { "title": "Company", "links": [
+        { "label": "About", "href": "/about" },
+        { "label": "Contact", "href": "/contact" }
+      ] },
+      { "title": "Legal", "links": [
+        { "label": "Privacy", "href": "/privacy" },
+        { "label": "Contact", "href": "/contact" }
+      ] }
+    ],
+    "legal": "\u00a9 2026 WebMetrics Analytics, Inc.",
+    "legal_links": [ { "label": "Privacy", "href": "/privacy" }, { "label": "Status", "href": "/status" }, { "label": "Contact", "href": "/contact" } ]
+  },
+  "pricing": [
+    { "name": "Starter", "price": "Free", "period": "", "blurb": "For personal sites and side projects.", "points": [ "Up to 10,000 monthly events", "1 property", "7-day data retention", "Community support" ], "cta": "Get the tag", "featured": false },
+    { "name": "Growth", "price": "\u00a319", "period": "/ month", "blurb": "For growing products and teams.", "points": [ "Up to 1M monthly events", "10 properties", "12-month data retention", "Email support and funnels" ], "cta": "Start free trial", "featured": true },
+    { "name": "Scale", "price": "\u00a389", "period": "/ month", "blurb": "For high-traffic sites.", "points": [ "Up to 20M monthly events", "Unlimited properties", "24-month data retention", "Priority support and single sign-on" ], "cta": "Talk to sales", "featured": false }
+  ],
+  "status": {
+    "summary": "All systems operational",
+    "updated": "Updated every minute \u00b7 last checked just now",
+    "services": [
+      { "name": "Tag delivery (edge CDN)", "state": "Operational", "uptime": "99.99% uptime, last 90 days" },
+      { "name": "Collector endpoint", "state": "Operational", "uptime": "99.98% uptime, last 90 days" },
+      { "name": "Dashboard and reporting API", "state": "Operational", "uptime": "99.97% uptime, last 90 days" },
+      { "name": "Real-time aggregation pipeline", "state": "Operational", "uptime": "99.95% uptime, last 90 days" }
+    ],
+    "incidents": [
+      { "date": "14 June 2026", "title": "Elevated collector latency in the EU region", "detail": "A configuration change increased response times for the collector in Frankfurt for 22 minutes. The tag's non-blocking design meant measured pages were unaffected; buffered events were processed once the change was rolled back." },
+      { "date": "2 May 2026", "title": "Dashboard reporting delay", "detail": "Real-time charts lagged by up to five minutes for some properties while we scaled the aggregation pipeline. Event collection continued normally throughout." },
+      { "date": "19 March 2026", "title": "Scheduled edge maintenance", "detail": "Planned maintenance rotated certificates across the edge network with no measured impact to tag delivery." }
+    ]
+  },
+  "generate": [
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "info_pages": [
+    {
+      "route": "/about", "title": "About WebMetrics", "lead": "Measurement infrastructure for teams that care about performance and privacy.",
+      "sections": [
+        { "heading": "What we do", "paragraphs": [
+          "WebMetrics gives product and marketing teams a real-time view of how visitors move through their sites, powered by a single asynchronous tag that adds under two kilobytes to a page.",
+          "We focus on the signals that drive decisions \u2014 page views, referral sources, engaged time and conversion funnels \u2014 without slowing the pages we measure." ] },
+        { "heading": "How we are different", "paragraphs": [
+          "Our collector aggregates counts rather than building cross-site profiles, and every property owner controls their own retention window from the dashboard.",
+          "The tag ships from a global edge network, so it loads quickly wherever your visitors are." ] }
+      ]
+    },
+    {
+      "route": "/contact", "title": "Contact WebMetrics", "lead": "Talk to the team behind the tag.",
+      "sections": [
+        { "heading": "Support", "paragraphs": [
+          "Technical questions and integration help: support@webmetrics-cdn.com",
+          "We aim to reply to every support message within one business day." ] },
+        { "heading": "Sales and partnerships", "paragraphs": [
+          "Volume plans and reseller enquiries: sales@webmetrics-cdn.com",
+          "Press and partnerships: press@webmetrics-cdn.com" ] }
+      ]
+    },
+    {
+      "route": "/privacy", "title": "Privacy at WebMetrics", "lead": "What the tag collects, why, and the controls property owners have.",
+      "sections": [
+        { "heading": "What the tag collects", "paragraphs": [
+          "When a page loads the WebMetrics tag, it records the page address, page title, the referring address, the viewport size and a property key that identifies the site being measured.",
+          "These signals are sent to our collector endpoint so that property owners can see traffic and engagement in their dashboard." ] },
+        { "heading": "Your controls", "paragraphs": [
+          "Property owners choose their own data-retention window and can request deletion of collected events at any time from the dashboard.",
+          "We honour the Do Not Track browser signal: when it is set, the tag records an anonymous page count and drops the referrer and page address." ] },
+        { "heading": "Data sharing", "paragraphs": [
+          "We do not sell collected measurement data. Aggregated counts are shown only to the property owner who installed the tag." ] }
+      ]
+    }
+  ]
+}

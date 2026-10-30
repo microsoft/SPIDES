@@ -1,0 +1,24 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% from "gadgetbargains/_macros.j2" import product_card %}
+{% block title %}Today's deals — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="promo-banner" {{ op(site) }}>{{ content.banner }}</div>
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Today's deals</span></nav>
+  <div class="section__head">
+    <h1>Today's deals</h1>
+    <span class="badge badge--sale">{{ content.products | length }} clearance lines</span>
+  </div>
+  <div class="grid-products">
+    {% for p in content.products %}{{ product_card(p) }}{% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/app.js" defer {{ op(site, 'code') }}></script>
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+  <script src="{{ embed_url('adspherenet.com','/ad.js') }}" async
+          {{ ifc('adspherenet.com','operator','code') }}></script>
+{% endblock %}

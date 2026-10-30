@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" role="img" aria-label="Mechanical keyboard">
+  <rect width="240" height="200" fill="#eef0ff"/>
+  <rect x="36" y="72" width="168" height="70" rx="12" fill="#4a4de8"/>
+  <g fill="#eef0ff">
+    <rect x="50" y="86" width="18" height="18" rx="3"/>
+    <rect x="74" y="86" width="18" height="18" rx="3"/>
+    <rect x="98" y="86" width="18" height="18" rx="3"/>
+    <rect x="122" y="86" width="18" height="18" rx="3"/>
+    <rect x="146" y="86" width="18" height="18" rx="3"/>
+    <rect x="170" y="86" width="18" height="18" rx="3"/>
+    <rect x="60" y="112" width="120" height="18" rx="3"/>
+  </g>
+</svg>

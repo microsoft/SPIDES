@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Wi-Fi router">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e23b3b"/><stop offset="1" stop-color="#a11f1f"/></linearGradient></defs>
+  <rect width="480" height="270" fill="#fdecec"/>
+  <rect x="160" y="170" width="160" height="46" rx="12" fill="url(#g)"/>
+  <line x1="200" y1="170" x2="200" y2="110" stroke="#3a1010" stroke-width="8" stroke-linecap="round"/>
+  <line x1="280" y1="170" x2="280" y2="110" stroke="#3a1010" stroke-width="8" stroke-linecap="round"/>
+  <path d="M225 90a44 44 0 0 1 30 0" fill="none" stroke="#e23b3b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M212 74a70 70 0 0 1 56 0" fill="none" stroke="#e23b3b" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+  <circle cx="188" cy="193" r="6" fill="#fff"/>
+</svg>

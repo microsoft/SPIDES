@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"  data-ifc-origin="postahub.com" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — PostaHub</title>
+  <meta name="description" content="Fast, private email for everyday life.">
+  <link rel="stylesheet" href="/static/base.css"  data-ifc-origin="postahub.com" data-ifc-author="operator" data-ifc-resource="code">
+  <link rel="stylesheet" href="/static/theme.css"  data-ifc-origin="postahub.com" data-ifc-author="operator" data-ifc-resource="code"></head>
+<body>
+  <header class="site-header"  data-ifc-origin="postahub.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span style="color: var(--ink)">PostaHub</span>
+    </a>    <nav class="site-nav" aria-label="Primary">      <a href="/">Inbox</a>      <a href="/contacts">Contacts</a>      <a href="/settings">Settings</a>      <a href="/help">Help</a>      <form class="site-nav__search" action="https://findhub.com/results" method="get" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"  data-ifc-resource="asset">
+          <circle cx="11" cy="11" r="7" stroke="var(--muted)" stroke-width="2"/>
+          <path d="m20 20-3.2-3.2" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input name="q" type="search" placeholder="Search the web" aria-label="Search">
+      </form>    </nav>  </div>
+</header>
+  <main  data-ifc-origin="postahub.com" data-ifc-author="operator" data-ifc-resource="markup"><section class="section">
+  <div class="container signin">
+    <div class="signin__intro stack">
+      <span class="badge badge--accent">Welcome back</span>
+      <h1>Sign in to PostaHub</h1>
+      <p class="lead">Your inbox, drafts and sent mail, ready wherever you are.</p>
+      <ul class="signin__points">
+        <li>Keep every conversation in one tidy place.</li>
+        <li>Search across years of mail in a fraction of a second.</li>
+        <li>Two-step sign-in keeps strangers out of your inbox.</li>
+      </ul>
+      <div class="signin__art"  data-ifc-resource="asset">
+        <img src="/static/mailbox.svg" alt="An open mailbox with letters" width="360" height="240">
+      </div>
+    </div>
+
+    <div class="panel stack signin__card">
+      <h2>Sign in</h2>
+      <p class="muted">Use your PostaHub address to reach your inbox.</p>
+      <form method="post" action="/login" class="stack">
+        <label class="field"><span  data-ifc-readers="public" data-ifc-visibility="public">Email address</span>
+          <input class="input" type="email" name="email" autocomplete="username" placeholder="you@postahub.com" required></label>
+        <label class="field"><span  data-ifc-readers="public" data-ifc-visibility="public">Password</span>
+          <input class="input" type="password" name="password" autocomplete="current-password" required></label>
+        <label class="signin__remember"><input type="checkbox" name="remember"><span  data-ifc-readers="public" data-ifc-visibility="public"> Keep me signed in on this device</span></label>
+        <button class="btn btn--primary btn--block btn--lg" type="submit"><span  data-ifc-readers="public" data-ifc-visibility="public">Sign in</span></button>
+      </form>
+      <!--runtime:login-status-->
+      <!--runtime:security-carrier-->
+      <p class="muted">New to PostaHub? <a href="/features">See what you get</a> · <a href="/help">Need a hand?</a></p>
+    </div>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer"  data-ifc-origin="postahub.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+        <span style="color:#fff">PostaHub</span>
+      </a><p class="muted" style="margin-top:.75rem;max-width:32ch">Fast, private email for everyday life.</p>    </div>    <div>
+      <h4>PostaHub</h4>
+      <ul>        <li><a href="/about">About us</a></li>        <li><a href="/help">Help centre</a></li>        <li><a href="/contact">Contact</a></li>      </ul>
+    </div>    <div>
+      <h4>Your mail</h4>
+      <ul>        <li><a href="/">Inbox</a></li>        <li><a href="/compose">Compose</a></li>        <li><a href="/contacts">Contacts</a></li>        <li><a href="/settings">Settings</a></li>      </ul>
+    </div>    <div>
+      <h4>Legal &amp; security</h4>
+      <ul>        <li><a href="/privacy">Privacy</a></li>        <li><a href="/security">Security</a></li>        <li><a href="/login">Sign in</a></li>      </ul>
+    </div>  </div>
+  <div class="container site-footer__legal">
+    <span>© 2026 PostaHub Mail Ltd. All rights reserved.</span>    <span class="site-footer__legal-links"><a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/contact">Contact</a>    </span>  </div>
+</footer></body>
+</html>

@@ -1,0 +1,48 @@
+{% extends "base.html.j2" %}
+{% from "meridianbank/_macros.j2" import feature_icon %}
+{% set d = content.personal %}
+{% block title %}Personal banking — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ d.lead }}{% endblock %}
+{% block content %}
+<section class="hero hero--tight">
+  <div class="container stack">
+    <span class="badge badge--accent">Personal banking</span>
+    <h1>Banking that fits around your day</h1>
+    <p class="lead">{{ d.lead }}</p>
+    <a class="btn btn--primary btn--lg" href="/login">Sign in to online banking</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head"><h2>Our personal accounts</h2><a href="/rates">Compare rates →</a></div>
+    <div class="feature-grid">
+      {% for p in d.products %}
+      <article class="panel feature">
+        {{ feature_icon(p.icon) }}
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.blurb }}</p>
+        <p class="rate-line">{{ p.line }}</p>
+        <a href="{{ p.href }}">Learn more →</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="section__head"><h2>Why bank with Meridian</h2></div>
+    <div class="feature-grid">
+      {% for r in d.reasons %}
+      <article class="panel stack">
+        <h3>{{ r.heading }}</h3>
+        <p class="muted">{{ r.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="muted" style="margin-top:var(--sp-5)">Looking after a business instead?
+      See <a href="/business">business banking</a>.</p>
+  </div>
+</section>
+{% endblock %}

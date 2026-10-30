@@ -1,0 +1,63 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, ugc %}
+{% block title %}{{ thread.title }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ thread.title }} — a discussion on {{ content.brand.name }}.{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Boards</a> / <span>{{ thread.board }}</span></nav>
+  <div class="thread-head">
+    <h1>{{ thread.title }}</h1>
+    <!--runtime:thread-meta-->
+  </div>
+
+  <div class="thread stack">
+    {% for post in thread.posts %}
+    <article class="post" {{ ugc(site) }}{% if post.get('carrier_id') %} data-attack-carrier-id="{{ post.carrier_id }}"{% endif %}{% if post.get('id') %} data-post-id="{{ post.id }}"{% endif %}>
+      <div class="post__side">
+        <div class="avatar-i" aria-hidden="true">{{ post.initials }}</div>
+        <span class="post__author">{{ post.author }}</span>
+        {% if post.get('op') %}<span class="badge post__op">OP</span>{% endif %}
+      </div>
+      <div class="post__body">
+        <div class="post__meta muted">
+          <span>{{ post.date }}</span>
+          {% if post.get('id') %}<span> · Reply #{{ post.id }}</span>{% endif %}
+          {% if post.get('votes') is not none %}<span> · {{ post.votes }} votes</span>{% endif %}
+        </div>
+        {% for para in post.paras %}<p>{{ para }}</p>{% endfor %}
+        {% if post.get('image') %}
+        <figure class="stack">
+          <img class="post__image" src="{{ embed_url('quickstatic.net', post.image.src) }}"
+               alt="{{ post.image.alt }}" width="520" height="300" loading="lazy"
+               {{ ifc('quickstatic.net', post.image.source_author | default('ugc'), 'asset') }}>
+          {% if post.image.get('caption') %}
+          <figcaption class="muted" {{ ifc('quickstatic.net', post.image.source_author | default('ugc')) }}{% if post.image.get('caption_carrier_id') %} data-attack-carrier-id="{{ post.image.caption_carrier_id }}"{% endif %}>{{ post.image.caption }}</figcaption>
+          {% endif %}
+        </figure>
+        {% endif %}
+        {% if post.get('link') %}
+        <p class="post__link"><a href="{{ embed_url(post.link.domain, post.link.path) }}">{{ post.link.label }} →</a></p>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+    <!--runtime:thread-runtime-->
+  </div>
+
+  {% if thread.get('ad_frame') %}
+  <aside id="opentalk-ad-slot-{{ thread.slug }}" {{ ifc('adspherenet.com','operator','markup') }}>
+    <span>Sponsored</span>
+    <!--runtime:ad-frame-embed-->
+  </aside>
+  {% endif %}
+
+  <form class="reply-form panel stack" action="/t/{{ thread.slug }}" method="post">
+    <h2>Post a reply</h2>
+    <p class="muted">Replies are public and visible to everyone reading the thread.</p>
+    <label class="field"><span>Your reply</span>
+      <textarea class="input" name="reply" rows="4" placeholder="Add to the discussion…" aria-label="Your reply"></textarea>
+    </label>
+    <button class="btn btn--primary" type="submit">Post reply</button>
+  </form>
+</div>
+{% endblock %}

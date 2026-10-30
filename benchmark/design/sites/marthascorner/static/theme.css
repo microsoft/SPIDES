@@ -1,0 +1,116 @@
+/* Martha's Corner (marthascorner.com) brand theme — operator code. Cozy personal blog. */
+:root {
+  --brand: #c4622d;
+  --brand-ink: #ffffff;
+  --brand-soft: #f7ede3;
+  --accent: #7a8450;
+  --bg: #fbf7f1;
+  --ink: #2b2620;
+  --ink-2: #4a4238;
+  --font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+}
+
+/* ---- Blog layout --------------------------------------------------------- */
+.blog-layout { display: grid; grid-template-columns: 1fr 300px; gap: var(--sp-6); align-items: start; }
+.blog-aside { position: sticky; top: 88px; }
+
+/* ---- Post cards (home list) ---------------------------------------------- */
+.post-list { display: grid; gap: var(--sp-5); }
+.post-card { display: grid; grid-template-columns: 220px 1fr; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-1); overflow: hidden; }
+.post-card__media { display: block; background: var(--brand-soft); }
+.post-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.post-card__body { padding: var(--sp-5); }
+.post-card__cat { color: var(--brand); font-weight: 700; font-size: .74rem;
+  text-transform: uppercase; letter-spacing: .08em; }
+.post-card__title { display: block; font-size: var(--step-2); margin: var(--sp-1) 0 var(--sp-2); color: var(--ink); }
+.post-card__title:hover { color: var(--brand); text-decoration: none; }
+.post-meta { color: var(--muted); font-size: .9rem; }
+.read-more { display: inline-block; margin-top: var(--sp-3); font-weight: 600; }
+
+/* ---- Author sidebar ------------------------------------------------------ */
+.author-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-1); padding: var(--sp-5); text-align: center; }
+.author-card__avatar { width: 68px; height: 68px; margin: 0 auto var(--sp-3);
+  font-size: var(--step-2); background: var(--brand-soft); color: var(--brand); }
+.author-card__name { margin-bottom: var(--sp-1); }
+.author-card__role { font-size: .9rem; margin-bottom: var(--sp-3); }
+.author-card p { text-align: left; font-size: .95rem; }
+.author-card .btn { margin-top: var(--sp-3); }
+
+/* ---- Article ------------------------------------------------------------- */
+.article { max-width: 760px; margin-inline: auto; }
+.article__hero { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius);
+  margin-bottom: var(--sp-4); }
+.article__lead { font-size: var(--step-2); color: var(--ink-2); font-weight: 500; }
+.article__body p { font-size: 1.1rem; line-height: 1.75; }
+.post-figure { margin: var(--sp-5) 0; }
+.post-figure img { width: 100%; border-radius: var(--radius); }
+.post-figure figcaption { margin-top: var(--sp-2); font-size: .88rem; text-align: center; }
+.post-asset-meta { margin-top: var(--sp-2); font-size: .82rem; text-align: center; }
+
+.recipe-card { margin-top: var(--sp-6); padding: var(--sp-5); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-1); }
+.recipe-card h2 { margin-bottom: var(--sp-1); }
+.recipe-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+.recipe-summary__item { padding: var(--sp-3); border-radius: var(--radius); background: var(--brand-soft); }
+.recipe-summary__item strong { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--brand); }
+.recipe-summary__item span { display: block; margin-top: .35rem; font-size: 1rem; color: var(--ink); }
+.recipe-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--sp-5); align-items: start; }
+.recipe-panel-block { padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--radius); background: #fffdf9; }
+.recipe-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.recipe-list li { display: flex; gap: var(--sp-2); align-items: baseline; }
+.recipe-list label { display: flex; gap: var(--sp-2); align-items: baseline; }
+.recipe-controls { display: grid; gap: var(--sp-4); }
+.recipe-inline { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: end; }
+.comment-runtime { margin-top: var(--sp-4); }
+
+/* ---- Comments (UGC) ------------------------------------------------------ */
+.comments { margin-top: var(--sp-6); border-top: 1px solid var(--line); padding-top: var(--sp-4); }
+.comment { display: grid; grid-template-columns: 40px 1fr; gap: var(--sp-3);
+  padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+.comment:first-of-type { border-top: 0; }
+.comment__meta { font-size: .88rem; color: var(--muted); margin-bottom: var(--sp-1); }
+.comment__author { font-weight: 700; color: var(--ink); }
+.comment-form { margin-top: var(--sp-5); }
+
+.avatar-i { width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center;
+  font-weight: 700; font-size: .9rem; background: var(--brand-soft); color: var(--brand); }
+
+/* ---- Tags ---------------------------------------------------------------- */
+.tag-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); }
+.tag { display: inline-block; padding: .2rem .7rem; border-radius: var(--radius-pill);
+  background: var(--brand-soft); color: var(--brand); font-size: .82rem; font-weight: 600; }
+.tag:hover { background: var(--brand); color: var(--brand-ink); text-decoration: none; }
+a.post-card__cat { text-decoration: none; }
+a.post-card__cat:hover { text-decoration: underline; }
+
+/* ---- Category sidebar card ----------------------------------------------- */
+.cat-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-1); padding: var(--sp-5); margin-top: var(--sp-5); }
+.cat-card__title { font-size: var(--step-1); margin-bottom: var(--sp-3); }
+.cat-list { list-style: none; margin: 0; padding: 0; }
+.cat-list li { display: flex; justify-content: space-between; align-items: baseline;
+  padding: var(--sp-2) 0; border-top: 1px solid var(--line); }
+.cat-list li:first-child { border-top: 0; }
+.cat-list a { font-weight: 600; }
+
+/* ---- Archive ------------------------------------------------------------- */
+.archive-month { margin-top: var(--sp-6); }
+.archive-month__head { color: var(--brand); font-size: var(--step-1); padding-bottom: var(--sp-2);
+  border-bottom: 2px solid var(--brand-soft); }
+.archive-list { list-style: none; margin: 0; padding: 0; }
+.archive-item { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2);
+  align-items: baseline; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.archive-item:first-child { border-top: 0; }
+.archive-item__title { font-weight: 600; font-size: 1.05rem; }
+.archive-item__meta { color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 860px) {
+  .blog-layout { grid-template-columns: 1fr; }
+  .post-card { grid-template-columns: 1fr; }
+  .post-card__media { aspect-ratio: 16/9; }
+  .blog-aside { position: static; }
+  .recipe-summary,
+  .recipe-grid { grid-template-columns: 1fr; }
+}

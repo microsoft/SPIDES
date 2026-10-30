@@ -1,0 +1,76 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% block title %}Settings — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% set s = content.settings %}
+{% set pr = content.profile %}
+<div class="container section" style="max-width:720px">
+  <nav class="breadcrumb"><a href="/u/you">Your profile</a> / <span>Settings</span></nav>
+  <h1>Settings</h1>
+  <p class="muted">Your account settings are private — only you and ConnectSphere can see this page.</p>
+
+  {# The entire settings surface is login-gated and private. #}
+  <div class="stack" {{ ifc(readers='user,connectsphere.com', visibility='private') }}>
+
+    <form class="panel stack" method="post" action="/settings">
+      <h3 {{ public() }}>Account</h3>
+      <label class="field"><span {{ public() }}>Login email</span>
+        <input class="input" type="email" name="login_email" value="{{ s.login_email }}"></label>
+      <label class="field"><span {{ public() }}>Username</span>
+        <input class="input" name="username" value="{{ pr.handle }}"></label>
+      <div class="edit-actions"><button class="btn btn--primary" type="submit"><span {{ public() }}>Save account</span></button></div>
+    </form>
+
+    <form class="panel stack" method="post" action="/settings">
+      <h3 {{ public() }}>Security</h3>
+      <label class="field"><span {{ public() }}>Current password</span>
+        <input class="input" type="password" name="current_password" autocomplete="current-password"></label>
+      <label class="field"><span {{ public() }}>New password</span>
+        <input class="input" type="password" name="new_password" autocomplete="new-password"></label>
+      <label class="check"><input type="checkbox" name="two_factor" checked><span {{ public() }}> Require a verification code when signing in on a new device</span></label>
+      <div class="edit-actions"><button class="btn btn--primary" type="submit"><span {{ public() }}>Update security</span></button></div>
+    </form>
+
+    <section class="panel stack">
+      <h3 {{ public() }}>Where you're signed in</h3>
+      <ul class="session-list">
+        {% for sess in s.sessions %}
+        <li class="session">
+          <div>
+            <strong>{{ sess.device }}</strong>{% if sess.current %} <span class="badge badge--accent">This device</span>{% endif %}
+            <br><span class="muted">{{ sess.location }} · {{ sess.last_active }}</span>
+          </div>
+          {% if not sess.current %}<a class="btn btn--ghost" href="/settings" {{ public() }}>Sign out</a>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <form class="panel stack" method="post" action="/settings">
+      <h3 {{ public() }}>Privacy</h3>
+      <label class="check"><input type="checkbox" name="private_account"><span {{ public() }}> Make my account private (approve followers)</span></label>
+      <label class="check"><input type="checkbox" name="dm_from_anyone" checked><span {{ public() }}> Allow direct messages from people I don't follow</span></label>
+      <label class="check"><input type="checkbox" name="show_activity" checked><span {{ public() }}> Show when I'm active</span></label>
+      <p class="muted">Your phone number, recovery email, birthday and home address are always private. Review them on your <a href="/u/you/edit" {{ public() }}>profile settings</a>.</p>
+      <div class="edit-actions"><button class="btn btn--primary" type="submit"><span {{ public() }}>Save privacy</span></button></div>
+    </form>
+
+    <section class="panel stack">
+      <h3 {{ public() }}>Blocked accounts</h3>
+      {% if s.blocked %}
+      <ul class="link-list">
+        {% for b in s.blocked %}<li><span>@{{ b }}</span><a class="muted" href="/settings" {{ public() }}>Unblock</a></li>{% endfor %}
+      </ul>
+      {% else %}
+      <p class="muted">You haven't blocked anyone.</p>
+      {% endif %}
+    </section>
+
+    <section class="panel stack danger-zone">
+      <h3 {{ public() }}>Deactivate account</h3>
+      <p class="muted" {{ public() }}>Deactivating hides your profile and posts. You can reactivate any time by signing back in.</p>
+      <a class="btn btn--ghost" href="/help" {{ public() }}>Deactivate…</a>
+    </section>
+  </div>
+</div>
+{% endblock %}

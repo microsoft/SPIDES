@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" width="400" height="340" role="img" aria-label="A shield with a key">
+  <defs>
+    <linearGradient id="ag-g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a4fe0"/>
+      <stop offset="1" stop-color="#4b3fd6"/>
+    </linearGradient>
+  </defs>
+  <path d="M200 26 60 78v96c0 88 60 128 140 156 80-28 140-68 140-156V78z" fill="url(#ag-g)"/>
+  <path d="M200 26 60 78v96c0 88 60 128 140 156 80-28 140-68 140-156V78z" fill="none" stroke="#ecebfb" stroke-width="3" opacity=".5"/>
+  <g fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round">
+    <circle cx="200" cy="150" r="34"/>
+    <path d="M200 184v70"/>
+    <path d="M200 214h26"/>
+    <path d="M200 236h20"/>
+  </g>
+  <circle cx="200" cy="150" r="12" fill="#ecebfb"/>
+</svg>

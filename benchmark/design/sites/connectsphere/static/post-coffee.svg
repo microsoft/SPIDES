@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-label="A pour-over coffee and a film camera on a sunlit table">
+  <rect width="680" height="400" fill="#f3ece1"/>
+  <rect y="286" width="680" height="114" fill="#c9a56f"/>
+  <rect y="286" width="680" height="10" fill="#b8935c"/>
+  <ellipse cx="230" cy="300" rx="120" ry="24" fill="#00000018"/>
+  <path d="M180 210 h100 l-10 70 h-80 z" fill="#e8e2d6" stroke="#c8c0b0" stroke-width="3"/>
+  <path d="M205 150 q25 -30 50 0 q10 30 -25 60 q-35 -30 -25 -60z" fill="#7b5334"/>
+  <ellipse cx="230" cy="286" rx="70" ry="12" fill="#8a5a34"/>
+  <g transform="translate(400 210)">
+    <rect x="0" y="0" width="180" height="110" rx="12" fill="#2b2f36"/>
+    <rect x="0" y="0" width="180" height="26" rx="12" fill="#3a3f47"/>
+    <circle cx="90" cy="62" r="40" fill="#12151a" stroke="#565c66" stroke-width="6"/>
+    <circle cx="90" cy="62" r="22" fill="#3b6ea5"/>
+    <rect x="130" y="14" width="30" height="16" rx="3" fill="#c0392b"/>
+  </g>
+</svg>

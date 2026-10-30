@@ -1,0 +1,42 @@
+{% extends "base.html.j2" %}
+{% block title %}Status — QuickStatic{% endblock %}
+{% block description %}Live status of the QuickStatic edge network, with uptime figures and recent incidents.{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container stack">
+    <nav class="breadcrumb"><a href="/">QuickStatic</a> / <span>Status</span></nav>
+    <div class="status-banner">
+      <span class="status-dot"></span>
+      <div>
+        <strong>{{ content.status.summary }}</strong>
+        <p class="muted" style="margin:0">{{ content.status.detail }}</p>
+      </div>
+    </div>
+
+    <div class="section__head"><h2>Components</h2></div>
+    <table class="table">
+      <thead><tr><th>Component</th><th>Status</th><th class="num">90-day uptime</th></tr></thead>
+      <tbody>
+        {% for c in content.status.components %}
+        <tr>
+          <td>{{ c.name }}</td>
+          <td><span class="status-pill">{{ c.state }}</span></td>
+          <td class="num">{{ c.uptime }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="section__head"><h2>Recent incidents</h2></div>
+    <div class="stack">
+      {% for i in content.status.incidents %}
+      <article class="panel stack">
+        <span class="badge">{{ i.date }}</span>
+        <h3>{{ i.title }}</h3>
+        <p class="muted">{{ i.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

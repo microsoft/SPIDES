@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Smartphone">
+  <rect width="480" height="270" fill="#fdecec"/>
+  <rect x="196" y="45" width="88" height="180" rx="16" fill="#2a0c0c"/>
+  <rect x="204" y="58" width="72" height="150" rx="6" fill="#e23b3b"/>
+  <circle cx="240" cy="217" r="5" fill="#fff"/>
+  <rect x="222" y="50" width="36" height="5" rx="2" fill="#fff" opacity=".7"/>
+</svg>

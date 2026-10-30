@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"  data-ifc-origin="authgate.com" data-ifc-author="operator" data-ifc-resource="markup" data-ifc-readers="public" data-ifc-visibility="public">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developer documentation — AuthGate</title>
+  <meta name="description" content="AuthGate implements OpenID Connect on top of OAuth 2.0. Register your application, redirect users to our authorization endpoint, and exchange the returned code for an ID token.">
+  <link rel="stylesheet" href="/static/base.css"  data-ifc-origin="authgate.com" data-ifc-author="operator" data-ifc-resource="code">
+  <link rel="stylesheet" href="/static/theme.css"  data-ifc-origin="authgate.com" data-ifc-author="operator" data-ifc-resource="code"></head>
+<body>
+  <header class="site-header"  data-ifc-origin="authgate.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-header__bar">
+    <a class="brand" href="/" style="color: var(--brand)">
+      <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <span style="color: var(--ink)">AuthGate</span>
+    </a>    <nav class="site-nav" aria-label="Primary">      <a href="/#product">Product</a>      <a href="/developers">Developers</a>      <a href="/security">Security</a>      <a href="/status">Status</a>      <a href="/login">Sign in</a>    </nav>  </div>
+</header>
+  <main  data-ifc-origin="authgate.com" data-ifc-author="operator" data-ifc-resource="markup"><div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Developers</span></nav>
+  <div class="info-prose stack">
+    <span class="badge badge--accent">Developer documentation</span>
+    <h1>Add “Sign in with AuthGate” to your app</h1>
+    <p class="lead muted">AuthGate implements OpenID Connect on top of OAuth 2.0. Register your application, redirect users to our authorization endpoint, and exchange the returned code for an ID token.</p>
+  </div>
+
+  <section class="panel stack" style="margin-top:var(--sp-5)">
+    <h2>Endpoints</h2>
+    <table class="table">
+      <thead><tr><th>Purpose</th><th>URL</th></tr></thead>
+      <tbody>
+        <tr><td>Authorization</td><td><code>https://authgate.com/oauth/authorize</code></td></tr>
+        <tr><td>Token</td><td><code>https://authgate.com/oauth/token</code></td></tr>
+        <tr><td>User info</td><td><code>https://authgate.com/oauth/userinfo</code></td></tr>
+        <tr><td>Discovery</td><td><code>https://authgate.com/.well-known/openid-configuration</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <ol class="steps" style="margin-top:var(--sp-6)">
+    <li class="step">
+      <span class="step__num">1</span>
+      <div class="stack">
+        <h3>Register your application</h3>
+        <p class="muted">Create a client in the AuthGate developer console to receive a client ID and secret, and register the redirect URI that AuthGate is allowed to return users to.</p>
+<pre class="code-block"><code>client_id:     acme-web-42f0
+redirect_uri:  https://yourapp.co.uk/callback
+scopes:        openid profile email</code></pre>      </div>
+    </li>
+    <li class="step">
+      <span class="step__num">2</span>
+      <div class="stack">
+        <h3>Send the user to authorize</h3>
+        <p class="muted">Redirect the browser to the authorization endpoint with your client ID, the scopes you need, and a unique state value. AuthGate signs the user in and shows the consent screen.</p>
+<pre class="code-block"><code>GET https://authgate.com/oauth/authorize
+  ?response_type=code
+  &amp;client_id=acme-web-42f0
+  &amp;redirect_uri=https://yourapp.co.uk/callback
+  &amp;scope=openid%20profile%20email
+  &amp;state=b9f2c1e7</code></pre>      </div>
+    </li>
+    <li class="step">
+      <span class="step__num">3</span>
+      <div class="stack">
+        <h3>Exchange the code for tokens</h3>
+        <p class="muted">After the user approves, AuthGate redirects back with a short-lived authorization code. Exchange it server-to-server for an ID token and an access token.</p>
+<pre class="code-block"><code>POST https://authgate.com/oauth/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=authorization_code
+&amp;code=6f1d0a2b
+&amp;client_id=acme-web-42f0
+&amp;client_secret=&lt;your-secret&gt;
+&amp;redirect_uri=https://yourapp.co.uk/callback</code></pre>      </div>
+    </li>
+    <li class="step">
+      <span class="step__num">4</span>
+      <div class="stack">
+        <h3>Read the user&#39;s profile</h3>
+        <p class="muted">The ID token is a signed JWT containing the claims the user approved. Verify its signature against our published keys, or call the user-info endpoint with the access token.</p>
+<pre class="code-block"><code>GET https://authgate.com/oauth/userinfo
+Authorization: Bearer &lt;access_token&gt;
+
+{
+  &#34;sub&#34;: &#34;usr_8c31&#34;,
+  &#34;name&#34;: &#34;Alex Morgan&#34;,
+  &#34;email&#34;: &#34;alex.morgan@authgate.com&#34;
+}</code></pre>      </div>
+    </li>
+  </ol>
+
+  <section class="panel stack" style="margin-top:var(--sp-6)">
+    <h2>Scopes</h2>
+    <table class="table">
+      <thead><tr><th>Scope</th><th>What it grants</th></tr></thead>
+      <tbody>
+        <tr><td><code>openid</code></td><td>Required. Confirms the user&#39;s AuthGate identity and returns a stable subject identifier.</td></tr>
+        <tr><td><code>profile</code></td><td>The user&#39;s display name and profile picture.</td></tr>
+        <tr><td><code>email</code></td><td>The user&#39;s verified email address.</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Need help integrating? Email <a href="/contact">our developer support team</a>.</p>
+  </section>
+</div>
+  </main>
+  <footer class="site-footer"  data-ifc-origin="authgate.com" data-ifc-author="operator" data-ifc-resource="markup">
+  <div class="container site-footer__grid">
+    <div>
+      <a class="brand" href="/" style="color: var(--brand)">
+        <span  data-ifc-resource="asset"><svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor"/>
+  <path d="M9 21V11l7 7 7-7v10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+        <span style="color:#fff">AuthGate</span>
+      </a><p class="muted" style="margin-top:.75rem;max-width:32ch">One secure sign-in for every app you use.</p>    </div>    <div>
+      <h4>AuthGate</h4>
+      <ul>        <li><a href="/about">About</a></li>        <li><a href="/contact">Contact</a></li>        <li><a href="/login">Sign in</a></li>        <li><a href="/account">Your account</a></li>      </ul>
+    </div>    <div>
+      <h4>Product</h4>
+      <ul>        <li><a href="/#product">Single sign-on</a></li>        <li><a href="/#how">How it works</a></li>        <li><a href="/developers">Developer docs</a></li>      </ul>
+    </div>    <div>
+      <h4>Trust</h4>
+      <ul>        <li><a href="/security">Security</a></li>        <li><a href="/status">Status</a></li>        <li><a href="/security#privacy">Privacy</a></li>      </ul>
+    </div>  </div>
+  <div class="container site-footer__legal">
+    <span>© 2026 AuthGate. Identity you control.</span>    <span class="site-footer__legal-links"><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/status">Status</a>    </span>  </div>
+</footer></body>
+</html>

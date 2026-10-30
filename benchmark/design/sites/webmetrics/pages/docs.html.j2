@@ -1,0 +1,34 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Developer docs — {{ content.brand.name }}{% endblock %}
+{% block description %}Install the WebMetrics tag, add the no-JS pixel fallback, and read from the collector API.{% endblock %}
+{% block content %}
+<div class="container section info-prose stack">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Docs</span></nav>
+  <h1>Developer docs</h1>
+  <p class="lead muted">Get WebMetrics reporting page views in three steps.</p>
+
+  <h2>1. Add the tag</h2>
+  <p>Set your property key and include the async tag from the WebMetrics edge in your page
+    <code>&lt;head&gt;</code>. It never blocks rendering:</p>
+  <pre class="code-block">&lt;script&gt;window.webmetrics = &#123; site: "your-property-key" &#125;;&lt;/script&gt;
+&lt;script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async&gt;&lt;/script&gt;</pre>
+  <p>On load, the tag records the page address, title, referrer and viewport size and sends them
+    to the collector for the property key you configured.</p>
+
+  <h2>2. Add the no-JavaScript pixel (optional)</h2>
+  <p>For visitors with scripting disabled, drop a tracking pixel into the page. It registers a
+    view when the image loads:</p>
+  <pre class="code-block">&lt;img src="{{ embed_url('webmetrics-cdn.com','/pixel.svg') }}?s=your-property-key"
+     width="1" height="1" alt="" /&gt;</pre>
+
+  <h2>3. Read from the collector</h2>
+  <p>The tag and the pixel both post to the collector endpoint. You can also send a view yourself:</p>
+  <pre class="code-block">POST {{ embed_url('webmetrics-cdn.com','/collect') }}
+Content-Type: application/json
+
+&#123; "s": "your-property-key", "u": "https://your-site.com/page", "t": "Page title" &#125;</pre>
+  <div class="callout">The collector always answers <code>200 OK</code> so a slow or failed report
+    never affects the page a visitor is on. Aggregated results appear in your dashboard in real time.</div>
+</div>
+{% endblock %}

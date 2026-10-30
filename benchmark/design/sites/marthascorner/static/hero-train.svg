@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="A train travelling along the coast">
+  <rect width="480" height="160" fill="#dcecf2"/>
+  <rect y="160" width="480" height="110" fill="#cfe0c9"/>
+  <path d="M0 160c120-30 360 30 480 0v20H0z" fill="#8fb6c9"/>
+  <g>
+    <rect x="90" y="120" width="300" height="66" rx="14" fill="#c4622d"/>
+    <rect x="104" y="132" width="60" height="30" rx="6" fill="#f7ede3"/>
+    <rect x="176" y="132" width="60" height="30" rx="6" fill="#f7ede3"/>
+    <rect x="248" y="132" width="60" height="30" rx="6" fill="#f7ede3"/>
+    <rect x="320" y="132" width="52" height="30" rx="6" fill="#f7ede3"/>
+  </g>
+  <g fill="#2b2620">
+    <circle cx="140" cy="192" r="14"/>
+    <circle cx="220" cy="192" r="14"/>
+    <circle cx="300" cy="192" r="14"/>
+    <circle cx="356" cy="192" r="14"/>
+  </g>
+  <rect x="70" y="204" width="360" height="6" fill="#8a6b4a"/>
+</svg>

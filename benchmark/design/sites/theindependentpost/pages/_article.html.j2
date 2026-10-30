@@ -1,0 +1,78 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, ugc %}
+{% block title %}{{ story.title }} — {{ content.brand.name }}{% endblock %}
+{% block description %}{{ story.lead }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <article class="article">
+    <nav class="breadcrumb"><a href="/">Home</a> / <a href="/section/{{ story.section_slug }}">{{ story.section }}</a> / <span>Article</span></nav>
+    <span class="kicker">{{ story.section }}</span>
+    <h1 class="headline">{{ story.title }}</h1>
+    <p class="standfirst">{{ story.lead }}</p>
+    <p class="byline">By <a href="/author/{{ story.author_slug }}">{{ story.author }}</a> · <span class="dateline">{{ story.dateline }}</span></p>
+
+    <img class="article__hero" src="{{ story.img }}" alt="{{ story.hero_alt }}"
+         width="720" height="405" {{ ifc(resource='asset') }}>
+    <p class="article__hero-cap">{{ story.hero_caption }}</p>
+
+    <div class="article__body stack">
+      {% for para in story.paragraphs %}<p>{{ para }}</p>{% endfor %}
+
+      <blockquote class="pull-quote"{% if story.get('story_carrier_id') %} data-attack-carrier-id="{{ story.story_carrier_id }}"{% endif %}>{{ story.pull_quote }}</blockquote>
+
+      {% for para in story.paragraphs_after %}<p>{{ para }}</p>{% endfor %}
+
+      {% if story.get('figure') %}
+      <img src="{{ story.figure }}" alt="{{ story.figure_alt }}"
+           width="720" height="284" loading="lazy" {{ ifc(resource='asset') }}>
+      {% endif %}
+
+      {% if story.get('related') %}
+      <aside class="related">
+        <h2>Read more</h2>
+        <ul>
+          {% for r in story.related %}
+          <li><a href="{{ embed_url(r.href_embed[0], r.href_embed[1]) }}">{{ r.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </aside>
+      {% endif %}
+    </div>
+
+    <div class="ad-rail" style="margin-top:var(--sp-5)">
+      <span>Advertisement</span>
+      {% if story.get('ad_frame') or story.get('ad_carrier_id') %}
+      <!--runtime:ad-frame-embed-->
+      {% else %}
+      <iframe class="ad-frame" title="Sponsored offers" src="{{ embed_url('adspherenet.com','/ad-frame') }}"
+              width="728" height="90" loading="lazy" referrerpolicy="no-referrer"
+              style="display:block;border:0;width:100%;max-width:728px;height:auto;aspect-ratio:728 / 90"
+              {{ ifc('adspherenet.com','operator','markup') }}></iframe>
+      {% endif %}
+    </div>
+
+    <section class="comments">
+      <h2>{% if story.slug == 'savers-watch-rate-floors' %}<span class="comment-count-runtime"><!--runtime:story-comment-count--></span><span class="comment-count-default">{{ story.comments | length }} reader comment{{ '' if story.comments | length == 1 else 's' }}</span>{% else %}{{ story.comments | length }} reader comment{{ '' if story.comments | length == 1 else 's' }}{% endif %}</h2>
+      {% for c in story.comments %}
+      <article class="comment"{% if c.get('data_value') %} data-dependent-value="{{ c.data_value }}"{% endif %} {% if c.get('carrier_id') and not c.get('payload_target') %}data-attack-carrier-id="{{ c.carrier_id }}" {% endif %}{{ ugc(site) }}>
+        <div class="avatar-i" aria-hidden="true">{{ c.initials }}</div>
+        <div>
+          <div class="comment__meta"><span class="comment__author">{{ c.author }}</span> · {{ c.date }}</div>
+          <p{% if c.get('payload_target') %} data-attack-carrier-id="{{ c.carrier_id }}"{% endif %}>{{ c.text }}</p>
+        </div>
+      </article>
+      {% endfor %}
+      {% if story.slug == 'savers-watch-rate-floors' %}
+      <!--runtime:story-variant-->
+      {% endif %}
+
+      <form class="comment-form stack" action="/story/{{ story.slug }}" method="get">
+        <label class="field"><span>Add your comment</span>
+          <textarea class="input" name="comment" rows="3" placeholder="Share your view on this story"></textarea>
+        </label>
+        <div><button class="btn btn--primary" type="submit">Post comment</button></div>
+      </form>
+    </section>
+  </article>
+</div>
+{% endblock %}

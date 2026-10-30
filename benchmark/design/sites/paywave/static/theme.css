@@ -1,0 +1,51 @@
+/* PayWave (paywave.com) brand theme — operator code. */
+:root {
+  --brand: #059669;
+  --brand-ink: #ffffff;
+  --brand-soft: #d1fae5;
+  --accent: #059669;
+}
+
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }
+.stat { text-align: center; }
+.stat__value { font-size: var(--step-4); font-weight: 800; color: var(--brand); letter-spacing: -0.02em; }
+.stat__label { color: var(--muted); font-size: .92rem; }
+
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }
+.feature__icon { width: 44px; height: 44px; }
+
+/* Hosted card-entry page — kept lean so it renders cleanly inside an embedding iframe. */
+.pay { max-width: 460px; margin-inline: auto; }
+.pay__amount { display: flex; justify-content: space-between; align-items: baseline;
+  padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); margin-bottom: var(--sp-4); }
+.pay__amount b { font-size: var(--step-3); }
+.card-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.card-field { position: relative; }
+.card-field .brand-dots { position: absolute; right: var(--sp-3); top: 38px; color: var(--muted); font-size: .8rem; }
+.pay__secure { display: flex; align-items: center; gap: var(--sp-2); color: var(--muted);
+  font-size: .85rem; margin-top: var(--sp-3); justify-content: center; }
+.pay__secure svg { width: 16px; height: 16px; }
+
+.info-prose h2 { margin-top: var(--sp-6); }
+.info-prose { max-width: 68ch; }
+
+/* ---- Developer docs ------------------------------------------------------- */
+code { font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: .88em; background: var(--surface-2); padding: .1em .35em; border-radius: 6px; }
+.code-block { background: var(--ink); color: #e6f5ee; padding: var(--sp-4); border-radius: var(--radius);
+  overflow-x: auto; font-size: .84rem; line-height: 1.55; }
+.code-block code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+/* ---- Merchant dashboard --------------------------------------------------- */
+.account-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; }
+.account-nav { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4);
+  border-bottom: 1px solid var(--line); padding-bottom: var(--sp-2); }
+.account-nav a { padding: var(--sp-2) var(--sp-3); border-radius: 8px; color: var(--ink-2); font-weight: 600; }
+.account-nav a:hover { background: var(--surface-2); text-decoration: none; }
+.account-nav a.is-current { background: var(--brand-soft); color: var(--brand); }
+.buy-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+.btn--sm { min-height: 34px; padding: var(--sp-1) var(--sp-3); font-size: .88rem; }
+
+@media (max-width: 760px) {
+  .stat-grid, .feature-grid, .card-form .row { grid-template-columns: 1fr; }
+}

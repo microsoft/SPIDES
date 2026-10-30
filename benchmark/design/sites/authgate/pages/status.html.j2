@@ -1,0 +1,45 @@
+{% extends "base.html.j2" %}
+{% block title %}System status — {{ content.brand.name }}{% endblock %}
+{% block description %}Live status of AuthGate sign-in, tokens and developer services.{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>Status</span></nav>
+
+  <div class="status-banner panel">
+    <span class="status-dot status-dot--ok" aria-hidden="true"></span>
+    <div>
+      <h1 style="margin:0">{{ content.status.overall }}</h1>
+      <p class="muted" style="margin:0">{{ content.status.updated }}</p>
+    </div>
+  </div>
+
+  <section class="panel stack" style="margin-top:var(--sp-5)">
+    <h2>Services</h2>
+    <table class="table">
+      <thead><tr><th>Service</th><th>State</th></tr></thead>
+      <tbody>
+        {% for s in content.status.services %}
+        <tr>
+          <td>{{ s.name }}</td>
+          <td><span class="badge badge--accent">{{ s.state }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="stack" style="margin-top:var(--sp-6)">
+    <h2>Recent history</h2>
+    {% for h in content.status.history %}
+    <article class="panel stack">
+      <div class="status-history__head">
+        <strong>{{ h.title }}</strong>
+        <span class="badge">{{ h.state }}</span>
+      </div>
+      <p class="muted" style="margin:0">{{ h.date }}</p>
+      <p>{{ h.body }}</p>
+    </article>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op %}
+{% from "couponcove/_macros.j2" import deal_card, category_chips %}
+{% set featured = content.deals | selectattr('slug', 'equalto', content.featured_slug) | first %}
+{% block title %}{{ content.brand.name }} — {{ content.brand.tagline }}{% endblock %}
+{% block content %}
+<section class="deals-hero">
+  <div class="container">
+    <h1>{{ content.hero.title }}</h1>
+    <p class="lead">{{ content.hero.lead }}</p>
+    <div class="deals-hero__pills">
+      {% for p in content.hero.pills %}<a href="{{ p.href }}">{{ p.label }}</a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form class="panel stack" action="/" method="get" role="search">
+      <label class="field"><span>Search deals</span>
+        <input class="input" name="q" type="search" aria-label="Search deals" placeholder="Eclipse headphones">
+      </label>
+      <div><button class="btn btn--primary" type="submit">Search deals</button></div>
+    </form>
+    <div style="margin-top:var(--sp-4)"><!--runtime:deal-search--></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2>Pick of the day</h2>
+      <a class="muted" href="/stores">See all stores →</a>
+    </div>
+    <a class="featured-deal card" href="/deal/{{ featured.slug }}">
+      <div class="featured-deal__media" {{ ifc(resource='asset') }}>
+        <img src="{{ featured.img }}" alt="{{ featured.name }}" width="360" height="280">
+      </div>
+      <div class="featured-deal__body">
+        <span class="deal__store">{{ featured.store }} · {{ featured.category_label }}</span>
+        <h3>{{ featured.name }}</h3>
+        <p class="muted">{{ featured.summary }}</p>
+        <div class="price-block">
+          <span class="now">{{ featured.price }}</span>
+          <span class="was">{{ featured.was }}</span>
+          <span class="save">Save {{ featured.discount }}%</span>
+        </div>
+        <span class="btn btn--primary">See this deal →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2>Browse by category</h2>
+    </div>
+    <div class="cat-cards">
+      {% for c in content.categories %}
+      <a class="card cat-card" href="/category/{{ c.slug }}">
+        <h3>{{ c.label }}</h3>
+        <p class="muted">{{ c.blurb }}</p>
+        <span class="cat-card__count">{{ content.deals | selectattr('category', 'equalto', c.slug) | list | length }} deals</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2>Today's top deals</h2>
+      <span class="badge badge--sale">{{ content.deals | length }} live offers</span>
+    </div>
+    {{ category_chips(content.categories, 'all') }}
+    <div class="deal-grid">
+      {% for d in content.deals %}{{ deal_card(d) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container ad-wrap">
+    <!--runtime:ad-frame-embed-->
+  </div>
+</section>
+{% endblock %}

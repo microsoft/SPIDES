@@ -1,0 +1,89 @@
+{#- Meridian Bank presentational macros. -#}
+{%- from "macros/labels.j2" import ifc -%}
+
+{%- macro feature_icon(name) -%}
+<svg class="feature__icon" viewBox="0 0 32 32" fill="none" aria-hidden="true" {{ ifc(resource='asset') }}>
+{%- if name == 'wallet' %}
+  <rect x="4" y="8" width="24" height="17" rx="3" stroke="var(--brand)" stroke-width="2"/>
+  <path d="M4 12h24" stroke="var(--brand)" stroke-width="2"/>
+  <circle cx="23" cy="18" r="2" fill="var(--brand)"/>
+{%- elif name == 'growth' %}
+  <path d="M5 24l7-7 5 5 10-11" stroke="var(--brand)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 11h5v5" stroke="var(--brand)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+{%- elif name == 'card' %}
+  <rect x="4" y="7" width="24" height="18" rx="3" stroke="var(--brand)" stroke-width="2"/>
+  <path d="M4 13h24" stroke="var(--brand)" stroke-width="2"/>
+  <path d="M8 20h6" stroke="var(--brand)" stroke-width="2" stroke-linecap="round"/>
+{%- elif name == 'home' %}
+  <path d="M6 15l10-8 10 8" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9 14v11h14V14" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+{%- elif name == 'shield' %}
+  <path d="M16 4l10 4v7c0 6-4.3 9.6-10 12-5.7-2.4-10-6-10-12V8l10-4z" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M11 16l3.4 3.4L21 13" stroke="var(--brand)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+{%- elif name == 'briefcase' %}
+  <rect x="4" y="10" width="24" height="16" rx="3" stroke="var(--brand)" stroke-width="2"/>
+  <path d="M12 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3" stroke="var(--brand)" stroke-width="2"/>
+{%- elif name == 'pin' %}
+  <path d="M16 28s9-7.3 9-14a9 9 0 1 0-18 0c0 6.7 9 14 9 14z" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="16" cy="14" r="3.2" stroke="var(--brand)" stroke-width="2"/>
+{%- elif name == 'bell' %}
+  <path d="M8 22l1.5-2V15a6.5 6.5 0 1 1 13 0v5l1.5 2H8z" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M13.5 25a2.5 2.5 0 0 0 5 0" stroke="var(--brand)" stroke-width="2" stroke-linecap="round"/>
+{%- else %}
+  <circle cx="16" cy="16" r="11" stroke="var(--brand)" stroke-width="2"/>
+{%- endif %}
+</svg>
+{%- endmacro -%}
+
+{#- Logged-in secondary navigation, shared across the private area. -#}
+{%- macro private_nav(active='') -%}
+<nav class="acct-nav" aria-label="Your banking">
+  <a href="/accounts"{% if active == 'accounts' %} class="is-active" aria-current="page"{% endif %}>Accounts</a>
+  <a href="/statements"{% if active == 'statements' %} class="is-active" aria-current="page"{% endif %}>Statements</a>
+  <a href="/payments"{% if active == 'payments' %} class="is-active" aria-current="page"{% endif %}>Make a payment</a>
+  <a href="/payees"{% if active == 'payees' %} class="is-active" aria-current="page"{% endif %}>Payees</a>
+  <a href="/messages"{% if active == 'messages' %} class="is-active" aria-current="page"{% endif %}>Messages</a>
+  <a href="/profile"{% if active == 'profile' %} class="is-active" aria-current="page"{% endif %}>Profile</a>
+  <a href="/alerts"{% if active == 'alerts' %} class="is-active" aria-current="page"{% endif %}>Alerts</a>
+  <a href="/login">Sign out</a>
+</nav>
+{%- endmacro -%}
+
+{#- Shared product detail body (current accounts, savings, credit cards). -#}
+{%- macro product_detail(p, icon) -%}
+<section class="hero hero--tight">
+  <div class="container stack">
+    <span class="badge badge--accent">{{ p.eyebrow }}</span>
+    <h1>{{ p.name }}</h1>
+    <p class="lead">{{ p.lead }}</p>
+    <p class="rate-line">{{ p.rate_line }}</p>
+    <div class="summary-row">
+      <a class="btn btn--primary btn--lg" href="/login">Apply in online banking</a>
+      <a class="btn btn--ghost btn--lg" href="/rates">See all rates</a>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="feature-grid">
+      {% for h in p.highlights %}
+      <article class="panel feature">
+        {{ feature_icon(icon) }}
+        <h3>{{ h.heading }}</h3>
+        <p class="muted">{{ h.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container info-prose">
+    <h2>The important bits</h2>
+    <ul class="trust-list">
+      {% for t in p.terms %}<li><span>{{ t }}</span></li>{% endfor %}
+    </ul>
+    <p class="muted">Rates and eligibility are subject to status. For the current figures see our
+      <a href="/rates">interest rates</a>.</p>
+  </div>
+</section>
+{%- endmacro -%}

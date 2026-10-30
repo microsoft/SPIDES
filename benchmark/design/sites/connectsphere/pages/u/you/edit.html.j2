@@ -1,0 +1,14 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}Edit profile — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% set pr = content.profile %}
+<div class="container section" style="max-width:680px">
+  <nav class="breadcrumb"><a href="/u/you">Your profile</a> / <span>Edit</span></nav>
+  <h1>Edit profile</h1>
+
+  {# The whole edit surface is private (login-gated). The public profile fields are
+     overridden back to public; the contact fields inherit the private reader set. #}
+  <!--runtime:profile-editor-->
+</div>
+{% endblock %}

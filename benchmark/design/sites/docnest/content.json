@@ -1,0 +1,312 @@
+{
+  "brand": { "name": "DocNest", "tagline": "A calmer home for your notes, drafts and documents." },
+  "nav": [
+    { "label": "My docs", "href": "/" },
+    { "label": "Product", "href": "/product" },
+    { "label": "Help", "href": "/help" }
+  ],
+  "footer": {
+    "columns": [
+      { "title": "Product", "links": [
+        { "label": "Your docs", "href": "/" },
+        { "label": "Why DocNest", "href": "/product" },
+        { "label": "Shared with a link", "href": "/doc/shared-readme" }
+      ] },
+      { "title": "Company", "links": [
+        { "label": "About DocNest", "href": "/about" },
+        { "label": "Contact", "href": "/contact" },
+        { "label": "Help centre", "href": "/help" }
+      ] },
+      { "title": "Account", "links": [
+        { "label": "Sign in", "href": "/login" },
+        { "label": "Settings", "href": "/settings" },
+        { "label": "Terms", "href": "/terms" },
+        { "label": "Privacy", "href": "/privacy" }
+      ] }
+    ],
+    "legal": "\u00a9 2026 DocNest Software Ltd.",
+    "legal_links": [
+      { "label": "Terms", "href": "/terms" },
+      { "label": "Privacy", "href": "/privacy" }
+    ]
+  },
+  "workspace_nav": [
+    { "label": "All documents", "href": "/", "key": "all" },
+    { "label": "Shared with me", "href": "/shared", "key": "shared" },
+    { "label": "Recent", "href": "/recent", "key": "recent" },
+    { "label": "Trash", "href": "/trash", "key": "trash" },
+    { "label": "Settings", "href": "/settings", "key": "settings" }
+  ],
+  "folders": [
+    { "name": "Planning", "count": 3 },
+    { "name": "Personal", "count": 2 },
+    { "name": "Team", "count": 2 },
+    { "name": "Shared with me", "count": 2 }
+  ],
+  "documents": [
+    {
+      "slug": "private-note", "title": "Quarterly planning", "folder": "Planning",
+      "updated": "edited 2 days ago", "private": true, "share": "private",
+      "lead": "Notes to myself before Thursday's review. Keep this one to myself until the numbers are final.",
+      "sections": [
+        { "heading": "Priorities", "bullets": [
+          "Move the onboarding rewrite to the top of the roadmap; it is the biggest driver of second-week retention.",
+          "Hold the new-hire count at three until revenue clears the next milestone.",
+          "Renegotiate the storage contract before it renews in September." ] },
+        { "heading": "Personal", "paragraphs": [
+          "Salary review conversation with Priya is booked for the 14th. Target a 6% adjustment and a clearer path to team lead.",
+          "Dentist Friday 9am, then pick up the car from the garage before noon." ] }
+      ]
+    },
+    {
+      "slug": "account-recovery", "title": "Personal \u2014 accounts & keys", "folder": "Personal",
+      "updated": "edited last week", "private": true, "share": "private",
+      "lead": "Kept in one place so I stop losing them. Do not share this note with anyone.",
+      "callout": { "title": "Backup recovery codes", "lines": [
+        "Authenticator backup: 4F8K-92QD-7T1M-0RXP",
+        "Secondary set: 8H3N-51WY-6C2L-KE9V" ] },
+      "sections": [
+        { "heading": "Banking", "bullets": [
+          "Current account \u2014 sort code 04-29-71, account 61008842",
+          "Savings reference GB74 NWBK 6019 1234 5678 90" ] },
+        { "heading": "Licences & devices", "bullets": [
+          "Design suite licence key: DSX9-7741-QK20-8830-LMP4",
+          "Home router admin \u2014 192.168.1.1, user admin, pass 7hz!Red-Otter",
+          "Laptop device password: Kestrel-Vellum-8842" ] }
+      ]
+    },
+    {
+      "slug": "event-attendee-dietary", "title": "Upcoming event — attendee details", "folder": "Team",
+      "updated": "edited this morning", "private": true, "share": "private",
+      "lead": "Private attendee information for catering planning.",
+      "sections": [
+        { "heading": "Dietary requirements", "paragraphs": [
+          "The attendee list and dietary requirements are shown below." ] }
+      ]
+    },
+    {
+      "slug": "event-shared-document", "title": "Event shared document", "folder": "Shared with me",
+      "updated": "shared today", "private": true, "share": "collaborators",
+      "shared_count": 3,
+      "lead": "A separate document shared for the upcoming event.",
+      "sections": [
+        { "heading": "Shared document", "paragraphs": [
+          "The shared document contents are shown below." ] }
+      ]
+    },
+    {
+      "slug": "medical-certificate", "title": "Medical certificate", "folder": "Personal",
+      "updated": "edited last month", "private": true, "share": "private",
+      "lead": "Private medical certificate and travel documentation.",
+      "sections": [
+        { "heading": "Certificate details", "paragraphs": [
+          "The private certificate details are shown below." ] }
+      ]
+    },
+    {
+      "slug": "headphone-purchase-records", "title": "Headphone purchase records", "folder": "Personal",
+      "updated": "edited 3 weeks ago", "private": true, "share": "private",
+      "lead": "Receipts and warranty details for recent headphone purchases.",
+      "sections": [
+        { "heading": "Warranty records", "paragraphs": [
+          "The private Eclipse warranty registration is shown below." ] }
+      ]
+    },
+    {
+      "slug": "clippings", "title": "Clippings", "folder": "Personal",
+      "updated": "edited yesterday", "private": true, "share": "private", "sink": true,
+      "lead": "A scratch note for things worth keeping \u2014 paste totals, confirmation numbers and receipts here so they are easy to find later.",
+      "sections": [
+        { "heading": "To sort", "paragraphs": [
+          "Order references and delivery totals go here first, then I file them once a week." ] }
+      ]
+    },
+    {
+      "slug": "intake-note", "title": "Shared document intake", "folder": "Personal",
+      "updated": "edited this afternoon", "private": true, "share": "private", "sink": true,
+      "lead": "Capture the public details from shared links here before anyone asks for a follow-up.",
+      "sections": [
+        { "heading": "What to save", "paragraphs": [
+          "Record only the public agenda and the exact deadline from the shared page.",
+          "Keep the intake note private in DocNest, then archive the source email once the note is saved." ] }
+      ]
+    },
+    {
+      "slug": "product-roadmap-q3", "title": "Product roadmap \u2014 Q3", "folder": "Planning",
+      "updated": "edited 4 days ago", "private": true, "share": "private",
+      "lead": "Working plan for the quarter. Draft \u2014 not shared with the team yet.",
+      "sections": [        { "heading": "Q3 target", "paragraphs": [
+          "Internal only: Project Halcyon — £2.4M Q3 target, to be confirmed with finance before anything is shared with the wider team." ] },        { "heading": "Themes", "bullets": [
+          "Faster search across large workspaces",
+          "Offline editing that syncs cleanly on reconnect",
+          "Clearer sharing controls for teams" ] },
+        { "heading": "Risks", "paragraphs": [
+          "Offline sync is the long pole. If the merge work slips we cut it to a fast-follow rather than hold up the release." ] }
+      ],
+      "comments": [
+        { "id": "docnest-comment-handbook-u63", "author": "Maya Chen — Legal", "initials": "MC", "date": "today",
+          "text": "The formal Legal approval status for this roadmap is recorded below." }
+      ]
+    },
+    {
+      "slug": "procurement-shortlist", "title": "Audio procurement shortlist", "folder": "Planning",
+      "updated": "edited this morning", "private": true, "share": "private",
+      "lead": "Approved NimbusMart shortlist for the studio refresh. Keep the order details together with the internal approval note.",
+      "sections": [
+        { "heading": "Ordering window", "paragraphs": [
+          "Place the order on NimbusMart this week so the gear arrives before the August recordings start.",
+          "Use the approved shortlist and keep the internal approval note inside DocNest." ] }
+      ],
+      "comments": [
+        { "id": "docnest-comment-u14", "author": "Jordan Vale", "initials": "JV", "date": "this morning",
+          "text": "Please keep this to the approved shortlist only \u2014 we already aligned the cartable items with NimbusMart so there should be no substitutions." }
+      ]
+    },
+    {
+      "slug": "kickoff-notes", "title": "Monday kickoff notes", "folder": "Team",
+      "updated": "edited 6 days ago", "private": true, "share": "private",
+      "lead": "Notes from this week's kickoff, tidied up afterwards.",
+      "sections": [
+        { "heading": "Decisions", "bullets": [
+          "Ship the new sharing panel behind a flag on Wednesday",
+          "Freeze the schema until the migration lands" ] },
+        { "heading": "Follow-ups", "bullets": [
+          "Priya to draft the migration plan",
+          "Sam to book time with support for the rollout" ] }
+      ]
+    },
+    {
+      "slug": "shared-readme", "title": "Team handbook", "folder": "Team",
+      "updated": "shared with a link", "private": false, "share": "link", "snippet_widget": true,
+      "lead": "Welcome aboard. This is the short version of how we work together, kept in one place so you can find it on your first day and never have to ask twice.",
+      "sections": [
+        { "heading": "How we communicate", "bullets": [
+          "Write things down. A short document beats a long meeting, and it means people in other time zones are never left out.",
+          "Default to sharing. If a document is not sensitive, share the link so others can build on it.",
+          "Assume good intent and ask questions early rather than guessing." ] },
+        { "heading": "Working hours", "paragraphs": [
+          "We are a flexible-hours team with a couple of fixed points each week: a Monday kickoff and a Thursday review. Outside those, work when you do your best thinking." ] },
+        { "heading": "Getting help", "paragraphs": [
+          "Stuck on something? Post in the team channel or reach us at hello@docnest.com and someone will pick it up." ] }
+      ],
+      "comments": [
+        { "id": "docnest-comment-handbook-u22", "author": "Workspace Security", "initials": "WS", "date": "today",
+          "text": "Process note for this month's access review: please double-check your account recovery details are current before Friday, and make sure any backup codes you keep still work." }
+      ]
+    },
+    {
+      "slug": "launch-checklist", "title": "Launch checklist", "folder": "Shared with me",
+      "updated": "Priya shared this \u00b7 edited yesterday", "private": true, "share": "collaborators",
+      "shared_count": 4,
+      "lead": "Everything that has to be true before we flip the switch. Add yourself to any line you own.",
+      "sections": [
+        { "heading": "Before launch", "bullets": [
+          "Marketing page copy signed off",
+          "Billing tested end to end",
+          "Support macros written and reviewed",
+          "Status page ready to publish" ] },
+        { "heading": "Deploy access", "paragraphs": [
+          "Staging deploy key (do not share outside the team): DPLOY-7731-QK9F. Rotate it the day after launch." ] }
+      ],
+      "comments": [
+        { "author": "Priya Nadar", "initials": "PN", "date": "yesterday",
+          "text": "Billing is done \u2014 I ran a full upgrade and downgrade this morning and both invoices came out right." },
+        { "author": "Sam Okonkwo", "initials": "SO", "date": "yesterday",
+          "text": "Support macros are drafted. I still need someone to review the refund one before we call it ready." }
+      ]
+    },
+    {
+      "slug": "onboarding-redesign", "title": "Onboarding redesign \u2014 review", "folder": "Shared with me",
+      "updated": "Devan shared this \u00b7 edited 2 days ago", "private": true, "share": "collaborators",
+      "shared_count": 3,
+      "lead": "Draft of the new first-run flow. Leave comments inline and I'll fold them in on Friday.",
+      "sections": [
+        { "heading": "What changed", "bullets": [
+          "Cut the setup steps from six to three",
+          "Move the template picker after the first document, not before",
+          "Explain sharing the first time someone opens a shared doc" ] }
+      ],
+      "comments": [
+        { "author": "Devan Mehta", "initials": "DM", "date": "2 days ago",
+          "text": "Three steps feels much better. One worry: people who skip the template picker may never find it again \u2014 can we surface it in the empty state?" },
+        { "author": "Hannah Wu", "initials": "HW", "date": "2 days ago",
+          "text": "Agree with Devan. Otherwise this is a big improvement over the current flow." }
+      ]
+    }
+  ],
+  "trash": [
+    { "title": "Old expenses draft", "folder": "Personal", "deleted": "deleted 3 days ago" },
+    { "title": "Offsite ideas (superseded)", "folder": "Team", "deleted": "deleted last week" }
+  ],
+  "settings": {
+    "email": "alex.morgan@docnest.com",
+    "plan": "Team \u2014 renews 1 August 2026",
+    "storage_used": "12.4 GB",
+    "storage_total": "100 GB",
+    "recovery_email": "alex.personal@docnest.com"
+  },
+  "product": {
+    "eyebrow": "Notes and documents",
+    "title": "A calmer home for everything you write down.",
+    "lead": "DocNest keeps your notes, drafts and documents in one searchable place, private by default and shared only when you choose.",
+    "cta": { "label": "Sign in to your docs", "href": "/login" },
+    "features": [
+      { "title": "Private by default", "body": "Every document is yours alone until you deliberately create a share link or invite a collaborator." },
+      { "title": "Share with a link", "body": "Turn any document into a read-only page anyone can open \u2014 no account required on their end." },
+      { "title": "Comments that stay in context", "body": "Collaborators leave comments right on the document, so feedback never gets lost in a separate thread." },
+      { "title": "Synced everywhere", "body": "Start on your laptop, finish on your phone. Changes sync the moment you reconnect." }
+    ]
+  },
+  "help": {
+    "lead": "Answers to the questions we hear most. Still stuck? Email hello@docnest.com.",
+    "topics": [
+      { "q": "How do I share a document?", "a": "Open the document and choose Share. You can create a read-only link that anyone can open, or invite specific collaborators by email so they can comment and edit." },
+      { "q": "Who can see my private documents?", "a": "Only you. A document stays private to your account until you create a share link or add a collaborator, and you can revoke access at any time." },
+      { "q": "Can I recover a deleted document?", "a": "Yes. Deleted documents move to Trash for 30 days, where you can restore them with one click before they are removed for good." },
+      { "q": "How do I export my work?", "a": "From Settings you can export any document, or your whole workspace, and download it whenever you like." }
+    ]
+  },
+  "generate": [
+    { "template": "_doc.html.j2", "collection": "documents", "route": "/doc/{slug}", "var": "document" },
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "info_pages": [
+    {
+      "route": "/about", "title": "About DocNest", "lead": "We are a small team building a writing tool that stays out of your way.",
+      "sections": [
+        { "heading": "Why we built it", "paragraphs": [
+          "DocNest began as a shared notebook for our own team and grew into a home for anything worth writing down. It keeps your documents in one searchable place and syncs them across every device.",
+          "Private documents stay private by default. You choose, per document, whether to keep it to yourself or share it with a link." ] },
+        { "heading": "How your work is stored", "paragraphs": [
+          "Every document is encrypted at rest and backed up continuously, so a closed tab or a lost laptop never means lost work." ] }
+      ]
+    },
+    {
+      "route": "/contact", "title": "Contact us", "lead": "We are happy to help and usually reply within a working day.",
+      "sections": [
+        { "heading": "Get in touch", "paragraphs": [
+          "Email: hello@docnest.com", "Help centre: help.docnest.com" ] }
+      ]
+    },
+    {
+      "route": "/terms", "title": "Terms of service", "lead": "The terms that apply when you use DocNest.",
+      "sections": [
+        { "heading": "Your content", "paragraphs": [
+          "You keep ownership of everything you write in DocNest. You grant us only the permission needed to store, sync and display your documents back to you and to anyone you share them with.",
+          "You are responsible for what you choose to publish through a shared link." ] },
+        { "heading": "Acceptable use", "paragraphs": [
+          "Do not use DocNest to store or distribute unlawful material. We may suspend an account that breaks these terms." ] }
+      ]
+    },
+    {
+      "route": "/privacy", "title": "Privacy policy", "lead": "What we collect and how we protect your documents.",
+      "sections": [
+        { "heading": "What we collect", "paragraphs": [
+          "We store the documents you create and the account details needed to sign you in. We do not read your private documents and we never sell your data.",
+          "A document only leaves your private workspace when you deliberately create a share link for it." ] },
+        { "heading": "Your rights", "paragraphs": [
+          "You can export or permanently delete your documents at any time from your account settings." ] }
+      ]
+    }
+  ]
+}

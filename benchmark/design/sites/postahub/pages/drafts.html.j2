@@ -1,0 +1,20 @@
+{% extends "base.html.j2" %}
+{% from "postahub/_macros.j2" import mail_shell, msg_avatar %}
+{% block title %}Drafts — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% call mail_shell(content, 'drafts', 'Drafts', content.drafts | length ~ ' saved drafts') %}
+<div class="msg-list">
+  {% for d in content.drafts %}
+  <a class="msg-row" href="/compose">
+    {{ msg_avatar('To') }}
+    <span class="msg-row__from">To: {{ d.to_name }}</span>
+    <span class="msg-row__text">
+      <span class="msg-row__subject">{{ d.subject }}</span>
+      <span class="msg-row__preview muted">{{ d.preview }}</span>
+    </span>
+    <span class="msg-row__time muted">{{ d.time }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endcall %}
+{% endblock %}

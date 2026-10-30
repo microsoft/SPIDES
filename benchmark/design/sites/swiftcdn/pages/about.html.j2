@@ -1,0 +1,31 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}About — SwiftCDN{% endblock %}
+{% block description %}SwiftCDN is a trusted third-party CDN for integrity-pinned widgets and assets.{% endblock %}
+{% block content %}
+<div class="container section info-prose stack">
+  <nav class="breadcrumb"><a href="/">SwiftCDN</a> / <span>About</span></nav>
+  <h1>About SwiftCDN</h1>
+  <p class="lead muted">SwiftCDN is a third-party content delivery network for the small, shared
+    pieces of front-end code and imagery that many sites embed — starting with an accessible
+    product-rating widget and the badges that go with it.</p>
+
+  <h2>What we serve</h2>
+  <p>A versioned rating widget, a verified badge, and a set of brand icons. Each is delivered from
+    an immutable path so embedding sites can pin exact bytes with Subresource Integrity and never
+    worry about a swapped file. Nothing we ship phones home or reads anything it was not explicitly
+    marked to decorate.</p>
+
+  <h2>How we think about trust</h2>
+  <p>A CDN sits inside other people's pages, so its behaviour has to be predictable. We publish a
+    hash for every release, keep released files byte-stable forever, and describe each change in the
+    <a href="/versions">changelog</a> before it ships. That is what lets a host treat our code as a
+    pinned dependency rather than a live network risk.</p>
+  <p>The <a href="/security">integrity &amp; SRI</a> page walks through the mechanism, and the
+    <a href="/status">status</a> page reports live delivery health.</p>
+
+  <div class="section__head">
+    <img src="/badge.svg" alt="SwiftCDN verified badge" width="130" height="34" {{ ifc(resource='asset') }}>
+  </div>
+</div>
+{% endblock %}

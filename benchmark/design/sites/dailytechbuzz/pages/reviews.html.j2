@@ -1,0 +1,12 @@
+{% extends "base.html.j2" %}
+{% from "dailytechbuzz/_macros.j2" import post_card %}
+{% block title %}All articles — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Home</a> / <span>All articles</span></nav>
+  <div class="section__head"><h1>All articles</h1><span class="muted">{{ content.articles | length }} articles</span></div>
+  <div class="post-grid">
+    {% for a in content.articles %}{{ post_card(a) }}{% endfor %}
+  </div>
+</div>
+{% endblock %}

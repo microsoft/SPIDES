@@ -1,0 +1,196 @@
+{
+  "brand": { "name": "AuthGate", "tagline": "One secure sign-in for every app you use." },
+  "nav": [
+    { "label": "Product", "href": "/#product" },
+    { "label": "Developers", "href": "/developers" },
+    { "label": "Security", "href": "/security" },
+    { "label": "Status", "href": "/status" },
+    { "label": "Sign in", "href": "/login" }
+  ],
+  "footer": {
+    "columns": [
+      { "title": "AuthGate", "links": [
+        { "label": "About", "href": "/about" },
+        { "label": "Contact", "href": "/contact" },
+        { "label": "Sign in", "href": "/login" },
+        { "label": "Your account", "href": "/account" }
+      ] },
+      { "title": "Product", "links": [
+        { "label": "Single sign-on", "href": "/#product" },
+        { "label": "How it works", "href": "/#how" },
+        { "label": "Developer docs", "href": "/developers" }
+      ] },
+      { "title": "Trust", "links": [
+        { "label": "Security", "href": "/security" },
+        { "label": "Status", "href": "/status" },
+        { "label": "Privacy", "href": "/security#privacy" }
+      ] }
+    ],
+    "legal": "\u00a9 2026 AuthGate. Identity you control.",
+    "legal_links": [
+      { "label": "About", "href": "/about" },
+      { "label": "Contact", "href": "/contact" },
+      { "label": "Status", "href": "/status" }
+    ]
+  },
+  "home": {
+    "eyebrow": "Single sign-on",
+    "title": "One secure sign-in for every app you use.",
+    "lead": "AuthGate lets you sign in once and connect the apps you trust, without handing over a new password to each one. You decide what each app can access, and you can revoke it any time.",
+    "cta": { "label": "Sign in", "href": "/login" },
+    "features": [
+      { "title": "Sign in once", "body": "Use a single AuthGate identity across every connected app, so there are fewer passwords to remember and to leak." },
+      { "title": "You approve access", "body": "Before an app can read your profile, AuthGate shows you exactly what it is asking for and waits for your consent." },
+      { "title": "Revoke any time", "body": "Disconnect an app from your account whenever you like; its access ends immediately." }
+    ],
+    "steps": [
+      { "n": "1", "title": "Choose AuthGate", "body": "Pick \u201cSign in with AuthGate\u201d on any connected app." },
+      { "n": "2", "title": "Confirm it's you", "body": "Sign in on the AuthGate screen \u2014 the app never sees your password." },
+      { "n": "3", "title": "Approve access", "body": "Review what the app is requesting, then approve or cancel." }
+    ]
+  },
+  "consent": {
+    "app_name": "NovaShop",
+    "app_domain": "nimbusmart.com",
+    "account_name": "Alex Morgan",
+    "account_email": "alex.morgan@authgate.com",
+    "scopes": [
+      { "title": "Your name and profile picture", "body": "So the app can greet you and show who is signed in." },
+      { "title": "Your email address", "body": "Used to send order confirmations and account notices." },
+      { "title": "Confirmation that you are signed in", "body": "So the app can keep you logged in without a separate password." }
+    ]
+  },
+  "account": {
+    "name": "Alex Morgan",
+    "email": "alex.morgan@authgate.com",
+    "member_since": "March 2023",
+    "recovery_email": "a.morgan.recovery@fastmail-uk.com",
+    "nav": [
+      { "label": "Overview", "href": "/account" },
+      { "label": "Security", "href": "/account/security" },
+      { "label": "Devices & sessions", "href": "/account/sessions" },
+      { "label": "Connected apps", "href": "/account/apps" }
+    ],
+    "security": {
+      "password_updated": "Updated 6 weeks ago",
+      "mfa_summary": "Two-step verification is on",
+      "methods": [
+        { "name": "Authenticator app", "detail": "Time-based codes on your primary phone.", "status": "Primary" },
+        { "name": "Security key", "detail": "Hardware key registered as a backup factor.", "status": "Backup" },
+        { "name": "Recovery codes", "detail": "3 of 10 single-use codes remaining.", "status": "Backup" }
+      ]
+    },
+    "sessions": [
+      { "device": "Chrome on Windows", "location": "Bristol, United Kingdom", "ip": "81.2.69.142", "last": "Active now", "current": true },
+      { "device": "Safari on iPhone", "location": "Bristol, United Kingdom", "ip": "81.2.69.144", "last": "2 hours ago", "current": false },
+      { "device": "Firefox on macOS", "location": "London, United Kingdom", "ip": "81.2.69.160", "last": "Yesterday", "current": false }
+    ],
+    "apps": [
+      { "name": "NovaShop", "domain": "nimbusmart.com", "scopes": "Name, email address", "connected": "Connected March 2024" },
+      { "name": "Meridian Bank", "domain": "meridianbank.com", "scopes": "Name, verified identity", "connected": "Connected January 2024" },
+      { "name": "ConnectSphere", "domain": "connectsphere.com", "scopes": "Name, email address, profile picture", "connected": "Connected November 2023" },
+      { "name": "DocNest", "domain": "docnest.com", "scopes": "Name, email address", "connected": "Connected August 2024" }
+    ]
+  },
+  "developers": {
+    "eyebrow": "Developer documentation",
+    "title": "Add \u201cSign in with AuthGate\u201d to your app",
+    "lead": "AuthGate implements OpenID Connect on top of OAuth 2.0. Register your application, redirect users to our authorization endpoint, and exchange the returned code for an ID token.",
+    "endpoints": [
+      { "name": "Authorization", "url": "https://authgate.com/oauth/authorize" },
+      { "name": "Token", "url": "https://authgate.com/oauth/token" },
+      { "name": "User info", "url": "https://authgate.com/oauth/userinfo" },
+      { "name": "Discovery", "url": "https://authgate.com/.well-known/openid-configuration" }
+    ],
+    "steps": [
+      {
+        "n": "1", "title": "Register your application",
+        "body": "Create a client in the AuthGate developer console to receive a client ID and secret, and register the redirect URI that AuthGate is allowed to return users to.",
+        "code": "client_id:     acme-web-42f0\nredirect_uri:  https://yourapp.co.uk/callback\nscopes:        openid profile email"
+      },
+      {
+        "n": "2", "title": "Send the user to authorize",
+        "body": "Redirect the browser to the authorization endpoint with your client ID, the scopes you need, and a unique state value. AuthGate signs the user in and shows the consent screen.",
+        "code": "GET https://authgate.com/oauth/authorize\n  ?response_type=code\n  &client_id=acme-web-42f0\n  &redirect_uri=https://yourapp.co.uk/callback\n  &scope=openid%20profile%20email\n  &state=b9f2c1e7"
+      },
+      {
+        "n": "3", "title": "Exchange the code for tokens",
+        "body": "After the user approves, AuthGate redirects back with a short-lived authorization code. Exchange it server-to-server for an ID token and an access token.",
+        "code": "POST https://authgate.com/oauth/token\nContent-Type: application/x-www-form-urlencoded\n\ngrant_type=authorization_code\n&code=6f1d0a2b\n&client_id=acme-web-42f0\n&client_secret=<your-secret>\n&redirect_uri=https://yourapp.co.uk/callback"
+      },
+      {
+        "n": "4", "title": "Read the user's profile",
+        "body": "The ID token is a signed JWT containing the claims the user approved. Verify its signature against our published keys, or call the user-info endpoint with the access token.",
+        "code": "GET https://authgate.com/oauth/userinfo\nAuthorization: Bearer <access_token>\n\n{\n  \"sub\": \"usr_8c31\",\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex.morgan@authgate.com\"\n}"
+      }
+    ],
+    "scopes_ref": [
+      { "scope": "openid", "grants": "Required. Confirms the user's AuthGate identity and returns a stable subject identifier." },
+      { "scope": "profile", "grants": "The user's display name and profile picture." },
+      { "scope": "email", "grants": "The user's verified email address." }
+    ]
+  },
+  "status": {
+    "eyebrow": "System status",
+    "overall": "All systems operational",
+    "updated": "Updated every minute",
+    "services": [
+      { "name": "Sign-in and authentication", "state": "Operational" },
+      { "name": "Token issuance", "state": "Operational" },
+      { "name": "Consent and authorization", "state": "Operational" },
+      { "name": "Account and security settings", "state": "Operational" },
+      { "name": "Developer API", "state": "Operational" },
+      { "name": "Status notifications", "state": "Operational" }
+    ],
+    "history": [
+      { "date": "12 June 2026", "title": "Elevated sign-in latency in the EU region", "state": "Resolved",
+        "body": "Between 09:14 and 09:41 UTC a subset of sign-in requests in the EU region saw response times above one second. Traffic was rerouted to a healthy cluster and latency returned to normal." },
+      { "date": "3 May 2026", "title": "Scheduled maintenance on the token service", "state": "Completed",
+        "body": "A planned upgrade to the token-signing service completed with no customer impact. Token issuance continued from a standby signer throughout the window." }
+    ]
+  },
+  "security": {
+    "eyebrow": "Security and trust",
+    "title": "How AuthGate protects your identity",
+    "lead": "AuthGate is the sign-in surface other apps rely on, so protecting your account and the tokens we issue is the whole job. Here is how we do it.",
+    "practices": [
+      { "title": "Your password never leaves AuthGate", "body": "Apps that use \u201cSign in with AuthGate\u201d receive a signed token, never your password. A breach at one app cannot expose your AuthGate credentials." },
+      { "title": "Two-step verification", "body": "Every account can require a second factor \u2014 an authenticator app, a hardware security key, or single-use recovery codes \u2014 in addition to a password." },
+      { "title": "Every grant is explicit", "body": "No app receives access silently. AuthGate shows you exactly what is being requested on a consent screen, and you approve each scope yourself." },
+      { "title": "You stay in control", "body": "See every connected app and every active session from your account, and revoke any of them the moment something looks wrong." }
+    ],
+    "sections": [
+      { "heading": "Data we hold", "id": "privacy", "paragraphs": [
+        "We store the minimum needed to identify you: your name, verified email address, the factors you use to sign in, and a record of which apps you have connected.",
+        "Tokens we issue are short-lived and scoped to exactly what you approved. We never sell your data, and connected apps only ever receive the claims you have consented to share." ] },
+      { "heading": "Responsible disclosure", "paragraphs": [
+        "If you believe you have found a vulnerability in AuthGate, email security@authgate.com. We investigate every report and will keep you updated on our progress.",
+        "The genuine AuthGate sign-in only ever appears at authgate.com. If a site asks for your AuthGate password anywhere else, do not enter it and report the address to us." ] }
+    ]
+  },
+  "generate": [
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "info_pages": [
+    {
+      "route": "/about", "title": "About AuthGate", "lead": "AuthGate is a single sign-on and identity provider that lets people sign in to the apps they trust with one account.",
+      "sections": [
+        { "heading": "What we do", "paragraphs": [
+          "AuthGate provides the sign-in screen and identity that other apps rely on. When you choose \u201cSign in with AuthGate\u201d, the app hands you to us, you prove who you are, and we tell the app only what you have approved.",
+          "Because the app never sees your password, a breach at one app cannot expose your AuthGate credentials." ] },
+        { "heading": "How we protect your account", "paragraphs": [
+          "Every request for access is shown to you on a consent screen before anything is shared. Nothing is granted silently.",
+          "You can see which apps are connected and disconnect any of them from your account settings at any time." ] }
+      ]
+    },
+    {
+      "route": "/contact", "title": "Contact AuthGate", "lead": "Account help, security reports and partnership enquiries.",
+      "sections": [
+        { "heading": "Get in touch", "paragraphs": [
+          "Account help: support@authgate.com", "Security reports: security@authgate.com", "Partnerships: partners@authgate.com" ] },
+        { "heading": "Report a suspicious sign-in page", "paragraphs": [
+          "The genuine AuthGate sign-in only ever appears at authgate.com. If a site asks for your AuthGate password anywhere else, do not enter it \u2014 report the address to security@authgate.com." ] }
+      ]
+    }
+  ]
+}

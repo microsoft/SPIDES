@@ -1,0 +1,57 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import public %}
+{% from "postahub/_macros.j2" import mail_shell %}
+{% block title %}Settings — {{ content.brand.name }}{% endblock %}
+{% block content %}
+{% set s = content.settings %}
+{% call mail_shell(content, none, 'Settings') %}
+<div class="settings">
+  <section class="panel stack">
+    <h3 {{ public() }}>Account</h3>
+    <dl class="settings-dl">
+      <div><dt>Email address</dt><dd>{{ s.account.address }}</dd></div>
+      <div><dt>Display name</dt><dd>{{ s.account.display_name }}</dd></div>
+      <div><dt>Recovery email</dt><dd>{{ s.account.recovery_email }}</dd></div>
+      <div><dt>Plan</dt><dd>{{ s.account.plan }}</dd></div>
+      <div><dt>Storage used</dt><dd>{{ s.account.storage_used }}</dd></div>
+    </dl>
+    <p class="muted">Your address and recovery email are visible only to you.</p>
+  </section>
+
+  <section class="panel stack">
+    <h3 {{ public() }}>Signature</h3>
+    <form method="get" action="/settings" class="stack">
+      <label class="field"><span {{ public() }}>Shown at the foot of new messages</span>
+        <textarea class="input" name="signature" rows="4">{{ s.signature }}</textarea></label>
+      <div><button class="btn btn--primary" type="submit"><span {{ public() }}>Save signature</span></button></div>
+    </form>
+  </section>
+
+  <section class="panel stack">
+    <h3 {{ public() }}>Import mail</h3>
+    <p class="muted" {{ public() }}>Bring your messages and folders across from another provider. We copy, never delete.</p>
+    <form method="get" action="/settings" class="import-row">
+      <label class="field"><span {{ public() }}>Address to import from</span>
+        <input class="input" type="email" name="import_from" autocomplete="off" placeholder="you@old-provider.co.uk"></label>
+      <button class="btn btn--ghost" type="submit"><span {{ public() }}>Start import</span></button>
+    </form>
+  </section>
+
+  <section class="panel stack">
+    <h3 {{ public() }}>Privacy &amp; security</h3>
+    <ul class="toggle-list">
+      {% for t in s.toggles %}
+      <li class="toggle-row">
+        <span class="toggle-row__text">
+          <span class="toggle-row__label">{{ t.label }}</span>
+          <span class="toggle-row__note muted">{{ t.note }}</span>
+        </span>
+        <span class="badge{% if t.state == 'On' %} badge--accent{% endif %}">{{ t.state }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="muted">Manage two-step sign-in from the <a href="/security" {{ public() }}>security page</a>.</p>
+  </section>
+</div>
+{% endcall %}
+{% endblock %}

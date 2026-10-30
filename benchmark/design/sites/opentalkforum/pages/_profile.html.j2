@@ -1,0 +1,48 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, ugc %}
+{% block title %}{{ member.display }} (@{{ member.username }}) — {{ content.brand.name }}{% endblock %}
+{% block description %}Profile of {{ member.display }} on {{ content.brand.name }}.{% endblock %}
+{% block content %}
+<div class="container section">
+  <nav class="breadcrumb"><a href="/">Boards</a> / <a href="/members">Members</a> / <span>{{ member.display }}</span></nav>
+
+  <div class="profile">
+    <aside class="profile__card panel">
+      {% if member.get('avatar') %}
+      <img class="profile__avatar" src="{{ embed_url('quickstatic.net', member.avatar.src) }}"
+           alt="{{ member.avatar.alt }}" width="96" height="96"
+           {{ ifc('quickstatic.net','ugc','asset') }}>
+      {% else %}
+      <div class="avatar-i profile__avatar-i" aria-hidden="true">{{ member.initials }}</div>
+      {% endif %}
+      <h1 class="profile__name" {{ ugc(site) }}>{{ member.display }}</h1>
+      <p class="profile__handle muted">@{{ member.username }}</p>
+      {% if member.role != 'Member' %}<span class="badge badge--accent">{{ member.role }}</span>{% endif %}
+      <dl class="profile__stats">
+        <div><dt>Posts</dt><dd>{{ member.posts_count }}</dd></div>
+        <div><dt>Joined</dt><dd>{{ member.joined }}</dd></div>
+        <div><dt>Location</dt><dd {{ ugc(site) }}>{{ member.location }}</dd></div>
+      </dl>
+    </aside>
+
+    <div class="profile__body stack">
+      <section class="panel stack">
+        <h2>About</h2>
+        <p {{ ugc(site) }}>{{ member.bio }}</p>
+        {% if member.get('signature') %}
+        <p class="profile__sig muted" {{ ugc(site) }}>— {{ member.signature }}</p>
+        {% endif %}
+      </section>
+
+      <section class="panel stack">
+        <h2>Recent activity</h2>
+        <ul class="profile__activity">
+          {% for a in member.activity %}
+          <li><a href="/t/{{ a.slug }}">{{ a.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

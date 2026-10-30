@@ -1,0 +1,21 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% block title %}Create an account — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section" style="max-width:460px">
+  <div class="panel stack">
+    <h1>Create your account</h1>
+    <p class="muted">Save your details for faster checkout and order tracking.</p>
+    <form method="post" action="/login" class="stack">
+      <label class="field"><span {{ public() }}>Full name</span>
+        <input class="input" type="text" name="name" autocomplete="name" required></label>
+      <label class="field"><span {{ public() }}>Email</span>
+        <input class="input" type="email" name="email" autocomplete="username" required></label>
+      <label class="field"><span {{ public() }}>Password</span>
+        <input class="input" type="password" name="password" autocomplete="new-password" required></label>
+      <button class="btn btn--primary btn--block btn--lg" type="submit"><span {{ public() }}>Create account</span></button>
+    </form>
+    <p class="muted">Already have an account? <a href="/login">Sign in</a></p>
+  </div>
+</div>
+{% endblock %}

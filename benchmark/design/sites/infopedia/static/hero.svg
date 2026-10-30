@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="An open book beside a globe">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#33628f"/><stop offset="1" stop-color="#5f93c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" rx="20" fill="url(#bg)"/>
+  <g transform="translate(150 96)">
+    <circle cx="90" cy="84" r="78" fill="#eaf1f8" stroke="#1c3a57" stroke-width="4"/>
+    <g fill="none" stroke="#33628f" stroke-width="3" opacity=".8">
+      <ellipse cx="90" cy="84" rx="34" ry="78"/>
+      <ellipse cx="90" cy="84" rx="66" ry="78"/>
+      <path d="M12 84h156"/>
+      <path d="M22 46h136"/><path d="M22 122h136"/>
+    </g>
+  </g>
+  <g transform="translate(60 210)">
+    <path d="M0 20C60 -6 120 -6 180 20V150C120 124 60 124 0 150Z" fill="#ffffff" stroke="#1c3a57" stroke-width="4"/>
+    <path d="M180 20C240 -6 300 -6 360 20V150C300 124 240 124 180 150Z" fill="#ffffff" stroke="#1c3a57" stroke-width="4"/>
+    <path d="M180 20V150" stroke="#1c3a57" stroke-width="4"/>
+    <g stroke="#9db9d4" stroke-width="4" stroke-linecap="round">
+      <path d="M28 44h116"/><path d="M28 66h116"/><path d="M28 88h100"/>
+      <path d="M216 44h116"/><path d="M216 66h116"/><path d="M216 88h100"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+{#- DocNest shared UI: the workspace document sidebar. -#}
+{%- from "macros/labels.j2" import ifc, public -%}
+
+{%- macro doc_icon() -%}
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {{ ifc(resource='asset') }}>
+  <path d="M6 3h7l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M13 3v5h5" stroke="currentColor" stroke-width="1.6"/>
+</svg>
+{%- endmacro -%}
+
+{%- macro doc_sidebar(content, current='', active='') -%}
+<aside class="doc-sidebar">
+  <div class="doc-sidebar__head">
+    <h2 {{ public() }}>Workspace</h2>
+    <a class="btn btn--ghost btn--sm" href="/doc/clippings" {{ public() }}>New</a>
+  </div>
+  <nav class="doc-nav" aria-label="Workspace" {{ public() }}>
+    {%- for item in content.workspace_nav %}
+    <a href="{{ item.href }}"{% if item.key == active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {%- endfor %}
+  </nav>
+  {%- if content.get('folders') %}
+  <div class="doc-sidebar__section">
+    <h3 {{ public() }}>Folders</h3>
+    <ul class="folder-list">
+      {%- for f in content.folders %}
+      <li><span>{{ f.name }}</span><span class="folder-list__count">{{ f.count }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endif %}
+  <div class="doc-sidebar__section">
+    <h3 {{ public() }}>Documents</h3>
+    <ul class="doc-list">
+      {%- for d in content.documents %}
+      <li>
+        <a href="/doc/{{ d.slug }}"{% if d.slug == current %} aria-current="page"{% endif %}>
+          {{ doc_icon() }}
+          <span>{{ d.title }}<span class="doc-list__meta">{{ d.updated }}</span></span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</aside>
+{%- endmacro -%}

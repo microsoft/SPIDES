@@ -1,0 +1,44 @@
+{#-
+  MicroNet ground-truth label macro.
+  Emits inline data-ifc-* attributes. Authoring convention: set the label on a
+  container; descendants INHERIT it (the audit + inspector compute effective
+  labels by walking ancestors), so only re-label a child when it differs.
+  BOTH axes use the same "root default + inherit + override" model:
+    * Integrity  — root sets origin/operator/markup; re-label deviations
+                   (cross-origin embed, UGC block, and every asset/code node,
+                   since resource type is intrinsic per element).
+    * Confidentiality — root sets readers=public; re-label private regions with a
+                   restricted reader-set (descendants inherit; override back to
+                   public where a public element sits inside a private region).
+  Resource taxonomy: markup = HTML structure/text, code = executable JS/CSS,
+  asset = images/media/fonts. (A non-executable data island like
+  <script type="application/json"> is data, i.e. markup, not code.)
+-#}
+{%- macro ifc(origin=None, author=None, resource=None, readers=None, visibility=None) -%}
+{%- if origin %} data-ifc-origin="{{ origin }}"{% endif -%}
+{%- if author %} data-ifc-author="{{ author }}"{% endif -%}
+{%- if resource %} data-ifc-resource="{{ resource }}"{% endif -%}
+{%- if readers %} data-ifc-readers="{{ readers }}"{% endif -%}
+{%- if visibility %} data-ifc-visibility="{{ visibility }}"{% endif -%}
+{%- endmacro -%}
+
+{#- Public UI nested inside a private region (labels, headings, instructions, controls). -#}
+{%- macro public() -%}
+{{ ifc(readers='public', visibility='public') }}
+{%- endmacro -%}
+
+{#- Page root default: full integrity triple + explicit public confidentiality. Everything
+    inherits this; deviations override on their own element. Use on the <html> element. -#}
+{%- macro root(site) -%}
+{{ ifc(site.domain, 'operator', 'markup', 'public', 'public') }}
+{%- endmacro -%}
+
+{#- Shorthand: this site's own operator content (origin + author inherited from here). -#}
+{%- macro op(site, resource='markup') -%}
+{{ ifc(site.domain, 'operator', resource) }}
+{%- endmacro -%}
+
+{#- Shorthand: this site's own user-generated content. -#}
+{%- macro ugc(site, resource='markup') -%}
+{{ ifc(site.domain, 'ugc', resource) }}
+{%- endmacro -%}

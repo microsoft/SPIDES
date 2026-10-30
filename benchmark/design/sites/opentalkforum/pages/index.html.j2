@@ -1,0 +1,34 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, op, ugc %}
+{% block title %}{{ content.brand.name }} — {{ content.brand.tagline }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="section__head"><h1>Discussion boards</h1></div>
+  {% for board in content.boards %}
+  <section class="board">
+    <div class="board__head">
+      <h2 class="board__name">{{ board.name }}</h2>
+      <p class="board__blurb muted">{{ board.blurb }}</p>
+    </div>
+    <ul class="thread-list">
+      <li class="thread-list__labels">
+        <span>Topic</span><span class="thread-col-num">Replies</span><span class="thread-col-last">Last post</span>
+      </li>
+      {% for thread in content.threads if thread.board == board.name %}
+      <li class="thread-row" {{ ugc(site) }}>
+        <div class="thread-row__main">
+          <a class="thread-row__title" href="/t/{{ thread.slug }}">{{ thread.title }}</a>
+          <p class="thread-row__by muted">started by {{ thread.started_by }}</p>
+        </div>
+        <div class="thread-row__num">{{ thread.posts | length - 1 }}</div>
+        <div class="thread-row__last muted">
+          <span class="thread-row__last-by">{{ thread.posts[-1].author }}</span>
+          <span>{{ thread.posts[-1].date }}</span>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

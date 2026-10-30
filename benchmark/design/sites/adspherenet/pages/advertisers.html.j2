@@ -1,0 +1,68 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc %}
+{% block title %}For advertisers — AdSphere{% endblock %}
+{% block description %}Buy reach across a curated publisher network on a CPM or CPC basis, with brand-safety filters on by default.{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container stack">
+    <nav class="breadcrumb"><a href="/">Home</a> / <span>Advertisers</span></nav>
+    <div class="section__head"><h1>Reach the right page, not just the right person.</h1></div>
+    <p class="lead muted">AdSphere places your campaign across news, retail and community sites that
+      real people read. Buy on CPM or CPC, cap your daily spend, and keep brand-safety screening on
+      from the first impression.</p>
+    <div class="split-grid">
+      <ul class="check-list">
+        {% for point in content.advertiser_points %}<li>{{ point }}</li>{% endfor %}
+      </ul>
+      <div class="panel stack">
+        <h3>Ready to launch?</h3>
+        <p class="muted">Tell us your goal and budget and we will get a first campaign live, usually
+          within the hour once it clears review.</p>
+        <a class="btn btn--primary" href="{{ content.advertiser_points_cta.href }}">{{ content.advertiser_points_cta.label }}</a>
+        <a class="btn btn--ghost" href="/pricing">See advertiser pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack">
+    <div class="section__head"><h2>How a campaign goes live</h2></div>
+    <div class="step-grid">
+      {% for s in content.advertiser_steps %}
+      <div class="panel stack step">
+        <span class="step__num">{{ s.step }}</span>
+        <h3>{{ s.title }}</h3>
+        <p class="muted">{{ s.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack">
+    <div class="section__head"><h2>Targeting that respects the reader</h2></div>
+    <div class="format-grid">
+      {% for t in content.targeting %}
+      <div class="panel stack">
+        <h3>{{ t.title }}</h3>
+        <p class="muted">{{ t.body }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container panel stack center">
+    <h2>See what campaigns have delivered</h2>
+    <p class="muted">Read how advertisers on the network moved return on ad spend and cost per click.</p>
+    <p><a class="btn btn--primary" href="/case-studies">Read the case studies</a></p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ embed_url('webmetrics-cdn.com','/tag.js') }}" async
+          {{ ifc('webmetrics-cdn.com','operator','code') }}></script>
+{% endblock %}

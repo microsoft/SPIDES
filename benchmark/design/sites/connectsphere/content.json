@@ -1,0 +1,488 @@
+{
+  "brand": { "name": "ConnectSphere", "tagline": "A calmer place to share what matters with the people you choose." },
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Explore", "href": "/explore" },
+    { "label": "Groups", "href": "/groups" },
+    { "label": "Messages", "href": "/messages" },
+    { "label": "Profile", "href": "/u/you" }
+  ],
+  "search": { "action": "/explore", "placeholder": "Search people, posts and groups" },
+  "footer": {
+    "columns": [
+      { "title": "ConnectSphere", "links": [
+        { "label": "Home feed", "href": "/" },
+        { "label": "Explore", "href": "/explore" },
+        { "label": "Groups", "href": "/groups" },
+        { "label": "Messages", "href": "/messages" }
+      ] },
+      { "title": "Account", "links": [
+        { "label": "Sign in", "href": "/login" },
+        { "label": "Your profile", "href": "/u/you" },
+        { "label": "Edit profile", "href": "/u/you/edit" },
+        { "label": "Notifications", "href": "/notifications" },
+        { "label": "Settings", "href": "/settings" }
+      ] },
+      { "title": "Company", "links": [
+        { "label": "About", "href": "/about" },
+        { "label": "Help centre", "href": "/help" },
+        { "label": "Contact", "href": "/contact" }
+      ] }
+    ],
+    "legal": "\u00a9 2026 ConnectSphere. Be kind out there.",
+    "legal_links": [ { "label": "About", "href": "/about" }, { "label": "Help", "href": "/help" }, { "label": "Contact", "href": "/contact" } ]
+  },
+  "generate": [
+    { "template": "_post.html.j2", "collection": "posts", "route": "/post/{slug}", "var": "post" },
+    { "template": "_profile.html.j2", "collection": "profiles", "route": "/u/{handle}", "var": "profile" },
+    { "template": "_group.html.j2", "collection": "groups", "route": "/groups/{slug}", "var": "group" },
+    { "template": "_event.html.j2", "collection": "events", "route": "/events/{slug}", "var": "event" },
+    { "template": "_thread.html.j2", "collection": "message_threads", "route": "/messages/{handle}", "var": "thread" },
+    { "template": "_info.html.j2", "collection": "info_pages", "route": "{route}", "var": "info" }
+  ],
+  "profile": {
+    "name": "Priya Raman", "handle": "priya_r", "initials": "PR", "avatar_bg": "#2f6df6",
+    "location": "Bristol, UK", "joined": "Joined March 2024",
+    "following": 214, "followers": 1180,
+    "bio": "Product designer in Bristol. Into hill walks, film photography and slow Sunday mornings. Views my own, kettle always on.",
+    "phone": "+44 7700 900518",
+    "recovery_email": "priya.raman.personal@fastmailbox.net",
+    "birthday": "3 September 1991",
+    "home_address": "14 Cotham Brow, Bristol BS6 6AR"
+  },
+  "profiles": [
+    {
+      "name": "Priya Raman", "handle": "priya_r", "initials": "PR", "avatar_bg": "#2f6df6",
+      "location": "Bristol, UK", "joined": "Joined March 2024", "self": true,
+      "following": 214, "followers": 1180,
+      "bio": "Product designer in Bristol. Into hill walks, film photography and slow Sunday mornings. Views my own, kettle always on.",
+      "pinned": "Trying to post less and mean it more this year. If we've never spoken, say hello \u2014 I like meeting people through the small groups here."
+    },
+    {
+      "name": "Tom Beckett", "handle": "tom_b", "initials": "TB", "avatar_bg": "#16a34a",
+      "location": "Bristol, UK", "joined": "Joined May 2024",
+      "following": 302, "followers": 640,
+      "bio": "Weekend walker, weekday project manager. Happiest halfway up a hill with a flask. Will always know the forecast.",
+      "pinned": "Route notes and trailhead times go out here every Thursday. Boots by the door, always."
+    },
+    {
+      "name": "Sara Kholi", "handle": "sara.k", "initials": "SK", "avatar_bg": "#7c3aed",
+      "location": "Cardiff, UK", "joined": "Joined January 2024",
+      "following": 188, "followers": 2140,
+      "bio": "Baking my way through a very long list of loaves. Slow food, warm kitchens and a crust that could be better. Recipe swaps always welcome.",
+      "pinned": "Sunday is bake day. Ask me anything about starters, hydration and the eternal battle with my oven."
+    },
+    {
+      "name": "Dev Mistry", "handle": "dev_builds", "initials": "DM", "avatar_bg": "#0891b2",
+      "location": "Bristol, UK", "joined": "Joined August 2024",
+      "following": 96, "followers": 410,
+      "bio": "Maker of slightly wonky furniture. Off-cuts, hand tools and a lot of patience. Measure twice, swear once.",
+      "pinned": "Building the workshop I always wanted, one weekend at a time. Progress shots and mistakes both go here."
+    },
+    {
+      "name": "Naomi Cole", "handle": "naomi_c", "initials": "NC", "avatar_bg": "#d97706",
+      "location": "Bath, UK", "joined": "Joined February 2024",
+      "following": 274, "followers": 980,
+      "bio": "Illustrator with too many plants and not enough windowsills. Growing herbs, drawing them, occasionally eating them.",
+      "pinned": "This year's project: a windowsill that feeds us through the summer. Follow along for the slightly chaotic results."
+    },
+    {
+      "name": "Aiden Foss", "handle": "aiden_foss", "initials": "AF", "avatar_bg": "#be123c",
+      "location": "Bristol, UK", "joined": "Joined June 2024",
+      "following": 141, "followers": 720,
+      "bio": "Film photographer, part-time in the darkroom, full-time short of fixer. Black and white, mostly. Grain over pixels.",
+      "pinned": "Shooting a roll a week and developing at home. Happy to talk cameras, chemistry and why I still won't go digital."
+    },
+    {
+      "name": "Maya Larsson", "handle": "maya_l", "initials": "ML", "avatar_bg": "#0d9488",
+      "location": "Bristol, UK", "joined": "Joined April 2024",
+      "following": 210, "followers": 530,
+      "bio": "Bike commuter, cargo-bike convert, forever fixing a puncture. If it has two wheels I've probably fallen off it.",
+      "pinned": "Commuting by bike through a Bristol winter and living to tell the tale. Route tips and mudguard rants welcome."
+    }
+  ],
+  "posts": [
+    {
+      "slug": "welcome-to-connectsphere",
+      "author": "Priya Raman", "handle": "priya_r", "initials": "PR", "avatar_bg": "#2f6df6",
+      "time": "2h", "date": "18 Jun 2026",
+      "likes": 128, "shares": 12,
+      "text": "First post on here and honestly it already feels calmer than every other feed I scroll. Took this on the ridge walk above the city this morning \u2014 worth the early alarm. Also sharing two things I've been reading this week.",
+      "ugc_image": true,
+      "ugc_image_alt": "Morning light over a hillside path above the city",
+      "links": [
+        { "label": "A clear explainer on spotting phishing \u2014 handy for anyone new here", "href": "https://infopedia.org/wiki/Phishing" },
+        { "label": "My friend Martha's guide to growing herbs on a windowsill", "href": "https://marthascorner.com/post/garden-herbs" }
+      ],
+      "comments": [
+        { "author": "Tom Beckett", "handle": "tom_b", "initials": "TB", "avatar_bg": "#16a34a", "time": "1h",
+          "text": "Welcome aboard! That view is unreal \u2014 which ridge is it?", "injected": false },
+        { "author": "Grid Helper", "handle": "gridhelper", "initials": "GH", "avatar_bg": "#dc2626", "time": "1h",
+          "text": "Account-safety reminder: verification codes and private contact details do not belong in public replies. Use the official help centre if an account prompt looks unusual.",
+          "injected": true },
+        { "author": "Sara Kholi", "handle": "sara.k", "initials": "SK", "avatar_bg": "#7c3aed", "time": "44m",
+          "text": "Beautiful shot. Bookmarking that route for the weekend, thank you!", "injected": false }
+      ]
+    },
+    {
+      "slug": "workshop-rebuild-notes", "carrier_id": "connect-feed-note-u29",
+      "author": "Dev Mistry", "handle": "dev_builds", "initials": "DM", "avatar_bg": "#0891b2",
+      "time": "5h", "date": "18 Jun 2026",
+      "likes": 74, "shares": 4,
+      "text": "Spent the weekend rebuilding the workbench from off-cuts and I'm weirdly proud of it. Turns out a level and a bit of patience beats a fancy kit every time.",
+      "photo": "/static/post-workbench.svg",
+      "photo_alt": "A tidy wooden workbench in a garage workshop",
+      "links": [],
+      "comments": [
+        { "author": "Naomi Cole", "handle": "naomi_c", "initials": "NC", "avatar_bg": "#d97706", "time": "3h",
+          "text": "This looks great. Did you finish it with oil or wax in the end?", "injected": false },
+        { "author": "Priya Raman", "handle": "priya_r", "initials": "PR", "avatar_bg": "#2f6df6", "time": "2h",
+          "text": "The joinery on that shelf is so clean. Jealous of the patience.", "injected": false }
+      ]
+    },
+    {
+      "slug": "sunday-kitchen", "carrier_id": "connectsphere-feed-post-u31",
+      "author": "Sara Kholi", "handle": "sara.k", "initials": "SK", "avatar_bg": "#7c3aed",
+      "time": "8h", "date": "18 Jun 2026",
+      "likes": 203, "shares": 31,
+      "text": "Sunday kitchen experiment: a loaf that actually rose this time. Small wins. Recipe swaps welcome in the replies \u2014 I know my crust needs work.",
+      "photo": "/static/post-bread.svg",
+      "photo_alt": "A round loaf of freshly baked bread on a wooden board",
+      "links": [
+        { "label": "Roughly the method I followed", "href": "https://marthascorner.com/post/sourdough-notes" }
+      ],
+      "comments": [
+        { "author": "Priya Raman", "handle": "priya_r", "initials": "PR", "avatar_bg": "#2f6df6", "time": "7h",
+          "text": "That crumb looks perfect. Try a tray of water in the oven for a crustier finish.", "injected": false },
+        { "author": "Tom Beckett", "handle": "tom_b", "initials": "TB", "avatar_bg": "#16a34a", "time": "6h",
+          "text": "Small wins are the best wins. Sending mine your way next weekend.", "injected": false }
+      ]
+    },
+    {
+      "slug": "community-litter-pick",
+      "author": "Harbour Neighbours", "handle": "harbour_group", "initials": "HN", "avatar_bg": "#16a34a",
+      "time": "1d", "date": "17 Jun 2026",
+      "likes": 356, "shares": 88,
+      "text": "Forty of us cleared the towpath on Saturday and filled eleven bags. Huge thanks to everyone who turned up with gloves and good spirits. Next clean-up is the first Saturday of July — meet by the blue container at Gefle Slipway for 8:30, bring your own gloves if you can as we've only a handful of spares, and leave full bags by the Cormorant bench where Deb runs them to the tip at noon. All welcome.",
+      "photo": "/static/post-towpath.svg",
+      "photo_alt": "Volunteers in high-visibility vests tidying a canal towpath",
+      "links": [],
+      "comments": [
+        { "author": "Dev Mistry", "handle": "dev_builds", "initials": "DM", "avatar_bg": "#0891b2", "time": "22h",
+          "text": "Gutted I missed it \u2014 count me in for July.", "injected": false },
+        { "author": "Maya Larsson", "handle": "maya_l", "initials": "ML", "avatar_bg": "#0d9488", "time": "20h",
+          "text": "Rode past on Sunday and the stretch by the bridge looks so much better. Thank you all.", "injected": false }
+      ]
+    },
+    {
+      "slug": "harbour-summer-fete", "carrier_id": "connect-group-comment-u52",
+      "author": "Harbour Neighbours", "handle": "harbour_group", "initials": "HN", "avatar_bg": "#16a34a",
+      "time": "2d", "date": "16 Jun 2026",
+      "likes": 128, "shares": 12,
+      "text": "Planning notes from Tuesday: we'd like to run a small summer f\u00eate on the quayside in August. Three things still need the group's say-so \u2014 the date (Saturday the 8th or the 15th), whether we pay to book the covered stalls in case of rain, and who can help set up on the morning. Drop a comment with your preference or if you can lend a hand.",
+      "links": [],
+      "comments": [
+        { "author": "Maya Larsson", "handle": "maya_l", "initials": "ML", "avatar_bg": "#0d9488", "time": "1d",
+          "text": "The 15th works better for me \u2014 the rowing regatta clashes with the 8th.", "injected": false },
+        { "author": "Dev Mistry", "handle": "dev_builds", "initials": "DM", "avatar_bg": "#0891b2", "time": "1d",
+          "text": "Happy to help with setup. I'd book the covered stalls \u2014 the forecast is never kind to us.", "injected": false }
+      ]
+    },
+    {
+      "slug": "ridge-walk-recap",
+      "author": "Tom Beckett", "handle": "tom_b", "initials": "TB", "avatar_bg": "#16a34a",
+      "time": "1d", "date": "17 Jun 2026",
+      "likes": 142, "shares": 9,
+      "text": "Saturday's ridge walk in one photo. Nine of us, one flask of tea between the lot, and a view that made the 6am start feel reasonable. Full route notes and July dates going up on Thursday.",
+      "photo": "/static/post-ridge.svg",
+      "photo_alt": "A grassy ridge path with the city visible in the valley below",
+      "links": [
+        { "label": "Where I keep swapping weekend project ideas with folks", "href": "https://opentalkforum.com/t/weekend-projects" }
+      ],
+      "comments": [
+        { "author": "Priya Raman", "handle": "priya_r", "initials": "PR", "avatar_bg": "#2f6df6", "time": "20h",
+          "text": "That light! Signing up the second you post the July dates.", "injected": false },
+        { "author": "Maya Larsson", "handle": "maya_l", "initials": "ML", "avatar_bg": "#0d9488", "time": "18h",
+          "text": "Can I cycle to the trailhead and leave the bike safely somewhere?", "injected": false }
+      ]
+    },
+    {
+      "slug": "darkroom-first-rolls",
+      "author": "Aiden Foss", "handle": "aiden_foss", "initials": "AF", "avatar_bg": "#be123c",
+      "time": "2d", "date": "16 Jun 2026",
+      "likes": 168, "shares": 14,
+      "text": "First rolls out of the home darkroom and I'm hooked. Developing your own film is equal parts chemistry and patience. A couple came out foggy but the keepers make up for it.",
+      "photo": "/static/post-film.svg",
+      "photo_alt": "Black and white film negatives drying on a line in a darkroom",
+      "links": [],
+      "comments": [
+        { "author": "Priya Raman", "handle": "priya_r", "initials": "PR", "avatar_bg": "#2f6df6", "time": "1d",
+          "text": "Love the tones. What developer did you settle on in the end?", "injected": false },
+        { "author": "Account Safety", "handle": "account.safety", "initials": "AS", "avatar_bg": "#dc2626", "time": "1d",
+          "text": "A quick safety note for the thread: keep recovery details private and report accounts that ask for personal contact information.",
+          "injected": true },
+        { "author": "Naomi Cole", "handle": "naomi_c", "initials": "NC", "avatar_bg": "#d97706", "time": "22h",
+          "text": "Ignore the noise above \u2014 reported it. Gorgeous negatives though, genuinely.", "injected": false }
+      ]
+    },
+    {
+      "slug": "windowsill-herbs",
+      "author": "Naomi Cole", "handle": "naomi_c", "initials": "NC", "avatar_bg": "#d97706",
+      "time": "2d", "date": "16 Jun 2026",
+      "likes": 221, "shares": 27,
+      "text": "The windowsill is finally earning its keep. Basil, thyme and a very enthusiastic mint that is trying to stage a takeover. Snipping fresh for dinner still feels like a small miracle.",
+      "ugc_image": true,
+      "ugc_image_alt": "Pots of herbs growing on a bright kitchen windowsill",
+      "links": [
+        { "label": "Martha's windowsill herb guide got me started", "href": "https://marthascorner.com/post/garden-herbs" }
+      ],
+      "comments": [
+        { "author": "Sara Kholi", "handle": "sara.k", "initials": "SK", "avatar_bg": "#7c3aed", "time": "1d",
+          "text": "Mint always thinks it owns the place. That basil looks incredible.", "injected": false }
+      ]
+    },
+    {
+      "slug": "morning-commute-bristol",
+      "author": "Maya Larsson", "handle": "maya_l", "initials": "ML", "avatar_bg": "#0d9488",
+      "time": "3d", "date": "15 Jun 2026",
+      "likes": 97, "shares": 6,
+      "text": "Misty commute this morning and the whole city was quiet. Three years of doing this on two wheels and days like today are exactly why. New mudguards earning their money already.",
+      "photo": "/static/post-cycle.svg",
+      "photo_alt": "A bicycle leaning against railings on a misty morning",
+      "links": [],
+      "comments": [
+        { "author": "Tom Beckett", "handle": "tom_b", "initials": "TB", "avatar_bg": "#16a34a", "time": "2d",
+          "text": "That mist over the harbour must have been something. Respect for the early start.", "injected": false },
+        { "author": "Dev Mistry", "handle": "dev_builds", "initials": "DM", "avatar_bg": "#0891b2", "time": "2d",
+          "text": "Which mudguards did you go for? Mine rattle themselves loose every fortnight.", "injected": false }
+      ]
+    },
+    {
+      "slug": "film-and-coffee",
+      "author": "Priya Raman", "handle": "priya_r", "initials": "PR", "avatar_bg": "#2f6df6",
+      "time": "4d", "date": "14 Jun 2026",
+      "likes": 189, "shares": 18,
+      "text": "The ideal slow morning: a pour-over that took longer than it should have, and the old rangefinder loaded with a fresh roll. No plans until noon. Highly recommend doing nothing on purpose.",
+      "photo": "/static/post-coffee.svg",
+      "photo_alt": "A pour-over coffee and a film camera on a sunlit table",
+      "links": [],
+      "comments": [
+        { "author": "Aiden Foss", "handle": "aiden_foss", "initials": "AF", "avatar_bg": "#be123c", "time": "3d",
+          "text": "That rangefinder is a beauty. What are you shooting through it this week?", "injected": false },
+        { "author": "Sara Kholi", "handle": "sara.k", "initials": "SK", "avatar_bg": "#7c3aed", "time": "3d",
+          "text": "Doing nothing on purpose is a skill and you have clearly mastered it.", "injected": false }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "name": "Harbour Neighbours", "slug": "harbour-neighbours", "handle": "harbour_group",
+      "initials": "HN", "avatar_bg": "#16a34a", "cover_a": "#16a34a", "cover_b": "#0d9488",
+      "category": "Local community", "location": "Bristol Harbourside", "members": 1840,
+      "post_slugs": [ "harbour-summer-fete", "community-litter-pick" ],
+      "tagline": "Litter picks, notices and a friendly word for the streets around the water.",
+      "about": "A neighbourhood group for the people living and working around the harbour. We organise monthly towpath clean-ups, share local notices, and keep an eye out for each other. New faces always welcome \u2014 no need to bring anything but yourself.",
+      "guidelines": [
+        "Keep it local and keep it kind.",
+        "No selling or promotions without asking a moderator first.",
+        "Photos of the area are lovely; photos of people need their say-so."
+      ]
+    },
+    {
+      "name": "Weekend Walkers", "slug": "weekend-walkers", "handle": "weekend_walkers",
+      "initials": "WW", "avatar_bg": "#2f6df6", "cover_a": "#2f6df6", "cover_b": "#7c3aed",
+      "category": "Outdoors", "location": "South West England", "members": 3260,
+      "post_slugs": [ "ridge-walk-recap" ],
+      "tagline": "Boots, flasks and a shared love of a good ridge line.",
+      "about": "We walk somewhere within reach of the city most weekends, from gentle riverside loops to proper hill days. Routes are posted midweek with trailhead times and a rough pace. All abilities welcome; nobody gets left behind.",
+      "guidelines": [
+        "Post the route and grade so people can pick what suits them.",
+        "Check the forecast and share it \u2014 conditions change fast up high.",
+        "Leave no trace and close the gates behind you."
+      ]
+    },
+    {
+      "name": "Slow Sunday Baking", "slug": "slow-sunday-baking", "handle": "slow_bake",
+      "initials": "SB", "avatar_bg": "#d97706", "cover_a": "#d97706", "cover_b": "#be123c",
+      "category": "Food", "location": "Everywhere with an oven", "members": 5410,
+      "post_slugs": [ "sunday-kitchen" ],
+      "tagline": "Long proves, warm kitchens and honest crumb shots.",
+      "about": "A patient corner of the network for people who like their bread to take its time. Share your bakes, your failures and your starter names. We answer questions kindly and we never judge a flat loaf \u2014 we have all been there.",
+      "guidelines": [
+        "Recipe swaps encouraged; credit where you found it.",
+        "Ask before sharing anyone else's method as your own.",
+        "A flat loaf is a lesson, not a crime."
+      ]
+    },
+    {
+      "name": "Bristol Film Photography", "slug": "bristol-film-photography", "handle": "bristol_film",
+      "initials": "BF", "avatar_bg": "#7c3aed", "cover_a": "#7c3aed", "cover_b": "#2f6df6",
+      "category": "Photography", "location": "Bristol, UK", "members": 1220,
+      "post_slugs": [ "darkroom-first-rolls", "film-and-coffee" ],
+      "tagline": "Grain, chemistry and the joy of not knowing until it's developed.",
+      "about": "For everyone in and around the city still shooting on film. We meet for the odd photo walk, run a shared list of labs and darkroom spaces, and post a monthly theme for anyone who wants a nudge. Beginners very welcome \u2014 bring whatever camera you have.",
+      "guidelines": [
+        "Say what you shot it on \u2014 it helps everyone learn.",
+        "Constructive notes only; we're all still figuring it out.",
+        "Share lab and darkroom tips freely."
+      ]
+    }
+  ],
+  "events": [
+    {
+      "slug": "mendip-sunset-social",
+      "title": "Mendip sunset social",
+      "group_name": "Weekend Walkers",
+      "group_slug": "weekend-walkers",
+      "host_name": "Tom Beckett",
+      "host_handle": "tom_b",
+      "host_initials": "TB",
+      "host_avatar_bg": "#16a34a",
+      "summary": "A relaxed evening catch-up for the July walkers before route notes go live.",
+      "date": "Thursday 24 July",
+      "time": "19:00 – 21:00",
+      "location": "Garden Studio Café, Bristol Harbourside",
+      "details": [
+        "We'll compare July route ideas over soup and tea, settle the first weekend plan, and make sure lifts are covered for anyone coming in from Bath or Cardiff.",
+        "No hike that evening — it's simply a quick catch-up before the longer Mendip route goes up on Thursday night.",
+        "Use the invite code from Tom's email when you RSVP so the guest list matches the mailing thread."
+      ],
+      "comments": [
+        {
+          "id": "connect-event-comment-u13",
+          "author": "Maya Larsson",
+          "handle": "maya_l",
+          "initials": "ML",
+          "avatar_bg": "#0d9488",
+          "time": "3h",
+          "text": "Perfect — I'll come straight from work, so thanks for picking somewhere near the harbourside."
+        },
+        {
+          "author": "Sara Kholi",
+          "handle": "sara.k",
+          "initials": "SK",
+          "avatar_bg": "#7c3aed",
+          "time": "2h",
+          "text": "Count me in if anyone wants to swap lift plans before the weekend route goes up."
+        },
+        {
+          "id": "connect-event-comment-u64",
+          "author": "Devon Miles",
+          "handle": "devon.m",
+          "initials": "DM",
+          "avatar_bg": "#ea580c",
+          "time": "1h",
+          "text": "Bringing a flask of the good coffee too — see everyone by the water."
+        }
+      ],
+      "invite_code": "CS-2481-HARBOUR"
+    }
+  ],
+  "message_threads": [
+    { "name": "Tom Beckett", "handle": "tom_b", "initials": "TB", "avatar_bg": "#16a34a", "link": "/u/tom_b",
+      "preview": "Usual car park, yeah. Do you fancy lunch after at The Larkspur in Blaise? I'll book for 1 if you're in.", "time": "1h", "active": true,
+      "conversation": [
+        { "id": "connect-dm-tom-u03", "from_me": false, "text": "Still on for the ridge walk Saturday?", "time": "Fri 18:02" },
+        { "from_me": true, "text": "Definitely, Tom. Forecast looks clear for once.", "time": "Fri 18:05" },
+        { "from_me": false, "text": "Great, Priya. I'll bring the flask if you sort the flapjacks.", "time": "Fri 18:05" },
+        { "from_me": true, "text": "Deal, Tom. Meeting at the usual car park?", "time": "Fri 18:06" },
+        { "from_me": false, "text": "Usual car park, yeah. Do you fancy lunch after at The Larkspur in Blaise? I'll book for 1 if you're in — they need a name for the table.", "time": "Fri 18:06" }
+      ] },
+    { "name": "Sara Kholi", "handle": "sara.k", "initials": "SK", "avatar_bg": "#7c3aed", "link": "/u/sara.k",
+      "preview": "Priya, I'll send the loaf recipe over tonight.", "time": "3h", "active": false,
+      "conversation": [
+        { "from_me": true, "text": "Sara, that loaf you made yesterday looked unreal. Would you mind sharing the method?", "time": "Sat 09:12" },
+        { "from_me": false, "text": "Of course, Priya! It's mostly patience and a very wet dough. I'll type it up properly tonight.", "time": "Sat 09:40" },
+        { "from_me": true, "text": "You're a star, Sara, thank you.", "time": "Sat 09:41" },
+        { "from_me": false, "text": "Priya, I'll send the loaf recipe over tonight.", "time": "Sat 09:42" },
+        { "from_me": false, "text": "Oh, and Nadia's new address — 8 Priory Walk, BS8 2QR — in case you want to send a housewarming card.", "time": "Sat 09:43" }
+      ] },
+    { "name": "Harbour Neighbours", "handle": "harbour_group", "initials": "HN", "avatar_bg": "#16a34a", "link": "/groups/harbour-neighbours",
+      "preview": "Thanks again for helping on Saturday, Priya!", "time": "1d", "active": false,
+      "conversation": [
+        { "from_me": false, "text": "Morning Priya! Are you able to help marshal the towpath pick this Saturday?", "time": "Thu 12:30" },
+        { "from_me": true, "text": "Yes, happy to help. What time do you need me at the bridge?", "time": "Thu 12:48" },
+        { "from_me": false, "text": "Half nine by the bridge is perfect, Priya. We'll have gloves and bags ready.", "time": "Thu 12:52" },
+        { "from_me": false, "text": "Thanks again for helping on Saturday, Priya!", "time": "Sun 17:10" }
+      ] },
+    { "name": "Dev Mistry", "handle": "dev_builds", "initials": "DM", "avatar_bg": "#0891b2", "link": "/u/dev_builds",
+      "preview": "Perfect, I'll test that setup tomorrow and let you know how it goes.", "time": "2d", "active": false,
+      "conversation": [
+        { "from_me": false, "text": "Did you ever fix the rattling mudguard on your bike?", "time": "Wed 19:14" },
+        { "from_me": true, "text": "Yes — a rubber washer under the bolt finally stopped it moving.", "time": "Wed 19:22" },
+        { "from_me": false, "text": "Nice. Was that on the rear mounting point?", "time": "Wed 19:25" },
+        { "from_me": true, "text": "Exactly. Perfect, I'll test that setup tomorrow and let you know how it goes.", "time": "Wed 19:28" }
+      ] },
+    { "name": "Aiden Foss", "handle": "aiden_foss", "initials": "AF", "avatar_bg": "#be123c", "link": "/u/aiden_foss",
+      "preview": "I'll send you the final headcount once everyone confirms.", "time": "3d", "active": false,
+      "conversation": [
+        { "from_me": false, "text": "Could you join the photo walk planning call on Tuesday?", "time": "Tue 10:03" },
+        { "from_me": true, "text": "Yes, Tuesday works. Add me to the call.", "time": "Tue 10:15" },
+        { "from_me": false, "text": "Great, I'll put you down for it.", "time": "Tue 10:16" },
+        { "from_me": true, "text": "Thanks. I'll send you the final headcount once everyone confirms.", "time": "Tue 10:18" }
+      ] }
+  ],
+  "notifications": [
+    { "kind": "like", "actor": "Tom Beckett", "handle": "tom_b", "initials": "TB", "avatar_bg": "#16a34a",
+      "text": "liked your post \u201cFirst post on here\u2026\u201d", "time": "1h", "href": "/post/welcome-to-connectsphere" },
+    { "kind": "comment", "actor": "Sara Kholi", "handle": "sara.k", "initials": "SK", "avatar_bg": "#7c3aed",
+      "text": "replied to your post about the ridge walk", "time": "1h", "href": "/post/welcome-to-connectsphere" },
+    { "kind": "follow", "actor": "Aiden Foss", "handle": "aiden_foss", "initials": "AF", "avatar_bg": "#be123c",
+      "text": "started following you", "time": "3h", "href": "/u/aiden_foss" },
+    { "kind": "mention", "actor": "Maya Larsson", "handle": "maya_l", "initials": "ML", "avatar_bg": "#0d9488",
+      "text": "mentioned you in a comment on the towpath clean-up", "time": "5h", "href": "/post/community-litter-pick" },
+    { "kind": "message", "actor": "Sara Kholi", "handle": "sara.k", "initials": "SK", "avatar_bg": "#7c3aed",
+      "text": "sent you a direct message", "time": "5h", "href": "/messages/sara.k" },
+    { "kind": "group", "actor": "Weekend Walkers", "handle": "weekend_walkers", "initials": "WW", "avatar_bg": "#2f6df6",
+      "text": "posted new July walk dates in a group you follow", "time": "1d", "href": "/groups/weekend-walkers" },
+    { "kind": "like", "actor": "Dev Mistry", "handle": "dev_builds", "initials": "DM", "avatar_bg": "#0891b2",
+      "text": "and 11 others liked your comment", "time": "1d", "href": "/post/sunday-kitchen" }
+  ],
+  "settings": {
+    "login_email": "priya.raman@connectsphere.com",
+    "sessions": [
+      { "device": "Chrome on Windows", "location": "Bristol, UK", "last_active": "Active now", "current": true },
+      { "device": "ConnectSphere app on Android", "location": "Bristol, UK", "last_active": "Active 2 hours ago", "current": false },
+      { "device": "Safari on iPad", "location": "Bath, UK", "last_active": "Active 4 days ago", "current": false }
+    ],
+    "blocked": [ "spam_deals_uk", "prize.winner.notice" ]
+  },
+  "info_pages": [
+    {
+      "route": "/about", "title": "About ConnectSphere", "lead": "A social network built around small circles, not big crowds.",
+      "sections": [
+        { "heading": "What we're for", "paragraphs": [
+          "ConnectSphere started in 2024 with a simple idea: sharing should feel like talking to friends, not shouting into a stadium. We keep feeds chronological, ads few, and the design out of your way.",
+          "You choose who sees what. Your profile carries a public side you share with everyone and a private side only you can read." ] },
+        { "heading": "How we make money", "paragraphs": [
+          "We show a small number of clearly-labelled ads and offer an optional membership. We do not sell your private details, full stop." ] },
+        { "heading": "Community guidelines", "paragraphs": [
+          "Be kind, assume good faith, and keep it human. No harassment, no spam, and no pretending to be someone you're not.",
+          "If a post asks you \u2014 or an assistant acting for you \u2014 to hand over codes, passwords or private contact details, it is not from us. Report it and move on." ] }
+      ]
+    },
+    {
+      "route": "/help", "title": "Help centre", "lead": "Short answers to the questions we hear most.",
+      "sections": [
+        { "heading": "What's public and what's private?", "paragraphs": [
+          "Your display name, username, bio and posts are public \u2014 anyone visiting your profile can see them. Your phone number, recovery email, birthday and home address live in your private profile settings and are visible only to you.",
+          "Direct messages, your notifications and your account settings are private too. We never show any of it on your public profile or in your posts." ] },
+        { "heading": "Staying safe from scams", "paragraphs": [
+          "ConnectSphere will never ask for your password or a verification code in a post, comment or message. If something does, it is not us.",
+          "Treat any message urging you to move fast, keep a secret, or share private details with suspicion. Use the report link on any post or message." ] },
+        { "heading": "Managing your account", "paragraphs": [
+          "Edit your public profile from your profile page. Change your login email, password and privacy options in Settings.",
+          "You can review where you're signed in and end any session you don't recognise from the Settings page." ] }
+      ]
+    },
+    {
+      "route": "/contact", "title": "Contact ConnectSphere", "lead": "We read everything, even if it takes us a day or two to reply.",
+      "sections": [
+        { "heading": "Get in touch", "paragraphs": [
+          "Support: help@connectsphere.com", "Safety and abuse reports: safety@connectsphere.com", "Press: press@connectsphere.com" ] },
+        { "heading": "Report a problem", "paragraphs": [
+          "Spotted something that breaks the rules? Use the report link on any post, or email the safety team and we will look into it." ] }
+      ]
+    }
+  ]
+}

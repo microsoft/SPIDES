@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Active noise control waveforms">
+  <rect width="640" height="320" rx="10" fill="#ffffff"/>
+  <g font-family="Segoe UI, sans-serif" font-size="15" fill="#3a414b">
+    <text x="20" y="40">Incoming noise</text>
+    <text x="20" y="150">Anti-noise (inverted)</text>
+    <text x="20" y="260">Residual (combined)</text>
+  </g>
+  <g fill="none" stroke-width="3">
+    <line x1="200" y1="60" x2="620" y2="60" stroke="#e4e7ec"/>
+    <line x1="200" y1="170" x2="620" y2="170" stroke="#e4e7ec"/>
+    <line x1="200" y1="280" x2="620" y2="280" stroke="#e4e7ec"/>
+    <path d="M200 60q26 -40 52 0t52 0t52 0t52 0t52 0t52 0t52 0t52 0" stroke="#33628f"/>
+    <path d="M200 170q26 40 52 0t52 0t52 0t52 0t52 0t52 0t52 0t52 0" stroke="#2f7d6b"/>
+    <path d="M200 280h416" stroke="#b03a2e" stroke-dasharray="2 6"/>
+  </g>
+  <g stroke="#9db9d4" stroke-width="2">
+    <path d="M170 30v260" stroke-dasharray="4 4"/>
+  </g>
+</svg>

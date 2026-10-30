@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Files syncing across devices">
+  <rect width="480" height="360" fill="#e8f0ff"/>
+  <rect x="70" y="120" width="240" height="150" rx="10" fill="#ffffff" stroke="#c9dcff" stroke-width="2"/>
+  <rect x="150" y="270" width="80" height="10" rx="3" fill="#c9dcff"/>
+  <rect x="120" y="280" width="140" height="8" rx="4" fill="#c9dcff"/>
+  <rect x="300" y="180" width="90" height="150" rx="14" fill="#ffffff" stroke="#c9dcff" stroke-width="2"/>
+  <rect x="312" y="196" width="66" height="110" rx="4" fill="#e8f0ff"/>
+  <circle cx="345" cy="318" r="5" fill="#c9dcff"/>
+  <path d="M240 60 a60 60 0 0 1 56 40 a40 40 0 0 1 6 79 h-124 a48 48 0 0 1 -8 -95 a60 60 0 0 1 70 -24z" fill="#2b6cf0"/>
+  <path d="M205 150 l22 22 l40 -44" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

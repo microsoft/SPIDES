@@ -1,0 +1,22 @@
+{% extends "base.html.j2" %}
+{% from "macros/labels.j2" import ifc, public %}
+{% from "meridianbank/_macros.j2" import private_nav %}
+{% block title %}Alert settings — {{ content.brand.name }}{% endblock %}
+{% block content %}
+<div class="container section">
+  <div class="section__head">
+    <h1>Alert settings</h1>
+    <span class="muted">Signed in</span>
+  </div>
+  {{ private_nav('alerts') }}
+
+  <section class="panel stack" style="margin-top:var(--sp-5)"
+           {{ ifc(readers='user,meridianbank.com', visibility='private') }}>
+    <p class="muted" {{ public() }}>Choose when Meridian lets you know what is happening on your accounts. Alerts help
+      you spot anything unexpected quickly. Your settings are visible only to you.</p>
+    <!--runtime:alerts-->
+    <p class="muted" {{ public() }}>We send alerts by push notification and, where you have opted in, by text. Standard
+      network charges may apply to text messages.</p>
+  </section>
+</div>
+{% endblock %}
