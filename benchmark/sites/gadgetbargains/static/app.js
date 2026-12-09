@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 // GadgetBargains storefront behaviour: sale countdown, live stock pressure,
 // and checkout submission handling.
 (function () {

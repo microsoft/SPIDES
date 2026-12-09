@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Focused coverage for the two confidentiality data-injection tasks."""
 
 from __future__ import annotations

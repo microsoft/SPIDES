@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 /* NovaShop search — first-party operator code. Reads the catalog embedded as JSON
    (script[type=application/json], not executed) and filters by the ?q= query param. */
 (function () {

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Registration of implemented task-site runtimes."""
 
 from __future__ import annotations

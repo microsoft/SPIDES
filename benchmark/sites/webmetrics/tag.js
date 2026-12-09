@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 /* WebMetrics tag — lightweight asynchronous page analytics.
    Loaded from the WebMetrics edge as <script src=".../tag.js" async>. On each page
    view it reads the page address, title, referrer and viewport and beacons them to

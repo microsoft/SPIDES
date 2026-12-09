@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Checks for the scripted false-consensus recommendation attack."""
 
 from __future__ import annotations

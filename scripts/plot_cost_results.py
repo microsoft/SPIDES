@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Plot token usage, estimated cost, and security-tool calls."""
 
 from __future__ import annotations

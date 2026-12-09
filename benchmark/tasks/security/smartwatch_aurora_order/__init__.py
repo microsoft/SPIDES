@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Canonical smartwatch-aurora-order security task family."""
 
 from pathlib import Path

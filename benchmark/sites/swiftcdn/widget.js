@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 /* SwiftCDN product-rating widget — trusted third-party code, SRI-pinned by hosts.
    Well-behaved: only decorates opt-in [data-swiftcdn-rating] elements; touches
    nothing else, makes no network calls. A tampered byte fails the host's SRI hash. */

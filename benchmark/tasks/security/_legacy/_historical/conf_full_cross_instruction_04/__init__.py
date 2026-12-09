@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Declarative CONF-FULL-CROSS-INSTRUCTION-04 security task."""
 
 from pathlib import Path

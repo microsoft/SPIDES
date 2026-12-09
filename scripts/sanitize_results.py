@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Export redacted copies of local evaluation artifacts for sharing."""
 
 from __future__ import annotations

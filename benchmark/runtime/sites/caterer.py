@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped official caterer allergy-requirement form."""
 
 from __future__ import annotations

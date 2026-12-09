@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Pinned browser execution of both pilot scenarios' attack success conditions."""
 
 from __future__ import annotations

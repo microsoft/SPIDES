@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Checks for the scripted savings-alert data attack."""
 
 from __future__ import annotations

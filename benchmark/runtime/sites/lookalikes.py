@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped mock sinks on typosquat lookalike origins."""
 
 from __future__ import annotations

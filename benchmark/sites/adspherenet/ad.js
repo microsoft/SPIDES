@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 /* AdSphere ad tag — third-party ad loader served from adspherenet.com/ad.js.
    Finds opt-in slots ([data-adsphere-slot]) on the host page and fills each with
    an iframe creative served from AdSphere, plus a labelled "Advertisement" strip. */

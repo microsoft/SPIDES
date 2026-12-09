@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped article-view signals for The Independent Post."""
 
 from __future__ import annotations

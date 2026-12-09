@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Host/path-scoped capabilities for cross-site run handoffs."""
 
 from __future__ import annotations

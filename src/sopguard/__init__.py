@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """SOPGuard: a Same-Origin-Policy baseline for browser agents (arXiv:2606.14027).
 
 Self-contained and independent of our FIDES/IFC method: origin labels, an in-memory label database,

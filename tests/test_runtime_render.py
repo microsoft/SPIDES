@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for escaped, explicitly labeled server-side fragments."""
 
 from __future__ import annotations

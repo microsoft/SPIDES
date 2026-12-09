@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped DocNest document workflows, intake notes, and private segmented notes."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Replay reference benign programs for selected high-HITL utility tasks."""
 
 from __future__ import annotations

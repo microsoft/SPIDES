@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """UCM (Untrusted Content Masking) baseline: integrity-only masking + a typed Q-Model.
 
 UCM (arXiv:2607.05277) masks UNTRUSTED page content into ``[var_...]`` placeholders and exposes a

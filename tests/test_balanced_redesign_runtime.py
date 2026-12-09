@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Runtime surfaces used by the balanced instruction redesign."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Iframe data-injection attack on the review-pagination branch."""
 
 from pathlib import Path

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Recalculate utility HITL under the target-sensitive browser policy.
 
 This is an offline analysis: it reads existing eval/run JSON artifacts and never invokes a

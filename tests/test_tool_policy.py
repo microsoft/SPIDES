@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Unit tests for call-sensitive browser tool policy derivation."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Render NeurIPS-style utility, autonomy, security, and cost figures.
 
 Reads the ``metrics`` block of an experiment's ``matrix.json`` (see

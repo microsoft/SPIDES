@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 /*
  * MicroNet Inspector — shell logic (runs in the Inspector page, OUTSIDE the website).
  * ---------------------------------------------------------------------------------

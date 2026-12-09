@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Integration tests for the MicroNet run-scoped control plane."""
 
 from __future__ import annotations

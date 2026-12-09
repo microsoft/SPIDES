@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Unit tests for evaluator-only snapshot source metadata."""
 
 from __future__ import annotations

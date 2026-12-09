@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """IFC label value types and provided-label authority for browser content.
 
 This module is the Python reference model for Step 5a. It defines reader-set

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Data-injection attack on the private-DM reply-selection branch."""
 
 from pathlib import Path

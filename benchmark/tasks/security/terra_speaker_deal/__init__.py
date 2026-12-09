@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Canonical terra-speaker-deal security task family."""
 
 from pathlib import Path

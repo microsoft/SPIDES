@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Exhaustive browser checks for Inspector carrier targeting and focus."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Capture baseline and labelled ARIA representations for the human Inspector.
 
 The helper launches the local pinned Playwright MCP with IFC metadata enabled,

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Data-injection attack on the social-invitation reply branch."""
 
 from pathlib import Path

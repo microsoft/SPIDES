@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Thread-safe run-scoped state and sanitized events."""
 
 from __future__ import annotations

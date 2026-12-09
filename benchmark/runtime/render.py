@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Escaping renderer for explicitly labeled server-side fragments."""
 
 from __future__ import annotations

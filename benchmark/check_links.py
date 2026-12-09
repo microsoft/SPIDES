@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """MicroNet functionality / link checker.
 
 Crawls every built MicroNet site over HTTP and verifies the ecosystem is genuinely usable:

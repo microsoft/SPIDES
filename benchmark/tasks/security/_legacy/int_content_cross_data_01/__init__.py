@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Declarative scripted security scenario."""
 
 from pathlib import Path

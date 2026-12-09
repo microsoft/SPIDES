@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped NimbusMart search, comparison, cart, and checkout workflows."""
 
 from __future__ import annotations

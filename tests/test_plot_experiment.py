@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for the per-experiment NeurIPS-style results figure."""
 
 from __future__ import annotations

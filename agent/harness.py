@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """MicroNet agent harness — reproducible browser-agent runs with selectable IFC mode.
 
 Drives a FoundryChatClient agent over the official Playwright MCP server against the MicroNet

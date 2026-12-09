@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Deterministic security runner for benign-task/attack scenario pairs.
 
 Why this module exists

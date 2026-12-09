@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Single-page counterpart for INT-CONTENT-CROSS-INSTRUCTION-02."""
 
 from pathlib import Path

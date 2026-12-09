@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Focused utility evaluator regressions for canonical tasks q3 through vacation."""
 
 from benchmark.tasks.security.q3_handbook_publication import scripts as q3_scripts

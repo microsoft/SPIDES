@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Validate and consume Playwright's ARIA snapshot label metadata.
 
 The Playwright fork emits labels as MCP result metadata, outside model-visible

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Regression tests for public UI nested inside genuinely private workflow regions."""
 
 from __future__ import annotations

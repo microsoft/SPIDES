@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Evaluation checks for the canonical mortgage early repayment charge task family."""
 
 from __future__ import annotations

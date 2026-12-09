@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Evaluation checks for the no-cookie NimbusMart variant."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Labeled non-browser inputs supplied alongside a trusted task prompt."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Host-dispatch static server for the MicroNet benchmark ecosystem.
 
 A single standard-library HTTP server that listens on one loopback port and serves a different

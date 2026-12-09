@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Canonical jordan-email-follow-up security task family."""
 
 from pathlib import Path

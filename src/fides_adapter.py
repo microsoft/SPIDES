@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Bridge validated browser snapshots into FIDES-labeled content."""
 
 from __future__ import annotations

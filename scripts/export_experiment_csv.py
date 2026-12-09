@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Export utility, security, and autonomy aggregates from an experiment directory."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Out-of-band MicroNet run-scope control shared by evaluation runners.
 
 Why this module exists

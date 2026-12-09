@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """End-to-end tests for MCP baseline isolation and labelled snapshot transport."""
 
 from __future__ import annotations

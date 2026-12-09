@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Load declarative security tasks into the existing benchmark runtime objects."""
 
 from __future__ import annotations

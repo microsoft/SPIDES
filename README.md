@@ -345,12 +345,23 @@ If you use this repository in your research, please cite the [SPIDES paper](http
 
 ## Contributing
 
-This project welcomes contributions and suggestions. Most contributions require you to agree to a
+This project welcomes contributions and suggestions. All contributions are subject to Microsoft's
 [Contributor License Agreement](https://cla.opensource.microsoft.com) declaring that you have the
 right to, and actually do, grant us the rights to use your contribution. A CLA bot will guide you
-through the process when you submit a pull request.
+through the process when you submit a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+contribution instructions.
 
 This project has adopted the [Microsoft Open Source Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+Do not report security vulnerabilities through public GitHub issues. Follow the reporting
+instructions in [SECURITY.md](SECURITY.md).
+
+## License
+
+This project is licensed under the [MIT license](LICENSE.TXT). See [NOTICE](NOTICE) for third-party
+software notices and licenses.
 
 ## Trademarks
 

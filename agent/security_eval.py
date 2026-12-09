@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Deterministic model-output control for browser security evaluations.
 
 Why this module exists

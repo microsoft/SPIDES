@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """In-process origin-label database for SOPGuard (the paper's ``observed_page_data``).
 
 Records each read/derived data object with its origin-label set and dependency set. Per-run and

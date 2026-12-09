@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Live parent-boundary smoke for evaluator source metadata with IFC disabled."""
 
 from __future__ import annotations

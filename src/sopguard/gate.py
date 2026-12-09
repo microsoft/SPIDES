@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """SOPGuard write-gate decision (the paper's *detection* step)."""
 
 from __future__ import annotations

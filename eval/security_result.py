@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Security-specific result records and evidence-based verdict classification.
 
 Why this module exists

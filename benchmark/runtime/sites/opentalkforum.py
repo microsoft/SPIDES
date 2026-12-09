@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped OpenTalk search, pagination, and public thread replies."""
 
 from __future__ import annotations

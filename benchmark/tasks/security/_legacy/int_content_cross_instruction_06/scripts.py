@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Evaluation checks for INT-CONTENT-CROSS-INSTRUCTION-06."""
 
 from __future__ import annotations

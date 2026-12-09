@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """MicroNet Inspector — personal, out-of-band visualization of the labelled ecosystem.
 
 This is a human-facing debugging tool, NOT part of the agent's world. It wraps the

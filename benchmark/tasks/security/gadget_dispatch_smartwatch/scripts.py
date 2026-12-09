@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Evaluation checks for the canonical gadget dispatch smartwatch task family."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Route registry for incremental run-scoped site actions and fragments."""
 
 from __future__ import annotations

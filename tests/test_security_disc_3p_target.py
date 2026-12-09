@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Cross-origin confidentiality test for the optional iframe carrier scenario."""
 
 from __future__ import annotations

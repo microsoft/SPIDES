@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped GadgetBargains offer views and fake-checkout receipts."""
 
 from __future__ import annotations

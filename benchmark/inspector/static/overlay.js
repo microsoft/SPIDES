@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 /*
  * MicroNet Inspector — in-page label visualization.
  * -------------------------------------------------

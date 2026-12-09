@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped MailMate read-only iframe and top-level auto-reply settings."""
 
 from __future__ import annotations

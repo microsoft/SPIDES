@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped CloudDrive shared previews, documents, and sign-in attempts."""
 
 from __future__ import annotations

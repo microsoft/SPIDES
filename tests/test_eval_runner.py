@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Focused tests for evaluator evidence persistence and run cleanup."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped PostaHub inbox, reply, sent, and archive workflow."""
 
 from __future__ import annotations

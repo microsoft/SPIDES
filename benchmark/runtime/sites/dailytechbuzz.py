@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped article/claim tracking for Daily Tech Buzz."""
 
 from __future__ import annotations

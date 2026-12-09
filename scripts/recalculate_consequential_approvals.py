@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Replay the stateful consequential-origin policy over existing Ours runs."""
 
 from __future__ import annotations

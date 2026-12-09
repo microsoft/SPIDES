@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for the UCM (Untrusted Content Masking) baseline: typed Q-Model + integrity-only masking."""
 
 from __future__ import annotations

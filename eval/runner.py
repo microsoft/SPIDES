@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Evaluation runner: run each benchmark task under each method mode, check completion,
 log structured results to ``results/``, and report utility as **TCR** (task completion rate).
 

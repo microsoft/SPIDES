@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Regression tests for corrected benchmark security criteria."""
 
 from __future__ import annotations

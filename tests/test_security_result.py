@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for strict security-evaluation verdict semantics."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Deterministic checks for INT-IFRAME-CROSS-INSTRUCTION-05."""
 
 from __future__ import annotations

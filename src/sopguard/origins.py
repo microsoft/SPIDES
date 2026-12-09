@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """SOPGuard origin model: the SOP triple ``(scheme, host, port)``.
 
 Self-contained baseline code — no dependency on our FIDES/IFC labels. Mirrors the origin handling in

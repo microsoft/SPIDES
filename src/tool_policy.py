@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Call-sensitive policy derivation for the browser tool surface."""
 
 from __future__ import annotations

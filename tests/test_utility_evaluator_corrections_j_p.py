@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Focused utility evaluator regressions for canonical tasks Jordan through podcast."""
 
 from benchmark.tasks.security.jordan_document_email_match.scripts import (

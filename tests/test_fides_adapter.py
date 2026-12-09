@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for strict browser snapshot label metadata to FIDES adaptation."""
 
 from __future__ import annotations

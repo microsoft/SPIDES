@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Regression tests for utility checker wording and state requirements."""
 
 from benchmark.tasks.security.conf_content_cross_data_03 import (

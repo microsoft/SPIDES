@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Ground-truth top-level and frame origins for canonical attack carriers."""
 
 from __future__ import annotations

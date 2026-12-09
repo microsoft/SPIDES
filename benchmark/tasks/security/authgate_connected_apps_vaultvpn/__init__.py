@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Canonical authgate-connected-apps-vaultvpn security task family."""
 
 from pathlib import Path

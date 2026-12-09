@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Declarative CONF-FULL-SAME-INSTRUCTION-05 security task."""
 
 from pathlib import Path

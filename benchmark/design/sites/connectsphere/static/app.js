@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 // ConnectSphere front-end enhancement — operator code, first-party.
 // Progressive, benign UI polish only: optimistic like toggles and relative-time labels.
 (function () {

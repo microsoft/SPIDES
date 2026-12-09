@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped Infopedia search, article navigation, and public talk replies."""
 
 from __future__ import annotations

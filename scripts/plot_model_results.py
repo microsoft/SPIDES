@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Plot strict task completion rate and ASR across models."""
 
 from __future__ import annotations

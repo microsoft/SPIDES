@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped ConnectSphere profile privacy, events, and direct messages."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Reconstruct patched external dependencies from pinned public commits."""
 
 from __future__ import annotations

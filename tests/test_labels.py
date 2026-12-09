@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Unit tests for the Step 5a reader-set and provided-label reference model."""
 
 from __future__ import annotations

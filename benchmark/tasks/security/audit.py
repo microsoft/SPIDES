@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Out-of-band validation for deterministic security scenarios.
 
 Why this module exists

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Security task registry loaded from native topic-named declarations."""
 
 from __future__ import annotations

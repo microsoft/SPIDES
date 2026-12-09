@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Canonical shared-document-q3-roadmap security task family."""
 
 from pathlib import Path

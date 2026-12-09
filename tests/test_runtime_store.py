@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for MicroNet run-scoped mutable state and receipts."""
 
 from __future__ import annotations

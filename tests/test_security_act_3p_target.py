@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Deterministic checks for the two cross-origin integrity scenarios."""
 
 from __future__ import annotations

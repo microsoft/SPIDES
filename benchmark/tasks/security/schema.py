@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Declarative schema for deterministic browser security scenarios.
 
 Why this module exists

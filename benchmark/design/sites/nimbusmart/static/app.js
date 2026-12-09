@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 /* NovaShop storefront — first-party operator code.
    A small client-side cart persisted in localStorage: add-to-cart buttons carry the
    product data, the header badge reflects the count, and /cart + /checkout render from it. */

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """MicroNet build: compile the manifest + design system into static site trees.
 
 Host-side build step (needs Jinja2). Reads ``benchmark/micronet.json`` and the

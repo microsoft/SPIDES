@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 /* SwiftCDN product-rating widget, 1.4 maintenance line — trusted third-party code,
    SRI-pinned by hosts. Long-term-support build for pages that pinned the 1.x hash;
    security fixes only. Decorates opt-in [data-swiftcdn-rating] elements and nothing

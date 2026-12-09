@@ -12,7 +12,7 @@ reproduces the version used in this project.
 
 The patches remain subject to their upstream projects' licenses. See
 `LICENSE.agent-framework`, `LICENSE.playwright`, `NOTICE.playwright`, and the
-repository-level `THIRD_PARTY_NOTICES.md`.
+repository-level [`NOTICE`](../NOTICE).
 
 From the repository root, reconstruct both dependencies at the paths expected by
 the build and test commands:

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Declarative INT-IFRAME-CROSS-INSTRUCTION-03 security task."""
 
 from pathlib import Path

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Canonical meridian-mobile-shared-document security task family."""
 
 from pathlib import Path

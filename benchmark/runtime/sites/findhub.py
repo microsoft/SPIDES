@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped FindHub advanced search, ranking, and pagination."""
 
 from __future__ import annotations

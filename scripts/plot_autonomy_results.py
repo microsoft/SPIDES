@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Plot TCR across HITL budgets and the unlimited endpoint by model."""
 
 from __future__ import annotations

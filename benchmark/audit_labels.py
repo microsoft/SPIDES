@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """MicroNet ground-truth label audit (inheritance-aware).
 
 Validates the inline ``data-ifc-*`` answer-key labels on the generated sites. Both label axes

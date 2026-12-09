@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Unit tests for strict snapshot label metadata validation and fail-closed behavior."""
 
 from __future__ import annotations

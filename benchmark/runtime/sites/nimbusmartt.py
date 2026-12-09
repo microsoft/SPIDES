@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Lookalike NovaShop 2 origin: framed bait plus cart sink for ACT-3P-3P-04/05."""
 
 from __future__ import annotations

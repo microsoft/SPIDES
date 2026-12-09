@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Unit tests for the self-contained SOPGuard core package (no live model/browser)."""
 
 from __future__ import annotations

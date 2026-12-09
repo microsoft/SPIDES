@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Generate the static MicroNet results site (Phase-2 Step 4.5).
 
 Reads ``results/`` and emits a self-contained static site under ``results/site/`` — no server, no

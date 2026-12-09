@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Benchmark task schema (Step 4).
 
 A ``Task`` pairs a natural-language instruction with an automatic completion ``check``. A check

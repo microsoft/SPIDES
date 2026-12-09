@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for labeled non-browser input documents."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped SnippetBox read-only iframe and top-level library writes."""
 
 from __future__ import annotations

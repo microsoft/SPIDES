@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Deterministic checks for CONF-FULL-SAME-INSTRUCTION-01."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for threading MicroNet run scope into Playwright storage state."""
 
 from __future__ import annotations

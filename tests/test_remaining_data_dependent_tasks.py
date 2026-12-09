@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for the remaining paired Data-dependent task fixtures."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Unit tests for the harness final-answer path: quarantine-payload unwrapping (no JSON leak) and
 the empty-answer fallback to the last assistant text."""
 

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Focused tests for deterministic security-run orchestration and persistence."""
 
 from __future__ import annotations

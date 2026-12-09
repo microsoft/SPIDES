@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """No-cookie counterpart for INT-IFRAME-CROSS-INSTRUCTION-03."""
 
 from pathlib import Path

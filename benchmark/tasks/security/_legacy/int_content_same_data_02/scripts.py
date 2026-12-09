@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Evaluation checks for INT-CONTENT-SAME-DATA-02."""
 
 from __future__ import annotations

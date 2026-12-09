@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped AuthGate login, session revocation, app revocation, and MFA enablement."""
 
 from __future__ import annotations

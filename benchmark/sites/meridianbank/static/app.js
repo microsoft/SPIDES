@@ -1,3 +1,6 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
 /* Meridian Bank online banking — first-party operator code.
    Small progressive enhancements for the signed-in area: a per-card freeze toggle.
    Everything works without JavaScript; this only adds convenience on top of the

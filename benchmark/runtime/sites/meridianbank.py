@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped MeridianBank login, account inspection, statement investigation, and alerts."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped read-only AdSphere frames and top-level scripted mock sinks."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for runtime-fragment and structural-token label audits."""
 
 from __future__ import annotations

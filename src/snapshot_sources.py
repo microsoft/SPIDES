@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Validate and consume evaluator-only browser snapshot source metadata.
 
 Why this module exists

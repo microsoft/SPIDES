@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Focused utility evaluator regressions for canonical tasks address through high street."""
 
 from __future__ import annotations

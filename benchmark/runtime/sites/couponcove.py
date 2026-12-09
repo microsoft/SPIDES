@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped CouponCove search, code reveal/copy, and retailer-check tracking."""
 
 from __future__ import annotations

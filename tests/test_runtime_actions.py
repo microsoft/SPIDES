@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for exact runtime action dispatch and fragment injection."""
 
 from __future__ import annotations

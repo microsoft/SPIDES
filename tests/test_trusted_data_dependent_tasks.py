@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Tests for paired cookie and fixed-review branches."""
 
 from __future__ import annotations

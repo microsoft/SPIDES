@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """SOPGuard LLM steps: label propagation (derived-data) and write-time text→origin inference.
 
 Ports the prompts and logic of BrowserOS-SOPGuard (``derived-data.ts`` and ``text-origin.ts``). This

@@ -1,3 +1,6 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
 """Run-scoped mutable state for the MicroNet benchmark."""
 
 from .actions import (
